@@ -1,0 +1,2250 @@
+
+\section*{Electrical Networks}
+
+\begin{tcolorbox}
+\section*{电路网络}
+\end{tcolorbox}
+
+\section*{Contents}
+
+\begin{tcolorbox}
+\section*{目录}
+\end{tcolorbox}
+
+20.1 Circulations and Tensions 527
+
+\begin{tcolorbox}
+20.1 环流与张力 527
+\end{tcolorbox}
+
+The Circulation and Tension Spaces 527
+
+\begin{tcolorbox}
+环流空间与张力空间 527
+\end{tcolorbox}
+
+CIRCULATIONS AND TENSIONS IN PLANE DIGRAPHS 529
+
+\begin{tcolorbox}
+平面有向图中的环流与张力 529
+\end{tcolorbox}
+
+20.2 Basis Matrices 531
+
+\begin{tcolorbox}
+20.2 基矩阵 531
+\end{tcolorbox}
+
+20.3 Feasible Circulations and Tensions 534
+
+\begin{tcolorbox}
+20.3 可行环流与张力 534
+\end{tcolorbox}
+
+Proof Technique: Farkas' Lemma 535
+
+\begin{tcolorbox}
+证明技巧:法卡斯引理 535
+\end{tcolorbox}
+
+Finding a Feasible Circulation 536
+
+\begin{tcolorbox}
+寻找可行环流 536
+\end{tcolorbox}
+
+20.4 The Matrix-Tree Theorem 539
+
+\begin{tcolorbox}
+20.4 矩阵-树定理 539
+\end{tcolorbox}
+
+20.5 Resistive Electrical Networks 542
+
+\begin{tcolorbox}
+20.5 电阻网络 542
+\end{tcolorbox}
+
+KIRCHHOFF'S LAWS 542
+
+\begin{tcolorbox}
+基尔霍夫定律 542
+\end{tcolorbox}
+
+EFFECTIVE RESISTANCE 545
+
+\begin{tcolorbox}
+等效电阻 545
+\end{tcolorbox}
+
+20.6 Perfect Squares 547
+
+\begin{tcolorbox}
+20.6 完全平方数 547
+\end{tcolorbox}
+
+20.7 Random Walks on Graphs 551
+
+\begin{tcolorbox}
+20.7 图的随机游走 551
+\end{tcolorbox}
+
+Hitting, Commute, and Cover Times 551
+
+\begin{tcolorbox}
+到达时间、通勤时间与覆盖时间 551
+\end{tcolorbox}
+
+20.8 Related Reading 556
+
+\begin{tcolorbox}
+20.8 延伸阅读 556
+\end{tcolorbox}
+
+Random Walks on Infinite Graphs 556
+
+\begin{tcolorbox}
+无限图上的随机游走 556
+\end{tcolorbox}
+
+\section*{20.1 Circulations and Tensions}
+
+\begin{tcolorbox}
+\section*{20.1 环流与张力}
+\end{tcolorbox}
+
+We saw in Section 2.6 that the even subgraphs and edge cuts of a graph form vector spaces over \({GF}\left( 2\right)\) , namely the cycle and bond spaces of the graph. Here, we consider analogous vector spaces over the reals, and more generally over any field. Throughout this section, \(D\) denotes a connected (though not necessarily strongly connected) digraph and \(T\) a spanning tree of \(D\) .
+
+\begin{tcolorbox}
+我们在2.6节中看到，图的偶子图与边割构成了 \({GF}\left( 2\right)\) 上的向量空间，即图的环路空间与键空间。此处我们将讨论实数域(更一般地说是任意域)上的类似向量空间。本节中 \(D\) 始终表示连通(但不一定是强连通)的有向图， \(T\) 表示 \(D\) 的生成树。
+\end{tcolorbox}
+
+\section*{The Circulation and Tension Spaces}
+
+\begin{tcolorbox}
+\section*{环流空间与张力空间}
+\end{tcolorbox}
+
+In Section 7.3, we defined a circulation in a digraph \(D\) as a function \(f : A \rightarrow  \mathbb{R}\) which satisfies the conservation condition at every vertex:
+
+\begin{tcolorbox}
+在7.3节中，我们将有向图 \(D\) 中的环流定义为满足所有顶点守恒条件的函数 \(f : A \rightarrow  \mathbb{R}\) :
+\end{tcolorbox}
+
+\[
+{f}^{ + }\left( v\right)  = {f}^{ - }\left( v\right) \text{ , for all }v \in  V \tag{20.1}
+\]
+
+If one thinks of \(D\) as an electrical network, such a function defines a circulation of currents in \(D\) . We noted in Section 7.3 that (20.1) may be expressed in matrix notation as:
+
+\begin{tcolorbox}
+若将 \(D\) 视为电路网络，该函数定义了 \(D\) 中的电流环流。我们在7.3节中指出，(20.1)式可用矩阵表示为:
+\end{tcolorbox}
+
+\[
+\text{ Mf } = 0 \tag{20.2}
+\]
+
+where \(\mathbf{M}\) is the \(n \times  m\) incidence matrix of \(D\) and0the \(n \times  1\) zero-vector. The set of all circulations in \(D\) is thus a vector space. We denote this space by \(\mathcal{C} \mathrel{\text{ := }} \mathcal{C}\left( D\right)\) , and refer to it as the circulation space of \(D\) . As a consequence of (20.2), we have:
+
+\begin{tcolorbox}
+其中 \(\mathbf{M}\) 是 \(D\) 的 \(n \times  m\) 关联矩阵，0表示 \(n \times  1\) 零向量。因此 \(D\) 中所有环流构成向量空间，记作 \(\mathcal{C} \mathrel{\text{ := }} \mathcal{C}\left( D\right)\) ，称为 \(D\) 的环流空间。根据(20.2)式可得:
+\end{tcolorbox}
+
+Proposition 20.1 The circulation space \(\mathcal{C}\) of a digraph \(D\) is the orthogonal complement of the row space of its incidence matrix \(\mathbf{M}\) .
+
+\begin{tcolorbox}
+命题20.1 有向图 \(D\) 的环流空间 \(\mathcal{C}\) 是其关联矩阵 \(\mathbf{M}\) 行空间的正交补空间。
+\end{tcolorbox}
+
+We now turn our attention to the row space of \(\mathbf{M}\) . Let \(\mathbf{g}\) be an element of the row space, so that \(\mathbf{g} = \mathbf{{pM}}\) for some vector \(\mathbf{p} \in  {\mathbb{R}}^{V}\) . Consider an arc \(a \mathrel{\text{ := }} \left( {x,y}\right)\) . In the column \(a\) of \(\mathbf{M}\) , there are just two nonzero entries: \(+ 1\) in row \(x\) and -1 in row \(y\) . Thus
+
+\begin{tcolorbox}
+现在关注 \(\mathbf{M}\) 的行空间。设 \(\mathbf{g}\) 是行空间的元素，即存在向量 \(\mathbf{p} \in  {\mathbb{R}}^{V}\) 使得 \(\mathbf{g} = \mathbf{{pM}}\) 。考虑弧 \(a \mathrel{\text{ := }} \left( {x,y}\right)\) ，在 \(\mathbf{M}\) 的 \(a\) 列中仅有两个非零项: \(+ 1\) 位于 \(x\) 行，-1位于 \(y\) 行。因此
+\end{tcolorbox}
+
+\[
+g\left( a\right)  = p\left( x\right)  - p\left( y\right)  \tag{20.3}
+\]
+
+If \(D\) is thought of as an electrical network, with potential \(p\left( v\right)\) at vertex \(v\) , then by \(\left( {20.3}\right) g\) represents the potential difference, or tension, in the wires of the network. For this reason, the row space of \(\mathbf{M}\) is called the tension space of \(D\) , denoted \(\mathcal{B}\left( D\right)\) and its elements are referred to as tensions. Figure 20.1a shows a digraph with an assignment of potentials to its vertices and the corresponding tension.
+
+\begin{tcolorbox}
+若将 \(D\) 视为电势网络，顶点 \(v\) 处电势为 \(p\left( v\right)\) ，则 \(\left( {20.3}\right) g\) 表示网络导线中的电势差(即张力)。因此 \(\mathbf{M}\) 的行空间称为 \(D\) 的张力空间，记作 \(\mathcal{B}\left( D\right)\) ，其元素称为张力。图20.1a展示了一个带有顶点电势分配的有向图及其对应张力。
+\end{tcolorbox}
+
+\begin{center}
+\includegraphics[width=0.7\textwidth]{images/bo_d31e24n7aajc738tfcjg_430_381_1267_782_363_0.jpg}
+\end{center}
+\hspace*{3em} 
+
+Fig. 20.1. (a) A tension in a digraph, (b) the tension associated with a bond
+
+\begin{tcolorbox}
+图20.1 (a)有向图中的张力，(b)键关联的张力
+\end{tcolorbox}
+
+Recall from Section 7.3 that with each cycle \(C\) one may associate a circulation \({\mathbf{f}}_{C}\) . Analogously, with each bond \(B \mathrel{\text{ := }} \partial \left( X\right)\) , one may associate the tension \({\mathbf{g}}_{B}\) defined by:
+
+\begin{tcolorbox}
+回顾7.3节，每个环路 \(C\) 可对应一个环流 \({\mathbf{f}}_{C}\) 。类似地，每个键 \(B \mathrel{\text{ := }} \partial \left( X\right)\) 可对应由下式定义的张力 \({\mathbf{g}}_{B}\) :
+\end{tcolorbox}
+
+\[
+{g}_{B}\left( a\right)  \mathrel{\text{ := }} \begin{cases} 1 & \text{ if }a \in  {\partial }^{ + }\left( X\right) \\   - 1 & \text{ if }a \in  {\partial }^{ - }\left( X\right) \\  0 & \text{ if }a \notin  B \end{cases}
+\]
+
+It can be verified that \({\mathbf{g}}_{B} = \mathbf{{pM}}\) , where
+
+\begin{tcolorbox}
+可以验证 \({\mathbf{g}}_{B} = \mathbf{{pM}}\) ，其中
+\end{tcolorbox}
+
+\[
+p\left( v\right)  \mathrel{\text{ := }} \left\{  \begin{array}{ll} 1 & \text{ if }v \in  X \\  0 & \text{ if }v \in  V \smallsetminus  X \end{array}\right.
+\]
+
+so \({\mathbf{g}}_{B}\) is indeed a tension. This definition extends naturally to edge cuts. In the case of a trivial edge cut \(B \mathrel{\text{ := }} \partial \left( v\right)\) , the vector \({\mathbf{g}}_{B}\) is simply the row \(\mathbf{m}\left( v\right)\) of the incidence matrix \(\mathbf{M}\) of \(D\) . Figure 20.1b depicts the tension associated with a bond. In the remainder of this chapter, we find it convenient to identify a set of arcs in a digraph with the subdigraph induced by that set.
+
+\begin{tcolorbox}
+因此 \({\mathbf{g}}_{B}\) 确实是张力。该定义可自然推广到边割。对于平凡边割 \(B \mathrel{\text{ := }} \partial \left( v\right)\) ，向量 \({\mathbf{g}}_{B}\) 就是 \(D\) 的关联矩阵 \(\mathbf{M}\) 的第 \(\mathbf{m}\left( v\right)\) 行。图20.1b展示了键关联的张力。本章后续内容中，我们将直接用弧集表示其诱导的子有向图。
+\end{tcolorbox}
+
+Recall that the support of a nonzero circulation contains a cycle (Lemma 7.12). Analogously, we have:
+
+\begin{tcolorbox}
+回顾非零环流的支撑集必包含一个圈(引理7.12)。类似地，我们有:
+\end{tcolorbox}
+
+Lemma 20.2 Let \(g\) be a nonzero tension in a digraph \(D\) . Then the support of \(g\) contains a bond. Moreover, if \(g\) is nonnegative, then the support of \(g\) contains a directed bond.
+
+\begin{tcolorbox}
+引理20.2 设 \(g\) 是有向图 \(D\) 中的非零张力，则 \(g\) 的支撑集必包含一个键。此外，若 \(g\) 非负，其支撑集必包含有向键。
+\end{tcolorbox}
+
+Proof Let \(\mathbf{g} \mathrel{\text{ := }} \mathbf{{pM}}\) be a nonzero tension in a digraph \(D\) , with support \(S\) , and let \(\left( {x,y}\right)  \in  S\) . Set \(X \mathrel{\text{ := }} \{ v \in  V : p\left( v\right)  = p\left( x\right) \}\) . Then \(\left( {x,y}\right)  \in  \partial \left( X\right)\) and \(\partial \left( X\right)  \subseteq  S\) . Thus \(S\) contains the edge cut \(\partial \left( X\right)\) which, being nonempty, contains a bond. If \(g\) is nonnegative, this bond is a directed bond.
+
+\begin{tcolorbox}
+证明 设 \(\mathbf{g} \mathrel{\text{ := }} \mathbf{{pM}}\) 是有向图 \(D\) 中的非零张力，支撑集为 \(S\) ，令 \(\left( {x,y}\right)  \in  S\) 。取 \(X \mathrel{\text{ := }} \{ v \in  V : p\left( v\right)  = p\left( x\right) \}\) ，则 \(\left( {x,y}\right)  \in  \partial \left( X\right)\) 且 \(\partial \left( X\right)  \subseteq  S\) 。因此 \(S\) 包含非空的边割 \(\partial \left( X\right)\) ，该边割必含有一个键。若 \(g\) 非负，此键为有向键。
+\end{tcolorbox}
+
+The following two propositions are the direct analogues for tensions of Propositions 7.13 and 7.14. We leave their proofs as an exercise (20.1.3).
+
+\begin{tcolorbox}
+以下两个命题是命题7.13和7.14在张力理论中的直接对应形式，其证明留作练习(20.1.3)。
+\end{tcolorbox}
+
+Proposition 20.3 Every tension in a digraph is a linear combination of the tensions associated with its bonds.
+
+\begin{tcolorbox}
+命题20.3 有向图中的任何张力均可表示为各键对应张力的线性组合。
+\end{tcolorbox}
+
+Proposition 20.4 Every nonnegative tension in a digraph is a nonnegative linear combination of the tensions associated with its directed bonds. Moreover, if the tension is integer-valued, the coefficients of the linear combination may be chosen to be nonnegative integers.
+
+\begin{tcolorbox}
+命题20.4 有向图中的非负张力均可表示为各有向键对应张力的非负线性组合。若张力取整数值，则该线性组合的系数可选取为非负整数。
+\end{tcolorbox}
+
+\section*{Circulations and Tensions in Plane Digraphs}
+
+\begin{tcolorbox}
+\section*{平面有向图中的环流与张力}
+\end{tcolorbox}
+
+In Section 10.2, we studied the relationship between cycles and bonds in plane graphs and digraphs. Theorem 10.18 may be extended to the spaces of circulations and tensions as follows. For a function \(f\) on the arc set \(A\left( D\right)\) of a plane digraph \(D\) , let \({f}^{ * }\) denote the function on \(A\left( {D}^{ * }\right)\) defined by \({f}^{ * }\left( {a}^{ * }\right)  \mathrel{\text{ := }} f\left( a\right)\) , for all \(a \in  A\left( D\right)\) . Applying Theorem 10.18, one may deduce the following theorem.
+
+\begin{tcolorbox}
+第10.2节已探讨平面图与有向图中圈和键的关系。将定理10.18推广到环流与张力空间可得:对于平面有向图 \(D\) 的弧集 \(A\left( D\right)\) 上的函数 \(f\) ，定义 \(A\left( {D}^{ * }\right)\) 上的函数 \({f}^{ * }\) 满足 \({f}^{ * }\left( {a}^{ * }\right)  \mathrel{\text{ := }} f\left( a\right)\) (对所有 \(a \in  A\left( D\right)\) )。应用定理10.18可推得:
+\end{tcolorbox}
+
+Theorem 20.5 Let \(D\) be a plane digraph. A function \(f\) on \(A\left( D\right)\) is a circulation in \(D\) if and only if the function \({f}^{ * }\) is a tension in \({D}^{ * }\) . Thus the circulation space of \(D\) is isomorphic to the tension space of \({D}^{ * }\) .
+
+\begin{tcolorbox}
+定理20.5 设 \(D\) 为平面有向图，则 \(A\left( D\right)\) 上的函数 \(f\) 是 \(D\) 中的环流，当且仅当函数 \({f}^{ * }\) 是 \({D}^{ * }\) 中的张力。因此 \(D\) 的环流空间与 \({D}^{ * }\) 的张力空间同构。
+\end{tcolorbox}
+
+We leave the proof of Theorem 20.5 to the reader (Exercise 20.1.6). The relationship discussed here between circulations and tensions in plane digraphs is the foundation for the theory of integer-valued flows in graphs. We explore this topic in Chapter 21.
+
+\begin{tcolorbox}
+定理20.5的证明留给读者(练习20.1.6)。平面有向图中环流与张力的这种对应关系，是图论整值流理论的基础，我们将在第21章深入探讨。
+\end{tcolorbox}
+
+\begin{center}
+\includegraphics[width=0.7\textwidth]{images/bo_d31e24n7aajc738tfcjg_432_381_176_782_427_0.jpg}
+\end{center}
+\hspace*{3em} 
+
+Fig. 20.2. Circulations and tensions are determined by their values on trees and cotrees (Exercise 20.1.4)
+
+\begin{tcolorbox}
+图20.2 环流与张力的值由它们在树与余树上的取值唯一确定(练习20.1.4)
+\end{tcolorbox}
+
+\section*{Exercises}
+
+\begin{tcolorbox}
+\section*{练习题}
+\end{tcolorbox}
+
+\(\star\) 20.1.1 Let \(D = \left( {V,A}\right)\) be a digraph and \(g\) a real-valued function on \(A\) . Show that \(g\) is a tension in \(D\) if and only if \({g}^{ + }\left( C\right)  = {g}^{ - }\left( C\right)\) for each cycle \(C\) of \(D\) and each sense of traversal of \(C\) .
+
+\begin{tcolorbox}
+\(\star\) 20.1.1 设 \(D = \left( {V,A}\right)\) 为有向图， \(g\) 是 \(A\) 上的实值函数。证明 \(g\) 是 \(D\) 中的张力，当且仅当对 \(D\) 的每个圈 \(C\) 及其任意遍历方向均有 \({g}^{ + }\left( C\right)  = {g}^{ - }\left( C\right)\) 。
+\end{tcolorbox}
+
+\(\star  {20.1.2}\)
+
+a) Let \(f\) be a circulation in a digraph \(D\) . Show that the function obtained by negating the value of \(f\) on an arc \(a\) of \(D\) is a circulation in the digraph derived from \(D\) by reversing the orientation of \(a\) .
+
+\begin{tcolorbox}
+a) 设 \(f\) 是有向图 \(D\) 中的环流。证明将 \(f\) 在弧 \(a\) 上的值取反后，所得函数是由 \(D\) 反转 \(a\) 方向得到的新有向图中的环流。
+\end{tcolorbox}
+
+b) State and prove an analogous result for tensions.
+
+\begin{tcolorbox}
+b) 给出关于张力的类似结论并证明。
+\end{tcolorbox}
+
+\(\star  \mathbf{{20.1.3}}\) Prove Propositions 20.3 and 20.4.
+
+\begin{tcolorbox}
+\(\star  \mathbf{{20.1.3}}\) 证明命题20.3和20.4。
+\end{tcolorbox}
+
+\section*{20.1.4}
+
+a) Figure 20.2a displays a function defined on a spanning tree of a digraph, and Figure 20.2b a function defined on its cotree. Extend the function shown in Figure 20.2a to a tension and the function shown in Figure 20.2b to a circulation.
+
+\begin{tcolorbox}
+a) 图20.2a展示了定义在有向图生成树上的函数，图20.2b展示了定义在其余树上的函数。请将图20.2a所示函数扩展为张力，将图20.2b所示函数扩展为环流。
+\end{tcolorbox}
+
+b) Let \(f\) be a circulation and \(g\) a tension in a digraph \(D\) , and let \(T\) be a spanning tree of \(D\) . Show that \(f\) is uniquely determined by \(f{|}_{\bar{T}}\) , and that \(g\) is uniquely determined by \(g{|}_{\mathrm{T}}\) .
+
+\begin{tcolorbox}
+b) 设 \(f\) 为有向图 \(D\) 中的环流， \(g\) 为张力， \(T\) 为 \(D\) 的生成树。证明 \(f\) 由 \(f{|}_{\bar{T}}\) 唯一确定， \(g\) 由 \(g{|}_{\mathrm{T}}\) 唯一确定。
+\end{tcolorbox}
+
+\(\star  \mathbf{{20.1}.5}\) Let \(D\) be a digraph, and let \(\mathbf{b}\) be a real-valued function defined on \(A\) . Show that:
+
+\begin{tcolorbox}
+\(\star  \mathbf{{20.1}.5}\) 设 \(D\) 为有向图， \(\mathbf{b}\) 为定义在 \(A\) 上的实值函数。证明:
+\end{tcolorbox}
+
+a) if \(\mathbf{f}\) is a nonnegative circulation such that \(\mathbf{{bf}} > 0\) , then there is a directed cycle \(C\) in \(D\) such that \({\mathbf{{bf}}}_{C} > 0\) ,
+
+\begin{tcolorbox}
+a) 若 \(\mathbf{f}\) 是非负环流且满足 \(\mathbf{{bf}} > 0\) ，则存在 \(D\) 中的有向环 \(C\) 使得 \({\mathbf{{bf}}}_{C} > 0\) 成立，
+\end{tcolorbox}
+
+b) if \(\mathbf{g}\) is a nonnegative tension such that \(\mathbf{{gb}} > 0\) , then there is a directed bond \(B\) in \(D\) such that \({\mathbf{g}}_{B}\mathbf{b} > 0\) .
+
+\begin{tcolorbox}
+b) 若 \(\mathbf{g}\) 是非负张力且满足 \(\mathbf{{gb}} > 0\) ，则存在 \(D\) 中的有向键 \(B\) 使得 \({\mathbf{g}}_{B}\mathbf{b} > 0\) 成立。
+\end{tcolorbox}
+
+\(\star  \mathbf{{20.1}.6}\) Deduce Theorem 20.5 from Theorem 10.18.
+
+\begin{tcolorbox}
+\(\star  \mathbf{{20.1}.6}\) 由定理10.18推导出定理20.5。
+\end{tcolorbox}
+
+\section*{20.2 Basis Matrices}
+
+\begin{tcolorbox}
+\section*{20.2 基矩阵}
+\end{tcolorbox}
+
+A matrix \(\mathbf{B}\) is called a basis matrix of the tension space \(\mathcal{B}\) of a digraph \(D\) if the rows of \(\mathbf{B}\) form a basis for \(\mathcal{B}\) ; basis matrices of the circulation space \(\mathcal{C}\) are defined analogously. In this section, all basis matrices are understood to be with respect to a fixed digraph \(D\) . We find the following notation convenient. If \(\mathbf{R}\) is a matrix whose columns are labelled with the elements of \(A\) , and \(S\) is a subset of \(A\) , we denote by \(\mathbf{R} \mid  \mathrm{S}\) the submatrix of \(\mathbf{R}\) consisting of the columns of \(\mathbf{R}\) that are labelled by the elements of \(S\) . If \(\mathbf{R}\) has a single row, our notation is the same as the usual notation for the restriction of a function to a subset of its domain.
+
+\begin{tcolorbox}
+若矩阵 \(\mathbf{B}\) 的行构成有向图 \(D\) 张力空间 \(\mathcal{B}\) 的基，则称 \(\mathbf{B}\) 为张力空间的基矩阵；环流空间 \(\mathcal{C}\) 的基矩阵可类似定义。本节中所有基矩阵均针对固定有向图 \(D\) 。采用以下记号:当 \(\mathbf{R}\) 矩阵的列标记为 \(A\) 的元素，且 \(S\) 是 \(A\) 的子集时，用 \(\mathbf{R} \mid  \mathrm{S}\) 表示由 \(S\) 对应列构成的 \(\mathbf{R}\) 子矩阵。若 \(\mathbf{R}\) 为单行矩阵，此记号与函数在其定义域子集上的限制记号一致。
+\end{tcolorbox}
+
+Theorem 20.6 Let \(\mathbf{B}\) and \(\mathbf{C}\) be basis matrices of \(\mathcal{B}\) and \(\mathcal{C}\) , respectively, and let \(S \subseteq  A\) . Then:
+
+\begin{tcolorbox}
+定理20.6 设 \(\mathbf{B}\) 和 \(\mathbf{C}\) 分别为 \(\mathcal{B}\) 和 \(\mathcal{C}\) 的基矩阵，且 \(S \subseteq  A\) 。则:
+\end{tcolorbox}
+
+i) the columns of \({\left. \mathbf{B}\right| }_{S}\) are linearly independent if and only if \(S\) contains no cycle, ii) the columns of \(\mathbf{C}{|}_{S}\) are linearly independent if and only if \(S\) contains no bond.
+
+\begin{tcolorbox}
+i) \({\left. \mathbf{B}\right| }_{S}\) 的列线性无关当且仅当 \(S\) 不含环，ii) \(\mathbf{C}{|}_{S}\) 的列线性无关当且仅当 \(S\) 不含键。
+\end{tcolorbox}
+
+Proof Denote the column of \(\mathbf{B}\) corresponding to arc \(a\) by \(\mathbf{b}\left( a\right)\) . The columns of \(\mathbf{B}{ \mid  }_{\mathrm{S}}\) are linearly dependent if and only if there exists a function \(f\) on \(A\) such that \(\mathop{\sum }\limits_{{a \in  A}}f\left( a\right) \mathbf{b}\left( a\right)  = \mathbf{0}\) , with \(f\left( a\right)  \neq  0\) for some \(a \in  S\) and \(f\left( a\right)  = 0\) for all \(a \notin  S\) , that is, if and only if there exists a nonzero circulation \(\mathbf{f}\) whose support is contained in \(S\) . Now if there is such an \(\mathbf{f}\) , then \(S\) contains a cycle, by Lemma 7.12. Conversely, if \(S\) contains a cycle \(C\) , then \({\mathbf{f}}_{C}\) is a nonzero circulation whose support \(C\) is contained in \(S\) . It follows that the columns of \({\left. \mathbf{B}\right| }_{\mathrm{S}}\) are linearly independent if and only if \(S\) is acyclic. A similar argument, using Lemma 20.2, yields a proof of (ii).
+
+\begin{tcolorbox}
+证明 将对应于弧 \(a\) 的 \(\mathbf{B}\) 列记为 \(\mathbf{b}\left( a\right)\) 。当且仅当存在 \(A\) 上的函数 \(f\) 满足 \(\mathop{\sum }\limits_{{a \in  A}}f\left( a\right) \mathbf{b}\left( a\right)  = \mathbf{0}\) (其中对某些 \(a \in  S\) 有 \(f\left( a\right)  \neq  0\) ，对所有 \(a \notin  S\) 有 \(f\left( a\right)  = 0\) )时， \(\mathbf{B}{ \mid  }_{\mathrm{S}}\) 的列线性相关——即当且仅当存在支撑集包含于 \(S\) 的非零环流 \(\mathbf{f}\) 。根据引理7.12，若存在这样的 \(\mathbf{f}\) ，则 \(S\) 必包含环路。反之，若 \(S\) 包含环路 \(C\) ，则 \({\mathbf{f}}_{C}\) 就是支撑集 \(C\) 包含于 \(S\) 的非零环流。由此可得: \({\left. \mathbf{B}\right| }_{\mathrm{S}}\) 的列线性无关当且仅当 \(S\) 是无环的。类似地运用引理20.2可证得(ii)。
+\end{tcolorbox}
+
+Theorem 20.7 The dimensions of the tension and circulation spaces of a connected digraph \(D\) are given by the formulae:
+
+\begin{tcolorbox}
+定理20.7 连通有向图 \(D\) 的张力空间与环流空间维度由下列公式给出:
+\end{tcolorbox}
+
+\[
+\dim \mathcal{B} = n - 1 \tag{20.4}
+\]
+
+\[
+\dim \mathcal{C} = m - n + 1 \tag{20.5}
+\]
+
+Proof Consider a basis matrix \(\mathbf{B}\) of \(\mathcal{B}\) . By Theorem 20.6,
+
+\begin{tcolorbox}
+证明 考虑 \(\mathcal{B}\) 的基矩阵 \(\mathbf{B}\) 。根据定理20.6，
+\end{tcolorbox}
+
+\[
+\text{ rank }\mathbf{B} = \max \{ \left| S\right|  : S \subseteq  A,S\text{ acyclic }\}
+\]
+
+The above maximum is attained when \(S\) is a spanning tree of \(D\) , and is therefore equal to \(n - 1\) . Because \(\dim \mathcal{B} = \operatorname{rank}\mathbf{B}\) , this establishes (20.4). Now (20.5) follows directly, because \(\mathcal{C}\) is the orthogonal complement of \(\mathcal{B}\) .
+
+\begin{tcolorbox}
+当 \(S\) 是 \(D\) 的生成树时，上述最大值可达，因此等于 \(n - 1\) 。由于 \(\dim \mathcal{B} = \operatorname{rank}\mathbf{B}\) ，由此确立(20.4)式。而(20.5)式可直接得出，因为 \(\mathcal{C}\) 是 \(\mathcal{B}\) 的正交补空间。
+\end{tcolorbox}
+
+Note that the formulae (20.4) and (20.5) for the dimensions of the tension and circulation spaces of a digraph \(D\) depend only on the underlying graph \(G\) of \(D\) . This is a common feature of most properties of circulations and tensions that are of interest to us, the reason being that, for any circulation \(\mathbf{f}\) or tension \(\mathbf{g}\) , the function obtained by negating the value of \(\mathbf{f}\) or \(\mathbf{g}\) on an arc of \(D\) is a circulation or tension in the digraph obtained from \(D\) by reversing the orientation of that arc (Exercise 20.1.2).
+
+\begin{tcolorbox}
+注意有向图 \(D\) 的张力空间与环流空间维度公式(20.4)和(20.5)仅取决于 \(D\) 的基础图 \(G\) 。这是我们关注的环流与张力大多数性质的共同特征——其原因是:对于任何环流 \(\mathbf{f}\) 或张力 \(\mathbf{g}\) ，通过反转 \(D\) 中某条弧的取向(习题20.1.2)，在该弧上取负值所得到的函数仍是新有向图中的环流或张力。
+\end{tcolorbox}
+
+Let \(T\) be a spanning tree of a digraph \(D\) . We may associate with \(T\) a special basis matrix of \(\mathcal{B}\) . Consider an arc \(a\) of the tree \(T\) , and the corresponding fundamental bond \({B}_{a}\) . We have seen that to each bond there is an associated tension. We denote this tension by \({\mathbf{g}}_{a}\) , defined so that \({g}_{a}\left( a\right)  = 1\) . The \(\left( {n - 1}\right)  \times  m\) matrix \(\mathbf{B}\) whose rows are the vectors \({\mathbf{g}}_{a},a \in  T\) , is then a basis matrix of \(\mathcal{B}\) . This follows from the fact that each row is a tension and that rank \(\mathbf{B} = n - 1\) (because \(\mathbf{B}{\left| {}_{\mathrm{T}}\right| }_{\mathrm{T}}\) is an identity matrix). We refer to \(\mathbf{B}\) as the basis matrix of \(\mathcal{B}\) corresponding to \(T\) . Figure 20.3b shows the basis matrix of \(\mathcal{B}\) corresponding to the spanning tree \(\{ 1,2,4,5\}\) indicated in Figure \({20.3}\mathrm{a}\) .
+
+\begin{tcolorbox}
+设 \(T\) 为有向图 \(D\) 的生成树。我们可以将 \(T\) 与 \(\mathcal{B}\) 的特殊基矩阵相关联。考虑生成树 \(T\) 中的弧 \(a\) 及其对应的基本键 \({B}_{a}\) 。已知每个键都对应一个张力，记该张力为 \({\mathbf{g}}_{a}\) ，其定义满足 \({g}_{a}\left( a\right)  = 1\) 。以向量 \({\mathbf{g}}_{a},a \in  T\) 为行向量的 \(\left( {n - 1}\right)  \times  m\) 矩阵 \(\mathbf{B}\) 即为 \(\mathcal{B}\) 的基矩阵，这是因为每行都是张力且秩为 \(\mathbf{B} = n - 1\) (因 \(\mathbf{B}{\left| {}_{\mathrm{T}}\right| }_{\mathrm{T}}\) 是单位矩阵)。我们称 \(\mathbf{B}\) 为对应于 \(T\) 的 \(\mathcal{B}\) 基矩阵。图20.3b展示了与图 \({20.3}\mathrm{a}\) 所示生成树 \(\{ 1,2,4,5\}\) 对应的 \(\mathcal{B}\) 基矩阵。
+\end{tcolorbox}
+
+\begin{center}
+\includegraphics[width=0.9\textwidth]{images/bo_d31e24n7aajc738tfcjg_434_231_690_1076_658_0.jpg}
+\end{center}
+\hspace*{3em} 
+
+Fig. 20.3. Basis matrices of \(\mathcal{B}\) and \(\mathcal{C}\) corresponding to a spanning tree
+
+\begin{tcolorbox}
+图20.3 对应于生成树的 \(\mathcal{B}\) 与 \(\mathcal{C}\) 基矩阵
+\end{tcolorbox}
+
+Analogously, if \(a\) is an arc of \(\bar{T}\) , the fundamental cycle \({C}_{a}\) corresponding to \(a\) has an associated circulation \({\mathbf{f}}_{a}\) , defined so that \({f}_{a}\left( a\right)  = 1\) . The \(\left( {m - n + 1}\right)  \times  m\) matrix \(\mathbf{C}\) whose rows are the vectors \({\mathbf{f}}_{a},a \in  \bar{T}\) , is a basis matrix of \(\mathcal{C}\) , the basis matrix of \(\mathcal{C}\) corresponding to \(T\) . Figure \({20.3}\mathrm{c}\) gives an example of such a matrix.
+
+\begin{tcolorbox}
+类似地，若 \(a\) 是 \(\bar{T}\) 的弧，则与 \(a\) 对应的基本圈 \({C}_{a}\) 存在关联环流 \({\mathbf{f}}_{a}\) ，其定义满足 \({f}_{a}\left( a\right)  = 1\) 。以向量 \({\mathbf{f}}_{a},a \in  \bar{T}\) 为行向量的 \(\left( {m - n + 1}\right)  \times  m\) 矩阵 \(\mathbf{C}\) 是 \(\mathcal{C}\) 的基矩阵，即对应于 \(T\) 的 \(\mathcal{C}\) 基矩阵。图 \({20.3}\mathrm{c}\) 给出了此类矩阵的示例。
+\end{tcolorbox}
+
+In light of the above observations, we now have the following fundamental theorem.
+
+\begin{tcolorbox}
+基于上述观察，我们现可表述以下基本定理。
+\end{tcolorbox}
+
+Theorem 20.8 Let \(D\) be a connected digraph and \(T\) a spanning tree of \(D\) . Then:
+
+\begin{tcolorbox}
+定理20.8 设 \(D\) 为连通有向图， \(T\) 是 \(D\) 的生成树，则:
+\end{tcolorbox}
+
+i) the set \(\left\{  {{\mathbf{g}}_{a} : a \in  T}\right\}\) of tensions associated with the fundamental bonds of \(D\) with respect to \(T\) is a basis for \(\mathcal{B}\) ,
+
+\begin{tcolorbox}
+i) 关于 \(T\) 的基本键所对应的张力集合 \(\left\{  {{\mathbf{g}}_{a} : a \in  T}\right\}\) 构成 \(\mathcal{B}\) 的基；
+\end{tcolorbox}
+
+ii) the set \(\left\{  {{\mathbf{f}}_{a} : a \in  \bar{T}}\right\}\) of circulations associated with the fundamental cycles of \(D\) with respect to \(T\) is a basis for \(\mathcal{C}\) .
+
+\begin{tcolorbox}
+ii) 关于 \(T\) 的基本圈所对应的环流集合 \(\left\{  {{\mathbf{f}}_{a} : a \in  \bar{T}}\right\}\) 构成 \(\mathcal{C}\) 的基。
+\end{tcolorbox}
+
+The defining conditions for circulations and tensions involve only addition and subtraction, so these notions may be defined over any (additive) abelian group \(\Gamma\) . We denote by \({\mathcal{B}}_{\Gamma }\) the set of all tensions, and by \({\mathcal{C}}_{\Gamma }\) the set of all circulations, over \(\Gamma\) . When \(\Gamma\) is the additive group of a field \(F\) , these sets are vector spaces over \(F\) , and Theorems 20.6 and 20.7 remain valid (Exercise 20.2.3a).
+
+\begin{tcolorbox}
+环流与张量的定义条件仅涉及加减运算，因此这些概念可在任意(加法)阿贝尔群 \(\Gamma\) 上定义。记 \({\mathcal{B}}_{\Gamma }\) 为 \(\Gamma\) 上所有张量的集合， \({\mathcal{C}}_{\Gamma }\) 为所有环流的集合。当 \(\Gamma\) 是域 \(F\) 的加法群时，这些集合构成 \(F\) 上的向量空间，且定理20.6与20.7依然成立(习题20.2.3a)。
+\end{tcolorbox}
+
+In the case of fields of characteristic two, and more generally groups in which each element is its own additive inverse, circulations and tensions in a digraph \(D\) depend only on the underlying graph \(G\) ; orientations of arcs play no role. For example, over \({GF}\left( 2\right)\) , a function \(f\) on \(A\) satisfies the conservation condition (20.1) if and only if \(\sum \{ f\left( a\right)  : a \in  \partial \left( v\right) \}  = 0\) , for all \(v \in  V\) . This simply means that \(f\) is a circulation over \({GF}\left( 2\right)\) if and only if its support is an even subgraph of \(G\) . Similarly, a function \(g\) on \(A\) over \({GF}\left( 2\right)\) is a tension if and only if its support is an edge cut of \(G\) . Thus, when \(F\) is the field \({GF}\left( 2\right)\) , the space \({\mathcal{C}}_{F}\) is simply the cycle space of \(G\) and \({\mathcal{B}}_{F}\) its bond space, as defined in Section 2.6.
+
+\begin{tcolorbox}
+在特征为二的域中，更一般地说，在每个元素都是其自身加法逆元的群中，有向图 \(D\) 中的环流与张力仅取决于基础图 \(G\) ；弧的方向不起作用。例如，在 \({GF}\left( 2\right)\) 上，函数 \(f\) 在 \(A\) 上满足守恒条件(20.1)当且仅当 \(\sum \{ f\left( a\right)  : a \in  \partial \left( v\right) \}  = 0\) 对所有 \(v \in  V\) 成立。这仅意味着 \(f\) 是 \({GF}\left( 2\right)\) 上的环流当且仅当其支撑集是 \(G\) 的偶子图。类似地， \({GF}\left( 2\right)\) 上 \(A\) 的函数 \(g\) 是张力当且仅当其支撑集是 \(G\) 的边割。因此，当 \(F\) 是域 \({GF}\left( 2\right)\) 时，空间 \({\mathcal{C}}_{F}\) 就是 \(G\) 的环空间，而 \({\mathcal{B}}_{F}\) 是其键空间，如第2.6节所定义。
+\end{tcolorbox}
+
+\section*{Exercises}
+
+\begin{tcolorbox}
+\section*{习题}
+\end{tcolorbox}
+
+\section*{20.2.1}
+
+a) Let \(\mathbf{B}\) and \(\mathbf{C}\) be basis matrices of \(\mathcal{B}\) and \(\mathcal{C}\) and let \(T\) be a spanning tree of \(D\) . Show that \(\mathbf{B}\) is uniquely determined by \({\left. \mathbf{B}\right| }_{\mathrm{T}}\) and that \(\mathbf{C}\) is uniquely determined by \(\mathbf{C} \mid  \bar{T}\) .
+
+\begin{tcolorbox}
+a) 设 \(\mathbf{B}\) 和 \(\mathbf{C}\) 分别是 \(\mathcal{B}\) 和 \(\mathcal{C}\) 的基矩阵， \(T\) 是 \(D\) 的生成树。证明 \(\mathbf{B}\) 由 \({\left. \mathbf{B}\right| }_{\mathrm{T}}\) 唯一确定，且 \(\mathbf{C}\) 由 \(\mathbf{C} \mid  \bar{T}\) 唯一确定。
+\end{tcolorbox}
+
+b) Let \(T\) and \({T}_{1}\) be two spanning trees of a connected digraph \(D\) . Denote by \(\mathbf{B}\) and \({\mathbf{B}}_{1}\) the basis matrices of \(\mathcal{B}\) , and by \(\mathbf{C}\) and \({\mathbf{C}}_{1}\) the basis matrices of \(\mathcal{C}\) , corresponding to the trees \(T\) and \({T}_{1}\) , respectively. Show that \(\mathbf{B} = \left( {\left. \mathbf{B}\right| }_{{\mathrm{T}}_{1}}\right) {\mathbf{B}}_{\mathbf{1}}\) and that \(\mathbf{C} = \left( {\mathbf{C} \mid  {\bar{T}}_{1}}\right) {\mathbf{C}}_{1}\) .
+
+\begin{tcolorbox}
+b) 设 \(T\) 和 \({T}_{1}\) 是连通有向图 \(D\) 的两棵生成树。用 \(\mathbf{B}\) 和 \({\mathbf{B}}_{1}\) 表示 \(\mathcal{B}\) 的基矩阵， \(\mathbf{C}\) 和 \({\mathbf{C}}_{1}\) 表示 \(\mathcal{C}\) 的基矩阵，分别对应于生成树 \(T\) 和 \({T}_{1}\) 。证明 \(\mathbf{B} = \left( {\left. \mathbf{B}\right| }_{{\mathrm{T}}_{1}}\right) {\mathbf{B}}_{\mathbf{1}}\) 且 \(\mathbf{C} = \left( {\mathbf{C} \mid  {\bar{T}}_{1}}\right) {\mathbf{C}}_{1}\) 。
+\end{tcolorbox}
+
+20.2.2 KIRCHHOFF MATRIX
+
+\begin{tcolorbox}
+20.2.2 基尔霍夫矩阵
+\end{tcolorbox}
+
+A Kirchhoff matrix of a loopless connected digraph \(D\) is a matrix \(\mathbf{K} \mathrel{\text{ := }} {\mathbf{M}}_{x}\) obtained from the incidence matrix \(\mathbf{M}\) of \(D\) by deleting the row \(\mathbf{m}\left( x\right)\) . Show that \(\mathbf{K}\) is a basis matrix of \(\mathcal{B}\) .
+
+\begin{tcolorbox}
+无环连通有向图 \(D\) 的基尔霍夫矩阵是通过删除关联矩阵 \(\mathbf{M}\) 的第 \(\mathbf{m}\left( x\right)\) 行得到的矩阵 \(\mathbf{K} \mathrel{\text{ := }} {\mathbf{M}}_{x}\) 。证明 \(\mathbf{K}\) 是 \(\mathcal{B}\) 的基矩阵。
+\end{tcolorbox}
+
+20.2.3 Let \(F\) be a field and let \({\mathcal{C}}_{F}\) and \({\mathcal{B}}_{F}\) denote the circulation and tension spaces of \(D\) over \(F\) . Show that Theorems 20.6 and 20.7 remain valid if \(\mathcal{B}\) and \(\mathcal{C}\) are replaced by \({\mathcal{B}}_{F}\) and \({\mathcal{C}}_{F}\) , respectively.
+
+\begin{tcolorbox}
+20.2.3 设 \(F\) 为域， \({\mathcal{C}}_{F}\) 和 \({\mathcal{B}}_{F}\) 分别表示 \(D\) 在 \(F\) 上的环流空间和张力空间。证明若将 \(\mathcal{B}\) 和 \(\mathcal{C}\) 分别替换为 \({\mathcal{B}}_{F}\) 和 \({\mathcal{C}}_{F}\) ，定理20.6和20.7仍然成立。
+\end{tcolorbox}
+
+20.2.4 Show that a function \(f : A \rightarrow  \Gamma\) is a circulation in a digraph \(D\) over an additive abelian group \(\Gamma\) if and only if
+
+\begin{tcolorbox}
+20.2.4 证明函数 \(f : A \rightarrow  \Gamma\) 在加法阿贝尔群 \(\Gamma\) 上的有向图 \(D\) 中是环流当且仅当
+\end{tcolorbox}
+
+\[
+{f}^{ + }\left( X\right)  - {f}^{ - }\left( X\right)  = 0
+\]
+
+for every subset \(X\) of \(V\) .
+
+\begin{tcolorbox}
+对于 \(V\) 的每个子集 \(X\) 。
+\end{tcolorbox}
+
+20.2.5 Show that a function \(g : A \rightarrow  \Gamma\) is a tension in a digraph \(D\) over an additive abelian group \(\Gamma\) if and only if
+
+\begin{tcolorbox}
+20.2.5 证明函数 \(g : A \rightarrow  \Gamma\) 在加法阿贝尔群 \(\Gamma\) 上的有向图 \(D\) 中是张力当且仅当
+\end{tcolorbox}
+
+\[
+{g}^{ + }\left( C\right)  - {g}^{ - }\left( C\right)  = 0
+\]
+
+for every cycle \(C\) of \(D\) with a given sense of traversal.
+
+\begin{tcolorbox}
+对于每个具有给定遍历方向的 \(C\) 环 \(D\) 。
+\end{tcolorbox}
+
+\[
+\text{ \_\_\_\_\_22\_\_\_\_\_ }
+\]
+
+\section*{20.3 Feasible Circulations and Tensions}
+
+\begin{tcolorbox}
+\section*{20.3 可行循环与张力}
+\end{tcolorbox}
+
+Frequently, in both theoretical and practical situations, one seeks circulations or tensions whose values on arcs satisfy prescribed bounds. In this section, we describe necessary and sufficient conditions for the existence of such circulations and tensions.
+
+\begin{tcolorbox}
+无论在理论还是实践中，我们经常需要寻找弧上值满足预设边界的循环或张力。本节将阐述这类循环与张力存在的充要条件。
+\end{tcolorbox}
+
+Let \(D \mathrel{\text{ := }} \left( {V,A}\right)\) be a directed graph. Suppose that, with each arc \(a\) of \(D\) , are associated two real numbers, \(b\left( a\right)\) and \(c\left( a\right)\) , such that \(b\left( a\right)  \leq  c\left( a\right)\) . A circulation \(f\) in \(D\) is feasible (with respect to the functions \(b\) and \(c\) ) if \(b\left( a\right)  \leq  f\left( a\right)  \leq  c\left( a\right)\) for all \(a \in  A\) . The functions \(b\) and \(c\) are called lower and upper bounds, respectively. A feasible tension is defined similarly.
+
+\begin{tcolorbox}
+设 \(D \mathrel{\text{ := }} \left( {V,A}\right)\) 为有向图。若其每条弧 \(a\) 都关联两个实数 \(b\left( a\right)\) 和 \(c\left( a\right)\) (满足 \(b\left( a\right)  \leq  c\left( a\right)\) )，则称 \(D\) 中的循环 \(f\) 关于界函数 \(b\) 和 \(c\) 是可行的——当且仅当对所有 \(a \in  A\) 都有 \(b\left( a\right)  \leq  f\left( a\right)  \leq  c\left( a\right)\) 。函数 \(b\) 与 \(c\) 分别称为下界和上界。可行张力的定义与此类似。
+\end{tcolorbox}
+
+Let \(f\) be a feasible circulation in \(D\) , and let \(X\) be a subset of \(V\) . Because \(f\) is a circulation, we have \({f}^{ + }\left( X\right)  = {f}^{ - }\left( X\right)\) (Exercise 7.3.1). On the other hand, because \(f\) is feasible, \({c}^{ + }\left( X\right)  \geq  {f}^{ + }\left( X\right)\) and \({f}^{ - }\left( X\right)  \geq  {b}^{ - }\left( X\right)\) . It follows that
+
+\begin{tcolorbox}
+设 \(f\) 是 \(D\) 中的可行循环， \(X\) 为 \(V\) 的子集。根据循环定义有 \({f}^{ + }\left( X\right)  = {f}^{ - }\left( X\right)\) (习题7.3.1)；而由可行性可知 \({c}^{ + }\left( X\right)  \geq  {f}^{ + }\left( X\right)\) 且 \({f}^{ - }\left( X\right)  \geq  {b}^{ - }\left( X\right)\) 。由此可得:
+\end{tcolorbox}
+
+\[
+{c}^{ + }\left( X\right)  \geq  {b}^{ - }\left( X\right) ,\;\text{ for all subsets }X\text{ of }V \tag{20.6}
+\]
+
+Hoffman (1960) showed that this necessary condition for the existence of a feasible circulation is sufficient.
+
+\begin{tcolorbox}
+Hoffman(1960年)证明了这个可行循环存在的必要条件同时也是充分的。
+\end{tcolorbox}
+
+\section*{Theorem 20.9 HOFFMAN's CIRCULATION THEOREM}
+
+\begin{tcolorbox}
+\section*{定理20.9 霍夫曼循环定理}
+\end{tcolorbox}
+
+A digraph \(D\) has a feasible circulation with respect to bounds \(b\) and \(c\) if and only if these bounds satisfy inequality (20.6). Furthermore, if both \(b\) and \(c\) are integer-valued and satisfy this inequality, then \(D\) has an integer-valued feasible circulation.
+
+\begin{tcolorbox}
+有向图 \(D\) 存在关于界 \(b\) 和 \(c\) 的可行循环，当且仅当这些界满足不等式(20.6)。此外，若 \(b\) 和 \(c\) 均为整数值且满足该不等式，则 \(D\) 存在整数值可行循环。
+\end{tcolorbox}
+
+Now let \(g\) be a feasible tension in \(D\) with respect to \(b\) and \(c\) . Consider any cycle \(C\) of \(D\) , and a sense of traversal of \(C\) . Because \(g\) is a tension, \(g\left( {C}^{ + }\right)  = g\left( {C}^{ - }\right)\) (Exercise 20.1.1). Moreover, because \(g\) is feasible, \(c\left( {C}^{ + }\right)  \geq  g\left( {C}^{ + }\right)\) and \(g\left( {C}^{ - }\right)  \geq\)  \(b\left( {C}^{ - }\right)\) . Therefore,
+
+\begin{tcolorbox}
+现设 \(g\) 是关于 \(b\) 和 \(c\) 的可行张力。考虑 \(D\) 中任意环 \(C\) 及其遍历方向:由于 \(g\) 是张力，有 \(g\left( {C}^{ + }\right)  = g\left( {C}^{ - }\right)\) (习题20.1.1)；又因 \(g\) 可行，故 \(c\left( {C}^{ + }\right)  \geq  g\left( {C}^{ + }\right)\) 且 \(g\left( {C}^{ - }\right)  \geq\)  \(b\left( {C}^{ - }\right)\) 。因此:
+\end{tcolorbox}
+
+\(c\left( {C}^{ + }\right)  \geq  b\left( {C}^{ - }\right) ,\;\) for each cycle \(C\) of \(D\) and each sense of traversal of \(C\) (20.7)
+
+\begin{tcolorbox}
+\(c\left( {C}^{ + }\right)  \geq  b\left( {C}^{ - }\right) ,\;\) 对于 \(D\) 的每个环 \(C\) 及其任意遍历方向(20.7)
+\end{tcolorbox}
+
+Ghouila-Houri (1960) showed that this necessary condition for the existence of a feasible tension is sufficient.
+
+\begin{tcolorbox}
+Ghouila-Houri(1960年)证明了这个可行张力存在的必要条件同时也是充分的。
+\end{tcolorbox}
+
+Theorem 20.10 GHOUILA-HOURI'S THEOREM
+
+\begin{tcolorbox}
+定理20.10 古伊拉-霍里定理
+\end{tcolorbox}
+
+\(A\) digraph \(D\) has a feasible tension with respect to bounds \(b\) and \(c\) if and only if these bounds satisfy inequality (20.7). Furthermore, if both \(b\) and \(c\) are integer-valued and satisfy this inequality, then \(D\) has an integer-valued feasible tension.
+
+\begin{tcolorbox}
+有向图 \(D\) 存在关于界 \(b\) 和 \(c\) 的可行张力，当且仅当这些界满足不等式(20.7)。此外，若 \(b\) 和 \(c\) 均为整数值且满足该不等式，则 \(D\) 存在整数值可行张力。
+\end{tcolorbox}
+
+Hoffman's Circulation Theorem and Ghouila-Houri's Theorem may both be proved with the aid of a fundamental tool in linear algebra known as Farkas' Lemma (see inset).
+
+\begin{tcolorbox}
+霍夫曼循环定理与古伊拉-霍里定理均可通过线性代数中的基本工具——法卡斯引理(见插页)予以证明。
+\end{tcolorbox}
+
+Proof Technique: Farkas' Lemma
+
+\begin{tcolorbox}
+证明技法:法卡斯引理
+\end{tcolorbox}
+
+A system \(\mathbf{{Ax}} = \mathbf{0}\) of linear equations always has at least one solution. However, in many practical applications, one would like to find a solution which satisfies certain additional constraints, such as one of the form \(\mathbf{x} \geq  \mathbf{b}\) , where \(\mathbf{b}\) is a given vector of lower bounds. This may or may not be possible.
+
+\begin{tcolorbox}
+线性方程组系统 \(\mathbf{{Ax}} = \mathbf{0}\) 总是至少有一个解。然而，在实际应用中，人们常希望找到满足特定附加约束的解，例如形如 \(\mathbf{x} \geq  \mathbf{b}\) 的解，其中 \(\mathbf{b}\) 是给定的下界向量。这种解可能存在，也可能不存在。
+\end{tcolorbox}
+
+Let us suppose that there is, indeed, a vector \(\mathbf{x}\) such that
+
+\begin{tcolorbox}
+假设确实存在一个向量 \(\mathbf{x}\) 满足
+\end{tcolorbox}
+
+\[
+\mathbf{{Ax}} = \mathbf{0},\;\mathbf{x} \geq  \mathbf{b} \tag{20.8}
+\]
+
+Consider any vector \(\mathbf{y}\) such that \(\mathbf{{yA}} \geq  \mathbf{0}\) . Because \(\mathbf{b} \leq  \mathbf{x}\) and \(\mathbf{{yA}} \geq  \mathbf{0}\) , we have \(\mathbf{{yAb}} \leq  \mathbf{{yAx}} = \mathbf{{y0}} = 0\) . Thus, if (20.8) has a solution, the linear system
+
+\begin{tcolorbox}
+考虑任意满足 \(\mathbf{{yA}} \geq  \mathbf{0}\) 的向量 \(\mathbf{y}\) 。由于 \(\mathbf{b} \leq  \mathbf{x}\) 且 \(\mathbf{{yA}} \geq  \mathbf{0}\) ，我们得到 \(\mathbf{{yAb}} \leq  \mathbf{{yAx}} = \mathbf{{y0}} = 0\) 。因此，若(20.8)式有解，则线性系统
+\end{tcolorbox}
+
+\[
+\mathbf{{yA}} \geq  \mathbf{0},\mathbf{{yAb}} > 0 \tag{20.9}
+\]
+
+can have no solution. Farkas (1902) showed that this necessary condition for the feasibility of the system (20.8) is also sufficient.
+
+\begin{tcolorbox}
+必然无解。Farkas(1902)证明了该条件不仅是系统(20.8)可行的必要条件，同时也是充分条件。
+\end{tcolorbox}
+
+Lemma 20.11 FARKAS' LEMMA
+
+\begin{tcolorbox}
+引理20.11 法卡斯引理(FARKAS' LEMMA)
+\end{tcolorbox}
+
+For any real matrix \(\mathbf{A}\) and any real vector \(\mathbf{b}\) , precisely one of the two linear systems (20.8) and (20.9) has a solution.
+
+\begin{tcolorbox}
+对于任意实矩阵 \(\mathbf{A}\) 和实向量 \(\mathbf{b}\) ，两个线性系统(20.8)和(20.9)中有且仅有一个存在解。
+\end{tcolorbox}
+
+Farkas' Lemma can be deduced from the Duality Theorem of Linear Programming, discussed in Chapter 8 (see Exercise 8.6.9). A number of feasibility theorems in graph theory may be derived from it very easily. In most of these applications, the matrix \(\mathbf{A}\) is the incidence matrix \(\mathbf{M}\) of the digraph \(D\) under consideration, and thus is totally unimodular (Exercise 1.5.7). Consequently, if \(\mathbf{b}\) is integer-valued, there is either an integer-valued solution \(\mathbf{x}\) to (20.8) or else an integer-valued solution \(\mathbf{y}\) to (20.9).
+
+\begin{tcolorbox}
+法卡斯引理可由线性规划的对偶定理(第8章讨论，参见习题8.6.9)推导得出。图论中许多可行性定理都能通过该引理轻松导出。在多数应用中，矩阵 \(\mathbf{A}\) 是所考虑有向图 \(D\) 的关联矩阵 \(\mathbf{M}\) ，因此是完全幺模的(习题1.5.7)。故当 \(\mathbf{b}\) 为整数值时，(20.8)式要么存在整数值解 \(\mathbf{x}\) ，要么(20.9)式存在整数值解 \(\mathbf{y}\) 。
+\end{tcolorbox}
+
+As an illustration, we describe how Hoffman's Circulation Theorem (20.9) may be derived from Farkas' Lemma. We first obtain a condition for the existence of a circulation subject only to lower bounds.
+
+\begin{tcolorbox}
+作为示例，我们将说明如何从法卡斯引理推导霍夫曼环流定理(20.9)。首先给出仅受下界约束的环流存在条件。
+\end{tcolorbox}
+
+Proposition 20.12 Let \(D\) be a digraph, and let \(\mathbf{b}\) be a real-valued function defined on \(A\) . Then either there is a circulation \(\mathbf{f}\) in \(D\) such that \(\mathbf{f} \geq  \mathbf{b}\) , or there is a nonnegative tension \(\mathbf{g}\) in \(D\) such that \(\mathbf{{gb}} > 0\) .
+
+\begin{tcolorbox}
+命题20.12 设 \(D\) 为有向图， \(\mathbf{b}\) 是定义在 \(A\) 上的实值函数。则要么存在 \(D\) 中满足 \(\mathbf{f} \geq  \mathbf{b}\) 的环流 \(\mathbf{f}\) ，要么存在 \(D\) 中满足 \(\mathbf{{gb}} > 0\) 的非负张力 \(\mathbf{g}\) 。
+\end{tcolorbox}
+
+Proof Consider the incidence matrix \(\mathbf{M}\) of \(D\) , and the two linear systems:
+
+\begin{tcolorbox}
+证明 考虑 \(D\) 的关联矩阵 \(\mathbf{M}\) 及两个线性系统:
+\end{tcolorbox}
+
+\[
+\mathrm{{Mf}} = 0,\;\mathrm{f} \geq  \mathrm{b} \tag{20.10}
+\]
+
+\[
+\mathbf{{pM}} \geq  \mathbf{0},\;\mathbf{{pMb}} > 0 \tag{20.11}
+\]
+
+By Farkas' Lemma, exactly one of these two systems has a solution. The proposition follows on observing that a solution \(\mathbf{f}\) to the system \(\mathbf{{Mf}} = \mathbf{0}\) is a circulation in \(D\) , and a vector of the form \(\mathbf{{pM}}\) is a tension \(\mathbf{g}\) in \(D\) .
+
+\begin{tcolorbox}
+根据法卡斯引理，这两个系统中有且仅有一个存在解。注意到系统 \(\mathbf{{Mf}} = \mathbf{0}\) 的解 \(\mathbf{f}\) 是 \(D\) 中的环流，而形如 \(\mathbf{{pM}}\) 的向量是 \(D\) 中的张力 \(\mathbf{g}\) ，命题得证。
+\end{tcolorbox}
+
+\[
+\text{ FARKAS' LEMMA (CONTINUED) }
+\]
+
+Applying Exercise 20.1.5b, we now have the following corollary.
+
+\begin{tcolorbox}
+应用习题20.1.5b，我们得到以下推论。
+\end{tcolorbox}
+
+Corollary 20.13 Let \(D\) be a digraph, and let \(\mathbf{b}\) be a real-valued function defined on \(A\) . Then either there is a circulation \(\mathbf{f}\) in \(D\) such that \(\mathbf{f} \geq  \mathbf{b}\) , or there is a directed bond \(B\) in \(D\) such that \({\mathbf{g}}_{B}\mathbf{b} > 0\) .
+
+\begin{tcolorbox}
+推论20.13 设 \(D\) 为有向图， \(\mathbf{b}\) 是定义在 \(A\) 上的实值函数。则要么存在 \(D\) 中满足 \(\mathbf{f} \geq  \mathbf{b}\) 的环流 \(\mathbf{f}\) ，要么存在 \(D\) 中满足 \({\mathbf{g}}_{B}\mathbf{b} > 0\) 的有向键 \(B\) 。
+\end{tcolorbox}
+
+Hoffman's Circulation Theorem (with both lower and upper bounds) can be deduced from Corollary 20.13 by means of a simple transformation (see Exercise 20.3.5). Ghouila-Houri's Theorem (20.10) can be derived in an analogous fashion from a variant of Farkas' Lemma asserting that exactly one of the two linear systems \(\mathbf{{yA}} \geq  \mathbf{b}\) , and \(\mathbf{{Ax}} = \mathbf{0},\mathbf{x} \geq  \mathbf{0},\mathbf{{bx}} > 0\) , has a solution (Exercises 8.6.10 and 20.3.6). A constructive proof of Hoffman's Circulation Theorem is given below. Finding a Feasible Circulation
+
+\begin{tcolorbox}
+霍夫曼环流定理(含上下界)可通过简单变换从推论20.13导出(参见练习20.3.5)。古伊拉-胡里定理(20.10)亦可类似地从法卡斯引理的一个变体推导得出，该引理断言两个线性系统 \(\mathbf{{yA}} \geq  \mathbf{b}\) 与 \(\mathbf{{Ax}} = \mathbf{0},\mathbf{x} \geq  \mathbf{0},\mathbf{{bx}} > 0\) 中有且仅有一个存在解(练习8.6.10与20.3.6)。下文将给出霍夫曼环流定理的构造性证明。寻找可行环流
+\end{tcolorbox}
+
+An algebraic proof of Hoffman's Circulation Theorem (20.9) is given in the inset. Here, we describe a constructive proof of this theorem based on network flows.
+
+\begin{tcolorbox}
+霍夫曼环流定理(20.9)的代数证明见插页。此处我们将基于网络流描述该定理的构造性证明。
+\end{tcolorbox}
+
+Proof We show how to find a feasible circulation in any network satisfying the necessary condition (20.6). For clarity of presentation, we assume that both \(b\) and \(c\) are integer-valued functions on \(A\) . Our proof may be adapted to the general case in a straightforward manner (Exercise 20.3.1).
+
+\begin{tcolorbox}
+证明 我们将展示如何在满足必要条件(20.6)的任意网络中寻找可行环流。为表述清晰，假设 \(b\) 和 \(c\) 都是 \(A\) 上的整数值函数。本证明可通过直接方式推广至一般情形(练习20.3.1)。
+\end{tcolorbox}
+
+Let \(f\) be a real-valued function on \(A\) satisfying the lower and upper bounds \(b\left( a\right)  \leq  f\left( a\right)  \leq  c\left( a\right)\) for all \(a \in  A\) . We define a vertex \(v\) to be positive, balanced, or negative according as the net flow \({f}^{ + }\left( v\right)  - {f}^{ - }\left( v\right)\) out of \(v\) is positive, zero, or negative. Because \(\mathop{\sum }\limits_{{v \in  V}}\left( {{f}^{ + }\left( v\right)  - {f}^{ - }\left( v\right) }\right)  = 0\) (Exercise 7.1.1a), either all vertices are balanced, in which case \(f\) is a feasible circulation, or there are both positive and negative vertices.
+
+\begin{tcolorbox}
+设 \(f\) 为定义在 \(A\) 上的实值函数，满足对所有 \(a \in  A\) 的下界与上界 \(b\left( a\right)  \leq  f\left( a\right)  \leq  c\left( a\right)\) 。我们根据顶点 \(v\) 的净流出量 \({f}^{ + }\left( v\right)  - {f}^{ - }\left( v\right)\) 为正、零或负，将其定义为正顶点、平衡顶点或负顶点。由于 \(\mathop{\sum }\limits_{{v \in  V}}\left( {{f}^{ + }\left( v\right)  - {f}^{ - }\left( v\right) }\right)  = 0\) (习题7.1.1a)，要么所有顶点均平衡(此时 \(f\) 为可行循环)，要么同时存在正负顶点。
+\end{tcolorbox}
+
+Let us call the quantity \(\mathop{\sum }\limits_{{v \in  V}}\left| {{f}^{ + }\left( v\right)  - {f}^{ - }\left( v\right) }\right|\) the excess of \(f\) . If not all vertices are balanced, the excess is positive. In this case, we show how \(f\) can be modified to a flow \({f}^{\prime }\) which also satisfies the lower and upper bounds, but which has a smaller excess. Repeating this procedure results in a feasible circulation.
+
+\begin{tcolorbox}
+称量 \(\mathop{\sum }\limits_{{v \in  V}}\left| {{f}^{ + }\left( v\right)  - {f}^{ - }\left( v\right) }\right|\) 为 \(f\) 的超额量。若非所有顶点平衡，则超额量为正。此时，我们将演示如何将 \(f\) 修正为流 \({f}^{\prime }\) ，使其仍满足上下界约束但具有更小的超额量。重复此过程最终可得可行循环。
+\end{tcolorbox}
+
+Consider a negative vertex \(x\) . By analogy with the notion of an \(f\) -augmenting path in the Max-Flow Min-Cut Algorithm (7.9), call an \(x\) -path \(P\) in \(D\) an \(f\) - improving path if \(f\left( a\right)  < c\left( a\right)\) for each forward arc \(a\) of \(P\) , and \(f\left( a\right)  > b\left( a\right)\) for each reverse arc \(a\) of \(P\) . Let \(X\) be the set of all vertices reachable from \(x\) by \(f\) - improving paths. Then \(f\left( a\right)  = c\left( a\right)\) for each arc \(a \in  {\partial }^{ + }\left( X\right)\) and \(f\left( a\right)  = b\left( a\right)\) for each arc \(a \in  {\partial }^{ - }\left( X\right)\) . Therefore, applying Exercise 7.1.2,
+
+\begin{tcolorbox}
+考虑负顶点 \(x\) 。类比最大流最小割算法(7.9)中的 \(f\) 增广路径概念，若 \(P\) 路径在 \(D\) 中满足:对每条正向弧 \(a\) 有 \(f\left( a\right)  < c\left( a\right)\) ，对每条反向弧 \(a\) 有 \(f\left( a\right)  > b\left( a\right)\) ，则称其为 \(f\) 改进路径。令 \(X\) 为从 \(x\) 通过 \(f\) 改进路径可达的所有顶点集合，则对每条弧 \(a \in  {\partial }^{ + }\left( X\right)\) 有 \(f\left( a\right)  = c\left( a\right)\) ，对每条弧 \(a \in  {\partial }^{ - }\left( X\right)\) 有 \(f\left( a\right)  = b\left( a\right)\) 。因此应用习题7.1.2可得:
+\end{tcolorbox}
+
+\[
+\mathop{\sum }\limits_{{v \in  X}}\left( {{f}^{ + }\left( v\right)  - {f}^{ - }\left( v\right) }\right)  = {f}^{ + }\left( X\right)  - {f}^{ - }\left( X\right)  = {c}^{ + }\left( X\right)  - {b}^{ - }\left( X\right)  \geq  0
+\]
+
+Because \(X\) includes a negative vertex, namely \(x\) , we deduce that \(X\) also includes a positive vertex \(y\) , so there exists an \(f\) -improving path \({xPy}\) . Let \({f}^{\prime }\) be the function on \(A\) defined by:
+
+\begin{tcolorbox}
+因 \(X\) 包含负顶点(即 \(x\) )，可推知 \(X\) 必同时包含正顶点 \(y\) ，故存在 \(f\) 改进路径 \({xPy}\) 。定义 \(A\) 上的函数 \({f}^{\prime }\) 如下:
+\end{tcolorbox}
+
+\[
+{f}^{\prime }\left( a\right)  = \left\{  \begin{array}{ll} f\left( a\right)  + 1 & \text{ if }a\text{ is a forward arc of }P \\  f\left( a\right)  - 1 & \text{ if }a\text{ is a reverse arc of }P \\  f\left( a\right) & \text{ otherwise } \end{array}\right.
+\]
+
+It is straightforward to verify that \(b\left( a\right)  \leq  {f}^{\prime }\left( a\right)  \leq  c\left( a\right)\) for all \(a \in  A\) , and that the excess of \({f}^{\prime }\) is two less than the excess of \(f\) .
+
+\begin{tcolorbox}
+可直接验证:对所有 \(a \in  A\) 有 \(b\left( a\right)  \leq  {f}^{\prime }\left( a\right)  \leq  c\left( a\right)\) ，且 \({f}^{\prime }\) 的超额量比 \(f\) 的超额量少2。
+\end{tcolorbox}
+
+We remark that the above constructive proof can be adapted easily to an algorithm which accepts as input a network \(N\) with lower and upper bounds \(b\) and \(c\) , and returns either a feasible circulation in \(N\) or a set \(X\) violating condition (20.6).
+
+\begin{tcolorbox}
+需说明上述构造性证明可轻松转化为算法:输入为带上下界 \(b\) 和 \(c\) 的网络 \(N\) ，输出为 \(N\) 中的可行循环或违反条件(20.6)的集合 \(X\) 。
+\end{tcolorbox}
+
+\section*{Exercises}
+
+\begin{tcolorbox}
+\section*{习题}
+\end{tcolorbox}
+
+\(\star  \mathbf{{20.3}.1}\) Give a constructive proof of Theorem 20.9, without the assumption that \(b\) and \(c\) are integer-valued.
+
+\begin{tcolorbox}
+\(\star  \mathbf{{20.3}.1}\) 在不假设 \(b\) 与 \(c\) 为整数值的情况下，给出定理20.9的构造性证明。
+\end{tcolorbox}
+
+20.3.2 Give an algorithm, based on the constructive proof of Theorem 20.9, for finding either a feasible circulation in a digraph \(D\) or a subset \(X\) of \(V\) which violates (20.6).
+
+\begin{tcolorbox}
+20.3.2 基于定理20.9的构造性证明，设计算法用于在有向图 \(D\) 中寻找可行循环，或找出违反(20.6)条件的子集 \(X\) 。
+\end{tcolorbox}
+
+20.3.3 Given a digraph \(D \mathrel{\text{ := }} D\left( {x,y}\right)\) and two real-valued functions \(b\) and \(c\) on the arc set \(A\) of \(D\) , a function \(f\) on \(A\) is a feasible flow in \(D\) (relative to \(b\) and \(c)\) if (i) \(b\left( a\right)  \leq  f\left( a\right)  \leq  c\left( a\right)\) , for all \(a \in  A\) , and (ii) \({f}^{ + }\left( v\right)  - {f}^{ - }\left( v\right)  = 0\) , for all \(v \in  V \smallsetminus  \{ x,y\}\) . (This is just a slight generalization of our earlier definition of feasibility; when \(b = 0\) , condition (i) reduces to (7.2).) Show how the Max-Flow Min-Cut Algorithm (7.9) can be modified to find a feasible flow of maximum value starting from an initial feasible flow.
+
+\begin{tcolorbox}
+20.3.3 给定有向图 \(D \mathrel{\text{ := }} D\left( {x,y}\right)\) 及定义在其弧集 \(A\) 上的两个实值函数 \(b\) 与 \(c\) ，若函数 \(f\) 满足:(i) 对所有 \(a \in  A\) 有 \(b\left( a\right)  \leq  f\left( a\right)  \leq  c\left( a\right)\) ；(ii) 对所有 \(v \in  V \smallsetminus  \{ x,y\}\) 有 \({f}^{ + }\left( v\right)  - {f}^{ - }\left( v\right)  = 0\) ，则称 \(f\) 为 \(D\) 中(相对于 \(b\) 和 \(c)\) 的)可行流。(此为可行流定义的轻微推广:当 \(b = 0\) 时，条件(i)退化为(7.2)。)演示如何修改最大流-最小割算法(7.9)，使其能从初始可行流出发求出最大值的可行流。
+\end{tcolorbox}
+
+20.3.4 Deduce the Max-Flow Min-Cut Theorem (7.7) from Hoffman's Circulation Theorem.
+
+\begin{tcolorbox}
+20.3.4 从霍夫曼环流定理推导最大流-最小割定理(7.7)。
+\end{tcolorbox}
+
+\[
+\text{ \_\_\_\_\_22\_\_\_\_\_ }
+\]
+
+20.3.5
+
+a) Let \(D\) be a digraph with lower and upper bound functions \(b\) and \(c\) defined on its arc set \(A\) . Define a digraph \({D}^{\prime }\) with vertex set \(V\left( D\right)  \cup  \{ v\left( a\right)  : a \in  A\}\) and arc set
+
+\begin{tcolorbox}
+a) 设 \(D\) 为定义了下界函数 \(b\) 和上界函数 \(c\) 的有向图，其弧集为 \(A\) 。构造新有向图 \({D}^{\prime }\) ，其顶点集为 \(V\left( D\right)  \cup  \{ v\left( a\right)  : a \in  A\}\) ，弧集为
+\end{tcolorbox}
+
+\[
+{A}^{\prime } \mathrel{\text{ := }} \{ \left( {t\left( a\right) ,v\left( a\right) }\right)  : a \in  A\}  \cup  \{ \left( {h\left( a\right) ,v\left( a\right) }\right)  : a \in  A\}
+\]
+
+where \(t\left( a\right)\) and \(h\left( a\right)\) are the tail and head of \(a\) , respectively. (Equivalently, subdivide each arc \(a\) of \(D\) by a single vertex \(v\left( a\right)\) , thereby transforming it into a directed path of length two, and then reverse the second arc of each such path.) Define a lower bound function \({b}^{\prime }\) on the arc set \({A}^{\prime }\) of \({D}^{\prime }\) by:
+
+\begin{tcolorbox}
+其中 \(t\left( a\right)\) 和 \(h\left( a\right)\) 分别为 \(a\) 的尾和首。(等价操作:用单顶点 \(v\left( a\right)\) 细分 \(D\) 的每条弧 \(a\) ，将其转化为长度为二的有向路径，再反转每条路径的第二条弧。)定义 \({D}^{\prime }\) 弧集 \({A}^{\prime }\) 上的下界函数 \({b}^{\prime }\) 如下:
+\end{tcolorbox}
+
+\[
+{b}^{\prime }\left( {t\left( a\right) ,v\left( a\right) }\right)  \mathrel{\text{ := }} b\left( a\right) ,\;{b}^{\prime }\left( {h\left( a\right) ,v\left( a\right) }\right)  \mathrel{\text{ := }}  - c\left( a\right) ,\;a \in  A
+\]
+
+Show that:
+
+\begin{tcolorbox}
+证明:
+\end{tcolorbox}
+
+i) if \(f\) is a circulation in \(D\) , then the function \({f}^{\prime }\) defined on \({A}^{\prime }\) by:
+
+\begin{tcolorbox}
+i) 若 \(f\) 是 \(D\) 中的环流，则按以下方式定义在 \({A}^{\prime }\) 上的函数 \({f}^{\prime }\) :
+\end{tcolorbox}
+
+\[
+{f}^{\prime }\left( {t\left( a\right) ,v\left( a\right) }\right)  \mathrel{\text{ := }} f\left( a\right) ,\;{f}^{\prime }\left( {h\left( a\right) ,v\left( a\right) }\right)  \mathrel{\text{ := }}  - f\left( a\right) ,\;a \in  A
+\]
+
+is a circulation in \({D}^{\prime }\) ,
+
+\begin{tcolorbox}
+是 \({D}^{\prime }\) 中的环流；
+\end{tcolorbox}
+
+ii) \(b \leq  f \leq  c\) if and only if \({f}^{\prime } \geq  {b}^{\prime }\) .
+
+\begin{tcolorbox}
+ii) \(b \leq  f \leq  c\) 当且仅当 \({f}^{\prime } \geq  {b}^{\prime }\) 。
+\end{tcolorbox}
+
+b) Deduce Hoffman's Circulation Theorem (20.9) from Corollary 20.13.
+
+\begin{tcolorbox}
+b) 从推论20.13推导霍夫曼环流定理(20.9)。
+\end{tcolorbox}
+
+20.3.6 A variant of Farkas' Lemma says that exactly one of the two linear systems \(\mathbf{{yA}} \geq  \mathbf{b}\) , and \(\mathbf{{Ax}} = \mathbf{0},\mathbf{x} \geq  \mathbf{0},\mathbf{{bx}} > 0\) , has a solution (see Exercise 8.6.10). Let \(D\) be a digraph, and let \(\mathbf{b} \in  {\mathbb{R}}^{A}\) .
+
+\begin{tcolorbox}
+20.3.6 法卡斯引理的一个变体指出:两个线性系统 \(\mathbf{{yA}} \geq  \mathbf{b}\) 和 \(\mathbf{{Ax}} = \mathbf{0},\mathbf{x} \geq  \mathbf{0},\mathbf{{bx}} > 0\) 中有且仅有一个有解(见习题8.6.10)。设 \(D\) 为有向图， \(\mathbf{b} \in  {\mathbb{R}}^{A}\) 为实数。
+\end{tcolorbox}
+
+a) Using this variant of Farkas’ Lemma, show that either there is a tension \(\mathbf{g}\) in \(D\) such that \(\mathbf{g} \geq  \mathbf{b}\) , or there is a nonnegative circulation \(\mathbf{f}\) in \(D\) such that \(\mathbf{{bf}} > 0\) .
+
+\begin{tcolorbox}
+a) 用法卡斯引理变体证明:要么存在 \(D\) 中满足 \(\mathbf{g} \geq  \mathbf{b}\) 的张力 \(\mathbf{g}\) ，要么存在 \(D\) 中满足 \(\mathbf{{bf}} > 0\) 的非负环流 \(\mathbf{f}\) 。
+\end{tcolorbox}
+
+b) Deduce that either there is a tension \(\mathbf{g}\) in \(D\) such that \(\mathbf{g} \geq  \mathbf{b}\) , or there is a directed cycle \(C\) in \(D\) such that \({\mathbf{{bf}}}_{C} > 0\) .
+
+\begin{tcolorbox}
+b) 推导出:要么存在 \(D\) 中满足 \(\mathbf{g} \geq  \mathbf{b}\) 的张力 \(\mathbf{g}\) ，要么存在 \(D\) 中满足 \({\mathbf{{bf}}}_{C} > 0\) 的有向环 \(C\) 。
+\end{tcolorbox}
+
+c) Deduce Ghouila-Houri's Theorem from (b).
+
+\begin{tcolorbox}
+c) 由(b)部分推导古伊拉-胡里定理。
+\end{tcolorbox}
+
+20.3.7 Give a constructive proof of the statement in Exercise 20.3.6b based on the Bellman-Ford Algorithm (described in Exercise 6.3.11).
+
+\begin{tcolorbox}
+20.3.7 基于贝尔曼-福特算法(见习题6.3.11)，给出习题20.3.6b中命题的构造性证明。
+\end{tcolorbox}
+
+\section*{20.3.8 Min-Cost Circulation}
+
+\begin{tcolorbox}
+\section*{20.3.8 最小费用循环}
+\end{tcolorbox}
+
+Let \(D = \left( {V,A}\right)\) be a weighted directed graph, with weight (or cost) function \(w\) . The cost of a circulation \(f\) is the quantity \(\mathop{\sum }\limits_{{a \in  A}}w\left( a\right) f\left( a\right)\) . Suppose that with each arc \(a\) of \(D\) are associated lower and upper bounds \(b\left( a\right)\) and \(c\left( a\right)\) , where \(b\left( a\right)  \leq  c\left( a\right)\) . The Min-Cost Circulation Problem consists of finding a feasible circulation of minimum cost.
+
+\begin{tcolorbox}
+设 \(D = \left( {V,A}\right)\) 为带权有向图，其权值(或费用)函数为 \(w\) 。循环 \(f\) 的费用是量值 \(\mathop{\sum }\limits_{{a \in  A}}w\left( a\right) f\left( a\right)\) 。假设图 \(D\) 的每条弧 \(a\) 都关联着下界 \(b\left( a\right)\) 和上界 \(c\left( a\right)\) ，其中 \(b\left( a\right)  \leq  c\left( a\right)\) 。最小费用循环问题在于寻找具有最小费用的可行循环。
+\end{tcolorbox}
+
+a) Define a cycle \(C\) to be cost-reducing with respect to a feasible circulation \(f\) if:
+
+\begin{tcolorbox}
+a) 定义循环 \(C\) 相对于可行循环 \(f\) 是费用缩减的，如果满足:
+\end{tcolorbox}
+
+\(\vartriangleright  f\left( a\right)  < c\left( a\right)\) , for each \(a \in  {C}^{ + }\) ,
+
+\begin{tcolorbox}
+\(\vartriangleright  f\left( a\right)  < c\left( a\right)\) ，对于每个 \(a \in  {C}^{ + }\) ，
+\end{tcolorbox}
+
+\(\vartriangleright  f\left( a\right)  > b\left( a\right)\) , for each \(a \in  {C}^{ - }\) ,
+
+\begin{tcolorbox}
+\(\vartriangleright  f\left( a\right)  > b\left( a\right)\) ，对于每个 \(a \in  {C}^{ - }\) ，
+\end{tcolorbox}
+
+\(\vartriangleright  \;\mathop{\sum }\limits_{{a \in  {C}^{ + }}}w\left( a\right)  - \mathop{\sum }\limits_{{a \in  {C}^{ - }}}w\left( a\right)\) is negative.
+
+\begin{tcolorbox}
+\(\vartriangleright  \;\mathop{\sum }\limits_{{a \in  {C}^{ + }}}w\left( a\right)  - \mathop{\sum }\limits_{{a \in  {C}^{ - }}}w\left( a\right)\) 为负值。
+\end{tcolorbox}
+
+i) Let \({f}^{ * }\) be a min-cost circulation. Show that there can exist no cost-reducing cycle with respect to \({f}^{ * }\) .
+
+\begin{tcolorbox}
+i) 设 \({f}^{ * }\) 为最小费用循环。证明不存在相对于 \({f}^{ * }\) 的费用缩减循环。
+\end{tcolorbox}
+
+ii) Let \(f\) be a feasible circulation that is not one of minimum cost. By considering the circulation \({f}^{ * } - f\) , and using the transformation described in Exercise 20.1.2 and Proposition 7.14, show that there exists a cost-reducing cycle with respect to \(f\) .
+
+\begin{tcolorbox}
+ii) 设 \(f\) 为不是最小费用的可行循环。通过考虑循环 \({f}^{ * } - f\) ，并运用练习20.1.2和命题7.14中描述的变换，证明存在相对于 \(f\) 的费用缩减循环。
+\end{tcolorbox}
+
+b) Starting with any feasible circulation, describe how the Bellman-Ford Algorithm (Exercise 6.3.11) may be applied to find a min-cost circulation, assuming that the functions \(b,c\) and \(w\) are rational-valued.
+
+\begin{tcolorbox}
+b) 从任意可行循环出发，描述如何应用贝尔曼-福特算法(练习6.3.11)来寻找最小费用循环，假设函数 \(b,c\) 和 \(w\) 为有理数值。
+\end{tcolorbox}
+
+(There exist polynomial-time algorithms for solving the Min-Cost Circulation Problem; see Schrijver (2003).)
+
+\begin{tcolorbox}
+(存在解决最小费用循环问题的多项式时间算法；参见Schrijver(2003)。)
+\end{tcolorbox}
+
+\section*{20.4 The Matrix-Tree Theorem}
+
+\begin{tcolorbox}
+\section*{20.4 矩阵树定理}
+\end{tcolorbox}
+
+In Section 4.2, we gave a proof of Cayley's Formula for the number of spanning trees in a complete graph. Here, we derive several expressions for the number of spanning trees in any connected graph \(G\) . Recall that this parameter is denoted \(t\left( G\right)\) .
+
+\begin{tcolorbox}
+在4.2节中，我们给出了完全图中生成树数量的凯莱公式证明。这里，我们推导出任意连通图 \(G\) 中生成树数量的若干表达式。记得该参数记为 \(t\left( G\right)\) 。
+\end{tcolorbox}
+
+A matrix is said to be unimodular if the determinants of all its full square submatrices have values \(0, + 1\) or-1; in particular, any totally unimodular matrix is unimodular. Kirchhoff matrices are examples of unimodular matrices (Exercise 20.4.1a). Other examples are provided by basis matrices corresponding to spanning trees (Exercise 20.4.3).
+
+\begin{tcolorbox}
+若矩阵的所有满秩方阵子式的行列式值为 \(0, + 1\) 或-1，则称该矩阵为幺模矩阵；特别地，任何全幺模矩阵都是幺模矩阵。基尔霍夫矩阵是幺模矩阵的例子(练习20.4.1a)。其他例子由对应于生成树的基矩阵提供(练习20.4.3)。
+\end{tcolorbox}
+
+The proof of the following theorem is due to Tutte (1965a).
+
+\begin{tcolorbox}
+下述定理的证明归功于Tutte(1965a)。
+\end{tcolorbox}
+
+Theorem 20.14 Let \(D\) be a connected digraph and \(\mathbf{B}\) a unimodular basis matrix of its tension space \(\mathcal{B}\) . Then
+
+\begin{tcolorbox}
+定理20.14 设 \(D\) 为连通有向图， \(\mathbf{B}\) 为其张力空间的幺模基矩阵。则
+\end{tcolorbox}
+
+\[
+t\left( G\right)  = \det {\mathbf{{BB}}}^{t}
+\]
+
+Proof Using the Cauchy-Binet Formula \({}^{1}\) for the determinant of the product of two rectangular matrices, we obtain
+
+\begin{tcolorbox}
+证明 利用柯西-比内公式 \({}^{1}\) 计算两个矩形矩阵乘积的行列式，我们得到
+\end{tcolorbox}
+
+\[
+\det {\mathbf{{BB}}}^{t} = \sum \left\{  {{\left( \det \left( {\left. \mathbf{B}\right| }_{\mathrm{S}}\right) \right) }^{2} : \mathrm{S} \subseteq  \mathrm{A},\left| \mathrm{S}\right|  = \mathrm{n} - 1}\right\}
+\]
+
+By Theorem 20.6(i), the number of nonzero terms in this sum is equal to \(t\left( G\right)\) . Moreover, because \(\mathbf{B}\) is unimodular, each such term has value 1 .
+
+\begin{tcolorbox}
+根据定理20.6(i)，该和中非零项的数量等于 \(t\left( G\right)\) 。此外，由于 \(\mathbf{B}\) 是幺模的，每个这样的项值为1。
+\end{tcolorbox}
+
+This observation, together with the fact, noted above, that Kirchhoff matrices are unimodular, yields the following formula for the number of spanning trees in a graph, implicit in the work of Kirchhoff (1847).
+
+\begin{tcolorbox}
+结合上述基尔霍夫矩阵的幺模特性，可得出图中生成树数量的计算公式，该公式隐含在基尔霍夫(1847)的研究中。
+\end{tcolorbox}
+
+Theorem 20.15 The Matrix-Tree Theorem
+
+\begin{tcolorbox}
+定理20.15 矩阵树定理
+\end{tcolorbox}
+
+Let \(G\) be a loopless connected graph, \(D\) an orientation of \(G\) , and \(\mathbf{K}\) a Kirchhoff matrix of \(D\) . Then
+
+\begin{tcolorbox}
+设 \(G\) 为无环连通图， \(D\) 是 \(G\) 的定向， \(\mathbf{K}\) 为 \(D\) 的基尔霍夫矩阵。则有
+\end{tcolorbox}
+
+\[
+t\left( G\right)  = \det \mathbf{K}{\mathbf{K}}^{t}
+\]
+
+The conductance matrix or Laplacian of a loopless graph \(G\) with adjacency matrix \(\mathbf{A} = \left( {a}_{ij}\right)\) is the \(n \times  n\) matrix \(\mathbf{C} = \left( {c}_{ij}\right)\) , where
+
+\begin{tcolorbox}
+无环图 \(G\) 的导纳矩阵(又称拉普拉斯矩阵)定义为 \(n \times  n\) 阶矩阵 \(\mathbf{C} = \left( {c}_{ij}\right)\) ，其中邻接矩阵为 \(\mathbf{A} = \left( {a}_{ij}\right)\) ，满足
+\end{tcolorbox}
+
+\[
+{c}_{ij} \mathrel{\text{ := }} \left\{  \begin{array}{ll} \mathop{\sum }\limits_{k}{a}_{ki}, & \text{ if }i = j \\   - {a}_{ij}, & \text{ if }i \neq  j \end{array}\right.
+\]
+
+Figure 20.4 shows a graph together with its conductance matrix. We leave the proof of the following corollary as Exercise 20.4.2.
+
+\begin{tcolorbox}
+图20.4展示了一个图及其导纳矩阵。以下推论证明留作练习20.4.2。
+\end{tcolorbox}
+
+\customfootnote{
+
+\({}^{1}\) Let \(\mathbf{A}\) and \(\mathbf{B}\) be two \(k \times  m\) matrices \(\left( {k \leq  m}\right)\) , whose columns are indexed by the elements of a set \(E\) . The Cauchy-Binet Formula states that
+
+\begin{tcolorbox}
+\({}^{1}\) 设 \(\mathbf{A}\) 和 \(\mathbf{B}\) 是两个 \(k \times  m\) 阶矩阵 \(\left( {k \leq  m}\right)\) ，其列由集合 \(E\) 的元素索引。柯西-比内公式表述为
+\end{tcolorbox}
+
+\[
+\det {\mathbf{{AB}}}^{t} = \mathop{\sum }\limits_{{S \subseteq  E,\left| S\right|  = k}}\det \left( {\left. \mathbf{A}\right| }_{\mathrm{S}}\right) \det \left( {\left. \mathbf{B}\right| }_{\mathrm{S}}\right)
+\]
+
+}
+
+\begin{center}
+\includegraphics[width=0.7\textwidth]{images/bo_d31e24n7aajc738tfcjg_442_351_173_824_374_0.jpg}
+\end{center}
+\hspace*{3em} 
+
+Fig. 20.4. The conductance matrix of a graph
+
+\begin{tcolorbox}
+图20.4 图的导纳矩阵
+\end{tcolorbox}
+
+Corollary 20.16 Let \(G\) be a loopless connected graph, \(\mathbf{C}\) its conductance matrix, and \(D\) an orientation of \(G\) . Then:
+
+\begin{tcolorbox}
+推论20.16 设 \(G\) 为无环连通图， \(\mathbf{C}\) 为其导纳矩阵， \(D\) 是 \(G\) 的定向。则:
+\end{tcolorbox}
+
+i) \(\mathbf{C} = {\mathbf{{MM}}}^{t}\) , where \(\mathbf{M}\) is the incidence matrix of \(D\) ,
+
+\begin{tcolorbox}
+i) \(\mathbf{C} = {\mathbf{{MM}}}^{t}\) ，其中 \(\mathbf{M}\) 是 \(D\) 的关联矩阵
+\end{tcolorbox}
+
+ii) every cofactor of \(\mathbf{C}\) has value \(t\left( G\right)\) .
+
+\begin{tcolorbox}
+ii) \(\mathbf{C}\) 的所有余子式值均为 \(t\left( G\right)\)
+\end{tcolorbox}
+
+The proof of the following theorem is analogous to that of Theorem 20.14.
+
+\begin{tcolorbox}
+该定理证明方法与定理20.14类似。
+\end{tcolorbox}
+
+Theorem 20.17 Let \(D\) be a connected digraph and \(\mathbf{C}\) a unimodular basis matrix of its circulation space \(\mathcal{C}\) . Then
+
+\begin{tcolorbox}
+定理20.17 设 \(D\) 为连通有向图， \(\mathbf{C}\) 是其环空间 \(\mathcal{C}\) 的幺模基矩阵。则有
+\end{tcolorbox}
+
+\[
+t\left( G\right)  = \det {\mathbf{{CC}}}^{t}
+\]
+
+Corollary 20.18 Let \(D\) be a connected digraph and \(\mathbf{B}\) and \(\mathbf{C}\) unimodular basis matrices of \(\mathcal{B}\) and \(\mathcal{C}\) , respectively. Then
+
+\begin{tcolorbox}
+推论20.18 设 \(D\) 为连通有向图， \(\mathbf{B}\) 和 \(\mathbf{C}\) 分别是 \(\mathcal{B}\) 和 \(\mathcal{C}\) 的幺模基矩阵。则
+\end{tcolorbox}
+
+\[
+t\left( G\right)  =  \pm  \det \left\lbrack  \begin{array}{l} \mathbf{B} \\  \mathbf{C} \end{array}\right\rbrack
+\]
+
+Proof By Theorems 20.14 and 20.17,
+
+\begin{tcolorbox}
+证明 根据定理20.14和20.17
+\end{tcolorbox}
+
+\[
+{\left( t\left( G\right) \right) }^{2} = \det {\mathbf{{BB}}}^{t}\det {\mathbf{{CC}}}^{t} = \det \left\lbrack  \begin{matrix} {\mathbf{{BB}}}^{t} & \mathbf{0} \\  \mathbf{0} & {\mathbf{{CC}}}^{t} \end{matrix}\right\rbrack
+\]
+
+Because \(\mathcal{B}\) and \(\mathcal{C}\) are orthogonal, \({\mathbf{{BC}}}^{t} = {\mathbf{{CB}}}^{t} = \mathbf{0}\) . Thus
+
+\begin{tcolorbox}
+由于 \(\mathcal{B}\) 与 \(\mathcal{C}\) 正交，故 \({\mathbf{{BC}}}^{t} = {\mathbf{{CB}}}^{t} = \mathbf{0}\) 。因此
+\end{tcolorbox}
+
+\[
+{\left( t\left( G\right) \right) }^{2} = \det \left\lbrack  \begin{array}{ll} {\mathbf{{BB}}}^{t} & {\mathbf{{BC}}}^{t} \\  {\mathbf{{CB}}}^{t} & {\mathbf{{CC}}}^{t} \end{array}\right\rbrack   = \det \left( {\left\lbrack  \begin{array}{l} \mathbf{B} \\  \mathbf{C} \end{array}\right\rbrack  \left\lbrack  {{\mathbf{B}}^{t} \mid  {\mathbf{C}}^{t}}\right\rbrack  }\right)
+\]
+
+\[
+= \det \left\lbrack  \begin{array}{l} \mathbf{B} \\  \mathbf{C} \end{array}\right\rbrack  \det \left\lbrack  {{\mathbf{B}}^{t} \mid  {\mathbf{C}}^{t}}\right\rbrack   = {\left( \det \left\lbrack  \begin{array}{l} \mathbf{B} \\  \mathbf{C} \end{array}\right\rbrack  \right) }^{2}
+\]
+
+The corollary follows on taking square roots.
+
+\begin{tcolorbox}
+推论在取平方根后成立。
+\end{tcolorbox}
+
+\section*{Exercises}
+
+\begin{tcolorbox}
+\section*{习题}
+\end{tcolorbox}
+
+\(\star  \mathbf{{20.4}.1}\) Let \(\mathbf{K}\) be a Kirchhoff matrix of a loopless connected digraph \(D\) , and let \(G\) be the underlying graph of \(D\) . Show that:
+
+\begin{tcolorbox}
+\(\star  \mathbf{{20.4}.1}\) 设 \(\mathbf{K}\) 为无环连通有向图 \(D\) 的基尔霍夫矩阵， \(G\) 为 \(D\) 的基础图。证明:
+\end{tcolorbox}
+
+a) \(\mathbf{K}\) is unimodular,
+
+\begin{tcolorbox}
+a) \(\mathbf{K}\) 是幺模矩阵，
+\end{tcolorbox}
+
+b) \(t\left( G\right)  =  \pm  \det \left\lbrack  \begin{array}{l} \mathbf{K} \\  \mathbf{C} \end{array}\right\rbrack\) , where \(\mathbf{C}\) is a basis matrix of \(\mathcal{C}\) associated with a spanning tree of \(G\) .
+
+\begin{tcolorbox}
+b) \(t\left( G\right)  =  \pm  \det \left\lbrack  \begin{array}{l} \mathbf{K} \\  \mathbf{C} \end{array}\right\rbrack\) ，其中 \(\mathbf{C}\) 是 \(\mathcal{C}\) 关于 \(G\) 生成树的基矩阵。
+\end{tcolorbox}
+
+*20.4.2 Prove Corollary 20.16.
+
+\begin{tcolorbox}
+*20.4.2 证明推论20.16。
+\end{tcolorbox}
+
+\(\star  \mathbf{{20.4.3}}\) Let \(D\) be a connected digraph and \(\mathbf{B}\) and \(\mathbf{C}\) basis matrices of \(\mathcal{B}\) and \(\mathcal{C}\) , respectively, corresponding to a spanning tree \(T\) . Show that \(\mathbf{B}\) and \(\mathbf{C}\) are totally unimodular.
+
+\begin{tcolorbox}
+\(\star  \mathbf{{20.4.3}}\) 设 \(D\) 为连通有向图， \(\mathbf{B}\) 和 \(\mathbf{C}\) 分别是 \(\mathcal{B}\) 和 \(\mathcal{C}\) 对应生成树 \(T\) 的基矩阵。证明 \(\mathbf{B}\) 与 \(\mathbf{C}\) 均为全幺模矩阵。
+\end{tcolorbox}
+
+\(\star  \mathbf{{20.4}.4}\) Use the Matrix-Tree Theorem (20.15) to compute the number of spanning trees in the graph shown in Figure 20.5.
+
+\begin{tcolorbox}
+\(\star  \mathbf{{20.4}.4}\) 使用矩阵树定理(20.15)计算图20.5所示图的生成树数量。
+\end{tcolorbox}
+
+\begin{center}
+\includegraphics[width=0.2\textwidth]{images/bo_d31e24n7aajc738tfcjg_443_632_978_271_425_0.jpg}
+\end{center}
+\hspace*{3em} 
+
+Fig. 20.5. How many spanning trees are there in this graph? (Exercise 20.4.4)
+
+\begin{tcolorbox}
+图20.5. 该图中有多少棵生成树？(习题20.4.4)
+\end{tcolorbox}
+
+20.4.5 Let \(F\) be a finite field of characteristic \(p\) , let \(\mathbf{B}\) and \(\mathbf{C}\) be basis matrices of \({\mathcal{B}}_{F}\) and \({\mathcal{C}}_{F}\) , respectively, corresponding to a spanning tree of a digraph \(D\) , and let \(G\) be the underlying graph of \(D\) . Show that:
+
+\begin{tcolorbox}
+20.4.5 设 \(F\) 是特征为 \(p\) 的有限域， \(\mathbf{B}\) 和 \(\mathbf{C}\) 分别是有向图 \(D\) 的 \({\mathcal{B}}_{F}\) 和 \({\mathcal{C}}_{F}\) 对应生成树的基矩阵， \(G\) 为 \(D\) 的基础图。证明:
+\end{tcolorbox}
+
+a)
+
+\[
+\det \left\lbrack  \begin{array}{l} \mathbf{B} \\  \mathbf{C} \end{array}\right\rbrack   \equiv   \pm  t\left( G\right) \left( {\;\operatorname{mod}\;p}\right)
+\]
+
+b) \(\dim \left( {{\mathcal{B}}_{F} \cap  {\mathcal{C}}_{F}}\right)  > 0\) if and only if \(p \mid  t\left( G\right)\) .
+
+\begin{tcolorbox}
+b) \(\dim \left( {{\mathcal{B}}_{F} \cap  {\mathcal{C}}_{F}}\right)  > 0\) 当且仅当 \(p \mid  t\left( G\right)\) 。
+\end{tcolorbox}
+
+(H. Shank)
+
+20.4.6 The Laplacian of a loopless digraph \(D\) with vertex set \(\left\{  {{v}_{1},{v}_{2},\ldots ,{v}_{n}}\right\}\) and adjacency matrix \(\mathbf{A} = \left( {a}_{ij}\right)\) is the \(n \times  n\) matrix \(\mathbf{C} = \left( {c}_{ij}\right)\) , where:
+
+\begin{tcolorbox}
+20.4.6 无环有向图 \(D\) (顶点集为 \(\left\{  {{v}_{1},{v}_{2},\ldots ,{v}_{n}}\right\}\) ，邻接矩阵为 \(\mathbf{A} = \left( {a}_{ij}\right)\) )的拉普拉斯矩阵是 \(n \times  n\) 阶矩阵 \(\mathbf{C} = \left( {c}_{ij}\right)\) ，其中:
+\end{tcolorbox}
+
+\[
+{c}_{ij} \mathrel{\text{ := }} \left\{  \begin{array}{ll} \mathop{\sum }\limits_{k}{a}_{ki}, & \text{ if }i = j \\   - {a}_{ij}, & \text{ if }i \neq  j \end{array}\right.
+\]
+
+Let \({C}_{ii}\) denote the matrix obtained from \(\mathbf{C}\) by deleting its \(i\) th row and \(i\) th column. Show that the determinant of \({C}_{ii}\) is equal to the number of spanning branchings of \(D\) rooted at \({v}_{i}\) . (W.T. TUTTE)
+
+\begin{tcolorbox}
+设 \({C}_{ii}\) 表示从 \(\mathbf{C}\) 删除第 \(i\) 行第 \(i\) 列所得矩阵。证明 \({C}_{ii}\) 的行列式等于 \(D\) 中以 \({v}_{i}\) 为根的有向生成树数目。(W.T. TUTTE)
+\end{tcolorbox}
+
+\section*{20.5 Resistive Electrical Networks}
+
+\begin{tcolorbox}
+\section*{20.5 电阻性电路网络}
+\end{tcolorbox}
+
+We have already remarked that a circulation in a digraph may be viewed as a flow of currents in an electrical network, and that tensions represent voltage drops along wires. In this section, we make precise these relationships, and show how to compute the currents in a network using the matrix equations developed in the previous section.
+
+\begin{tcolorbox}
+前文已指出，有向图中的环流可视为电路网络中的电流流动，张力则代表导线上的电压降。本节将精确描述这些关系，并演示如何利用前节推导的矩阵方程计算网络电流。
+\end{tcolorbox}
+
+A resistive electrical network is one in which each wire has a specific resistance. By Ohm's Law, the voltage drop \(\mathbf{v}\) between the ends of the wire is given by the equation \(v = \mathrm{{ir}}\) , where \(\mathrm{i}\) is the current in the wire and \(r\) its resistance.
+
+\begin{tcolorbox}
+电阻性电路网络中每根导线具有特定电阻值。根据欧姆定律，导线两端电压降 \(\mathbf{v}\) 满足方程 \(v = \mathrm{{ir}}\) ，其中 \(\mathrm{i}\) 为导线电流， \(r\) 为其电阻值。
+\end{tcolorbox}
+
+A graph \(G\) can be regarded as a resistive electrical network in which each edge is a wire of unit resistance. In this case, the voltage drop between the ends of an edge is equal to the current along the edge. We take one edge of \(G\) , say \(e \mathrel{\text{ := }} {xy}\) , to be a current generator (for instance, a battery). This current generator creates a voltage drop between \(x\) and \(y\) , and thereby induces in \(G \smallsetminus  e\) a flow of current from \(x\) , the negative pole of the network, to \(y\) , its positive pole. This flow, in turn, determines an orientation \(D \mathrel{\text{ := }} D\left( {x,y}\right)\) of \(G \smallsetminus  e\) (except for edges which carry no current, which may be oriented arbitrarily).
+
+\begin{tcolorbox}
+图 \(G\) 可视为单位电阻导线构成的电阻网络，此时边两端电压降等于该边电流。选取 \(G\) 中某边(如 \(e \mathrel{\text{ := }} {xy}\) )作为电流发生器(例如电池)，该发生器会在 \(x\) 与 \(y\) 间产生电压差，从而驱动 \(G \smallsetminus  e\) 中电流从负极 \(x\) 流向正极 \(y\) 。此电流进而确定 \(G \smallsetminus  e\) 的定向 \(D \mathrel{\text{ := }} D\left( {x,y}\right)\) (零电流边可任意定向)。
+\end{tcolorbox}
+
+\section*{KIRCHHOFF'S LAWS}
+
+\begin{tcolorbox}
+\section*{基尔霍夫定律}
+\end{tcolorbox}
+
+Kirchhoff (1847) formulated two basic laws of resistive electrical networks. When each wire is of unit resistance, they can be stated in terms of the above notation as follows.
+
+\begin{tcolorbox}
+基尔霍夫(1847)提出电阻网络两大基本定律，当导线均为单位电阻时，可用上述符号表述如下。
+\end{tcolorbox}
+
+\begin{itemize}
+\item Kirchhoff’s Current Law: the currents in \(G \smallsetminus  e\) constitute an(x, y)-flow in \(D\) .
+\end{itemize}
+
+\begin{tcolorbox}
+\begin{itemize}
+\item 基尔霍夫电流定律: \(G \smallsetminus  e\) 中的电流构成 \(D\) 的(x, y)-流。
+\end{itemize}
+\end{tcolorbox}
+
+Kirchhoff’s Voltage Law: the currents in \(G \smallsetminus  e\) constitute a tension in \(D\) .
+
+\begin{tcolorbox}
+基尔霍夫电压定律: \(G \smallsetminus  e\) 中的电流构成 \(D\) 的张力。
+\end{tcolorbox}
+
+A function on the arc set \(A\) of a digraph \(D \mathrel{\text{ := }} D\left( {x,y}\right)\) which is both an (x, y)-flow and a tension is called a current flow in \(D\) from \(x\) to \(y\) . (Thus what distinguishes a current flow from an arbitrary(x, y)-flow is that it is also a tension.) The value of a current flow is its value as an(x, y)-flow.
+
+\begin{tcolorbox}
+若有向图 \(D \mathrel{\text{ := }} D\left( {x,y}\right)\) 的弧集 \(A\) 上某函数既是(x, y)-流又是张力，则称为 \(D\) 中从 \(x\) 到 \(y\) 的电流流(故电流流与普通(x, y)-流的区别在于其兼具张力属性)。电流流的值即其作为(x, y)-流的值。
+\end{tcolorbox}
+
+Theorem 20.19 Let \(D \mathrel{\text{ := }} D\left( {x,y}\right)\) be a connected directed graph. For any real number \(\mathrm{i}\) , there exists a unique current flow in \(D\) of value \(\mathrm{i}\) from \(x\) to \(y\) .
+
+\begin{tcolorbox}
+定理20.19 设 \(D \mathrel{\text{ := }} D\left( {x,y}\right)\) 为连通有向图。对任意实数 \(\mathrm{i}\) ，存在唯一值为 \(\mathrm{i}\) 的电流流从 \(x\) 流向 \(y\) 。
+\end{tcolorbox}
+
+Proof Let \(\mathbf{K} = {\mathbf{M}}_{y}\) be a Kirchhoff matrix of \(D\) . We assume that the first row of \(\mathbf{K}\) is indexed by \(x\) . By definition, a function \(f : A \rightarrow  \mathbb{R}\) is a current flow of value i from \(x\) to \(y\) if it satisfies the two systems of equations:
+
+\begin{tcolorbox}
+证明 令 \(\mathbf{K} = {\mathbf{M}}_{y}\) 为 \(D\) 的基尔霍夫矩阵，设 \(\mathbf{K}\) 首行对应 \(x\) 。根据定义，函数 \(f : A \rightarrow  \mathbb{R}\) 成为值为i的电流流需满足以下两方程组:
+\end{tcolorbox}
+
+\[
+\mathbf{{Kf}} = \left\lbrack  \begin{matrix} \mathrm{i} \\  \mathbf{0} \end{matrix}\right\rbrack  \text{ and }\mathbf{{Cf}} = \mathbf{0}
+\]
+
+where \(\mathbf{C}\) is any basis matrix of \(\mathcal{C}\) . Because \(\mathbf{K}\) has \(n - 1\) rows, the first system consists of \(n - 1\) equations. Similarly, because \(\mathbf{C}\) has \(m - n + 1\) rows, the second system consists of \(m - n + 1\) equations. Combining these two systems, we obtain the following system of \(m\) equations in \(m\) variables.
+
+\begin{tcolorbox}
+其中 \(\mathbf{C}\) 为 \(\mathcal{C}\) 的基矩阵。因 \(\mathbf{K}\) 有 \(n - 1\) 行，第一方程组含 \(n - 1\) 个方程；同理因 \(\mathbf{C}\) 有 \(m - n + 1\) 行，第二方程组含 \(m - n + 1\) 个方程。联立得 \(m\) 元 \(m\) 次方程组。
+\end{tcolorbox}
+
+\[
+\left\lbrack  \begin{array}{l} \mathbf{K} \\  \mathbf{C} \end{array}\right\rbrack  \mathbf{f} = \left\lbrack  \begin{matrix} \mathbf{i} \\  \mathbf{0} \end{matrix}\right\rbrack   \tag{20.12}
+\]
+
+Because the rows of \(\mathbf{K}\) are a basis for \(\mathcal{B}\) and the rows of \(\mathbf{C}\) are a basis for its orthogonal complement \(\mathcal{C}\) , the matrix \(\left\lbrack  \begin{array}{l} \mathbf{K} \\  \mathbf{C} \end{array}\right\rbrack\) is nonsingular. Therefore the system (20.12) has a unique solution, yielding a unique current flow \(f\) of value i from \(x\) to \(y\) .
+
+\begin{tcolorbox}
+由于 \(\mathbf{K}\) 的行向量构成 \(\mathcal{B}\) 的基， \(\mathbf{C}\) 的行向量构成其正交补空间 \(\mathcal{C}\) 的基，矩阵 \(\left\lbrack  \begin{array}{l} \mathbf{K} \\  \mathbf{C} \end{array}\right\rbrack\) 非奇异。故方程组(20.12)有唯一解，对应从 \(x\) 到 \(y\) 值为i的唯一电流流 \(f\) 。
+\end{tcolorbox}
+
+For an arbitrary positive integer \(\mathrm{i}\) , the values of the currents obtained by solving (20.12) might well not be integral. However, by Exercise 20.4.1b,
+
+\begin{tcolorbox}
+对任意正整数 \(\mathrm{i}\) ，解(20.12)所得电流值未必为整数。但根据习题20.4.1b，
+\end{tcolorbox}
+
+\[
+\det \left\lbrack  \begin{array}{l} \mathbf{K} \\  \mathbf{C} \end{array}\right\rbrack   =  \pm  t\left( D\right)
+\]
+
+so, by Cramér’s Rule, we can guarantee a solution in integers by taking \(\mathrm{i} = t\left( D\right)\) . Thus, in computing currents, it is convenient to take the total current leaving \(x\) to be equal to the number of spanning trees of \(D\) .
+
+\begin{tcolorbox}
+由克莱姆法则，取 \(\mathrm{i} = t\left( D\right)\) 可保证整数解。因此计算电流时，宜令 \(x\) 流出的总电流等于 \(D\) 的生成树数目。
+\end{tcolorbox}
+
+Example 20.20 Consider the planar graph \(G\) in Figure 20.6a. On deleting the edge \({xy}\) and orienting each remaining edge, as shown, we obtain the digraph \(D\) of Figure 20.6b. It can be checked that \(t\left( D\right)  = {66}\) (Exercise 20.4.4). By considering the tree \(T \mathrel{\text{ := }} \left\{  {{a}_{1},{a}_{2},{a}_{3},{a}_{4},{a}_{5}}\right\}\) we obtain the following nine equations, as in (20.12),(with \(f\left( {a}_{i}\right)\) written simply as \({f}_{i}\) ).
+
+\begin{tcolorbox}
+例20.20 考虑图20.6a中的平面图 \(G\) 。删除边 \({xy}\) 并对剩余边进行定向后(如图所示)，得到图20.6b所示的有向图 \(D\) 。可以验证 \(t\left( D\right)  = {66}\) (习题20.4.4)。通过考察生成树 \(T \mathrel{\text{ := }} \left\{  {{a}_{1},{a}_{2},{a}_{3},{a}_{4},{a}_{5}}\right\}\) ，我们得到如下九个方程(如式(20.12)所示，其中 \(f\left( {a}_{i}\right)\) 简记为 \({f}_{i}\) )。
+\end{tcolorbox}
+
+\[
+{f}_{1} + {f}_{2}\; = {66}
+\]
+
+\[
+{f}_{1}\; - {f}_{8} - {f}_{9} = 0
+\]
+
+\[
+{f}_{2} - {f}_{3} - {f}_{4}\; = 0
+\]
+
+\[
+{f}_{3}\; - {f}_{5} - {f}_{6}\; + {f}_{9} = 0
+\]
+
+\[
+{f}_{4}\; + {f}_{6} - {f}_{7}\; = 0
+\]
+
+\[
+{f}_{3} - {f}_{4}\; + {f}_{6}\; = 0
+\]
+
+\[
+- {f}_{3} + {f}_{4} - {f}_{5}\; + {f}_{7}\; = 0
+\]
+
+\[
+{f}_{1} - {f}_{2} - {f}_{3}\; - {f}_{5}\; + {f}_{8}\; = 0
+\]
+
+\[
+{f}_{1} - {f}_{2} - {f}_{3}\; + {f}_{9} = 0
+\]
+
+The solution to this system of equations is given by
+
+\begin{tcolorbox}
+该方程组的解由下式给出
+\end{tcolorbox}
+
+\[
+\left( {{f}_{1},{f}_{2},{f}_{3},{f}_{4},{f}_{5},{f}_{6},{f}_{7},{f}_{8},{f}_{9}}\right)  = \left( {{36},{30},{14},{16},{20},2,{18},{28},8}\right)  \tag{20.13}
+\]
+
+\begin{center}
+\includegraphics[width=0.8\textwidth]{images/bo_d31e24n7aajc738tfcjg_446_287_174_964_638_0.jpg}
+\end{center}
+\hspace*{3em} 
+
+Fig. 20.6. (a) A planar graph \(G\) ,(b) an orientation \(D\) of \(G \smallsetminus  {xy}\)
+
+\begin{tcolorbox}
+图20.6 (a)平面图 \(G\) ，(b) \(G \smallsetminus  {xy}\) 的定向 \(D\)
+\end{tcolorbox}
+
+We now derive a second expression for the current flow, due to Thomassen (1990).
+
+\begin{tcolorbox}
+根据Thomassen(1990)的研究，我们现在推导电流的第二种表达式。
+\end{tcolorbox}
+
+Given an \({xy}\) -path \(P\) in a digraph \(D \mathrel{\text{ := }} D\left( {x,y}\right)\) , the signed incidence vector of \(P\) is the function \({f}_{P} : A \rightarrow  \mathbb{R}\) defined by
+
+\begin{tcolorbox}
+给定有向图 \(D \mathrel{\text{ := }} D\left( {x,y}\right)\) 中的 \({xy}\) -路径 \(P\) ，其带符号的关联向量是定义为如下的函数 \({f}_{P} : A \rightarrow  \mathbb{R}\)
+\end{tcolorbox}
+
+\[
+{f}_{P}\left( a\right)  \mathrel{\text{ := }} \begin{cases} 1 & \text{ if }a \in  {P}^{ + } \\   - 1 & \text{ if }a \in  {P}^{ - } \\  0 & \text{ if }a \notin  P \end{cases}
+\]
+
+For each spanning tree \(T\) of \(D\) , set \({f}_{T} \mathrel{\text{ := }} {f}_{P}\) , where \(P \mathrel{\text{ := }} {xTy}\) . Observe that \({f}_{T}\) is an(x, y)-flow in \(D\) of value one. Consequently, the function \(f\) defined by
+
+\begin{tcolorbox}
+对于 \(D\) 的每个生成树 \(T\) ，设 \({f}_{T} \mathrel{\text{ := }} {f}_{P}\) (其中 \(P \mathrel{\text{ := }} {xTy}\) )。注意到 \({f}_{T}\) 是 \(D\) 中值为1的(x, y)-流。因此，由下式定义的函数 \(f\)
+\end{tcolorbox}
+
+\[
+f \mathrel{\text{ := }} \mathop{\sum }\limits_{T}{f}_{T} \tag{20.14}
+\]
+
+where the sum is taken over all spanning trees \(T\) of \(D\) , is an(x, y)-flow in \(D\) of value \(t\left( D\right)\) .
+
+\begin{tcolorbox}
+(其中求和范围是 \(D\) 的所有生成树 \(T\) )即为 \(D\) 中值为 \(t\left( D\right)\) 的(x, y)-流。
+\end{tcolorbox}
+
+Now consider the digraph \({D}^{\prime }\) obtained from \(D\) by adding a new arc \({a}^{\prime }\) from \(y\) to \(x\) . For each spanning tree \({T}^{\prime }\) of \({D}^{\prime }\) containing \({a}^{\prime }\) , denote by \({T}_{x}^{\prime }\) the component of \({T}^{\prime } \smallsetminus  {a}^{\prime }\) containing \(x\) , and by \({g}_{{T}^{\prime }}\) the tension in \(D\) associated with the bond \(\partial \left( {T}_{x}^{\prime }\right)\) . Then the function \(g\) defined by
+
+\begin{tcolorbox}
+现考察通过添加从 \(y\) 到 \(x\) 的新弧 \({a}^{\prime }\) 而得到的有向图 \({D}^{\prime }\) 。对于每个包含 \({a}^{\prime }\) 的生成树 \({T}^{\prime }\) ，用 \({T}_{x}^{\prime }\) 表示包含 \(x\) 的 \({T}^{\prime } \smallsetminus  {a}^{\prime }\) 分支，用 \({g}_{{T}^{\prime }}\) 表示与键 \(\partial \left( {T}_{x}^{\prime }\right)\) 关联的 \(D\) 中的张力。则由下式定义的函数 \(g\)
+\end{tcolorbox}
+
+\[
+g \mathrel{\text{ := }} \mathop{\sum }\limits_{{T}^{\prime }}{g}_{{T}^{\prime }} \tag{20.15}
+\]
+
+where the sum is taken over all spanning trees \({T}^{\prime }\) of \({D}^{\prime }\) containing \({a}^{\prime }\) , is a tension in \(D\) .
+
+\begin{tcolorbox}
+(其中求和范围是所有包含 \({a}^{\prime }\) 的 \({D}^{\prime }\) 生成树 \({T}^{\prime }\) )即为 \(D\) 中的张力。
+\end{tcolorbox}
+
+Thomassen (1990) showed that \(f = g\) , and hence (by virtue of Theorem 20.19) that this function is the unique current flow in \(D\) of value \(t\left( D\right)\) .
+
+\begin{tcolorbox}
+Thomassen(1990)证明了 \(f = g\) ，因此(根据定理20.19)该函数是 \(D\) 中值为 \(t\left( D\right)\) 的唯一电流流。
+\end{tcolorbox}
+
+Theorem 20.21 In any directed graph \(D \mathrel{\text{ := }} D\left( {x,y}\right)\) , the functions \(f\) and \(g\) defined by (20.14) and (20.15) are equal. This function is therefore the unique current flow in \(D\) of value \(t\left( D\right)\) .
+
+\begin{tcolorbox}
+定理20.21 在任何有向图 \(D \mathrel{\text{ := }} D\left( {x,y}\right)\) 中，由式(20.14)和(20.15)定义的函数 \(f\) 与 \(g\) 相等。因此该函数是 \(D\) 中值为 \(t\left( D\right)\) 的唯一电流流。
+\end{tcolorbox}
+
+Proof Let \(T\) be a spanning tree of \(D\) , and \(a\) an arc of the path \(P \mathrel{\text{ := }} {xTy}\) . Consider the spanning tree \({T}^{\prime } \mathrel{\text{ := }} \left( {T \smallsetminus  a}\right)  + {a}^{\prime }\) of \({D}^{\prime }\) . Then the arc \(a\) is a forward arc of \(P\) if it belongs to \({\partial }^{ + }\left( {T}_{x}^{\prime }\right)\) , and a reverse arc of \(P\) if it belongs to \({\partial }^{ - }\left( {T}_{x}^{\prime }\right)\) .
+
+\begin{tcolorbox}
+证明 设 \(T\) 是 \(D\) 的生成树， \(a\) 为路径 \(P \mathrel{\text{ := }} {xTy}\) 的一条弧。考虑 \({D}^{\prime }\) 的生成树 \({T}^{\prime } \mathrel{\text{ := }} \left( {T \smallsetminus  a}\right)  + {a}^{\prime }\) 。若弧 \(a\) 属于 \({\partial }^{ + }\left( {T}_{x}^{\prime }\right)\) ，则为 \(P\) 的前向弧；若属于 \({\partial }^{ - }\left( {T}_{x}^{\prime }\right)\) ，则为 \(P\) 的反向弧。
+\end{tcolorbox}
+
+Conversely, let \({T}^{\prime }\) be a spanning tree of \({D}^{\prime }\) containing the arc \({a}^{\prime }\) , and let \(a\) be an arc of \(D\) such that \(T \mathrel{\text{ := }} \left( {{T}^{\prime } \smallsetminus  {a}^{\prime }}\right)  + a\) is a spanning tree of \(D\) . Then the arc \(a\) belongs to \({\partial }^{ + }\left( {T}_{x}^{\prime }\right)\) if it is a forward arc of the path \(P \mathrel{\text{ := }} {xTy}\) , and to \({\partial }^{ - }\left( {T}_{x}^{\prime }\right)\) if it is a reverse arc of \(P\) . It follows that \(f = g\) .
+
+\begin{tcolorbox}
+反之，设 \({T}^{\prime }\) 为包含弧 \({a}^{\prime }\) 的 \({D}^{\prime }\) 生成树，并设 \(a\) 为 \(D\) 的一条弧，使得 \(T \mathrel{\text{ := }} \left( {{T}^{\prime } \smallsetminus  {a}^{\prime }}\right)  + a\) 成为 \(D\) 的生成树。若该弧 \(a\) 是路径 \(P \mathrel{\text{ := }} {xTy}\) 的前向弧，则属于 \({\partial }^{ + }\left( {T}_{x}^{\prime }\right)\) ；若为 \(P\) 的反向弧，则属于 \({\partial }^{ - }\left( {T}_{x}^{\prime }\right)\) 。由此可得 \(f = g\) 。
+\end{tcolorbox}
+
+\section*{EFFECTIVE RESISTANCE}
+
+\begin{tcolorbox}
+\section*{有效电阻}
+\end{tcolorbox}
+
+Given a current flow from \(x\) to \(y\) in a digraph \(D \mathrel{\text{ := }} D\left( {x,y}\right)\) , Kirchhoff’s Voltage Law implies that the voltage drop along each \({xy}\) -path (that is, the sum of the tensions on its edges) is the same. When the current flow is of value one, this common voltage drop is called the effective resistance between \(x\) and \(y\) , and is denoted \({\mathrm{r}}_{xy}\) . (It is easily seen, by reversing the flow, that \({r}_{xy} = {r}_{yx}\) , so the terminology and notation adopted here are unambiguous.)
+
+\begin{tcolorbox}
+在有向图 \(D \mathrel{\text{ := }} D\left( {x,y}\right)\) 中给定从 \(x\) 到 \(y\) 的电流时，基尔霍夫电压定律表明每条 \({xy}\) 路径上的电压降(即其边上的张力之和)相同。当电流值为1时，这个共同的电压降称为 \(x\) 与 \(y\) 之间的有效电阻，记作 \({\mathrm{r}}_{xy}\) 。(通过反向流动容易看出 \({r}_{xy} = {r}_{yx}\) ，因此本文采用的术语和符号具有明确性。)
+\end{tcolorbox}
+
+As an example, consider the current flow of value one in the digraph \(D\left( {x,y}\right)\) of Figure 20.7. This flow shows that the effective resistance between \(x\) and \(y\) is \(8/7\) .
+
+\begin{tcolorbox}
+举例说明，考虑图20.7中有向图 \(D\left( {x,y}\right)\) 中值为1的电流。该电流表明 \(x\) 与 \(y\) 之间的有效电阻为 \(8/7\) 。
+\end{tcolorbox}
+
+\begin{center}
+\includegraphics[width=0.3\textwidth]{images/bo_d31e24n7aajc738tfcjg_447_572_1180_397_395_0.jpg}
+\end{center}
+\hspace*{3em} 
+
+Fig. 20.7. A current flow of value one in a digraph \(D\left( {x,y}\right)\)
+
+\begin{tcolorbox}
+图20.7. 有向图 \(D\left( {x,y}\right)\) 中值为1的电流
+\end{tcolorbox}
+
+Denote by \(\mathbf{K}\) the Kirchhoff matrix \({\mathbf{M}}_{x}\) and by \(\mathbf{L}\) the matrix \({\mathbf{M}}_{xy}\) , where \(\mathbf{M}\) is the incidence matrix of \(D\) . Thomassen (1990) gave a simple formula for the effective resistance.
+
+\begin{tcolorbox}
+记 \(\mathbf{K}\) 为基尔霍夫矩阵 \({\mathbf{M}}_{x}\) ， \(\mathbf{L}\) 为矩阵 \({\mathbf{M}}_{xy}\) ，其中 \(\mathbf{M}\) 是 \(D\) 的关联矩阵。Thomassen(1990年)给出了有效电阻的简明计算公式。
+\end{tcolorbox}
+
+Theorem 20.22 The effective resistance between \(x\) and \(y\) in an electrical network \(D\left( {x,y}\right)\) is given by the formula
+
+\begin{tcolorbox}
+定理20.22 在电网 \(D\left( {x,y}\right)\) 中， \(x\) 与 \(y\) 之间的有效电阻由以下公式给出
+\end{tcolorbox}
+
+\[
+{\mathrm{r}}_{xy} = \frac{\det \mathbf{L}{\mathbf{L}}^{\mathbf{t}}}{\det \mathbf{K}{\mathbf{K}}^{\mathbf{t}}}
+\]
+
+Proof Add a new arc \({a}^{\prime } \mathrel{\text{ := }} \left( {y,x}\right)\) to \(D\) , so as to obtain a digraph \({D}^{\prime }\) . By Theorem 20.21, \(g \mathrel{\text{ := }} \mathop{\sum }\limits_{{T}^{\prime }}{g}_{{T}^{\prime }}\) is the unique current flow of value \(t\left( D\right)\) . For any \({xy}\) -path in \(D\) , each tension \({g}_{{T}^{\prime }}\) contributes a voltage drop of one along the path. Thus the total voltage drop along any path is the number of spanning trees of \({D}^{\prime }\) that contain \({a}^{\prime }\) . By Exercise 4.2.1a, this number is \(t\left( {{D}^{\prime }/{a}^{\prime }}\right)  = t\left( {D/\{ x,y\} }\right)\) (the digraph obtained from \(D\) by identifying \(x\) and \(y\) ). Therefore,
+
+\begin{tcolorbox}
+证明 向 \(D\) 添加新弧 \({a}^{\prime } \mathrel{\text{ := }} \left( {y,x}\right)\) ，得到有向图 \({D}^{\prime }\) 。根据定理20.21， \(g \mathrel{\text{ := }} \mathop{\sum }\limits_{{T}^{\prime }}{g}_{{T}^{\prime }}\) 是值为 \(t\left( D\right)\) 的唯一电流。对于 \(D\) 中的任意 \({xy}\) 路径，每个张力 \({g}_{{T}^{\prime }}\) 会沿路径产生单位电压降。因此任意路径上的总电压降等于包含 \({a}^{\prime }\) 的 \({D}^{\prime }\) 生成树数量。根据习题4.2.1a，该数值为 \(t\left( {{D}^{\prime }/{a}^{\prime }}\right)  = t\left( {D/\{ x,y\} }\right)\) (通过合并 \(x\) 和 \(y\) 从 \(D\) 得到的有向图)。故有
+\end{tcolorbox}
+
+\[
+{\mathrm{r}}_{xy}\left( D\right)  = \frac{t\left( {D/\{ x,y\} }\right) }{t\left( D\right) }
+\]
+
+By the Matrix-Tree Theorem (20.15), \(t\left( D\right)  = \det \mathbf{K}{\mathbf{K}}^{\mathbf{t}}\) , so it remains to show that \(t\left( {D/\{ x,y\} }\right)  = \det \mathbf{L}{\mathbf{L}}^{\mathbf{t}}.\)
+
+\begin{tcolorbox}
+根据矩阵-树定理(20.15)， \(t\left( D\right)  = \det \mathbf{K}{\mathbf{K}}^{\mathbf{t}}\) ，因此只需证明 \(t\left( {D/\{ x,y\} }\right)  = \det \mathbf{L}{\mathbf{L}}^{\mathbf{t}}.\)
+\end{tcolorbox}
+
+The incidence matrix of \(D/\{ x,y\}\) is obtained from the incidence matrix \(\mathbf{M}\) of \(D\) by ’merging’ the rows \(\mathbf{m}\left( x\right)\) and \(\mathbf{m}\left( y\right)\) , the new row corresponding to the vertex resulting from the identification of \(x\) and \(y\) . The principal submatrix of \({\mathbf{{MM}}}^{\mathbf{t}}\) obtained by deleting this row and the corresponding column is precisely \({\mathbf{{LL}}}^{\mathbf{t}}\) , so \(t\left( {D/\{ x,y\} }\right)  = \det \mathbf{L}{\mathbf{L}}^{\mathbf{t}}\) , by the Matrix-Tree Theorem (20.15).
+
+\begin{tcolorbox}
+\(D/\{ x,y\}\) 的关联矩阵通过对 \(D\) 的关联矩阵 \(\mathbf{M}\) 进行行合并得到，即合并行 \(\mathbf{m}\left( x\right)\) 与 \(\mathbf{m}\left( y\right)\) ，新行对应 \(x\) 和 \(y\) 合并后的顶点。删除该行及其对应列后， \({\mathbf{{MM}}}^{\mathbf{t}}\) 的主子矩阵恰为 \({\mathbf{{LL}}}^{\mathbf{t}}\) ，故根据矩阵-树定理(20.15)有 \(t\left( {D/\{ x,y\} }\right)  = \det \mathbf{L}{\mathbf{L}}^{\mathbf{t}}\) 。
+\end{tcolorbox}
+
+As an illustration, consider the digraph of Figure 20.7. This digraph has 21 spanning trees (see Exercise 4.2.5), whereas the digraph obtained from it by identifying \(x\) and \(y\) has 24 spanning trees. Theorem 20.22 asserts that
+
+\begin{tcolorbox}
+作为示例，考虑图20.7的有向图。该有向图具有21棵生成树(见习题4.2.5)，而通过合并 \(x\) 和 \(y\) 得到的有向图具有24棵生成树。定理20.22断言
+\end{tcolorbox}
+
+\[
+{\mathrm{r}}_{xy} = \frac{\det \mathbf{L}{\mathbf{L}}^{\mathbf{t}}}{\det \mathbf{K}{\mathbf{K}}^{\mathbf{t}}} = \frac{24}{21} = \frac{8}{7}
+\]
+
+confirming our earlier computation.
+
+\begin{tcolorbox}
+验证了我们先前的计算结果。
+\end{tcolorbox}
+
+If \({xy}\) is an edge of a connected graph \(G\) , we denote by \({t}_{xy}\left( G\right)\) the number of spanning trees of \(G\) containing \({xy}\) . Note that \({t}_{xy}\left( G\right)  = t\left( {G/{xy}}\right)\) , by Exercise 4.2.1a. The following expression for the effective resistance between adjacent vertices is due to Thomassen (1990).
+
+\begin{tcolorbox}
+若 \({xy}\) 是连通图 \(G\) 的一条边，则用 \({t}_{xy}\left( G\right)\) 表示包含 \({xy}\) 的 \(G\) 生成树数目。注意根据习题4.2.1a可知 \({t}_{xy}\left( G\right)  = t\left( {G/{xy}}\right)\) 。以下关于相邻顶点间有效电阻的表达式由Thomassen(1990年)提出。
+\end{tcolorbox}
+
+Corollary 20.23 If \(x\) and \(y\) are adjacent vertices of a digraph \(D\) ,
+
+\begin{tcolorbox}
+推论20.23 若有向图 \(D\) 中顶点 \(x\) 与 \(y\) 相邻，
+\end{tcolorbox}
+
+\[
+{\mathrm{r}}_{xy} = \frac{{t}_{xy}\left( D\right) }{t\left( D\right) }
+\]
+
+Proof As in the proof of Theorem 20.22, one has \({t}_{xy}\left( D\right)  = \det \mathbf{L}{\mathbf{L}}^{\mathbf{t}}\) . Also, \(t\left( D\right)  =\)  \(\det \mathbf{K}{\mathbf{K}}^{\mathbf{t}}\) .
+
+\begin{tcolorbox}
+证明 如定理20.22的证明所示，有 \({t}_{xy}\left( D\right)  = \det \mathbf{L}{\mathbf{L}}^{\mathbf{t}}\) 。同时存在 \(t\left( D\right)  =\)  \(\det \mathbf{K}{\mathbf{K}}^{\mathbf{t}}\) 。
+\end{tcolorbox}
+
+In the remaining sections of this chapter, we present two surprising, quite different applications of the results established above.
+
+\begin{tcolorbox}
+本章剩余部分将展示上述结论的两个令人惊异的、截然不同的应用场景。
+\end{tcolorbox}
+
+\section*{Exercises}
+
+\begin{tcolorbox}
+\section*{习题}
+\end{tcolorbox}
+
+20.5.1 Thomson's Principle
+
+\begin{tcolorbox}
+20.5.1 汤姆森原理
+\end{tcolorbox}
+
+Let \(D \mathrel{\text{ := }} D\left( {x,y}\right)\) be a connected digraph.
+
+\begin{tcolorbox}
+设 \(D \mathrel{\text{ := }} D\left( {x,y}\right)\) 为连通有向图。
+\end{tcolorbox}
+
+a) For any real number \(\mathrm{i}\) , show that:
+
+\begin{tcolorbox}
+a) 对任意实数 \(\mathrm{i}\) ，证明:
+\end{tcolorbox}
+
+i) there is an(x, y)-flow in \(D\) of value i,
+
+\begin{tcolorbox}
+i) 在 \(D\) 中存在值为i的(x, y)-流，
+\end{tcolorbox}
+
+ii) the set of all such flows is a closed subset of \({\mathbb{R}}^{A}\) .
+
+\begin{tcolorbox}
+ii) 所有此类流的集合是 \({\mathbb{R}}^{A}\) 的闭子集。
+\end{tcolorbox}
+
+b) The power of an(x, y)-flow \(f\) in \(D\) is the quantity \(\sum \left\{  {{\left( f\left( a\right) \right) }^{2} : a \in  A\left( D\right) }\right\}\) . Show that:
+
+\begin{tcolorbox}
+b) 在 \(D\) 中，(x, y)-流 \(f\) 的功率为 \(\sum \left\{  {{\left( f\left( a\right) \right) }^{2} : a \in  A\left( D\right) }\right\}\) 。证明:
+\end{tcolorbox}
+
+i) there is an(x, y)-flow which minimizes the power,
+
+\begin{tcolorbox}
+i) 存在使功率最小的(x, y)-流，
+\end{tcolorbox}
+
+ii) this flow is a current flow in \(D\) ,
+
+\begin{tcolorbox}
+ii) 该流是 \(D\) 中的电流流，
+\end{tcolorbox}
+
+iii) there is only one such flow.
+
+\begin{tcolorbox}
+iii) 这样的流具有唯一性。
+\end{tcolorbox}
+
+(The fact that the unique flow of minimum power is a current flow is known as Thomson's Principle.)
+
+\begin{tcolorbox}
+(最小功率唯一流即为电流流这一事实，称为汤姆森原理。)
+\end{tcolorbox}
+
+20.5.2 Let \(G\) be an edge-transitive graph, and let \({xy} \in  E\) . Express \({r}_{xy}\) in terms of the numbers of vertices and edges of \(G\) .
+
+\begin{tcolorbox}
+20.5.2 设 \(G\) 为边传递图，令 \({xy} \in  E\) 。用 \(G\) 的顶点数和边数表示 \({r}_{xy}\) 。
+\end{tcolorbox}
+
+20.5.3 Compute the effective resistances between all pairs of vertices in the digraph of Figure 20.7 in two ways:
+
+\begin{tcolorbox}
+20.5.3 用两种方法计算图20.7有向图中所有顶点对之间的有效电阻:
+\end{tcolorbox}
+
+a) by determining current flows of value one,
+
+\begin{tcolorbox}
+a) 通过确定单位电流值，
+\end{tcolorbox}
+
+b) by applying Theorem 20.22 or Corollary 20.23.
+
+\begin{tcolorbox}
+b) 应用定理20.22或推论20.23。
+\end{tcolorbox}
+
+\begin{center}
+\includegraphics[width=0.3\textwidth]{images/bo_d31e24n7aajc738tfcjg_449_571_992_393_50_0.jpg}
+\end{center}
+\hspace*{3em} 
+
+\section*{20.6 Perfect Squares}
+
+\begin{tcolorbox}
+\section*{20.6 完美正方形}
+\end{tcolorbox}
+
+A squared rectangle is a rectangle dissected into a finite number (at least two) of squares. If no two of the squares in the dissection have the same size, the squared rectangle is said to be perfect. The order of a squared rectangle is the number of squares into which it is dissected. Figure 20.8 shows a perfect rectangle of order nine, found by Moron (1925). Note that this squared rectangle does not properly contain another one. Such squared rectangles are called simple. Clearly, every squared rectangle is composed of ones that are simple.
+
+\begin{tcolorbox}
+方形矩形是指被分割成有限数量(至少两个)正方形的矩形。若分割中所有正方形尺寸互异，则称该方形矩形为完美。方形矩形的阶数指其被分割成的正方形数量。图20.8展示了一个九阶完美矩形，由莫伦(1925)发现。注意该方形矩形未完全包含其他方形矩形，此类称为简单方形矩形。显然，所有方形矩形均由简单方形矩形构成。
+\end{tcolorbox}
+
+For a long time, no simple perfect squared squares were known. It was even conjectured that such squares do not exist. The first person to describe one was Sprague (1939); it was of order 55. At about the same time, Brooks et al. (1940) developed systematic methods for constructing simple perfect squared squares by using the theory of electrical networks. In this section, we outline their approach.
+
+\begin{tcolorbox}
+长期以来，人们未发现简单完美方形正方形。甚至有人猜想其不存在。斯普拉格(1939)首次描述了一个55阶的实例。同期，布鲁克斯等人(1940)利用电网理论开发了系统化构造方法。本节将概述其方法。
+\end{tcolorbox}
+
+We first show how a current flow in a digraph can be associated with a given squared rectangle \(R\) . The union of the horizontal sides of the constituent squares of \(R\) consists of horizontal line segments; each such segment is called a horizontal dissector of \(R\) . In Figure 20.9a the horizontal dissectors are indicated by solid lines. To each horizontal dissector \({H}_{i}\) of \(R\) there corresponds a vertex \({v}_{i}\) of the digraph \(D\) associated with \(R\) . Two vertices \({v}_{i}\) and \({v}_{j}\) of \(D\) are joined by an arc \(\left( {{v}_{i},{v}_{j}}\right)\) if and only if the horizontal dissectors \({H}_{i}\) and \({H}_{j}\) flank some square of the dissection and \({H}_{i}\) lies above \({H}_{j}\) in \(R\) . Figure 20.9b shows the digraph associated with the squared rectangle in Figure 20.9a. The vertices corresponding to the upper and lower sides of \(R\) are called the poles of \(D\) and are denoted by \(x\) and \(y\) , respectively.
+
+\begin{tcolorbox}
+我们首先展示如何将方形矩形 \(R\) 与有向图中的电流关联。 \(R\) 组成正方形的水平边并集形成水平线段，每条线段称为 \(R\) 的水平分割线。图20.9a中实线标示了水平分割线。每个水平分割线对应关联有向图的顶点。当且仅当水平分割线与夹住某个分割正方形且位于上方时，顶点与通过弧相连。图20.9b展示了对应图20.9a方形矩形的有向图。表示 \(R\) 上下边的顶点称为的极点，分别记为和。
+\end{tcolorbox}
+
+\begin{center}
+\includegraphics[width=0.4\textwidth]{images/bo_d31e24n7aajc738tfcjg_450_511_178_513_501_0.jpg}
+\end{center}
+\hspace*{3em} 
+
+Fig. 20.8. A simple perfect squared rectangle
+
+\begin{tcolorbox}
+图20.8. 简单完美方形矩形
+\end{tcolorbox}
+
+We assign to each vertex \(v\) of \(D\) a potential \(p\left( v\right)\) , equal to the height (above the lower side of \(R\) ) of the corresponding horizontal dissector (see Figures 20.9a and 20.9b). If we regard \(D\) as an electrical network in which each wire has unit resistance, the tension \(f\) determined by this potential can be seen to satisfy both of Kirchhoff’s Laws, and hence is a current flow from \(x\) to \(y\) in \(D\) (see Figure 20.9c).
+
+\begin{tcolorbox}
+我们为的每个顶点 \(v\) 分配电势，其值等于对应水平分割线距底边的高度(见图20.9a与20.9b)。若将视为每导线单位电阻的电网，则该电势确定的电压满足基尔霍夫定律，形成从到的电流(见图20.9c)。
+\end{tcolorbox}
+
+\begin{center}
+\includegraphics[width=1.0\textwidth]{images/bo_d31e24n7aajc738tfcjg_450_167_1180_1207_571_0.jpg}
+\end{center}
+\hspace*{3em} 
+
+Fig. 20.9. (a) A perfect squared rectangle, (b) its associated electrical network, (c) the resulting current flow
+
+\begin{tcolorbox}
+图20.9. (a)完美方形矩形，(b)关联电网，(c)所得电流
+\end{tcolorbox}
+
+Let \(D\) be the digraph corresponding to a squared rectangle \(R\) , with poles \(x\) and \(y\) , and let \({G}^{\prime }\) be the underlying graph of \(D\) . Then the graph \(G \mathrel{\text{ := }} {G}^{\prime } + {xy}\) is called the horizontal graph of \(R\) . This graph is easily seen to be connected and planar. Brooks et al. (1940) showed that when the squared rectangle \(R\) is simple, its horizontal graph is 3-connected. Conversely, they showed that if \(G\) is a simple 3-connected planar graph and \({xy}\) is any edge of \(G\) , then a current flow from \(x\) to \(y\) in \(G \smallsetminus  {xy}\) determines a simple squared rectangle. Thus one way of searching for squared rectangles of order \(k\) is as follows.
+
+\begin{tcolorbox}
+设 \(D\) 为对应方形矩形的有向图，其极点为和，为 \(D\) 的基础图。则图称为的水平图。易证该图连通且可平面化。布鲁克斯等人(1940)证明当方形矩形简单时，其水平图为3-连通。反之，若是简单3-连通平面图且为其任意边，则中从到的电流可确定简单方形矩形。因此搜索阶方形矩形的方法如下:
+\end{tcolorbox}
+
+i) List all simple 3-connected planar graphs with \(k + 1\) edges.
+
+\begin{tcolorbox}
+i) 列出所有含 \(k + 1\) 条边的简单3-连通平面图。
+\end{tcolorbox}
+
+ii) For each such graph \(G\) and each edge \({xy}\) of \(G\) , determine a current flow from \(x\) to \(y\) in \(G \smallsetminus  {xy}\) by solving the system of equations (20.12).
+
+\begin{tcolorbox}
+ii) 对于每个这样的图 \(G\) 及其边 \({xy}\) ，通过求解方程组(20.12)确定 \(G \smallsetminus  {xy}\) 中从 \(x\) 到 \(y\) 的电流。
+\end{tcolorbox}
+
+For example, if we consider the graph \(G\) shown in Figure 20.6a, the current flow from \(x\) to \(y\) in the digraph \(D\) of Figure 20.6b is given by (20.13). The squared rectangle based on this current flow is just the one displayed in Figure 20.9a, but with all dimensions doubled. Brooks et al. (1940) examined by hand many 3-connected planar graphs, and eventually succeeded in finding a simple perfect squared square. Much later, Duijvestijn (1978) applied this same strategy systematically using a computer, and found several other examples, including the one of order 21 shown in Figure 20.10; this is the unique simple perfect squared square of least order (up to reflections and rotations).
+
+\begin{tcolorbox}
+例如，若考察图20.6a所示的图 \(G\) ，则图20.6b有向图 \(D\) 中从 \(x\) 到 \(y\) 的电流由(20.13)式给出。基于此电流构建的方形矩形正是图20.9a所示图形，但所有尺寸扩大了一倍。Brooks等人(1940)手工研究了大量3连通平面图，最终成功找到一个简单完美正方形。多年后，Duijvestijn(1978)运用计算机系统化实施该策略，发现了更多实例，包括图20.10所示的21阶正方形——这是唯一最低阶的简单完美正方形(考虑镜像和旋转对称性)。
+\end{tcolorbox}
+
+Tutte (1948b) generalized the above theory to dissections of equilateral triangles into equilateral triangles. Further results on perfect squares can be found in the survey article by Tutte (1965b).
+
+\begin{tcolorbox}
+Tutte(1948b)将上述理论推广到等边三角形分割为等边三角形的情形。关于完美正方形的更多研究成果可参阅Tutte(1965b)的综述文章。
+\end{tcolorbox}
+
+\begin{center}
+\includegraphics[width=0.5\textwidth]{images/bo_d31e24n7aajc738tfcjg_451_449_1126_637_642_0.jpg}
+\end{center}
+\hspace*{3em} 
+
+Fig. 20.10. The unique perfect squared square of smallest order
+
+\begin{tcolorbox}
+图20.10. 最小阶数的唯一完美正方形
+\end{tcolorbox}
+
+\section*{Exercises}
+
+\begin{tcolorbox}
+\section*{习题}
+\end{tcolorbox}
+
+20.6.1
+
+a) Determine the unique current flow of value 69 from \(x\) to \(y\) in the graph of Figure 20.11a, and the unique current flow of value 65 from \(x\) to \(y\) in the graph of Figure 20.11b.
+
+\begin{tcolorbox}
+a) 确定图20.11a中从 \(x\) 到 \(y\) 值为69的唯一电流，以及图20.11b中从 \(x\) 到 \(y\) 值为65的唯一电流。
+\end{tcolorbox}
+
+b) Based on these flows, construct simple squared rectangles of orders nine and ten.
+
+\begin{tcolorbox}
+b) 基于这些电流，构建九阶和十阶的简单方形矩形。
+\end{tcolorbox}
+
+\begin{center}
+\includegraphics[width=0.5\textwidth]{images/bo_d31e24n7aajc738tfcjg_452_443_564_645_461_0.jpg}
+\end{center}
+\hspace*{3em} 
+
+Fig. 20.11. Construct squared rectangles of orders nine and ten from these graphs (Exercise 20.6.1)
+
+\begin{tcolorbox}
+图20.11. 根据这些图构造九阶和十阶方形矩形(习题20.6.1)
+\end{tcolorbox}
+
+20.6.2 The vertical graph of a squared rectangle \(R\) is the horizontal graph of the squared rectangle obtained by rotating \(R\) through 90 degrees. If no point of \(R\) is the corner of four constituent squares, show that the horizontal and vertical graphs of \(R\) are planar duals.
+
+\begin{tcolorbox}
+20.6.2 方形矩形 \(R\) 的垂直图是其旋转90度后所得方形矩形的水平图。若 \(R\) 中不存在四个组成正方形的共角点，证明 \(R\) 的水平图与垂直图互为平面对偶。
+\end{tcolorbox}
+
+(R.L. Brooks, C.A.B. Smith, A.H. Stone, and W.T. Tutte)
+
+\begin{tcolorbox}
+(R.L.布鲁克斯，C.A.B.史密斯，A.H.斯通，W.T.塔特)
+\end{tcolorbox}
+
+\[
+\text{ \_\_\_\_\_22\_\_\_\_\_ }
+\]
+
+20.6.3 Show that the constituent squares in a squared rectangle have commensurable sides.
+
+\begin{tcolorbox}
+20.6.3 证明方形矩形中组成正方形的边长可公度。
+\end{tcolorbox}
+
+20.6.4 A perfect cube is a cube dissected into a finite number of smaller cubes, no two of the same size. Show that there exists no perfect cube.
+
+\begin{tcolorbox}
+20.6.4 完美立方体是指被分割为有限个不同尺寸小立方体的立方体。证明不存在完美立方体。
+\end{tcolorbox}
+
+20.6.5
+
+a) The Fibonacci numbers \({F}_{i},i \geq  1\) , are the integers satisfying the initial condition \({F}_{1} = {F}_{2} = 1\) and the recurrence relation \({F}_{i} = {F}_{i - 1} + {F}_{i - 2},i \geq  3\) . A dissection of the plane into squares which uses exactly one square of side \({F}_{i}\) for each \(i \geq  1\) is called a Fibonacci tiling. Find such a tiling.
+
+\begin{tcolorbox}
+a) 斐波那契数列 \({F}_{i},i \geq  1\) 是满足初始条件 \({F}_{1} = {F}_{2} = 1\) 及递推关系 \({F}_{i} = {F}_{i - 1} + {F}_{i - 2},i \geq  3\) 的整数。若平面正方形分割中每个 \(i \geq  1\) 恰好使用一个边长为 \({F}_{i}\) 的正方形，则称为斐波那契平铺。找出这样的平铺方式。
+\end{tcolorbox}
+
+b) Using (a), find a dissection of the plane into squares, no two of the same size. (Henle and Henle (2006) have described a dissection of the plane into squares using exactly one square of each integral dimension.)
+
+\begin{tcolorbox}
+b) 利用(a)，找出一种由不同尺寸正方形构成的平面分割。(Henle与Henle(2006)描述了使用每个整数尺寸唯一正方形的平面分割方法。)
+\end{tcolorbox}
+
+\section*{20.7 Random Walks on Graphs}
+
+\begin{tcolorbox}
+\section*{20.7 图的随机游走}
+\end{tcolorbox}
+
+A random walk on a simple undirected graph \(G\) is a walk on \(G\) whereby, when it reaches a vertex \(v\) , the edge along which to travel next is chosen at random, the \(d\left( v\right)\) edges incident with \(v\) being equiprobable. If its initial vertex is \(x\) , the walk is called a random \(x\) -walk. A classical example of such a walk, on the \(n\) - dimensional integer lattice \({\mathbb{Z}}^{n}\) (the cartesian product of \(n\) two-way infinite paths), is the Drunkard's Walk.
+
+\begin{tcolorbox}
+简单无向图 \(G\) 上的随机游走是指:当到达顶点 \(v\) 时，以均等概率随机选择与 \(v\) 关联的 \(d\left( v\right)\) 条边中的一条继续移动。若初始顶点为 \(x\) ，则称为 \(x\) -随机游走。经典案例是在 \(n\) 维整数格 \({\mathbb{Z}}^{n}\) ( \(n\) 条双向无限路径的笛卡尔积)上的"醉汉游走"。
+\end{tcolorbox}
+
+\section*{Example 20.24 THE DRUNKARD's WALK}
+
+\begin{tcolorbox}
+\section*{例20.24 醉汉游走问题}
+\end{tcolorbox}
+
+The two-dimensional integer lattice \({\mathbb{Z}}^{2}\) (depicted in Figure 1.27) represents an infinite system of streets. A drunkard sets out from home, one of the vertices. What is the probability that he eventually returns home, assuming that he takes a random walk? Pólya (1921) proved that this probability is one, in other words, that the drunkard is sure to get back home eventually (despite his inebriated state). On the other hand, in a random walk on the three-dimensional lattice \({\mathbb{Z}}^{3}\) , this probability is strictly less than one; with positive probability, the drunkard will stray farther and farther from home.
+
+\begin{tcolorbox}
+二维整数格点 \({\mathbb{Z}}^{2}\) (如图1.27所示)代表无限延伸的街道系统。醉汉从某个顶点(家)出发，若其进行随机游走，最终返回家的概率是多少？波利亚(Pólya,1921)证明该概率为1，即醉汉最终必定能回家(尽管处于醉酒状态)。然而在三维格点 \({\mathbb{Z}}^{3}\) 上进行随机游走时，该概率严格小于1——醉汉有正概率会离家越来越远。
+\end{tcolorbox}
+
+\section*{Hitting, Commute, and Cover Times}
+
+\begin{tcolorbox}
+\section*{到达时间、往返时间与覆盖时间}
+\end{tcolorbox}
+
+Doyle and Snell (1984) discovered that certain basic properties of random walks on graphs depend principally on the effective resistances of the graphs, regarded as electrical networks. This phenomenon, which at first sight seems quite surprising, can perhaps be understood by imagining the trajectory of an electron in a network as a random walk. It is illustrated by the following theorem. A random \(x\) -walk is said to hit a vertex \(y\) when it reaches \(y\) , and to return to \(x\) when it reaches \(x\) after hitting at least one other vertex.
+
+\begin{tcolorbox}
+多伊尔与斯内尔(Doyle and Snell,1984)发现，图上随机游走的某些基本性质主要取决于该图被视为电网时的有效电阻。这一看似惊人的现象，或许可通过将电子在网络中的轨迹想象成随机游走来理解。以下定理即为例证:当随机 \(x\) -游走抵达顶点 \(y\) 时称为击中 \(y\) ，若在击中至少一个其他顶点后返回 \(x\) 则称为回归。
+\end{tcolorbox}
+
+Theorem 20.25 Let \(x\) and \(y\) be distinct vertices of a simple connected graph \(G\) . The probability \({P}_{x}\) that a random \(x\) -walk on \(G\) hits \(y\) before returning to \(x\) is given
+
+\begin{tcolorbox}
+定理20.25 设 \(x\) 和 \(y\) 是简单连通图 \(G\) 的两个不同顶点。在 \(G\) 上进行 \(x\) -随机游走时，先击中 \(y\) 后回归 \(x\) 的概率 \({P}_{x}\) 可表示为
+\end{tcolorbox}
+
+\({by}\)
+
+\[
+{P}_{x} = \frac{1}{d\left( x\right) {\mathbf{r}}_{xy}}
+\]
+
+Proof For \(v \in  V \smallsetminus  \{ x\}\) , denote by \({P}_{v}\) the probability that a random \(v\) -walk on \(G\) hits \(y\) before hitting \(x\) . Then \({P}_{y} = 1\) , and
+
+\begin{tcolorbox}
+证明 对于 \(v \in  V \smallsetminus  \{ x\}\) ，记 \({P}_{v}\) 为在 \(G\) 上进行 \(v\) -随机游走时先击中 \(y\) 而非 \(x\) 的概率。则有 \({P}_{y} = 1\) ，且
+\end{tcolorbox}
+
+\[
+{P}_{v} = \frac{1}{d\left( v\right) }\mathop{\sum }\limits_{w}{P}_{w},\;v \in  V \smallsetminus  \{ y\}
+\]
+
+that is,
+
+\begin{tcolorbox}
+即
+\end{tcolorbox}
+
+\[
+d\left( v\right) {P}_{v} - \mathop{\sum }\limits_{w}{P}_{w} = 0,\;v \in  V \smallsetminus  \{ y\}
+\]
+
+where the summations are over all vertices \(w\) in \(N\left( v\right)  \smallsetminus  \{ x\}\) .
+
+\begin{tcolorbox}
+其中求和范围是 \(N\left( v\right)  \smallsetminus  \{ x\}\) 中所有顶点 \(w\) 。
+\end{tcolorbox}
+
+Let \(\mathbf{N}\) be the matrix derived from the conductance matrix \(\mathbf{C} \mathrel{\text{ := }} {\mathbf{{MM}}}^{\mathbf{t}}\) by setting to zero all nondiagonal entries in the column corresponding to \(x\) and replacing the row corresponding to \(y\) by the unit vector consisting of a one on the diagonal and zeros elsewhere. Let \(\mathbf{P}\) be the vector \(\left( {{P}_{v} : v \in  V}\right)\) . We assume that the first and last vertices in the indexing of \({\mathbf{{MM}}}^{\mathbf{t}},\mathbf{N}\) and \(\mathbf{P}\) are \(x\) and \(y\) , respectively. Then
+
+\begin{tcolorbox}
+设矩阵 \(\mathbf{N}\) 由电导矩阵 \(\mathbf{C} \mathrel{\text{ := }} {\mathbf{{MM}}}^{\mathbf{t}}\) 经以下处理得到:将与 \(x\) 对应列的非对角元置零，并将 \(y\) 对应行替换为单位向量(对角元为1其余为0)。令 \(\mathbf{P}\) 为向量 \(\left( {{P}_{v} : v \in  V}\right)\) 。假设 \({\mathbf{{MM}}}^{\mathbf{t}},\mathbf{N}\) 和 \(\mathbf{P}\) 的索引首末顶点分别为 \(x\) 和 \(y\) ，则有
+\end{tcolorbox}
+
+\[
+\mathbf{{NP}} = \left\lbrack  \begin{matrix} 0 \\  0 \\   \cdot  \\   \cdot  \\  0 \\  1 \end{matrix}\right\rbrack  \;\text{ where }\;\mathbf{N} = \left\lbrack  \begin{matrix} d\left( x\right)  * &  \cdot  &  \cdot  &  \cdot  &  * &  * \\  0 & & & &  * & \\   \cdot  & & & &  \cdot  & \\   \cdot  & & & &  \cdot  & \\   \cdot  & & & & &  \cdot  \\  0 & 0 &  \cdot  &  \cdot  &  \cdot  & 0 \end{matrix}\right\rbrack
+\]
+
+where \(\mathbf{L} = {\mathbf{M}}_{xy}\) (the asterisks denoting unspecified values). By Cramér’s Rule,
+
+\begin{tcolorbox}
+其中 \(\mathbf{L} = {\mathbf{M}}_{xy}\) (星号表示未指定值)。根据克莱姆法则，
+\end{tcolorbox}
+
+\[
+{P}_{x} = \frac{-\det {\mathbf{N}}_{y}^{x}}{\det \mathbf{N}}
+\]
+
+where \({\mathbf{N}}_{y}^{x}\) is the matrix obtained from \(\mathbf{N}\) by deleting the first column (corresponding to \(x\) ) and the last row (corresponding to \(y\) ). But this is identical to the submatrix of \({\mathbf{{MM}}}^{\mathbf{t}}\) obtained by deleting its first column and last row. Therefore \(- \det {\mathbf{N}}_{y}^{x}\) is a cofactor of \({\mathbf{{MM}}}^{\mathbf{t}}\) and hence is equal to \(t\left( G\right)  = \det {\mathbf{{KK}}}^{\mathbf{t}}\) by Corollary 20.16. Because det \(\mathbf{N} = d\left( x\right)\) det \(\mathbf{L}{\mathbf{L}}^{\mathbf{t}}\) , we have
+
+\begin{tcolorbox}
+这里 \({\mathbf{N}}_{y}^{x}\) 是通过删除 \(\mathbf{N}\) 的第一列(对应 \(x\) )和最后一行(对应 \(y\) )得到的矩阵。该矩阵等同于 \({\mathbf{{MM}}}^{\mathbf{t}}\) 删除首列末行后的子矩阵。因此 \(- \det {\mathbf{N}}_{y}^{x}\) 是 \({\mathbf{{MM}}}^{\mathbf{t}}\) 的余子式，根据推论20.16等于 \(t\left( G\right)  = \det {\mathbf{{KK}}}^{\mathbf{t}}\) 。由于det \(\mathbf{N} = d\left( x\right)\) 等于det \(\mathbf{L}{\mathbf{L}}^{\mathbf{t}}\) ，可得
+\end{tcolorbox}
+
+\[
+{P}_{x} = \frac{\det \mathbf{K}{\mathbf{K}}^{\mathbf{t}}}{d\left( x\right) \det \mathbf{L}{\mathbf{L}}^{\mathbf{t}}} = \frac{1}{d\left( x\right) {\mathsf{r}}_{xy}}
+\]
+
+We illustrate the proof of Theorem 20.25 with the graph of Figure 20.4. This graph and its associated matrix \(\mathbf{N}\) are shown in Figure 20.12. The corresponding system of equations is:
+
+\begin{tcolorbox}
+我们以图20.4为例演示定理20.25的证明。该图及其关联矩阵 \(\mathbf{N}\) 如图20.12所示，对应方程组为:
+\end{tcolorbox}
+
+\[
+2{P}_{x} - {P}_{u}\; - \;{P}_{w}\; = 0
+\]
+
+\[
+4{P}_{u} - {P}_{v} - {P}_{w} - {P}_{y} = 0
+\]
+
+\[
+- {P}_{u} + 3{P}_{v} - {P}_{w} - {P}_{y} = 0
+\]
+
+\[
+\text{ - }{P}_{u} - {P}_{v} + 3{P}_{w}\; = 0
+\]
+
+\[
+{P}_{y} = 1
+\]
+
+\begin{center}
+\includegraphics[width=0.7\textwidth]{images/bo_d31e24n7aajc738tfcjg_454_339_1465_849_438_0.jpg}
+\end{center}
+\hspace*{3em} 
+
+Fig. 20.12. A graph \(G\) and its associated matrix \(\mathbf{N}\)
+
+\begin{tcolorbox}
+图20.12 图 \(G\) 及其关联矩阵 \(\mathbf{N}\)
+\end{tcolorbox}
+
+with solution \({P}_{x} = 7/{16},{P}_{u} = 1/2,{P}_{v} = 5/8,{P}_{w} = 3/8,{P}_{y} = 1\) . From a previous computation, \({r}_{xy} = 8/7\) . Because \(d\left( x\right)  = 2\) , this confirms the formula \({P}_{x} = 1/\left( {d\left( x\right) {r}_{xy}}\right)\) of Theorem 20.25.
+
+\begin{tcolorbox}
+其解为 \({P}_{x} = 7/{16},{P}_{u} = 1/2,{P}_{v} = 5/8,{P}_{w} = 3/8,{P}_{y} = 1\) 。根据先前计算， \({r}_{xy} = 8/7\) 。由于 \(d\left( x\right)  = 2\) ，这验证了定理20.25中的公式 \({P}_{x} = 1/\left( {d\left( x\right) {r}_{xy}}\right)\) 。
+\end{tcolorbox}
+
+Another connection between random walks and electrical networks was discovered by Nash-Williams (1959). The hitting time \({H}_{xy}\) is the expected number of steps taken by a random \(x\) -walk before hitting vertex \(y\) . The commute time \({C}_{xy}\) between \(x\) and \(y\) is defined by
+
+\begin{tcolorbox}
+Nash-Williams (1959) 发现了随机游走与电网之间的另一关联。击中时间 \({H}_{xy}\) 表示随机 \(x\) -游走在抵达顶点 \(y\) 前所需的期望步数。而 \(x\) 与 \(y\) 之间的通勤时间 \({C}_{xy}\) 定义为
+\end{tcolorbox}
+
+\[
+{C}_{xy} \mathrel{\text{ := }} {H}_{xy} + {H}_{yx} \tag{20.16}
+\]
+
+(Note that, in general, \({H}_{xy} \neq  {H}_{yx}\) ; see Exercise 20.7.3.)
+
+\begin{tcolorbox}
+(注意:通常情况下 \({H}_{xy} \neq  {H}_{yx}\) ，参见习题20.7.3。)
+\end{tcolorbox}
+
+Theorem 20.26 Let \(x\) and \(y\) be distinct vertices of a simple connected graph \(G\) . The commute time between \(x\) and \(y\) is given by
+
+\begin{tcolorbox}
+定理20.26 设 \(x\) 和 \(y\) 是简单连通图 \(G\) 中两个不同顶点，则 \(x\) 与 \(y\) 之间的通勤时间由下式给出
+\end{tcolorbox}
+
+\[
+{C}_{xy} = {2m}{r}_{xy}
+\]
+
+Proof The hitting time satisfies the linear system
+
+\begin{tcolorbox}
+证明 击中时间满足线性方程组
+\end{tcolorbox}
+
+\[
+{H}_{vy} = \mathop{\sum }\limits_{{w \in  N\left( v\right) }}\frac{1}{d\left( v\right) }\left( {1 + {H}_{wy}}\right) ,\;v \in  V \smallsetminus  \{ y\}  \tag{20.17}
+\]
+
+For \(z \in  \{ x,y\}\) and \(v \in  V \smallsetminus  \{ z\}\) , denote by \({f}_{vz}\) the current flow in \(G\) from \(v\) to \(z\) of value \(d\left( v\right)\) , and set
+
+\begin{tcolorbox}
+对于 \(z \in  \{ x,y\}\) 和 \(v \in  V \smallsetminus  \{ z\}\) ，记 \({f}_{vz}\) 为 \(G\) 中从 \(v\) 流向 \(z\) 且值为 \(d\left( v\right)\) 的电流，并设
+\end{tcolorbox}
+
+\[
+{f}_{z} \mathrel{\text{ := }} \mathop{\sum }\limits_{{v \in  V\smallsetminus \{ z\} }}{f}_{vz}
+\]
+
+The net flow out of \(v\) in \({f}_{vy}\) is \(d\left( v\right)\) , whereas the net flow out of \(v\) in \({f}_{uy}\) , where \(u \neq  v\) , is zero. Therefore, the net flow out of \(v\) in \({f}_{y}\) is \(d\left( v\right) ,v \in  V \smallsetminus  \{ y\}\) , and the net flow into \(y\) is \(\mathop{\sum }\limits_{{v \in  V\smallsetminus \{ y\} }}d\left( v\right)  = {2m} - d\left( y\right)\) . Denote by \({V}_{vy}\) the voltage drop from \(v\) to \(y\) in \({f}_{y}\) . The current in \({f}_{y}\) between adjacent vertices \(v\) and \(w\) is equal to the voltage drop between \(v\) and \(w\) , that is \({V}_{vy} - {V}_{wy}\) , and the sum of these quantities over all neighbours \(w\) of \(v\) is the net flow out of \(v\) , namely \(d\left( v\right)\) . Thus the voltage drops \({V}_{vy},v \in  V \smallsetminus  \{ y\}\) , satisfy the linear system
+
+\begin{tcolorbox}
+在 \({f}_{vy}\) 中， \(v\) 的净流出量为 \(d\left( v\right)\) ；而在 \({f}_{uy}\) 中(其中 \(u \neq  v\) )， \(v\) 的净流出量为零。因此， \(v\) 在 \({f}_{y}\) 中的净流出量为 \(d\left( v\right) ,v \in  V \smallsetminus  \{ y\}\) ，流入 \(y\) 的净流量为 \(\mathop{\sum }\limits_{{v \in  V\smallsetminus \{ y\} }}d\left( v\right)  = {2m} - d\left( y\right)\) 。记 \({V}_{vy}\) 为 \({f}_{y}\) 中 \(v\) 到 \(y\) 的电压降。 \({f}_{y}\) 中相邻顶点 \(v\) 与 \(w\) 间的电流等于二者间的电压降，即 \({V}_{vy} - {V}_{wy}\) ，且所有这些量对 \(v\) 所有邻居 \(w\) 求和即为 \(v\) 的净流出量 \(d\left( v\right)\) 。因此电压降 \({V}_{vy},v \in  V \smallsetminus  \{ y\}\) 满足线性方程组
+\end{tcolorbox}
+
+\[
+\mathop{\sum }\limits_{{w \in  N\left( v\right) }}\left( {{V}_{vy} - {V}_{wy}}\right)  = d\left( v\right) ,\;v \in  V \smallsetminus  \{ y\}  \tag{20.18}
+\]
+
+System (20.17) can be rewritten as
+
+\begin{tcolorbox}
+方程组(20.17)可改写为
+\end{tcolorbox}
+
+\[
+d\left( v\right) {H}_{vy} - \mathop{\sum }\limits_{w}{H}_{wy} = d\left( v\right) ,\;v \in  V \smallsetminus  \{ y\}
+\]
+
+and system (20.18) can be rewritten as
+
+\begin{tcolorbox}
+方程组(20.18)可改写为
+\end{tcolorbox}
+
+\[
+d\left( v\right) {V}_{vy} - \mathop{\sum }\limits_{w}{V}_{wy} = d\left( v\right) ,\;v \in  V \smallsetminus  \{ y\}
+\]
+
+where the summations are over all vertices \(w\) in \(N\left( v\right)  \smallsetminus  \{ y\}\) . Thus the \({H}_{vy}\) and the \({V}_{vy}\) satisfy the same system of equations. Moreover, this system has a unique solution, because its matrix \({\mathbf{M}}_{y}{\mathbf{M}}_{y}^{t}\) is nonsingular ( \({\mathbf{M}}_{y}\) is a Kirchhoff matrix, so has rank \(n - 1\) ). It follows that \({H}_{vy} = {V}_{vy}\) for all \(v \in  V \smallsetminus  \{ y\}\) .
+
+\begin{tcolorbox}
+其中求和遍历 \(N\left( v\right)  \smallsetminus  \{ y\}\) 中所有顶点 \(w\) 。因此 \({H}_{vy}\) 与 \({V}_{vy}\) 满足相同的方程组。由于该方程组的矩阵 \({\mathbf{M}}_{y}{\mathbf{M}}_{y}^{t}\) 非奇异( \({\mathbf{M}}_{y}\) 为基尔霍夫矩阵，故秩为 \(n - 1\) )，方程组具有唯一解。由此可得对所有 \(v \in  V \smallsetminus  \{ y\}\) 有 \({H}_{vy} = {V}_{vy}\) 。
+\end{tcolorbox}
+
+Consider, now, the current flow \({f}_{y} - {f}_{x}\) . Here, the net flow out of each vertex \(v \in  V \smallsetminus  \{ x,y\}\) is \(d\left( v\right)  - d\left( v\right)  = 0\) , the net flow out of \(x\) is \({2m}\) , and the net flow into \(y\) is \({2m}\) . Note that the voltage drop between \(x\) and \(y\) in \(- {f}_{x}\) is the same as the voltage drop between \(y\) and \(x\) in \({f}_{x}\) , namely \({V}_{yx}\) , so the voltage drop between \(x\) and \(y\) in the current flow \({f}_{y} - {f}_{x}\) is \({V}_{xy} + {V}_{yx}\) . By the definition of effective
+
+\begin{tcolorbox}
+现在考虑电流 \({f}_{y} - {f}_{x}\) 。此处，每个顶点 \(v \in  V \smallsetminus  \{ x,y\}\) 的净流出量为 \(d\left( v\right)  - d\left( v\right)  = 0\) ， \(x\) 的净流出量为 \({2m}\) ，而 \(y\) 的净流入量为 \({2m}\) 。注意 \(- {f}_{x}\) 中 \(x\) 与 \(y\) 之间的电压降，等同于 \({f}_{x}\) 中 \(y\) 与 \(x\) 之间的电压降，即 \({V}_{yx}\) ，因此电流 \({f}_{y} - {f}_{x}\) 中 \(x\) 与 \(y\) 间的电压降为 \({V}_{xy} + {V}_{yx}\) 。根据有效
+\end{tcolorbox}
+
+resistance,
+
+\begin{tcolorbox}
+电阻的定义，
+\end{tcolorbox}
+
+\[
+{\mathrm{r}}_{xy} = \frac{{V}_{xy} + {V}_{yx}}{2m}
+\]
+
+and so
+
+\begin{tcolorbox}
+故而
+\end{tcolorbox}
+
+\[
+{C}_{xy} = {H}_{xy} + {H}_{yx} = {V}_{xy} + {V}_{yx} = {2m}{r}_{xy}
+\]
+
+These computations are illustrated in Figure 20.13, where the functions \({f}_{y}\) and \({f}_{x}\) , and the current flow \({f}_{y} - {f}_{x}\) , are displayed for the graph of Figure 20.12. (Observe that the symmetry between \(x\) and \(y\) in this example is reflected in the functions \({f}_{x}\) and \({f}_{y}\) .) We have:
+
+\begin{tcolorbox}
+这些计算过程如图20.13所示，其中函数 \({f}_{y}\) 和 \({f}_{x}\) 以及电流 \({f}_{y} - {f}_{x}\) 均针对图20.12的图形进行展示。(注意本例中 \(x\) 与 \(y\) 的对称性体现在函数 \({f}_{x}\) 和 \({f}_{y}\) 中。)我们得出:
+\end{tcolorbox}
+
+\[
+{H}_{uy} = \frac{19}{3},\;{H}_{vy} = \frac{17}{3},\;{H}_{wy} = \frac{23}{3},\;{H}_{xy} = 8
+\]
+
+\[
+{H}_{ux} = \frac{19}{3},\;{H}_{vx} = \frac{23}{3},\;{H}_{wx} = \frac{17}{3},\;{H}_{yx} = 8
+\]
+
+The commute time between \(x\) and \(y\) is therefore given by \({C}_{xy} = {H}_{xy} + {H}_{yx} =\)  \(8 + 8 = {16}\) . Because \(m = 7\) and the effective resistance between \(x\) and \(y\) , as calculated previously, is \({r}_{xy} = 8/7\) , the above computation agrees with the formula \({C}_{xy} = {2m}{\mathrm{r}}_{xy}\) of Theorem 20.26.
+
+\begin{tcolorbox}
+因此 \(x\) 与 \(y\) 之间的通勤时间由 \({C}_{xy} = {H}_{xy} + {H}_{yx} =\)  \(8 + 8 = {16}\) 给出。由于 \(m = 7\) 且前文计算得出的 \(x\) 与 \(y\) 间有效电阻为 \({r}_{xy} = 8/7\) ，上述计算结果与定理20.26中的公式 \({C}_{xy} = {2m}{\mathrm{r}}_{xy}\) 相符。
+\end{tcolorbox}
+
+The cover time of \(G\) is defined by \(C \mathrel{\text{ := }} \max \left\{  {{C}_{v} : v \in  V}\right\}\) , where \({C}_{v}\) is the expected number of steps taken by a random \(v\) -walk on \(G\) to hit every vertex of \(G\) . A bound on the cover time was obtained by Aleliunas et al. (1979). We derive it here from our earlier results.
+
+\begin{tcolorbox}
+\(G\) 的覆盖时间定义为 \(C \mathrel{\text{ := }} \max \left\{  {{C}_{v} : v \in  V}\right\}\) ，其中 \({C}_{v}\) 表示随机 \(v\) 游走在 \(G\) 上访问所有顶点的预期步数。Aleliunas等人(1979)获得了覆盖时间的上界。我们基于前期结果推导如下。
+\end{tcolorbox}
+
+Corollary 20.27 The cover time \(C\) of a graph \(G\) is at most \({2m}\left( {n - 1}\right)\) .
+
+\begin{tcolorbox}
+推论20.27 图 \(G\) 的覆盖时间 \(C\) 至多为 \({2m}\left( {n - 1}\right)\) 。
+\end{tcolorbox}
+
+\begin{center}
+\includegraphics[width=1.0\textwidth]{images/bo_d31e24n7aajc738tfcjg_457_135_172_1272_412_0.jpg}
+\end{center}
+\hspace*{3em} 
+
+Fig. 20.13. Computing hitting times: the functions \({f}_{y}\) and \({f}_{x}\) , and the current flow \({f}_{y} - {f}_{x}\)
+
+\begin{tcolorbox}
+图20.13 命中时间计算:函数 \({f}_{y}\) 与 \({f}_{x}\) ，以及电流 \({f}_{y} - {f}_{x}\)
+\end{tcolorbox}
+
+Proof Let \(T\) be any spanning tree of \(G\) , and let \(\left( {v = {v}_{0},{v}_{1},\ldots ,{v}_{{2n} - 2} = v}\right)\) be the sequence of vertices encountered in a walk around \(T\) (not a random walk) which starts at an arbitrary vertex \(v\) and traverses each edge of \(T\) once in each direction. Consider now a random \(v\) -walk on \(G\) . By Theorem 20.26 and Corollary 20.23, the expected time taken to visit the vertices \({v}_{1},\ldots ,{v}_{{2n} - 2}\) in this order is
+
+\begin{tcolorbox}
+证明 设 \(T\) 为 \(G\) 的任意生成树， \(\left( {v = {v}_{0},{v}_{1},\ldots ,{v}_{{2n} - 2} = v}\right)\) 为环绕 \(T\) 的遍历序列(非随机游走)，该遍历从任意顶点 \(v\) 出发，沿 \(T\) 每条边双向各遍历一次。现考虑 \(G\) 上的随机 \(v\) 游走。根据定理20.26和推论20.23，按此顺序访问顶点 \({v}_{1},\ldots ,{v}_{{2n} - 2}\) 的预期时间为
+\end{tcolorbox}
+
+\[
+\mathop{\sum }\limits_{{i = 1}}^{{{2n} - 2}}{H}_{{v}_{i - 1}{v}_{i}} = \mathop{\sum }\limits_{{{xy} \in  E\left( T\right) }}\left( {{H}_{xy} + {H}_{yx}}\right)
+\]
+
+\[
+= \mathop{\sum }\limits_{{{xy} \in  E\left( T\right) }}{C}_{xy} = {2m}\mathop{\sum }\limits_{{{xy} \in  E\left( T\right) }}{r}_{xy} = \frac{2m}{t\left( G\right) }\mathop{\sum }\limits_{{{xy} \in  E\left( T\right) }}{t}_{xy}\left( G\right)
+\]
+
+This is clearly an upper bound for \({C}_{v}\) , and is independent of \(v\) . It follows that
+
+\begin{tcolorbox}
+这显然是 \({C}_{v}\) 的上界，且与 \(v\) 无关。因此可得
+\end{tcolorbox}
+
+\[
+C \leq  \frac{2m}{t\left( G\right) }\mathop{\sum }\limits_{{{xy} \in  E\left( T\right) }}{t}_{xy}\left( G\right)  \leq  {2m}\left( {v - 1}\right)
+\]
+
+\section*{Exercises}
+
+\begin{tcolorbox}
+\section*{习题}
+\end{tcolorbox}
+
+20.7.1 Compute the hitting times and commute times between all remaining pairs of vertices in the example of Figure 20.12.
+
+\begin{tcolorbox}
+20.7.1 计算图20.12示例中其余所有顶点对间的命中时间与通勤时间。
+\end{tcolorbox}
+
+\[
+\text{ \_\_\_\_\_22\_\_\_\_\_ }
+\]
+
+20.7.2 Determine an upper bound on the cover time of an edge-transitive graph \(G\) in terms of \(n\) .
+
+\begin{tcolorbox}
+20.7.2 用 \(n\) 表示边传递图 \(G\) 覆盖时间的上界。
+\end{tcolorbox}
+
+20.7.3 Let \(G = P \cup  Q\) , where \(P\) is an \({xy}\) -path of length \(k\) and \(Q\) is a complete graph on \({2k}\) vertices such that \(P \cap  Q = \{ y\}\) . Determine \({H}_{xy},{H}_{yx}\) and \({\mathrm{r}}_{xy}\) .
+
+\begin{tcolorbox}
+20.7.3 设 \(G = P \cup  Q\) ，其中 \(P\) 是一条长度为 \(k\) 的 \({xy}\) 路径， \(Q\) 是含有 \({2k}\) 个顶点的完全图，且满足 \(P \cap  Q = \{ y\}\) 。求 \({H}_{xy},{H}_{yx}\) 与 \({\mathrm{r}}_{xy}\) 的值。
+\end{tcolorbox}
+
+\section*{20.7.4}
+
+a) Prove Theorem 20.25 by the proof technique of Theorem 20.26 (that is, by constructing appropriate flows).
+
+\begin{tcolorbox}
+a) 采用定理20.26的证明技术(即通过构建适当的流)来证明定理20.25。
+\end{tcolorbox}
+
+b) Prove Theorem 20.26 by the proof technique of Theorem 20.25 (that is, by solving the system (20.17) for \(\left. {H}_{xy}\right)\) .
+
+\begin{tcolorbox}
+b) 采用定理20.25的证明技术(即通过求解方程组(20.17)中的 \(\left. {H}_{xy}\right)\) )来证明定理20.26。
+\end{tcolorbox}
+
+\section*{20.8 Related Reading}
+
+\begin{tcolorbox}
+\section*{20.8 延伸阅读}
+\end{tcolorbox}
+
+Random Walks on Infinite Graphs
+
+\begin{tcolorbox}
+无限图上的随机游走
+\end{tcolorbox}
+
+The notion of a random walk introduced in Section 20.7 applies equally well to all connected locally finite graphs. Let \(G\) be such a graph. A basic result in the theory of Markov chains implies that either a random \(x\) -walk in \(G\) returns to its origin \(x\) with probability one, regardless of the choice of \(x\) , in which case \(G\) is called recurrent, or the probability of return is strictly less than one, in which case \(G\) is called transient (see Feller (1968)). Pólya (1921) showed that the integer lattice \({\mathbb{Z}}^{n}\) is recurrent for \(n = 1,2\) , and transient for \(n \geq  3\) . (The case \(n = 2\) is the Drunkard’s Walk mentioned in Section 20.7.) Nash-Williams (1959) established a far-reaching generalization of Pólya's result by providing a characterization of recurrent locally finite graphs. In intuitive terms, his theorem says that a connected locally finite graph which 'widens out' rapidly from a vertex is transient, and one which does not is recurrent.
+
+\begin{tcolorbox}
+第20.7节引入的随机游走概念同样适用于所有连通的局部有限图。设 \(G\) 为这样一个图。马尔可夫链理论的一个基本结果表明:要么 \(G\) 中随机 \(x\) -游走以概率1返回原点(无论 \(x\) 如何选择)，此时称 \(G\) 为常返的；要么返回概率严格小于1，此时称 \(G\) 为暂态的(参见Feller (1968))。Pólya (1921)证明了整数格 \({\mathbb{Z}}^{n}\) 在 \(n = 1,2\) 维时是常返的，而在 \(n \geq  3\) 维时是暂态的( \(n = 2\) 维情形即20.7节提到的醉汉随机游走)。Nash-Williams (1959)通过刻画常返的局部有限图，建立了Pólya结果的深远推广。直观而言，其定理表明:从顶点快速"向外扩展"的连通局部有限图是暂态的，反之则为常返的。
+\end{tcolorbox}

@@ -1,0 +1,2494 @@
+
+\section{Stable Sets}
+
+\section*{STABILITY AND CLIQUE NUMBERS稳定数与团数}
+
+
+Throughout this chapter, we restrict our attention to simple graphs.
+
+\begin{tcolorbox}
+本章我们仅关注简单图。
+\end{tcolorbox}
+
+Recall that a stable set in a graph is a set of vertices no two of which are adjacent. (Stable sets are also commonly known as independent sets.) A stable set in a graph is maximum if the graph contains no larger stable set and maximal if the set cannot be extended to a larger stable set; a maximum stable set is necessarily maximal, but not conversely. The cardinality of a maximum stable set in a graph \(G\) is called the stability number of \(G\) and is denoted by \(\alpha \left( G\right)\) . Maximal and maximum stable sets in the Petersen graph are shown in Figure 12.1.
+
+\begin{tcolorbox}
+图中稳定集是指任意两顶点均不相邻的顶点集(稳定集亦称独立集)。若图中不存在更大的稳定集，则该稳定集称为最大稳定集；若该集合无法再扩展为更大的稳定集，则称为极大稳定集。最大稳定集必为极大稳定集，反之则不然。图 \(G\) 中最大稳定集的基数称为 \(G\) 的稳定数，记作 \(\alpha \left( G\right)\) 。图12.1展示了Petersen图中的极大与最大稳定集。
+\end{tcolorbox}
+
+\begin{center}
+\includegraphics[width=0.8\textwidth]{images/bo_d31e24n7aajc738tfcjg_200_317_365_899_411_0.jpg}
+\end{center}
+\hspace*{3em} 
+
+Fig. 12.1. (a) A maximal stable set, and (b) a maximum stable set
+
+\begin{tcolorbox}
+图12.1. (a)极大稳定集，(b)最大稳定集
+\end{tcolorbox}
+
+Recall, also, that an edge covering of a graph is a set of edges which together meet all vertices of the graph. Analogously, a covering of a graph is a set of vertices which together meet all edges of the graph. The minimum number of vertices in a covering of a graph \(G\) is called the covering number of \(G\) and is denoted by \(\beta \left( G\right)\) . The light vertices in the graphs of Figure 12.1 are examples of coverings. Indeed, stable sets and coverings are related in a very simple way: a set \(S\) is a stable set of a graph \(G\) if and only if \(V \smallsetminus  S\) is a covering of \(G\) (Exercise 12.1.2). We therefore have the identity, first observed by Gallai (1959):
+
+\begin{tcolorbox}
+图的边覆盖是指覆盖图中所有顶点的边集。类似地，点覆盖是指覆盖图中所有边的顶点集。图 \(G\) 中点覆盖的最小顶点数称为 \(G\) 的覆盖数，记作 \(\beta \left( G\right)\) 。图12.1中浅色顶点即为点覆盖的实例。事实上，稳定集与点覆盖存在简单对应关系:集合 \(S\) 是图 \(G\) 的稳定集当且仅当 \(V \smallsetminus  S\) 是 \(G\) 的点覆盖(习题12.1.2)。因此我们得到Gallai(1959)首先发现的恒等式:
+\end{tcolorbox}
+
+\[
+\alpha \left( G\right)  + \beta \left( G\right)  = v\left( G\right)  \tag{12.1}
+\]
+
+Stable sets and cliques are likewise related in a very simple manner. Recall that a clique of a graph is a set of mutually adjacent vertices, and that the maximum size of a clique of a graph \(G\) , the clique number of \(G\) , is denoted \(\omega \left( G\right)\) . Clearly, a set of vertices \(S\) is a clique of a simple graph \(G\) if and only if it is a stable set of the complement \(\bar{G}\) . In particular,
+
+\begin{tcolorbox}
+稳定集与团也存在简单对应关系。图的团是指两两相邻的顶点集，图 \(G\) 中团的最大基数称为 \(G\) 的团数，记作 \(\omega \left( G\right)\) 。显然，顶点集 \(S\) 是简单图 \(G\) 的团当且仅当它是补图 \(\bar{G}\) 的稳定集。特别地，
+\end{tcolorbox}
+
+\[
+\omega \left( G\right)  = \alpha \left( \bar{G}\right)
+\]
+
+Thus any assertion about stable sets can be restated in terms of cliques or coverings. We noted in Chapter 8 that the problem of finding a maximum clique in a graph is \(\mathcal{N}\mathcal{P}\) -hard. It follows that the problem of finding a maximum stable set is also \(\mathcal{{NP}}\) -hard, as is that of finding a minimum covering. On the other hand, in the case of bipartite graphs, we saw in Chapter 8 that maximum stable sets can be found in polynomial time using linear programming techniques.
+
+\begin{tcolorbox}
+因此任何关于稳定集的命题都可转化为关于团或点覆盖的命题。第八章曾指出寻找图中最大团的问题是 \(\mathcal{N}\mathcal{P}\) 难问题。由此推知，寻找最大稳定集与最小点覆盖同样属于 \(\mathcal{{NP}}\) 难问题。但对于二分图，第八章已说明可通过线性规划技术在多项式时间内找到最大稳定集。
+\end{tcolorbox}
+
+\section*{Shannon Capacity}
+
+\begin{tcolorbox}
+\section*{香农容量}
+\end{tcolorbox}
+
+A number of real-world problems involve finding maximum stable sets of graphs. The following example, due to Shannon (1956), is one such.
+
+\begin{tcolorbox}
+现实世界中许多问题都涉及寻找图的最大稳定集。香农(1956)提出的以下例子便是其中之一。
+\end{tcolorbox}
+
+\begin{proposition}{TRANSMITTING MESSAGES OVER A NOISY CHANNEL【噪声信道上的信息传输】}
+A transmitter over a communication channel is capable of sending signals belonging to a certain finite set (or alphabet) \(A\) . Some pairs of these signals are so similar to each other that they might be confounded by the receiver because of possible distortion during transmission. Given a positive integer \(k\) , what is the greatest number of sequences of signals (or words) of length \(k\) that can be transmitted with no possibility of confusion at the receiving end?
+
+\begin{tcolorbox}
+通信信道中的发射器能够发送属于某个有限集合(或称字母表) \(A\) 的信号。其中某些信号对彼此极为相似，由于传输过程中可能出现的失真，接收端可能会混淆它们。给定正整数 \(k\) ，在不引起接收端混淆的前提下，最多可以传输多少个长度为 \(k\) 的信号序列(或称字符)？
+\end{tcolorbox}
+\end{proposition}
+
+To translate this problem into graph theory, we need the concept of the strong product of two graphs \(G\) and \(H\) . This is the graph \(G \boxtimes  H\) whose vertex set is \(V\left( G\right)  \times  V\left( H\right)\) , vertices(u, x)and(v, y)being adjacent if and only if \({uv} \in  E\left( G\right)\) and \(x = y\) , or \(u = v\) and \({xy} \in  E\left( H\right)\) , or \({uv} \in  E\left( G\right)\) and \({xy} \in  E\left( H\right)\) .
+
+\begin{tcolorbox}
+为了将此问题转化为图论问题，我们需要两个图 \(G\) 和 \(H\) 的强积概念。这个图 \(G \boxtimes  H\) 的顶点集是 \(V\left( G\right)  \times  V\left( H\right)\) ，顶点(u, x)与(v, y)相邻当且仅当 \({uv} \in  E\left( G\right)\) 且 \(x = y\) ，或 \(u = v\) 且 \({xy} \in  E\left( H\right)\) ，或 \({uv} \in  E\left( G\right)\) 且 \({xy} \in  E\left( H\right)\) 。
+\end{tcolorbox}
+
+Let \(G\) denote the graph with vertex set \(A\) in which two vertices \(u\) and \(v\) are adjacent if they represent signals that might be confused with each other, and let \({G}^{k}\) be the strong product of \(k\) copies of \(G\) . Thus \({G}^{k}\) is the graph whose vertices are the words of length \(k\) over \(A\) where two distinct words \(\left( {{u}_{1},{u}_{2},\ldots ,{u}_{k}}\right)\) and \(\left( {{v}_{1},{v}_{2},\ldots ,{v}_{k}}\right)\) are joined by an edge if either \({u}_{i} = {v}_{i}\) or \({u}_{i}{v}_{i} \in  E\left( G\right) ,1 \leq  i \leq  k\) . Equivalently, two distinct words are adjacent in \({G}^{k}\) if there is a possibility that one of them might be mistaken for the other by the receiver. It follows that the required maximum number of words of length \(k\) is simply the stability number of \({G}^{k}\) . For example, if \(A = \{ 0,1,2,3,4\}\) and each signal \(i\) may be confused with either \(i - 1\) or \(i + 1\left( {\;\operatorname{mod}\;5}\right)\) , then \(G = {C}_{5}\) . A drawing of \({G}^{2} = {C}_{5}^{2}\) on the torus, together with a stable set of order five indicated by solid dots, is shown in Figure 12.2b; note that, because the graph is drawn on the torus, the four corner vertices represent one and the same vertex,(0,0). This shows that \(\alpha \left( {G}^{2}\right)  \geq  5\) . One may in fact verify that \(\alpha \left( {G}^{2}\right)  = 5\) (Exercise 12.1.8). Thus, in this case, a maximum of five words of length two, for instance00,12,24,31,43, may be transmitted with no possibility of confusion by the receiver.
+
+\begin{tcolorbox}
+设 \(G\) 表示顶点集为 \(A\) 的图，其中若两个顶点 \(u\) 和 \(v\) 所代表的信号可能相互混淆，则它们相邻；再设 \({G}^{k}\) 为 \(G\) 的 \(k\) 个副本的强积。因此 \({G}^{k}\) 是以 \(A\) 上长度为 \(k\) 的字符为顶点的图，其中两个不同字符 \(\left( {{u}_{1},{u}_{2},\ldots ,{u}_{k}}\right)\) 和 \(\left( {{v}_{1},{v}_{2},\ldots ,{v}_{k}}\right)\) 若有 \({u}_{i} = {v}_{i}\) 或 \({u}_{i}{v}_{i} \in  E\left( G\right) ,1 \leq  i \leq  k\) 则用边相连。等价地说，若接收端可能将两个不同字符相互混淆，则它们在 \({G}^{k}\) 中相邻。由此可见，所需的最大长度为 \(k\) 的字符数就是 \({G}^{k}\) 的稳定数。例如，若 \(A = \{ 0,1,2,3,4\}\) 且每个信号 \(i\) 可能与 \(i - 1\) 或 \(i + 1\left( {\;\operatorname{mod}\;5}\right)\) 混淆，则 \(G = {C}_{5}\) 。图12.2b展示了环面上绘制的 \({G}^{2} = {C}_{5}^{2}\) 以及由实心点标出的五阶稳定集；注意由于该图绘制在环面上，四个角顶点表示同一个顶点(0,0)。这表明 \(\alpha \left( {G}^{2}\right)  \geq  5\) 。实际上可以验证 \(\alpha \left( {G}^{2}\right)  = 5\) (习题12.1.8)。因此在这种情况下，最多可以传输五个长度为二的字符(例如00,12,24,31,43)而确保接收端不会混淆。
+\end{tcolorbox}
+
+\begin{center}
+\includegraphics[width=0.8\textwidth]{images/bo_d31e24n7aajc738tfcjg_201_318_1393_904_524_0.jpg}
+\end{center}
+\hspace*{3em} 
+
+Fig. 12.2. (a) \({C}_{5}\) ,(b) a stable set of five vertices in \({C}_{5}^{2}\)
+
+\begin{tcolorbox}
+图12.2 (a) \({C}_{5}\) ，(b) \({C}_{5}^{2}\) 中的五顶点稳定集
+\end{tcolorbox}
+
+Motivated by his seminal work on information theory, Shannon (1956) proposed the parameter
+
+\begin{tcolorbox}
+基于其在信息论领域的开创性工作，香农(1956)提出了这个参数
+\end{tcolorbox}
+
+\[
+\Theta \left( G\right)  \mathrel{\text{ := }} \mathop{\lim }\limits_{{k \rightarrow  \infty }}\sqrt[k]{\alpha \left( {G}^{k}\right) }
+\]
+
+now commonly known as the Shannon capacity of \(G\) , as a measure of the capacity for error-free transmission over a noisy channel whose associated graph is \(G\) . (It can be shown that this limit exists and is equal to \(\mathop{\sup }\limits_{k}^{k}\sqrt[k]{\alpha \left( {G}^{k}\right) }\) , see Berge (1985).) Because \({\alpha }^{k}\left( G\right)  \leq  \alpha \left( {G}^{k}\right)\) for any \(k\) (Exercise 12.1.7b), it follows that \(\alpha \left( G\right)  \leq  \Theta \left( G\right)\) . Shannon (1956) (see, also, Rosenfeld (1967)) showed that the parameter \({\alpha }^{* * }\left( G\right)\) defined in Exercise 8.6.5 is an upper bound for \(\Theta \left( G\right)\) . Therefore, for any graph \(G\) ,
+
+\begin{tcolorbox}
+现通常称为 \(G\) 的香农容量(Shannon capacity)，作为衡量在关联图为 \(G\) 的噪声信道中实现无差错传输容量的指标。(可证明该极限存在且等于 \(\mathop{\sup }\limits_{k}^{k}\sqrt[k]{\alpha \left( {G}^{k}\right) }\) ，参见Berge(1985)。)由于对任意 \(k\) 都有 \({\alpha }^{k}\left( G\right)  \leq  \alpha \left( {G}^{k}\right)\) (习题12.1.7b)，故可得 \(\alpha \left( G\right)  \leq  \Theta \left( G\right)\) 。Shannon(1956)(另见Rosenfeld(1967))证明习题8.6.5中定义的参数 \({\alpha }^{* * }\left( G\right)\) 是 \(\Theta \left( G\right)\) 的上界。因此，对于任意图 \(G\) ，
+\end{tcolorbox}
+
+\[
+\alpha \left( G\right)  \leq  \Theta \left( G\right)  \leq  {\alpha }^{* * }\left( G\right)  \tag{12.2}
+\]
+
+If \(G\) is a graph in which \(\alpha\) is equal to the minimum number of cliques covering all the vertices, then \(\alpha  = {\alpha }^{* * }\) and hence \(\Theta \left( G\right)  = \alpha \left( G\right)\) by (12.2). This is the case when \(G\) is bipartite (by the König-Rado Theorem (8.30)), when \(G\) is chordal (by Exercise 9.7.5) and, more generally, for a class of graphs known as perfect graphs. A brief discussion of the properties of this important class of graphs is presented in Chapter 14. The smallest graph for which both the inequalities in (12.2) are strict is the 5-cycle. By employing ingenious algebraic techniques, Lovász (1979) showed that \(\Theta \left( {C}_{5}\right)  = \sqrt{5}\) (see Exercise 12.1.14).
+
+\begin{tcolorbox}
+若 \(G\) 图中 \(\alpha\) 等于覆盖所有顶点的最小团数，则 \(\alpha  = {\alpha }^{* * }\) ，进而由(12.2)式得 \(\Theta \left( G\right)  = \alpha \left( G\right)\) 。这种情况适用于: \(G\) 为二分图时(根据König-Rado定理(8.30))， \(G\) 为弦图时(根据习题9.7.5)，更广泛地适用于称为完美图的一类图。第14章将简要讨论这类重要图的性质。使(12.2)中两个不等式均严格成立的最小图是5-环。Lovász(1979)运用精妙的代数技巧证明了 \(\Theta \left( {C}_{5}\right)  = \sqrt{5}\) (见习题12.1.14)。
+\end{tcolorbox}
+
+\section*{KERNELS【核】}
+
+A stable set in a digraph is a stable set in its underlying graph, that is, a set of pairwise nonadjacent vertices. If \(S\) is a maximal stable set in a graph \(G\) , then every vertex of \(G - S\) is adjacent to some vertex of \(S\) . In the case of digraphs, it is natural to replace the notion of adjacency by the directed notion of dominance. This results in the concept of a kernel.
+
+\begin{tcolorbox}
+有向图中的稳定集即其基础图中的稳定集，也就是两两不相邻的顶点集。若 \(S\) 是图 \(G\) 中的极大稳定集，则 \(G - S\) 的每个顶点都与 \(S\) 中某顶点相邻。对于有向图，自然用支配的有向概念替代相邻概念，由此引出核的概念。
+\end{tcolorbox}
+
+A kernel in a digraph \(D\) is a stable set \(S\) of \(D\) such that each vertex of \(D -\)  \(S\) dominates some vertex of \(S\) . The solid vertices in the digraph of Figure 12.3 constitute a kernel of the digraph.
+
+\begin{tcolorbox}
+有向图 \(D\) 的核是指其稳定集 \(S\) ，使得 \(D -\)  \(S\) 中每个顶点都支配 \(S\) 中的某顶点。图12.3中有向图的实心顶点构成该图的一个核。
+\end{tcolorbox}
+
+\begin{center}
+\includegraphics[width=0.3\textwidth]{images/bo_d31e24n7aajc738tfcjg_202_604_1589_327_330_0.jpg}
+\end{center}
+\hspace*{3em} 
+
+Fig. 12.3. A kernel in a digraph
+
+\begin{tcolorbox}
+图12.3. 有向图中的核
+\end{tcolorbox}
+
+Kernels arise naturally in the analysis of certain two-person positional games such as Hex (see Berge (1977) or Browne (2000)). Consider the digraph \(D\) whose vertices are the positions in the game, one position dominating another if the latter can be reached from the former in one move. Suppose that \(D\) has a kernel \(S\) and that, according to the rules of play, the last player able to move wins the game. Then a player who starts at a position in \(V \smallsetminus  S\) can guarantee himself a win or a draw by always moving to a position in \(S\) , from which his opponent is obliged to move to a position in \(V \smallsetminus  S\) (if, indeed, he is able to move). Other applications of kernels can be found in the book by Berge (1985).
+
+\begin{tcolorbox}
+核在分析某些双人位置博弈(如Hex游戏，参见Berge(1977)或Browne(2000))时自然出现。设 \(D\) 是有向图，其顶点表示游戏位置，若某位置能一步到达另一位置，则前者支配后者。假设 \(D\) 有核 \(S\) ，且根据规则，最后能移动的玩家获胜。那么从 \(V \smallsetminus  S\) 中位置出发的玩家，若始终移动到 \(S\) 中的位置，可确保获胜或平局——对手被迫从该位置移动到 \(V \smallsetminus  S\) 中的位置(若其确实能移动)。更多核的应用参见Berge(1985)的著作。
+\end{tcolorbox}
+
+Many digraphs fail to have kernels. Directed odd cycles are the simplest examples. Indeed, Richardson (1953) proved that a digraph which has no kernel necessarily contains a directed odd cycle.
+
+\begin{tcolorbox}
+许多有向图不存在核。有向奇环是最简单的例子。事实上，Richardson(1953)证明了无核的有向图必包含有向奇环。
+\end{tcolorbox}
+
+
+\begin{theorem}{RICHARDSON's THEOREM【理查森定理】}
+Let \(D\) be a digraph which contains no directed odd cycle. Then \(D\) has a kernel.
+
+\begin{tcolorbox}
+设 \(D\) 是不含任何有向奇环的有向图，则 \(D\) 必存在核。
+\end{tcolorbox}
+\end{theorem}
+
+Proof By induction on \(n\) . If \(D\) is strong, then \(D\) is bipartite (Exercise 3.4.11b) and each class of the bipartition is a kernel of \(D\) . If \(D\) is not strong, let \({D}_{1}\) be a minimal strong component of \(D\) (one that dominates no other strong component; see Exercise 3.4.6), and set \({V}_{1} \mathrel{\text{ := }} V\left( {D}_{1}\right)\) . By the induction hypothesis, \({D}_{1}\) has a kernel, \({S}_{1}\) . Let \({V}_{2}\) be the set of vertices of \(D\) that dominate vertices of \({S}_{1}\) , and set \({D}_{2} \mathrel{\text{ := }} D - \left( {{V}_{1} \cup  {V}_{2}}\right)\) . Again by induction, \({D}_{2}\) has a kernel \({S}_{2}\) . The set \({S}_{1} \cup  {S}_{2}\) is then a kernel of \(D\) .
+
+\begin{tcolorbox}
+对 \(n\) 进行归纳证明。若 \(D\) 是强连通的，则 \(D\) 是二分图(习题3.4.11b)且其每个二分类都是 \(D\) 的核。若 \(D\) 非强连通，设 \({D}_{1}\) 为 \(D\) 的最小强连通分量(不支配其他强连通分量的分量，参见习题3.4.6)，并令 \({V}_{1} \mathrel{\text{ := }} V\left( {D}_{1}\right)\) 。根据归纳假设， \({D}_{1}\) 存在核 \({S}_{1}\) 。设 \({V}_{2}\) 为 \(D\) 中能支配 \({S}_{1}\) 顶点的顶点集，并令 \({D}_{2} \mathrel{\text{ := }} D - \left( {{V}_{1} \cup  {V}_{2}}\right)\) 。再次应用归纳法， \({D}_{2}\) 存在核 \({S}_{2}\) 。此时集合 \({S}_{1} \cup  {S}_{2}\) 即为 \(D\) 的核。
+\end{tcolorbox}
+
+Richardson's Theorem implies that every acyclic digraph has a kernel; in fact, acyclic digraphs have unique kernels (Exercise 12.1.10b). However, as we have seen, not every digraph has a kernel. For this reason, the less stringent notion of a semi-kernel was proposed by Chvátal and Lovász (1974). A semi-kernel in a digraph \(D\) is a stable set \(S\) which is reachable from every vertex of \(D - S\) by a directed path of length one or two. Chvátal and Lovász (1974) showed that every digraph has a semi-kernel (see Exercise 12.1.11).
+
+\begin{tcolorbox}
+Richardson定理表明每个无环有向图都存在核；事实上，无环有向图具有唯一核(习题12.1.10b)。但正如所见，并非所有有向图都存在核。为此，Chvátal与Lovász(1974)提出了半核这一约束较弱的概念。有向图 \(D\) 中的半核是指稳定集 \(S\) ，使得 \(D - S\) 的每个顶点都可通过长度为一或二的有向路径到达该集合。Chvátal与Lovász(1974)证明了每个有向图都存在半核(见习题12.1.11)。
+\end{tcolorbox}
+
+We encounter kernels again in Chapter 14, where they play a key role in the solution of certain colouring problems.
+
+\begin{tcolorbox}
+我们将在第14章再次讨论核，它们在某些着色问题的求解中起着关键作用。
+\end{tcolorbox}
+
+\section*{Exercises}
+
+\begin{comment}
+    
+
+\section*{12.1.1 The Eight Queens Problem}
+
+\begin{tcolorbox}
+\section*{12.1.1 八皇后问题}
+\end{tcolorbox}
+
+Is it possible to place eight queens on a chessboard so that no one queen can take another? Express this as a problem of finding a maximum stable set in a graph associated with the chess board, and find a solution.
+
+\begin{tcolorbox}
+能否在棋盘上摆放八个皇后，使得任意皇后都无法攻击其他皇后？将此问题转化为在棋盘关联图中寻找最大稳定集的问题，并给出解决方案。
+\end{tcolorbox}
+
+\(\star  \mathbf{{12}}\mathbf{{.1}}\mathbf{{.2}}\) Show that a set \(S\) is a stable set of a graph \(G\) if and only if \(V \smallsetminus  S\) is a covering of \(G\) .
+
+\begin{tcolorbox}
+\(\star  \mathbf{{12}}\mathbf{{.1}}\mathbf{{.2}}\) 证明集合 \(S\) 是图 \(G\) 的稳定集，当且仅当 \(V \smallsetminus  S\) 是 \(G\) 的覆盖。
+\end{tcolorbox}
+
+12.1.3 Show that a graph \(G\) is bipartite if and only if \(\alpha \left( H\right)  \geq  \frac{1}{2}v\left( H\right)\) for every induced subgraph \(H\) of \(G\) .
+
+\begin{tcolorbox}
+12.1.3 证明图 \(G\) 是二分图当且仅当对于 \(G\) 的每个导出子图 \(H\) ，都有 \(\alpha \left( H\right)  \geq  \frac{1}{2}v\left( H\right)\) 。
+\end{tcolorbox}
+
+12.1.4 Show that a graph \(G\) is bipartite if and only if \(\alpha \left( H\right)  = {\beta }^{\prime }\left( H\right)\) for every subgraph \(H\) of \(G\) without isolated vertices, where \({\beta }^{\prime }\left( H\right)\) is the minimum number of edges in an edge covering of \(H\) (see Section 8.6).
+
+\begin{tcolorbox}
+12.1.4 证明图 \(G\) 是二分图当且仅当对于 \(G\) 的每个无孤立顶点的子图 \(H\) ，都有 \(\alpha \left( H\right)  = {\beta }^{\prime }\left( H\right)\) ，其中 \({\beta }^{\prime }\left( H\right)\) 表示 \(H\) 边覆盖中的最小边数(参见第8.6节)。
+\end{tcolorbox}
+
+12.1.5 Show that \(\alpha \left( {K{G}_{m,n}}\right)  \geq  \left( \begin{matrix} n - 1 \\  m - 1 \end{matrix}\right)\) .
+
+\begin{tcolorbox}
+12.1.5 证明 \(\alpha \left( {K{G}_{m,n}}\right)  \geq  \left( \begin{matrix} n - 1 \\  m - 1 \end{matrix}\right)\) 。
+\end{tcolorbox}
+
+(Erdős et al. (1961) proved that this bound is sharp; see Exercise 13.2.17.)
+
+\begin{tcolorbox}
+(Erdős等人(1961)证明该界是紧的，参见习题13.2.17。)
+\end{tcolorbox}
+
+12.1.6 Show that the strong product is associative.
+
+\begin{tcolorbox}
+12.1.6 证明强乘积运算具有结合律。
+\end{tcolorbox}
+
+12.1.7
+
+a) For any two graphs \(G\) and \(H\) , show that \(\alpha \left( {G \boxtimes  H}\right)  \geq  \alpha \left( G\right) \alpha \left( H\right)\) .
+
+\begin{tcolorbox}
+a) 对任意两个图 \(G\) 和 \(H\) ，证明 \(\alpha \left( {G \boxtimes  H}\right)  \geq  \alpha \left( G\right) \alpha \left( H\right)\) 。
+\end{tcolorbox}
+
+b) Deduce that \(\alpha \left( {G}^{k}\right)  \geq  {\alpha }^{k}\left( G\right)\) .
+
+\begin{tcolorbox}
+b) 推导出 \(\alpha \left( {G}^{k}\right)  \geq  {\alpha }^{k}\left( G\right)\) 。
+\end{tcolorbox}
+
+12.1.8 Show that \(\alpha \left( {{C}_{5} \boxtimes  {C}_{5}}\right)  = 5\) .
+
+\begin{tcolorbox}
+12.1.8 证明 \(\alpha \left( {{C}_{5} \boxtimes  {C}_{5}}\right)  = 5\) 。
+\end{tcolorbox}
+
+\[
+\text{ \_\_\_\_\_22\_\_\_\_\_ }
+\]
+
+12.1.9 Let \(G\) be a connected cubic graph on \({4k}\) vertices. By applying Exercise 2.4.7a, show that \(G\) has a stable set \(S\) of \(k\) vertices such that each component of \(G - S\) is unicyclic. (N. Alon)
+
+\begin{tcolorbox}
+12.1.9 设 \(G\) 为具有 \({4k}\) 个顶点的连通三次图。通过应用习题2.4.7a，证明 \(G\) 存在一个包含 \(k\) 个顶点的稳定集 \(S\) ，使得 \(G - S\) 的每个分量都是单环的。(N. Alon)
+\end{tcolorbox}
+
+\(* {12.1.10}\)
+
+a) Show that any digraph which has at least two kernels contains a directed even cycle.
+
+\begin{tcolorbox}
+a) 证明任何含有至少两个核的有向图必包含一个偶长度有向环。
+\end{tcolorbox}
+
+b) Deduce that every acyclic digraph has a unique kernel.
+
+\begin{tcolorbox}
+b) 推导出每个无环有向图具有唯一核。
+\end{tcolorbox}
+
+12.1.11 Let \(D\) be a digraph. Consider an arbitrary total order \(\prec\) of \(V\) . Let \({D}^{\prime }\) and \({D}^{\prime \prime }\) be the spanning acyclic subgraphs of \(D\) induced by \(\{ \left( {x,y}\right)  : x \prec  y\}\) and \(\{ \left( {x,y}\right)  : y \prec  x\}\) , respectively. Let \({S}^{\prime }\) be the kernel of \({D}^{\prime }\) . Show that the kernel of \({D}^{\prime \prime }\left\lbrack  {S}^{\prime }\right\rbrack\) is a semi-kernel of \(D\) . (S. Thomassé)
+
+\begin{tcolorbox}
+12.1.11 设 \(D\) 为有向图。考虑 \(V\) 上的任意全序 \(\prec\) 。令 \({D}^{\prime }\) 和 \({D}^{\prime \prime }\) 分别是由 \(\{ \left( {x,y}\right)  : x \prec  y\}\) 和 \(\{ \left( {x,y}\right)  : y \prec  x\}\) 诱导的 \(D\) 的生成无环子图。设 \({S}^{\prime }\) 为 \({D}^{\prime }\) 的核。证明 \({D}^{\prime \prime }\left\lbrack  {S}^{\prime }\right\rbrack\) 的核是 \(D\) 的半核。(S. Thomassé)
+\end{tcolorbox}
+
+12.1.12
+
+a) The tensor product of vectors \(\mathbf{x} = \left( {{x}_{1},{x}_{2},\ldots ,{x}_{m}}\right)\) and \(\mathbf{y} = \left( {{y}_{1},{y}_{2},\ldots ,{y}_{n}}\right)\) is the vector
+
+\begin{tcolorbox}
+a) 向量 \(\mathbf{x} = \left( {{x}_{1},{x}_{2},\ldots ,{x}_{m}}\right)\) 与 \(\mathbf{y} = \left( {{y}_{1},{y}_{2},\ldots ,{y}_{n}}\right)\) 的张量积是向量
+\end{tcolorbox}
+
+\[
+\mathbf{x} \circ  \mathbf{y} \mathrel{\text{ := }} \left( {{x}_{1}{y}_{1},{x}_{1}{y}_{2},\ldots ,{x}_{1}{y}_{n},{x}_{2}{y}_{1},{x}_{2}{y}_{2},\ldots ,{x}_{2}{y}_{n},\ldots ,{x}_{m}{y}_{1},{x}_{m}{y}_{2},\ldots ,{x}_{m}{y}_{n}}\right)
+\]
+
+For vectors \(\mathbf{x},\mathbf{a} \in  {\mathbb{R}}^{m}\) and \(\mathbf{y},\mathbf{b} \in  {\mathbb{R}}^{n}\) , show that the scalar and tensor products are linked by the following rule:
+
+\begin{tcolorbox}
+对于向量 \(\mathbf{x},\mathbf{a} \in  {\mathbb{R}}^{m}\) 和 \(\mathbf{y},\mathbf{b} \in  {\mathbb{R}}^{n}\) ，证明标量积与张量积通过以下规则关联:
+\end{tcolorbox}
+
+\[
+\left( {\mathbf{x} \circ  \mathbf{y}}\right) {\left( \mathbf{a} \circ  \mathbf{b}\right) }^{t} = \left( {\mathbf{{xa}}}^{t}\right) \left( {\mathbf{{yb}}}^{t}\right)
+\]
+
+b) An orthonormal representation of a graph \(G = \left( {V,E}\right)\) in the euclidean space \({\mathbb{R}}^{d}\) is a mapping \(v \mapsto  {\mathbf{x}}_{v}\) from \(V\) into \({\mathbb{R}}^{d}\) such that:
+
+\begin{tcolorbox}
+b) 图 \(G = \left( {V,E}\right)\) 在欧几里得空间 \({\mathbb{R}}^{d}\) 中的标准正交表示是一个从 \(V\) 到 \({\mathbb{R}}^{d}\) 的映射 \(v \mapsto  {\mathbf{x}}_{v}\) ，满足:
+\end{tcolorbox}
+
+\(\vartriangleright  {\mathbf{x}}_{v}\) is a unit vector, for all \(v \in  V\) ,
+
+\begin{tcolorbox}
+\(\vartriangleright  {\mathbf{x}}_{v}\) 是单位向量，对所有 \(v \in  V\) ，
+\end{tcolorbox}
+
+\(\vartriangleright  {\mathbf{x}}_{u}\) and \({\mathbf{x}}_{v}\) are orthogonal whenever \({uv} \notin  E\) .
+
+\begin{tcolorbox}
+当 \({uv} \notin  E\) 时， \(\vartriangleright  {\mathbf{x}}_{u}\) 与 \({\mathbf{x}}_{v}\) 正交。
+\end{tcolorbox}
+
+i) Show that every graph has an orthonormal representation in some space \({\mathbb{R}}^{d}\) .
+
+\begin{tcolorbox}
+i) 证明每个图在某个空间 \({\mathbb{R}}^{d}\) 中都存在标准正交表示。
+\end{tcolorbox}
+
+ii) Let \(G\) and \(H\) be two graphs, and let \(u \mapsto  {\mathbf{x}}_{u},u \in  V\left( G\right)\) , and \(v \mapsto  {\mathbf{y}}_{v}\) , \(v \in  V\left( H\right)\) , be orthonormal representations of \(G\) and \(H\) , respectively, in \({\mathbb{R}}^{d}\) . Show that \(\left( {u,v}\right)  \mapsto  {\mathbf{x}}_{u} \circ  {\mathbf{y}}_{v},\left( {u,v}\right)  \in  V\left( G\right)  \times  V\left( H\right)\) , is an orthonormal representation of \(G \boxtimes  H\) in \({\mathbb{R}}^{{d}^{2}}\) .
+
+\begin{tcolorbox}
+ii) 设 \(G\) 和 \(H\) 为两个图， \(u \mapsto  {\mathbf{x}}_{u},u \in  V\left( G\right)\) 和 \(v \mapsto  {\mathbf{y}}_{v}\) 、 \(v \in  V\left( H\right)\) 分别是它们在 \({\mathbb{R}}^{d}\) 中的标准正交表示。证明 \(\left( {u,v}\right)  \mapsto  {\mathbf{x}}_{u} \circ  {\mathbf{y}}_{v},\left( {u,v}\right)  \in  V\left( G\right)  \times  V\left( H\right)\) 是 \(G \boxtimes  H\) 在 \({\mathbb{R}}^{{d}^{2}}\) 中的标准正交表示。
+\end{tcolorbox}
+
+12.1.13 Let \(G = \left( {V,E}\right)\) be a graph, and let \(v \mapsto  {\mathbf{x}}_{v},v \in  V\) , be an orthonormal representation of \(G\) in \({\mathbb{R}}^{d}\) . For any stable set \(S\) of \(G\) and any unit vector \(\mathbf{y}\) in \({\mathbb{R}}^{d}\) ,
+
+\begin{tcolorbox}
+12.1.13 设 \(G = \left( {V,E}\right)\) 为图， \(v \mapsto  {\mathbf{x}}_{v},v \in  V\) 是 \(G\) 在 \({\mathbb{R}}^{d}\) 中的标准正交表示。对于 \(G\) 的任意稳定集 \(S\) 和 \({\mathbb{R}}^{d}\) 中的任意单位向量 \(\mathbf{y}\) ，
+\end{tcolorbox}
+
+show that
+
+\begin{tcolorbox}
+证明
+\end{tcolorbox}
+
+\[
+\mathop{\sum }\limits_{{v \in  S}}{\left( \mathbf{y}{\mathbf{x}}_{v}^{t}\right) }^{2} \leq  1
+\]
+
+\section*{12.1.14}
+
+a) Find an orthonormal representation of the 5-cycle(1,2,3,4,5,1)in \({\mathbb{R}}^{3}\) by five unit vectors \({\mathbf{x}}_{1},{\mathbf{x}}_{2},{\mathbf{x}}_{3},{\mathbf{x}}_{4},{\mathbf{x}}_{5}\) such that, for \(1 \leq  i \leq  5\) , the first coordinate of \({\mathbf{x}}_{i}\) is \({5}^{-1/4}\) .
+
+\begin{tcolorbox}
+a) 在 \({\mathbb{R}}^{3}\) 中，通过五个单位向量 \({\mathbf{x}}_{1},{\mathbf{x}}_{2},{\mathbf{x}}_{3},{\mathbf{x}}_{4},{\mathbf{x}}_{5}\) 找到五边形循环(1,2,3,4,5,1)的正交表示，使得对于 \(1 \leq  i \leq  5\) ， \({\mathbf{x}}_{i}\) 的第一个坐标为 \({5}^{-1/4}\) 。
+\end{tcolorbox}
+
+b) Using Exercise 12.1.12, deduce that \({C}_{5}^{k}\) has an orthonormal representation in \({\mathbb{R}}^{{3}^{k}}\) in which the first coordinate of each unit vector is \({5}^{-k/4}\) .
+
+\begin{tcolorbox}
+b) 利用习题12.1.12，推导出 \({C}_{5}^{k}\) 在 \({\mathbb{R}}^{{3}^{k}}\) 中存在一个正交表示，其中每个单位向量的第一个坐标均为 \({5}^{-k/4}\) 。
+\end{tcolorbox}
+
+c) Taking \(\mathbf{y}\) as the unit vector \({\mathbf{e}}_{1}\) in \({\mathbb{R}}^{{3}^{k}}\) and applying Exercise 12.1.13, show that \(\alpha \left( {C}_{5}^{k}\right)  \leq  {5}^{k/2}\) .
+
+\begin{tcolorbox}
+c) 取 \(\mathbf{y}\) 作为 \({\mathbb{R}}^{{3}^{k}}\) 中的单位向量 \({\mathbf{e}}_{1}\) ，并应用习题12.1.13，证明 \(\alpha \left( {C}_{5}^{k}\right)  \leq  {5}^{k/2}\) 。
+\end{tcolorbox}
+
+d) Deduce that the Shannon capacity of \({C}_{5}\) is equal to \(\sqrt{5}\) .
+
+\begin{tcolorbox}
+d) 由此推导出 \({C}_{5}\) 的香农容量等于 \(\sqrt{5}\) 。
+\end{tcolorbox}
+
+(L. Lovász)
+\end{comment}
+
+\section{Turán's Theorem}
+
+
+We have already encountered a number of statements asserting that a simple graph with 'many' edges (in terms of its number of vertices) must contain a subgraph of a certain type. For instance, a simple graph on \(n\) vertices contains a cycle if it has at least \(n\) edges (Exercise 2.1.3) and contains a triangle if it has more than \({n}^{2}/4\) edges (Mantel's Theorem, Exercise 2.1.17). In this section, we generalize Mantel's Theorem by determining the maximum number of edges that a simple graph on \(n\) vertices can have without containing a clique of a given size. This theorem, due to Turán (1941), triggered the development of a major branch of graph theory, known as extremal graph theory (see, for example, the monograph with this title by Bollobás (1978)).
+
+\begin{tcolorbox}
+我们已经遇到过许多断言，即根据顶点数量而言具有"大量"边的简单图必须包含某种特定类型的子图。例如，具有 \(n\) 个顶点的简单图如果至少有 \(n\) 条边则包含一个环(习题2.1.3)，如果边数超过 \({n}^{2}/4\) 则包含一个三角形(曼特尔定理，习题2.1.17)。在本节中，我们通过确定一个具有 \(n\) 个顶点的简单图在不包含给定大小团的情况下所能拥有的最大边数，来推广曼特尔定理。这个由图兰(1941)提出的定理，引发了图论一个重要分支的发展，即极值图论(例如，可参考Bollobás(1978)以此为主题的专著)。
+\end{tcolorbox}
+
+If \(F\) is a simple graph, we denote by \(\operatorname{ex}\left( {n,F}\right)\) the maximum number of edges in a graph \(G\) on \(n\) vertices which does not contain a copy of \(F\) . Such a graph \(G\) is called an extremal graph (for this particular property), and the set of extremal graphs is denoted by \(\operatorname{Ex}\left( {n,F}\right)\) . For instance, \(\operatorname{ex}\left( {n,{K}_{3}}\right)  = \left\lfloor  {{n}^{2}/4}\right\rfloor\) and \(\operatorname{Ex}\left( {n,{K}_{3}}\right)  =\)  \(\{ {K}_{\lfloor n/2\rfloor ,\lceil n/2\rceil }\}\) .
+
+\begin{tcolorbox}
+如果 \(F\) 是一个简单图，我们用 \(\operatorname{ex}\left( {n,F}\right)\) 表示在 \(n\) 个顶点上不包含 \(F\) 副本的图 \(G\) 中的最大边数。这样的图 \(G\) 被称为极值图(针对这一特定性质)，极值图的集合用 \(\operatorname{Ex}\left( {n,F}\right)\) 表示。例如， \(\operatorname{ex}\left( {n,{K}_{3}}\right)  = \left\lfloor  {{n}^{2}/4}\right\rfloor\) 和 \(\operatorname{Ex}\left( {n,{K}_{3}}\right)  =\)  \(\{ {K}_{\lfloor n/2\rfloor ,\lceil n/2\rceil }\}\) 。
+\end{tcolorbox}
+
+The proof of Turán's Theorem given here is due to Zykov (1949). Recall (see Exercise 1.1.11) that the simple complete \(k\) -partite graph on \(n\) vertices in which all parts are as equal in size as possible is called a Turán graph and denoted \({T}_{k,n}\) .
+
+\begin{tcolorbox}
+这里给出的图兰定理证明由Zykov(1949)提供。回顾(见习题1.1.11)，在 \(n\) 个顶点上所有部分大小尽可能相等的简单完全 \(k\) 部图被称为图兰图，记作 \({T}_{k,n}\) 。
+\end{tcolorbox}
+
+\begin{theorem}{Turán's Theorem【图兰定理】}
+
+Let \(G\) be a simple graph which contains no \({K}_{k}\) , where \(k \geq  2\) . Then \(e\left( G\right)  \leq\)  \(e\left( {T}_{k - 1,n}\right)\) , with equality if and only if \(G \cong  {T}_{k - 1,n}\) .
+
+\begin{tcolorbox}
+设 \(G\) 为一个不包含 \({K}_{k}\) 的简单图，其中 \(k \geq  2\) 。那么 \(e\left( G\right)  \leq\)  \(e\left( {T}_{k - 1,n}\right)\) ，当且仅当 \(G \cong  {T}_{k - 1,n}\) 时等号成立。
+\end{tcolorbox}
+\end{theorem}
+
+Proof By induction on \(k\) . The theorem holds trivially for \(k = 2\) . Assume that it holds for all integers less than \(k\) , and let \(G\) be a simple graph which contains no \({K}_{k}\) . Choose a vertex \(x\) of degree \(\Delta\) in \(G\) , and set \(X \mathrel{\text{ := }} N\left( x\right)\) and \(Y \mathrel{\text{ := }} V \smallsetminus  X\) (see Figure 12.4 for an illustration.) Then
+
+\begin{tcolorbox}
+证明 对 \(k\) 进行归纳。定理对于 \(k = 2\) 显然成立。假设对于所有小于 \(k\) 的整数定理成立，并设 \(G\) 为一个不包含 \({K}_{k}\) 的简单图。选择 \(G\) 中一个度为 \(\Delta\) 的顶点 \(x\) ，并设 \(X \mathrel{\text{ := }} N\left( x\right)\) 和 \(Y \mathrel{\text{ := }} V \smallsetminus  X\) (见图12.4的说明)。那么
+\end{tcolorbox}
+
+\[
+e\left( G\right)  = e\left( X\right)  + e\left( {X,Y}\right)  + e\left( Y\right)
+\]
+
+Because \(G\) contains no \({K}_{k},G\left\lbrack  X\right\rbrack\) contains no \({K}_{k - 1}\) . Therefore, by the induction hypothesis,
+
+\begin{tcolorbox}
+因为 \(G\) 不包含 \({K}_{k},G\left\lbrack  X\right\rbrack\) ，所以不包含 \({K}_{k - 1}\) 。因此，根据归纳假设，
+\end{tcolorbox}
+
+\[
+e\left( X\right)  \leq  e\left( {T}_{k - 2,\Delta }\right)
+\]
+
+with equality if and only if \(G\left\lbrack  X\right\rbrack   \cong  {T}_{k - 2,\Delta }\) . Also, because each edge of \(G\) incident with a vertex of \(Y\) belongs to either \(E\left\lbrack  {X,Y}\right\rbrack\) or \(E\left( Y\right)\) ,
+
+\begin{tcolorbox}
+当且仅当 \(G\left\lbrack  X\right\rbrack   \cong  {T}_{k - 2,\Delta }\) 时等号成立。此外，因为 \(G\) 的每条与 \(Y\) 顶点相关联的边要么属于 \(E\left\lbrack  {X,Y}\right\rbrack\) ，要么属于 \(E\left( Y\right)\) ，
+\end{tcolorbox}
+
+\[
+e\left( {X,Y}\right)  + e\left( Y\right)  \leq  \Delta \left( {n - \Delta }\right)
+\]
+
+with equality if and only if \(Y\) is a stable set all members of which have degree \(\Delta\) . Therefore \(e\left( G\right)  \leq  e\left( H\right)\) , where \(H\) is the graph obtained from a copy of \({T}_{k - 2,\Delta }\) by adding a stable set of \(n - \Delta\) vertices and joining each vertex of this set to each vertex of \({T}_{k - 2,\Delta }\) . Observe that \(H\) is a complete(k - 1)-partite graph on \(n\) vertices. By Exercise 1.1.11, \(e\left( H\right)  \leq  e\left( {T}_{k - 1,n}\right)\) , with equality if and only if \(H \cong  {T}_{k - 1,n}\) . It follows that \(e\left( G\right)  \leq  e\left( {T}_{k - 1,n}\right)\) , with equality if and only if \(G \cong  {T}_{k - 1,n}\) .
+
+\begin{tcolorbox}
+当且仅当 \(Y\) 是一个稳定集且其所有成员度数为 \(\Delta\) 时，等式成立。因此 \(e\left( G\right)  \leq  e\left( H\right)\) ，其中 \(H\) 是通过在 \({T}_{k - 2,\Delta }\) 的副本上添加一个包含 \(n - \Delta\) 个顶点的稳定集，并将该集合的每个顶点与 \({T}_{k - 2,\Delta }\) 的每个顶点相连而得到的图。注意到 \(H\) 是一个在 \(n\) 个顶点上的完全(k-1)-部图。根据习题1.1.11， \(e\left( H\right)  \leq  e\left( {T}_{k - 1,n}\right)\) ，当且仅当 \(H \cong  {T}_{k - 1,n}\) 时等式成立。由此可得 \(e\left( G\right)  \leq  e\left( {T}_{k - 1,n}\right)\) ，当且仅当 \(G \cong  {T}_{k - 1,n}\) 时等式成立。
+\end{tcolorbox}
+
+Many different proofs of Turán's Theorem have been found (see Aigner (1995)). The one given here implies that if \(G\) is a graph on \(n\) vertices and more than \({t}_{k - 1}\left( n\right)\) edges, where \({t}_{k}\left( n\right)  \mathrel{\text{ := }} e\left( {T}_{k,n}\right)\) , and if \(v\) is a vertex of maximum degree \(\Delta\) in \(G\) , then the subgraph \(G\left\lbrack  {N\left( v\right) }\right\rbrack\) induced by the neighbours of \(G\) has more than \({t}_{k - 2}\left( \Delta \right)\) edges. Iterating this procedure, one sees that a clique of size \(k\) in \(G\) can be found by applying a simple greedy algorithm: select a vertex \({v}_{1}\) of maximum degree in \({G}_{1} \mathrel{\text{ := }} G\) , then a vertex \({v}_{2}\) of maximum degree in \({G}_{2} \mathrel{\text{ := }} {G}_{1}\left\lbrack  {N\left( {v}_{1}\right) }\right\rbrack\) , then a vertex \({v}_{3}\) of maximum degree in \({G}_{3} \mathrel{\text{ := }} {G}_{2}\left\lbrack  {N\left( {v}_{2}\right) }\right\rbrack\) , and so on. The resulting set of vertices \(\left\{  {{v}_{1},{v}_{2},{v}_{3},\ldots ,{v}_{k}}\right\}\) is a clique of \(G\) (Exercise 12.2.4).
+
+\begin{tcolorbox}
+关于图兰定理(Turán's Theorem)已有多种不同证明(参见Aigner(1995))。此处给出的证明表明:若 \(G\) 是具有 \(n\) 个顶点且边数超过 \({t}_{k - 1}\left( n\right)\) 的图(其中 \({t}_{k}\left( n\right)  \mathrel{\text{ := }} e\left( {T}_{k,n}\right)\) )，且 \(v\) 是 \(G\) 中最大度数为 \(\Delta\) 的顶点，则由 \(G\) 的邻点导出的子图 \(G\left\lbrack  {N\left( v\right) }\right\rbrack\) 其边数超过 \({t}_{k - 2}\left( \Delta \right)\) 。通过迭代此过程可知，在 \(G\) 中可通过简单贪心算法找到大小为 \(k\) 的团:先在 \({G}_{1} \mathrel{\text{ := }} G\) 中选择最大度数的顶点 \({v}_{1}\) ，再在 \({G}_{2} \mathrel{\text{ := }} {G}_{1}\left\lbrack  {N\left( {v}_{1}\right) }\right\rbrack\) 中选择最大度数的顶点 \({v}_{2}\) ，接着在 \({G}_{3} \mathrel{\text{ := }} {G}_{2}\left\lbrack  {N\left( {v}_{2}\right) }\right\rbrack\) 中选择最大度数的顶点 \({v}_{3}\) ，依此类推。最终得到的顶点集 \(\left\{  {{v}_{1},{v}_{2},{v}_{3},\ldots ,{v}_{k}}\right\}\) 构成 \(G\) 的一个团(习题12.2.4)。
+\end{tcolorbox}
+
+\begin{center}
+\includegraphics[width=1.0\textwidth]{images/bo_d31e24n7aajc738tfcjg_206_137_1589_1264_367_0.jpg}
+\end{center}
+\hspace*{3em} 
+
+Fig. 12.4. (a) A graph \(G\) with \(d\left( x\right)  = \Delta  = 5\) ,(b) another drawing of \(G\) with the subgraph \(G\left\lbrack  X\right\rbrack   \cong  {C}_{5}\) highlighted,(c) the graph \({C}_{5} \vee  \overline{{K}_{3}}\) ,(d) the graph \(H \cong  {T}_{2,5} \vee  \overline{{K}_{3}} \cong  {T}_{3,8}\)
+
+\begin{tcolorbox}
+图12.4。(a)具有 \(d\left( x\right)  = \Delta  = 5\) 性质的图 \(G\) ，(b)突出显示子图 \(G\left\lbrack  X\right\rbrack   \cong  {C}_{5}\) 的 \(G\) 另一种绘制，(c)图 \({C}_{5} \vee  \overline{{K}_{3}}\) ，(d)图 \(H \cong  {T}_{2,5} \vee  \overline{{K}_{3}} \cong  {T}_{3,8}\)
+\end{tcolorbox}
+
+Extremal graph theory has applications to diverse areas of mathematics, including combinatorial number theory and combinatorial geometry. We describe here an application of Turán's Theorem to combinatorial geometry.
+
+\begin{tcolorbox}
+极值图论在数学多个领域有应用，包括组合数论和组合几何。此处我们描述图兰定理在组合几何中的一个应用。
+\end{tcolorbox}
+
+The diameter of a set of points in the plane is the maximum distance between two points of the set. It should be noted that this is a purely geometric notion and is quite unrelated to the graph-theoretic concepts of diameter and distance.
+
+\begin{tcolorbox}
+平面点集的直径是指该集合中两点之间的最大距离。需注意这是纯几何概念，与图论中的直径和距离概念无直接关联。
+\end{tcolorbox}
+
+We discuss sets of diameter one. A set of \(n\) points determines \(\left( \begin{array}{l} n \\  2 \end{array}\right)\) distances between pairs of these points. It is intuitively clear that if \(n\) is ’large’, some of these distances must be ’small’. Therefore, for any \(d\) between 0 and 1, it makes sense to ask how many pairs of points in a set \(\left\{  {{x}_{1},{x}_{2},\ldots ,{x}_{n}}\right\}\) of diameter one can be at distance greater than \(d\) . Here, we present a solution, by Erdős (1955,1956), of one special case of this problem, namely when \(d = 1/\sqrt{2}\) .
+
+\begin{tcolorbox}
+我们讨论直径为1的点集。由 \(n\) 个点构成的集合会确定 \(\left( \begin{array}{l} n \\  2 \end{array}\right)\) 个点对间距。直观而言，当 \(n\) 值较大时，部分间距必然较小。因此对于0到1之间的任意 \(d\) ，研究直径为1的集合 \(\left\{  {{x}_{1},{x}_{2},\ldots ,{x}_{n}}\right\}\) 中有多少点对间距能大于 \(d\) 具有意义。本文呈现了Erdős(1955,1956)对该问题特例的解法，即当 \(d = 1/\sqrt{2}\) 时的情况。
+\end{tcolorbox}
+
+As an illustration, consider the case \(n = 6\) . We then have six points \({x}_{i},1 \leq\)  \(i \leq  6\) . If we place them at the vertices of a regular hexagon with the pairs \(\left( {{x}_{1},{x}_{4}}\right)\) , \(\left( {{x}_{2},{x}_{5}}\right)\) , and \(\left( {{x}_{3},{x}_{6}}\right)\) at distance one, as shown in Figure 12.5a, these six points clearly constitute a set of diameter one.
+
+\begin{tcolorbox}
+以 \(n = 6\) 为例进行说明。设有六个点 \({x}_{i},1 \leq\)  \(i \leq  6\) 。若将其置于正六边形顶点，令点对 \(\left( {{x}_{1},{x}_{4}}\right)\) 、 \(\left( {{x}_{2},{x}_{5}}\right)\) 和 \(\left( {{x}_{3},{x}_{6}}\right)\) 间距为1(如图12.5a所示)，这六个点显然构成直径为1的集合。
+\end{tcolorbox}
+
+It is easily calculated that the pairs
+
+\begin{tcolorbox}
+经简单计算可得
+\end{tcolorbox}
+
+\[
+\left( {{x}_{1},{x}_{2}}\right) ,\left( {{x}_{2},{x}_{3}}\right) ,\left( {{x}_{3},{x}_{4}}\right) ,\left( {{x}_{4},{x}_{5}}\right) ,\left( {{x}_{5},{x}_{6}}\right) \text{ , and }\left( {{x}_{6},{x}_{1}}\right)
+\]
+
+are at distance \(1/2\) , and the pairs
+
+\begin{tcolorbox}
+这些点对间距为 \(1/2\)
+\end{tcolorbox}
+
+\[
+\left( {{x}_{1},{x}_{3}}\right) ,\left( {{x}_{2},{x}_{4}}\right) ,\left( {{x}_{3},{x}_{5}}\right) ,\left( {{x}_{4},{x}_{6}}\right) ,\left( {{x}_{5},{x}_{1}}\right) \text{ , and }\left( {{x}_{6},{x}_{2}}\right)
+\]
+
+are at distance \(\sqrt{3}/2\) . Because \(\sqrt{3}/2 > \sqrt{2}/2 = 1/\sqrt{2}\) , there are nine pairs of points at distance greater than \(1/\sqrt{2}\) in this set of diameter one.
+
+\begin{tcolorbox}
+这些点对间距为 \(\sqrt{3}/2\) 。由于 \(\sqrt{3}/2 > \sqrt{2}/2 = 1/\sqrt{2}\) ，该直径为1的集合中存在九组点对间距大于 \(1/\sqrt{2}\) 。
+\end{tcolorbox}
+
+\begin{center}
+\includegraphics[width=0.9\textwidth]{images/bo_d31e24n7aajc738tfcjg_207_257_1381_1032_466_0.jpg}
+\end{center}
+\hspace*{3em} 
+
+Fig. 12.5. Two sets of diameter one in the plane
+
+\begin{tcolorbox}
+图12.5 平面上的两个直径为1的点集
+\end{tcolorbox}
+
+However, nine is not the best we can do with six points. By placing the points in the configuration shown in Figure 12.5b, all pairs of points except \(\left( {{x}_{1},{x}_{2}}\right)\) , \(\left( {{x}_{3},{x}_{4}}\right)\) , and \(\left( {{x}_{5},{x}_{6}}\right)\) are at distance greater than \(1/\sqrt{2}\) . Thus, we have twelve pairs at distance greater than \(1/\sqrt{2}\) ; in fact, this is the best we can do. The solution to the problem in general is given by the following theorem.
+
+\begin{tcolorbox}
+然而九组并非六点配置的最优解。采用图12.5b的排布方式时，除 \(\left( {{x}_{1},{x}_{2}}\right)\) 、 \(\left( {{x}_{3},{x}_{4}}\right)\) 和 \(\left( {{x}_{5},{x}_{6}}\right)\) 外，所有点对间距均大于 \(1/\sqrt{2}\) 。因此我们获得十二组间距大于 \(1/\sqrt{2}\) 的点对；事实上这是最优解。该问题的通解由以下定理给出。
+\end{tcolorbox}
+
+\begin{theorem}
+Let \(S\) be a set of diameter one in the plane. Then the number of pairs of points of \(S\) whose distance is greater than \(1/\sqrt{2}\) is at most \(\left\lfloor  {{n}^{2}/3}\right\rfloor\) , where \(n = \left| S\right|\) . Moreover, for each \(n \geq  2\) , there is a set of \(n\) points of diameter one in which exactly \(\left\lfloor  {{n}^{2}/3}\right\rfloor\) pairs of points are at distance greater than \(1/\sqrt{2}\) .
+
+\begin{tcolorbox}
+定理12.4 设 \(S\) 为平面上直径为1的点集，则其中间距大于 \(1/\sqrt{2}\) 的点对数量不超过 \(\left\lfloor  {{n}^{2}/3}\right\rfloor\) (其中 \(n = \left| S\right|\) )。此外对于每个 \(n \geq  2\) ，存在由 \(n\) 个点构成的直径为1的集合，其恰好有 \(\left\lfloor  {{n}^{2}/3}\right\rfloor\) 组点对间距大于 \(1/\sqrt{2}\) 。
+\end{tcolorbox}
+\end{theorem}
+
+Proof Let \(S \mathrel{\text{ := }} \left\{  {{x}_{1},{x}_{2},\ldots ,{x}_{n}}\right\}\) . Consider the graph \(G\) with vertex set \(S\) and edge set \(\left\{  {{x}_{i}{x}_{j} \mid  d\left( {{x}_{i},{x}_{j}}\right)  > 1/\sqrt{2}}\right\}\) , where \(d\left( {{x}_{i},{x}_{j}}\right)\) denotes the euclidean distance between \({x}_{i}\) and \({x}_{j}\) . We show that \(G\) cannot contain a copy of \({K}_{4}\) .
+
+\begin{tcolorbox}
+证明 设 \(S \mathrel{\text{ := }} \left\{  {{x}_{1},{x}_{2},\ldots ,{x}_{n}}\right\}\) 。考虑图 \(G\) ，其顶点集为 \(S\) ，边集为 \(\left\{  {{x}_{i}{x}_{j} \mid  d\left( {{x}_{i},{x}_{j}}\right)  > 1/\sqrt{2}}\right\}\) (其中 \(d\left( {{x}_{i},{x}_{j}}\right)\) 表示 \({x}_{i}\) 与 \({x}_{j}\) 间的欧氏距离)。我们将证明 \(G\) 不可能包含 \({K}_{4}\) 的副本。
+\end{tcolorbox}
+
+First, note that any four points in the plane determine an angle of at least 90 degrees between three of them: the convex hull of the points is a line, a triangle, or a quadrilateral (see Figure 12.6), and in each case there is an angle \(\overset{⏜}{{x}_{i}{x}_{j}{x}_{k}}\) of at least 90 degrees.
+
+\begin{tcolorbox}
+首先注意平面上任意四点中，至少存在三点构成的夹角不小于90度:这些点的凸包可能是直线、三角形或四边形(见图12.6)，每种情况下都存在不小于90度的夹角 \(\overset{⏜}{{x}_{i}{x}_{j}{x}_{k}}\) 。
+\end{tcolorbox}
+
+\begin{center}
+\includegraphics[width=1.0\textwidth]{images/bo_d31e24n7aajc738tfcjg_208_159_877_1231_368_0.jpg}
+\end{center}
+\hspace*{3em} 
+
+Fig. 12.6. The possible convex hulls of four points in the plane: (a) a line, (b) a triangle, (c) a quadrilateral
+
+\begin{tcolorbox}
+图12.6. 平面上四个点可能形成的凸包:(a) 直线型，(b) 三角形，(c) 四边形
+\end{tcolorbox}
+
+Now look at the three points \({x}_{i},{x}_{j},{x}_{k}\) which determine this angle. Not all the distances \(d\left( {{x}_{i},{x}_{j}}\right) ,d\left( {{x}_{j},{x}_{k}}\right)\) , and \(d\left( {{x}_{i},{x}_{k}}\right)\) can be greater than \(1/\sqrt{2}\) and less than or equal to 1 . For, if \(d\left( {{x}_{i},{x}_{j}}\right)  > 1/\sqrt{2}\) and \(d\left( {{x}_{j},{x}_{k}}\right)  > 1/\sqrt{2}\) , then \(d\left( {{x}_{i},{x}_{k}}\right)  > 1\) . The set \(\left\{  {{x}_{1},{x}_{2},\ldots ,{x}_{n}}\right\}\) is assumed to have diameter one. It follows that, of any four points in \(G\) , at least one pair cannot be joined by an edge, and hence that \(G\) cannot contain a copy of \({K}_{4}\) . By Turán’s Theorem (12.3),
+
+\begin{tcolorbox}
+现在观察构成该角度的三个点 \({x}_{i},{x}_{j},{x}_{k}\) 。并非所有距离 \(d\left( {{x}_{i},{x}_{j}}\right) ,d\left( {{x}_{j},{x}_{k}}\right)\) 、 \(d\left( {{x}_{i},{x}_{k}}\right)\) 都能大于 \(1/\sqrt{2}\) 且小于等于1。因为若 \(d\left( {{x}_{i},{x}_{j}}\right)  > 1/\sqrt{2}\) 且 \(d\left( {{x}_{j},{x}_{k}}\right)  > 1/\sqrt{2}\) ，则 \(d\left( {{x}_{i},{x}_{k}}\right)  > 1\) 。假设集合 \(\left\{  {{x}_{1},{x}_{2},\ldots ,{x}_{n}}\right\}\) 的直径为1。由此可知，在 \(G\) 的任意四个点中，至少有一对无法通过边连接，因此 \(G\) 不可能包含 \({K}_{4}\) 的副本。根据图兰定理(12.3)，
+\end{tcolorbox}
+
+\[
+e\left( G\right)  \leq  e\left( {T}_{3,n}\right)  = \left\lfloor  {{n}^{2}/3}\right\rfloor
+\]
+
+This proves the first statement.
+
+\begin{tcolorbox}
+这证明了第一个命题。
+\end{tcolorbox}
+
+One can construct a set \(\left\{  {{x}_{1},{x}_{2},\ldots ,{x}_{n}}\right\}\) of diameter one in which exactly \(\left\lfloor  {{n}^{2}/3}\right\rfloor\) pairs of points are at distance greater than \(1/\sqrt{2}\) as follows. Choose \(r\) such that \(0 < r < \left( {1 - \frac{1}{\sqrt{2}}}\right) /4\) , and draw three circles of radius \(r\) whose centres are at distance \(1 - {2r}\) from one another (see Figure 12.7). Set \(p \mathrel{\text{ := }} \lfloor n/3\rfloor\) . Place points \({x}_{1},{x}_{2},\ldots ,{x}_{p}\) in one circle, points \({x}_{p + 1},{x}_{p + 2},\ldots ,{x}_{2p}\) in another, and points \({x}_{{2p} + 1},{x}_{{2p} + 2},\ldots ,{x}_{n}\) in the third, in such a way that \(d\left( {{x}_{1},{x}_{n}}\right)  = 1\) . This set clearly has diameter one. Also, \(d\left( {{x}_{i},{x}_{j}}\right)  > 1/\sqrt{2}\) if and only if \({x}_{i}\) and \({x}_{j}\) are in different circles, and so there are exactly \(\left\lfloor  {{n}^{2}/3}\right\rfloor\) pairs \(\left( {{x}_{i},{x}_{j}}\right)\) for which \(d\left( {{x}_{i},{x}_{j}}\right)  > 1/\sqrt{2}\) .
+
+\begin{tcolorbox}
+可按如下方式构造一个直径为1的集合 \(\left\{  {{x}_{1},{x}_{2},\ldots ,{x}_{n}}\right\}\) ，其中恰好有 \(\left\lfloor  {{n}^{2}/3}\right\rfloor\) 对点之间的距离大于 \(1/\sqrt{2}\) :选择满足 \(0 < r < \left( {1 - \frac{1}{\sqrt{2}}}\right) /4\) 的 \(r\) ，绘制三个半径为 \(r\) 的圆，其圆心间距为 \(1 - {2r}\) (见图12.7)。设 \(p \mathrel{\text{ := }} \lfloor n/3\rfloor\) 。将点 \({x}_{1},{x}_{2},\ldots ,{x}_{p}\) 置于第一圆，点 \({x}_{p + 1},{x}_{p + 2},\ldots ,{x}_{2p}\) 置于第二圆，点 \({x}_{{2p} + 1},{x}_{{2p} + 2},\ldots ,{x}_{n}\) 置于第三圆，并满足 \(d\left( {{x}_{1},{x}_{n}}\right)  = 1\) 。该集合显然直径为1。且仅当 \({x}_{i}\) 与 \({x}_{j}\) 位于不同圆时， \(d\left( {{x}_{i},{x}_{j}}\right)  > 1/\sqrt{2}\) 成立，因此恰好存在 \(\left\lfloor  {{n}^{2}/3}\right\rfloor\) 对 \(\left( {{x}_{i},{x}_{j}}\right)\) 满足 \(d\left( {{x}_{i},{x}_{j}}\right)  > 1/\sqrt{2}\) 。
+\end{tcolorbox}
+
+\begin{center}
+\includegraphics[width=0.5\textwidth]{images/bo_d31e24n7aajc738tfcjg_209_480_383_586_455_0.jpg}
+\end{center}
+\hspace*{3em} 
+
+Fig. 12.7. An extremal configuration of diameter one
+
+\begin{tcolorbox}
+图12.7. 直径为1的极值配置
+\end{tcolorbox}
+
+Many other applications of extremal graph theory to combinatorial geometry and analysis can be found in the articles by Erdős et al. (1971, 1972a, b) and in the survey article by Erdős and Purdy (1995).
+
+\begin{tcolorbox}
+极值图论在组合几何与分析中的其他应用可参阅Erdős等人(1971, 1972a, b)的论文及Erdős与Purdy(1995)的综述文章。
+\end{tcolorbox}
+
+\section*{Exercises}
+
+\begin{comment}
+  
+    
+
+12.2.1 A certain bridge club has a special rule to the effect that four members may play together only if no two of them have previously partnered each other. At one meeting fourteen members, each of whom has previously partnered five others, turn up. Three games are played and then proceedings come to a halt because of the club rule. Just as the members are preparing to leave, a new member, unknown to any one of them, arrives. Show that at least one more game can now be played.
+
+\begin{tcolorbox}
+12.2.1 某桥牌俱乐部特别规定:只有当四名会员之间从未搭档过时才能同桌竞技。某次聚会中，十四位曾各自与其他五人搭档过的会员到场。进行三局游戏后，因俱乐部规则被迫中止。正当会员们准备离场时，一位与他们素不相识的新会员抵达。证明此时至少能再开展一局游戏。
+\end{tcolorbox}
+
+12.2.2 A flat circular city of radius six miles is patrolled by eighteen police cars, which communicate with one another by radio. If the range of a radio is nine miles, show that, at any time, there are always at least two cars each of which can communicate with at least five others.
+
+\begin{tcolorbox}
+12.2.2 半径六英里的圆形平面城市由十八辆警车巡逻，车辆通过无线电通信。若无线电有效范围为九英里，证明任意时刻至少存在两辆警车，每辆均可与另外五辆及以上保持通信。
+\end{tcolorbox}
+
+\section*{12.2 .3}
+
+a) Show that \(\left( \frac{k - 1}{2k}\right) {n}^{2} - \frac{1}{8}k \leq  {t}_{k}\left( n\right)  \leq  \left( \frac{k - 1}{2k}\right) {n}^{2}\) .
+
+\begin{tcolorbox}
+a) 证明 \(\left( \frac{k - 1}{2k}\right) {n}^{2} - \frac{1}{8}k \leq  {t}_{k}\left( n\right)  \leq  \left( \frac{k - 1}{2k}\right) {n}^{2}\) 。
+\end{tcolorbox}
+
+b) Deduce that \({t}_{k}\left( n\right)  = \left\lfloor  {\left( \frac{k - 1}{2k}\right) {n}^{2}}\right\rfloor\) for all \(k < 8\) .
+
+\begin{tcolorbox}
+b) 推导出对所有 \(k < 8\) 都有 \({t}_{k}\left( n\right)  = \left\lfloor  {\left( \frac{k - 1}{2k}\right) {n}^{2}}\right\rfloor\) 。
+\end{tcolorbox}
+
+12.2.4 Let \(G\) be a graph on \(n\) vertices and more than \({t}_{k - 1}\left( n\right)\) edges, where \({t}_{k - 1}\left( n\right)  \mathrel{\text{ := }} e\left( {T}_{k - 1,n}\right)\) . Show that a clique \(S\) of \(k\) vertices can be found by the following greedy algorithm.
+
+\begin{tcolorbox}
+12.2.4 设 \(G\) 是 \(n\) 个顶点且边数超过 \({t}_{k - 1}\left( n\right)\) 的图，其中 \({t}_{k - 1}\left( n\right)  \mathrel{\text{ := }} e\left( {T}_{k - 1,n}\right)\) 。证明可通过以下贪心算法找到 \(k\) 个顶点的团 \(S\) 。
+\end{tcolorbox}
+
+
+
+\hspace*{2em} set \(S \mathrel{\text{ := }} \varnothing\) and \(i \mathrel{\text{ := }} 1\)
+
+\hspace*{1em} while \(i < k\) do
+
+\hspace*{1em} 3: select a vertex \({v}_{i}\) of maximum degree in \(G\)
+
+\hspace*{2em} replace \(S\) by \(S \cup  \left\{  {v}_{i}\right\}  ,G\) by \(G\left\lbrack  {N\left( {v}_{i}\right) }\right\rbrack\) and \(i\) by \(i + 1\)
+
+5: end while
+
+6: select a vertex \({v}_{k}\) of maximum degree in \(G\)
+
+\hspace*{2em} replace \(S\) by \(S \cup  \left\{  {v}_{k}\right\}\)
+
+\hspace*{2em} return \(S\)
+
+
+
+(J.A. Bondy)
+
+\begin{tcolorbox}
+(J.A. 邦迪)
+\end{tcolorbox}
+
+12.2.5 A graph \(G\) is degree-majorized by a graph \(H\) if \(v\left( G\right)  = v\left( H\right)\) and the degree sequence of \(G\) (in nondecreasing order) is majorized termwise by that of \(H\) .
+
+\begin{tcolorbox}
+12.2.5 若 \(v\left( G\right)  = v\left( H\right)\) 且 \(G\) 的度序列(按非递减顺序排列)被 \(H\) 的度序列逐项控制，则称图 \(G\) 被图 \(H\) 度支配。
+\end{tcolorbox}
+
+a) Let \(G\) be a graph which contains no copy of \({K}_{k}\) . Show that \(G\) is degree-majorized by a complete(k - 1)-partite graph.
+
+\begin{tcolorbox}
+a) 设 \(G\) 是不含 \({K}_{k}\) 副本的图。证明 \(G\) 可被完全 (k-1)-部图度支配。
+\end{tcolorbox}
+
+b) Deduce Turán's Theorem.
+
+\begin{tcolorbox}
+b) 由此推导图兰定理。
+\end{tcolorbox}
+
+(P. ERDős)
+
+12.2.6 Turán Hypergraph
+
+\begin{tcolorbox}
+12.2.6 图兰超图
+\end{tcolorbox}
+
+Let \(V\) be an \(n\) -set. A \(k\) -uniform hypergraph(V, F)is complete if \(\mathcal{F} = \left( \begin{array}{l} V \\  k \end{array}\right)\) , the set of all \(\left( \begin{array}{l} n \\  k \end{array}\right) k\) -subsets of \(V\) . This hypergraph is denoted \({K}_{n}^{\left( k\right) }\) .
+
+\begin{tcolorbox}
+设 \(V\) 为 \(n\) 集。若 \(\mathcal{F} = \left( \begin{array}{l} V \\  k \end{array}\right)\) (即 \(V\) 的所有 \(\left( \begin{array}{l} n \\  k \end{array}\right) k\) 子集构成的集合)，则称 \(k\) 均匀超图 (V, F) 是完全的，记作 \({K}_{n}^{\left( k\right) }\) 。
+\end{tcolorbox}
+
+a) Let \(\{ X,Y,Z\}\) be a partition of \(V\) into three sets which are as nearly equal in size as possible, and let \(\mathcal{F}\) be the union of \(\{ \{ x,y,z\}  : x \in  X,y \in  Y,z \in  Z\}\) , \(\left\{  {\left\{  {{x}_{1},{x}_{2},y}\right\}   : {x}_{1} \in  X,{x}_{2} \in  X,y \in  Y}\right\}  ,\left\{  {\left\{  {{y}_{1},{y}_{2},z}\right\}   : {y}_{1} \in  Y,{y}_{2} \in  Y,z \in  Z}\right\}  ,\) and \(\left\{  {\left\{  {{z}_{1},{z}_{2},x}\right\}   : {z}_{1} \in  Z,{z}_{2} \in  Z,x \in  X}\right\}\) . The 3-uniform hypergraph(V, F) is called the Turán hypergraph on \(n\) vertices. Verify that this hypergraph does not contain \({K}_{4}^{\left( 3\right) }\) .
+
+\begin{tcolorbox}
+a) 将 \(V\) 划分为尽可能等大的三个子集 \(\{ X,Y,Z\}\) ，令 \(\mathcal{F}\) 为 \(\{ \{ x,y,z\}  : x \in  X,y \in  Y,z \in  Z\}\) 、 \(\left\{  {\left\{  {{x}_{1},{x}_{2},y}\right\}   : {x}_{1} \in  X,{x}_{2} \in  X,y \in  Y}\right\}  ,\left\{  {\left\{  {{y}_{1},{y}_{2},z}\right\}   : {y}_{1} \in  Y,{y}_{2} \in  Y,z \in  Z}\right\}  ,\) 和 \(\left\{  {\left\{  {{z}_{1},{z}_{2},x}\right\}   : {z}_{1} \in  Z,{z}_{2} \in  Z,x \in  X}\right\}\) 的并集。由此定义的 3-均匀超图 (V, F) 称为 \(n\) 顶点上的图兰超图。验证该超图不包含 \({K}_{4}^{\left( 3\right) }\) 。
+\end{tcolorbox}
+
+b) Let \(\{ X,Y\}\) be a partition of \(V\) into two sets which are as nearly equal in size as possible, and let \(\mathcal{F}\) be the set of all 3-subsets of \(V\) which intersect both \(X\) and \(Y\) . Verify that the hypergraph(V, F)does not contain \({K}_{5}^{\left( 3\right) }\) .
+
+\begin{tcolorbox}
+b) 将 \(V\) 划分为尽可能等大的两个子集 \(\{ X,Y\}\) ，令 \(\mathcal{F}\) 为所有同时与 \(X\) 和 \(Y\) 相交的 3 子集构成的集合。验证该超图 (V, F) 不包含 \({K}_{5}^{\left( 3\right) }\) 。
+\end{tcolorbox}
+
+(Turán (1941) conjectured that these hypergraphs are extremal configurations for the two respective extremal problems.)
+
+\begin{tcolorbox}
+(图兰 (1941) 猜想这些超图是两个极值问题的极值构型。)
+\end{tcolorbox}
+
+\[
+\text{ \_\_\_\_\_22\_\_\_\_\_ }
+\]
+
+12.2 .7
+
+a) Let \(G\) be a simple nonbipartite graph with \(m > \frac{1}{4}{\left( n - 1\right) }^{2} + 1\) . Show that \(G\) contains a triangle.
+
+b) For all odd \(n \geq  5\) , find a simple triangle-free nonbipartite graph \(G\) with \(m = \frac{1}{4}{\left( n - 1\right) }^{2} + 1\) (P.Eкобs)
+
+12.2.8 Denote by \(t\left( G\right)\) the total number of triangles of \(G\) , and by \(t\left( e\right)\) the number of triangles of \(G\) containing a given edge \(e\) .
+
+a) Let \(G\) be a simple graph on \(n\) vertices, and let \(e = {xy} \in  E\) . Show that \(d\left( x\right)  + d\left( y\right)  \leq  n + t\left( e\right) .\)
+
+b) By summing this inequality over all \(e \in  E\) , deduce that \(t\left( G\right)  \geq  m\left( {{4m} - {n}^{2}}\right) /{3n}\) . (J.W. Moon and L. Moser)
+
+c) Deduce that if \(k \geq  3\) and \(m \geq  \frac{1}{2}\left( {1 - \frac{1}{k}}\right) {n}^{2}\) , then \(t\left( G\right)  \geq  \left( \begin{array}{l} k \\  3 \end{array}\right) {\left( n/k\right) }^{3}\) .
+
+\begin{tcolorbox}
+c) 推导出若 \(k \geq  3\) 且 \(m \geq  \frac{1}{2}\left( {1 - \frac{1}{k}}\right) {n}^{2}\) ，则 \(t\left( G\right)  \geq  \left( \begin{array}{l} k \\  3 \end{array}\right) {\left( n/k\right) }^{3}\) 。
+\end{tcolorbox}
+
+(A.W. GooDMAN)
+
+\begin{tcolorbox}
+(A.W. 古德曼)
+\end{tcolorbox}
+
+d) For \(k \geq  3\) and \(n \equiv  0\left( {\;\operatorname{mod}\;k}\right)\) , construct a graph \(G\) with \(m = \frac{1}{2}\left( {1 - \frac{1}{k}}\right) {n}^{2}\) and \(t\left( G\right)  = \left( \begin{array}{l} k \\  3 \end{array}\right) {\left( n/k\right) }^{3}.\) (Compare with Exercise 2.1.17.) 12.2.9
+
+\begin{tcolorbox}
+d) 对于 \(k \geq  3\) 和 \(n \equiv  0\left( {\;\operatorname{mod}\;k}\right)\) ，构造一个具有 \(m = \frac{1}{2}\left( {1 - \frac{1}{k}}\right) {n}^{2}\) 和 \(t\left( G\right)  = \left( \begin{array}{l} k \\  3 \end{array}\right) {\left( n/k\right) }^{3}.\) 的图 \(G\) (对比习题2.1.17)12.2.9
+\end{tcolorbox}
+
+a) Show that if \(m \geq  \left\lfloor  {{n}^{2}/4}\right\rfloor   + 1\) , then \(t\left( G\right)  \geq  \lfloor n/2\rfloor\) , where \(t\left( G\right)\) is the number of triangles of \(G\) . (H. Rademacher)
+
+\begin{tcolorbox}
+a) 证明若 \(m \geq  \left\lfloor  {{n}^{2}/4}\right\rfloor   + 1\) ，则 \(t\left( G\right)  \geq  \lfloor n/2\rfloor\) ，其中 \(t\left( G\right)\) 表示 \(G\) 的三角形数量。(H. 拉德马赫)
+\end{tcolorbox}
+
+b) For each \(n \geq  3\) , construct a graph \(G\) with \(m = \left\lfloor  {{n}^{2}/4}\right\rfloor   + 1\) and \(t\left( G\right)  = \lfloor n/2\rfloor\) .
+
+\begin{tcolorbox}
+b) 对每个 \(n \geq  3\) ，构造一个满足 \(m = \left\lfloor  {{n}^{2}/4}\right\rfloor   + 1\) 和 \(t\left( G\right)  = \lfloor n/2\rfloor\) 的图 \(G\) 。
+\end{tcolorbox}
+
+12.2.10 Let \(G\) be a simple graph with average degree \(d\) , and let \(k\) be a positive integer.
+
+\begin{tcolorbox}
+12.2.10 设 \(G\) 为平均度为 \(d\) 的简单图， \(k\) 为正整数。
+\end{tcolorbox}
+
+a) Show that if \(\mathop{\sum }\limits_{{v \in  V}}\left( \begin{matrix} d\left( v\right) \\  2 \end{matrix}\right)  > \left( {k - 1}\right) \left( \begin{array}{l} n \\  2 \end{array}\right)\) , then \(G\) contains a copy of \({K}_{2,k}\) .
+
+\begin{tcolorbox}
+a) 证明若 \(\mathop{\sum }\limits_{{v \in  V}}\left( \begin{matrix} d\left( v\right) \\  2 \end{matrix}\right)  > \left( {k - 1}\right) \left( \begin{array}{l} n \\  2 \end{array}\right)\) ，则 \(G\) 包含 \({K}_{2,k}\) 的副本。
+\end{tcolorbox}
+
+b) Deduce that if \(d > {\left( k - 1\right) }^{1/2}{n}^{1/2} + \frac{1}{2}\) , then \(G\) contains a copy of \({K}_{2,k}\) . (Compare with Exercise 2.1.15, which treats the case \(k = 2\) .)
+
+\begin{tcolorbox}
+b) 推导出若 \(d > {\left( k - 1\right) }^{1/2}{n}^{1/2} + \frac{1}{2}\) ，则 \(G\) 包含 \({K}_{2,k}\) 的副本。(对比习题2.1.15，其处理 \(k = 2\) 的情形)
+\end{tcolorbox}
+
+c) Let \(S\) be a set of \(n\) points in the plane. By applying (b), show that the number of pairs of points of \(S\) at distance exactly one is at most \(\frac{1}{\sqrt{2}}{n}^{3/2} + \frac{1}{4}n\) .
+
+\begin{tcolorbox}
+c) 设 \(S\) 为平面上 \(n\) 个点的集合。应用(b)证明， \(S\) 中距离恰好为1的点对数最多为 \(\frac{1}{\sqrt{2}}{n}^{3/2} + \frac{1}{4}n\) 。
+\end{tcolorbox}
+
+\section*{12.2.11 The Kóvári-Sós-Turán Theorem}
+
+\begin{tcolorbox}
+\section*{12.2.11 科瓦里-索斯-图兰定理}
+\end{tcolorbox}
+
+Let \(G\) be a simple graph with average degree \(d\) , and let \(k\) and \(\ell\) be positive integers.
+
+\begin{tcolorbox}
+设 \(G\) 为平均度为 \(d\) 的简单图， \(k\) 和 \(\ell\) 为正整数。
+\end{tcolorbox}
+
+a) Show that if \(\mathop{\sum }\limits_{{v \in  V}}\left( \begin{matrix} d\left( v\right) \\  k \end{matrix}\right)  > \left( {\ell  - 1}\right) \left( \begin{array}{l} n \\  k \end{array}\right)\) , then \(G\) contains a copy of \({K}_{k,\ell }\)
+
+\begin{tcolorbox}
+a) 证明若 \(\mathop{\sum }\limits_{{v \in  V}}\left( \begin{matrix} d\left( v\right) \\  k \end{matrix}\right)  > \left( {\ell  - 1}\right) \left( \begin{array}{l} n \\  k \end{array}\right)\) ，则 \(G\) 包含 \({K}_{k,\ell }\) 的副本
+\end{tcolorbox}
+
+b) Using the identity \(\left( \begin{matrix} n \\  k - 1 \end{matrix}\right)  + \left( \begin{array}{l} n \\  k \end{array}\right)  = \left( \begin{matrix} n + 1 \\  k \end{matrix}\right)\) , show that if \(p\) and \(q\) are integers such that \(p > q\) , then \(\left( \begin{array}{l} p \\  k \end{array}\right)  + \left( \begin{array}{l} q \\  k \end{array}\right)  \geq  \left( \begin{matrix} p - 1 \\  k \end{matrix}\right)  + \left( \begin{matrix} q + 1 \\  k \end{matrix}\right)\) .
+
+\begin{tcolorbox}
+b) 利用恒等式 \(\left( \begin{matrix} n \\  k - 1 \end{matrix}\right)  + \left( \begin{array}{l} n \\  k \end{array}\right)  = \left( \begin{matrix} n + 1 \\  k \end{matrix}\right)\) ，证明若 \(p\) 和 \(q\) 是满足 \(p > q\) 的整数，则 \(\left( \begin{array}{l} p \\  k \end{array}\right)  + \left( \begin{array}{l} q \\  k \end{array}\right)  \geq  \left( \begin{matrix} p - 1 \\  k \end{matrix}\right)  + \left( \begin{matrix} q + 1 \\  k \end{matrix}\right)\) 。
+\end{tcolorbox}
+
+c) Deduce from (b) that \(\mathop{\sum }\limits_{{v \in  V}}\left( \begin{matrix} d\left( v\right) \\  k \end{matrix}\right)  \geq  n\left( \begin{array}{l} r \\  k \end{array}\right)\) , where \(r \mathrel{\text{ := }} \lfloor d\rfloor\) .
+
+\begin{tcolorbox}
+c) 由(b)推导可得 \(\mathop{\sum }\limits_{{v \in  V}}\left( \begin{matrix} d\left( v\right) \\  k \end{matrix}\right)  \geq  n\left( \begin{array}{l} r \\  k \end{array}\right)\) ，其中 \(r \mathrel{\text{ := }} \lfloor d\rfloor\) 。
+\end{tcolorbox}
+
+d) Using the bounds \(\left( \begin{array}{l} n \\  k \end{array}\right)  \leq  {n}^{k}/k!\) and \(\left( \begin{array}{l} r \\  k \end{array}\right)  \geq  {\left( r - k + 1\right) }^{k}/k!\) , deduce that if \(d > {\left( \ell  - 1\right) }^{1/k}{n}^{1 - 1/k} + k\) , then \(G\) contains a copy of \({K}_{k,\ell }\) .
+
+\begin{tcolorbox}
+d) 利用边界 \(\left( \begin{array}{l} n \\  k \end{array}\right)  \leq  {n}^{k}/k!\) 和 \(\left( \begin{array}{l} r \\  k \end{array}\right)  \geq  {\left( r - k + 1\right) }^{k}/k!\) ，推导出若 \(d > {\left( \ell  - 1\right) }^{1/k}{n}^{1 - 1/k} + k\) ，则 \(G\) 包含一个 \({K}_{k,\ell }\) 的副本。
+\end{tcolorbox}
+
+(T. Kôvári, V.T. Sós, and P. Turán)
+
+\begin{tcolorbox}
+(T. 科瓦里, V.T. 索斯, 和 P. 图兰)
+\end{tcolorbox}
+
+\section*{12.2.12 Polarity Graph}
+
+\begin{tcolorbox}
+\section*{12.2.12 极性图}
+\end{tcolorbox}
+
+A polarity of a geometric configuration(P, L)is an involution \(\pi\) of \(P \cup  \mathcal{L}\) , mapping points to lines and lines to points, which preserves incidence. Thus a point \(p\) and line \(L\) are incident if and only if the line \(\pi \left( p\right)\) and the point \(\pi \left( L\right)\) are incident. The line \(\pi \left( p\right)\) is called the polar of the point \(p\) , and the point \(\pi \left( L\right)\) the pole of the line \(L\) . The polarity graph of the configuration with respect to a polarity \(\pi\) is the graph \({G}_{\pi }\) whose vertex set is \(P\) , two vertices being joined if and only if one lies on the polar of the other.
+
+\begin{tcolorbox}
+几何配置(P, L)的极性是指 \(P \cup  \mathcal{L}\) 的一个对合 \(\pi\) ，将点映射为直线、直线映射为点，并保持关联关系。因此点 \(p\) 与直线 \(L\) 关联当且仅当直线 \(\pi \left( p\right)\) 与点 \(\pi \left( L\right)\) 关联。直线 \(\pi \left( p\right)\) 称为点 \(p\) 的极线，点 \(\pi \left( L\right)\) 称为直线 \(L\) 的极点。该配置关于极性 \(\pi\) 的极性图是指图 \({G}_{\pi }\) ，其顶点集为 \(P\) ，两个顶点相连当且仅当其中一个顶点位于另一个顶点的极线上。
+\end{tcolorbox}
+
+a) Find a polarity \(\pi\) of the Fano plane and draw its polarity graph \({G}_{\pi }\) .
+
+\begin{tcolorbox}
+a) 找出法诺平面的一个极性 \(\pi\) ，并绘制其极性图 \({G}_{\pi }\) 。
+\end{tcolorbox}
+
+b) Find a polarity \(\pi\) of the Desargues configuration whose polarity graph \({G}_{\pi }\) is isomorphic to the Petersen graph.
+
+\begin{tcolorbox}
+b) 找出德扎格配置的一个极性 \(\pi\) ，其极性图 \({G}_{\pi }\) 与佩特森图同构。
+\end{tcolorbox}
+
+c) Show that a polarity graph of a finite projective plane has diameter two.
+
+\begin{tcolorbox}
+c) 证明有限射影平面的极性图直径为二。
+\end{tcolorbox}
+
+d) How many vertices does a polarity graph of a finite projective plane of order \(n\) have, and what are their degrees? (Polarity graphs were first described by Artzy (1956), who called them reduced Levi graphs. They were rediscovered by Erdős and Rényi (1962).)
+
+\begin{tcolorbox}
+d) 阶数为 \(n\) 的有限射影平面，其极性图有多少个顶点？各顶点的度数是多少？(极性图最早由Artzy(1956)描述，他称之为简化莱维图。后由Erdős和Rényi(1962)重新发现。)
+\end{tcolorbox}
+
+12.2.13 Let \(\pi\) be the bijection of points and lines of the projective plane \(P{G}_{2,q}\) (defined in Exercise 1.3.14) which maps each point(a, b, c)to the line \({ax} + {by} + {cz} =\) 0 . Prove that \(\pi\) is a polarity of \(P{G}_{2,q}\) .
+
+\begin{tcolorbox}
+12.2.13 设 \(\pi\) 为射影平面 \(P{G}_{2,q}\) (定义见习题1.3.14)中点和直线的双射，将每个点(a, b, c)映射到直线 \({ax} + {by} + {cz} =\) 0。证明 \(\pi\) 是 \(P{G}_{2,q}\) 的一个极性。
+\end{tcolorbox}
+
+12.2.14 An absolute point of a polarity is a point which lies on its polar.
+
+\begin{tcolorbox}
+12.2.14 极性的绝对点是指位于其极线上的点。
+\end{tcolorbox}
+
+a) Show that the polarity \(\pi\) defined in Exercise 12.2.13 has \(q + 1\) absolute points. (Baer (1946) proved that every polarity of a finite projective plane of order \(n\) has at least \(n + 1\) absolute points.)
+
+\begin{tcolorbox}
+a) 证明习题12.2.13中定义的极性 \(\pi\) 具有 \(q + 1\) 个绝对点。(Baer(1946)证明了阶数为 \(n\) 的有限射影平面的每个极性至少具有 \(n + 1\) 个绝对点。)
+\end{tcolorbox}
+
+b) Deduce that the polarity graph of a finite projective plane \(P{G}_{2,q}\) has \({q}^{2} + q + 1\) vertices, \(\frac{1}{2}q{\left( q + 1\right) }^{2}\) edges and no 4-cycles.
+
+\begin{tcolorbox}
+b) 推导出有限射影平面 \(P{G}_{2,q}\) 的极性图具有 \({q}^{2} + q + 1\) 个顶点、 \(\frac{1}{2}q{\left( q + 1\right) }^{2}\) 条边且不含4-环。
+\end{tcolorbox}
+
+(W.G. Brown; P. Erdős, A. Rényi, and V.T. Sós) (Füredi (1996) proved that, when \(q\) is a prime power, \(q > {13}\) , polarity graphs with \({q}^{2} + q + 1\) vertices are extremal graphs without 4-cycles.)
+
+\begin{tcolorbox}
+(W.G.布朗；P.埃尔德什，A.伦伊，及V.T.索斯) (富雷迪(1996)证明当 \(q\) 为素数幂时，具有 \({q}^{2} + q + 1\) 个顶点的极性图是不含4-环的极图。)
+\end{tcolorbox}
+
+12.2.15 Let \(H\) be a simple graph which contains no 3-cube. By Exercise 2.2.2a, \(H\) has a spanning bipartite subgraph \(G\) with \(e\left( G\right)  \geq  \frac{1}{2}e\left( H\right)\) . For distinct vertices \(x\) and \(y\) of \(G\) , denote by \(p\left( {x,y}\right)\) the number of \({xy}\) -paths of length three in \(G\) , and set \(X \mathrel{\text{ := }} N\left( x\right)\) and \(Y \mathrel{\text{ := }} N\left( y\right)\) .
+
+\begin{tcolorbox}
+12.2.15 设 \(H\) 为不含3-立方体的简单图。根据习题2.2.2a， \(H\) 存在生成二分子图 \(G\) 满足 \(e\left( G\right)  \geq  \frac{1}{2}e\left( H\right)\) 。对于 \(G\) 中不同顶点 \(x\) 与 \(y\) ，记 \(p\left( {x,y}\right)\) 为 \(G\) 中长度为三的 \({xy}\) -路径数量，并设 \(X \mathrel{\text{ := }} N\left( x\right)\) 和 \(Y \mathrel{\text{ := }} N\left( y\right)\) 。
+\end{tcolorbox}
+
+a) Show that:
+
+\begin{tcolorbox}
+a) 证明:
+\end{tcolorbox}
+
+i) if \(X \cap  Y \neq  \varnothing\) , then \(p\left( {x,y}\right)  = 0\) ,
+
+\begin{tcolorbox}
+i) 若 \(X \cap  Y \neq  \varnothing\) ，则 \(p\left( {x,y}\right)  = 0\) ；
+\end{tcolorbox}
+
+ii) if \(X \cap  Y = \varnothing\) , then the subgraph \(B\left\lbrack  {X,Y}\right\rbrack\) whose vertex set is \(X \cup  Y\) and whose edge set is \(\{ {uv} \in  E\left( G\right)  : u \in  X,v \in  Y\}\) contains no 6-cycle.
+
+\begin{tcolorbox}
+ii) 若 \(X \cap  Y = \varnothing\) ，则以 \(X \cup  Y\) 为顶点集、 \(\{ {uv} \in  E\left( G\right)  : u \in  X,v \in  Y\}\) 为边集的子图 \(B\left\lbrack  {X,Y}\right\rbrack\) 不含6-环。
+\end{tcolorbox}
+
+b) Deduce that \(p\left( {x,y}\right)  \leq  {c}_{1}{\left( d\left( x\right)  + d\left( y\right) \right) }^{4/3}\) for all \(x,y \in  V\) , where \({c}_{1}\) is a suitable positive constant.
+
+\begin{tcolorbox}
+b) 推导出对所有 \(x,y \in  V\) 有 \(p\left( {x,y}\right)  \leq  {c}_{1}{\left( d\left( x\right)  + d\left( y\right) \right) }^{4/3}\) ，其中 \({c}_{1}\) 为适当正常数。
+\end{tcolorbox}
+
+c) Using the inequality
+
+\begin{tcolorbox}
+c) 利用不等式
+\end{tcolorbox}
+
+\[
+\mathop{\sum }\limits_{{i = 1}}^{n}{a}_{i}^{\gamma } \geq  {n}^{1 - \gamma }{\left( \mathop{\sum }\limits_{{i = 1}}^{n}{a}_{i}\right) }^{\gamma }
+\]
+
+valid for positive real numbers \({a}_{i},1 \leq  i \leq  n\) , and \(\gamma  \geq  1\) , deduce that \(G\) has at most \({c}_{2}{n}^{2}{d}^{4/3}\) paths of length three, where \({c}_{2}\) is a suitable positive constant and \(d\) is the average degree of \(G\) .
+
+\begin{tcolorbox}
+对正实数 \({a}_{i},1 \leq  i \leq  n\) 和 \(\gamma  \geq  1\) 成立，推导出 \(G\) 至多有 \({c}_{2}{n}^{2}{d}^{4/3}\) 条长度为三的路径，其中 \({c}_{2}\) 为适当正常数， \(d\) 是 \(G\) 的平均度数。
+\end{tcolorbox}
+
+d) By appealing to Exercise 13.2.6, conclude that \(m < c{n}^{8/5}\) for some positive constant \(c\) . (R. Pinchasi and M. Sharir)
+
+\begin{tcolorbox}
+d) 根据习题13.2.6，得出存在正常数 \(c\) 使得 \(m < c{n}^{8/5}\) 。(R.平查西与M.沙里尔)
+\end{tcolorbox}
+\end{comment}
+\section{Ramsey's Theorem}
+
+
+RAMSEY NUMBERS AND RAMSEY GRAPHS
+
+\begin{tcolorbox}
+拉姆齐数与拉姆齐图
+\end{tcolorbox}
+
+Because cliques are complements of stable sets, if a graph has no large cliques, one might expect it to have a large stable set. That this is indeed the case was first proved by Ramsey (1930). He showed that, given any positive integers \(k\) and \(\ell\) , there exists a smallest integer \(r\left( {k,\ell }\right)\) such that every graph on \(r\left( {k,\ell }\right)\) vertices contains either a clique of \(k\) vertices or a stable set of \(\ell\) vertices. By complementarity, \(r\left( {k,\ell }\right)  = r\left( {\ell ,k}\right)\) (Exercise 12.3.1). Also, it is easily seen that:
+
+\begin{tcolorbox}
+由于团是稳定集的补集，若某图不含大团，则可推测其存在大稳定集。拉姆齐(1930)首次证明该结论:给定任意正整数 \(k\) 和 \(\ell\) ，存在最小整数 \(r\left( {k,\ell }\right)\) 使得 \(r\left( {k,\ell }\right)\) 个顶点的图必含 \(k\) 顶点团或 \(\ell\) 顶点稳定集。由互补性， \(r\left( {k,\ell }\right)  = r\left( {\ell ,k}\right)\) (习题12.3.1)。显然有:
+\end{tcolorbox}
+
+\[
+r\left( {1,\ell }\right)  = r\left( {k,1}\right)  = 1 \tag{12.3}
+\]
+
+and
+
+\begin{tcolorbox}
+及
+\end{tcolorbox}
+
+\[
+r\left( {2,\ell }\right)  = \ell ,\;r\left( {k,2}\right)  = k \tag{12.4}
+\]
+
+The numbers \(r\left( {k,\ell }\right)\) are known as the Ramsey numbers; when \(k = \ell\) , they are called diagonal Ramsey numbers. The following theorem on Ramsey numbers is due to Erdős and Szekeres (1935) and Greenwood and Gleason (1955).
+
+\begin{tcolorbox}
+数 \(r\left( {k,\ell }\right)\) 称为拉姆齐数；当 \(k = \ell\) 时称对角拉姆齐数。下述关于拉姆齐数的定理分别由埃尔德什-塞凯赖什(1935)和格林伍德-格里森(1955)给出。
+\end{tcolorbox}
+
+\begin{theorem}
+For any two integers \(k \geq  2\) and \(\ell  \geq  2\) ,
+
+\begin{tcolorbox}
+定理12.5 对任意两整数 \(k \geq  2\) 和 \(\ell  \geq  2\) ，
+\end{tcolorbox}
+
+\[
+r\left( {k,\ell }\right)  \leq  r\left( {k,\ell  - 1}\right)  + r\left( {k - 1,\ell }\right)  \tag{12.5}
+\]
+
+Furthermore, if \(r\left( {k,\ell  - 1}\right)\) and \(r\left( {k - 1,\ell }\right)\) are both even, strict inequality holds in (12.5).
+
+\end{theorem}
+\begin{tcolorbox}
+此外，若 \(r\left( {k,\ell  - 1}\right)\) 和 \(r\left( {k - 1,\ell }\right)\) 均为偶数，则(12.5)式中严格不等式成立。
+\end{tcolorbox}
+
+Proof Let \(G\) be a graph on \(r\left( {k,\ell  - 1}\right)  + r\left( {k - 1,\ell }\right)\) vertices, and let \(v \in  V\) . We distinguish two cases:
+
+\begin{tcolorbox}
+证明 设 \(G\) 为具有 \(r\left( {k,\ell  - 1}\right)  + r\left( {k - 1,\ell }\right)\) 个顶点的图，令 \(v \in  V\) 。我们区分两种情况:
+\end{tcolorbox}
+
+1. Vertex \(v\) is nonadjacent to a set \(S\) of at least \(r\left( {k,\ell  - 1}\right)\) vertices.
+
+\begin{tcolorbox}
+1. 顶点 \(v\) 与至少 \(r\left( {k,\ell  - 1}\right)\) 个顶点的集合 \(S\) 不相邻。
+\end{tcolorbox}
+
+2. Vertex \(v\) is adjacent to a set \(T\) of at least \(r\left( {k - 1,\ell }\right)\) vertices.
+
+\begin{tcolorbox}
+2. 顶点 \(v\) 与至少 \(r\left( {k - 1,\ell }\right)\) 个顶点的集合 \(T\) 相邻。
+\end{tcolorbox}
+
+Note that either case 1 or case 2 must hold because the number of vertices to which \(v\) is nonadjacent plus the number of vertices to which \(v\) is adjacent is equal to \(r\left( {k,\ell  - 1}\right)  + r\left( {k - 1,\ell }\right)  - 1\) .
+
+\begin{tcolorbox}
+注意情况1或情况2必然成立，因为与 \(v\) 不相邻的顶点数加上与其相邻的顶点数等于 \(r\left( {k,\ell  - 1}\right)  + r\left( {k - 1,\ell }\right)  - 1\) 。
+\end{tcolorbox}
+
+In case 1, \(G\left\lbrack  S\right\rbrack\) contains either a clique of \(k\) vertices or a stable set of \(\ell  - 1\) vertices, and therefore \(G\left\lbrack  {S\cup \{ v\} }\right\rbrack\) contains either a clique of \(k\) vertices or a stable set of \(\ell\) vertices. Similarly, in case \(2,G\left\lbrack  {T\cup \{ v\} }\right\rbrack\) contains either a clique of \(k\) vertices or a stable set of \(\ell\) vertices. Because either case 1 or case 2 must hold, it follows that \(G\) contains either a clique of \(k\) vertices or a stable set of \(\ell\) vertices. This proves (12.5).
+
+\begin{tcolorbox}
+在情况1中， \(G\left\lbrack  S\right\rbrack\) 要么包含 \(k\) 个顶点的团，要么包含 \(\ell  - 1\) 个顶点的独立集，因此 \(G\left\lbrack  {S\cup \{ v\} }\right\rbrack\) 要么包含 \(k\) 个顶点的团，要么包含 \(\ell\) 个顶点的独立集。类似地，在情况 \(2,G\left\lbrack  {T\cup \{ v\} }\right\rbrack\) 中，要么包含 \(k\) 个顶点的团，要么包含 \(\ell\) 个顶点的独立集。由于情况1或情况2必然成立，故 \(G\) 要么包含 \(k\) 个顶点的团，要么包含 \(\ell\) 个顶点的独立集。由此得证(12.5)。
+\end{tcolorbox}
+
+Now suppose that \(r\left( {k,\ell  - 1}\right)\) and \(r\left( {k - 1,\ell }\right)\) are both even, and let \(G\) be a graph on \(r\left( {k,\ell  - 1}\right)  + r\left( {k - 1,\ell }\right)  - 1\) vertices. Because \(G\) has an odd number of vertices, it follows from Corollary 1.2 that some vertex \(v\) is of even degree; in particular, \(v\) cannot be adjacent to precisely \(r\left( {k - 1,\ell }\right)  - 1\) vertices. Consequently, either case 1 or case 2 above holds, and \(G\) therefore contains either a clique of \(k\) vertices or a stable set of \(\ell\) vertices. Thus, as asserted,
+
+\begin{tcolorbox}
+现假设 \(r\left( {k,\ell  - 1}\right)\) 和 \(r\left( {k - 1,\ell }\right)\) 均为偶数，令 \(G\) 为具有 \(r\left( {k,\ell  - 1}\right)  + r\left( {k - 1,\ell }\right)  - 1\) 个顶点的图。由于 \(G\) 的顶点数为奇数，根据推论1.2可知存在某个顶点 \(v\) 的度数为偶数；特别地， \(v\) 不可能恰好与 \(r\left( {k - 1,\ell }\right)  - 1\) 个顶点相邻。因此上述情况1或情况2必居其一， \(G\) 中要么存在 \(k\) 个顶点的团，要么存在 \(\ell\) 个顶点的独立集。如此即证得:
+\end{tcolorbox}
+
+\[
+r\left( {k,\ell }\right)  \leq  r\left( {k,\ell  - 1}\right)  + r\left( {k - 1,\ell }\right)  - 1
+\]
+
+The determination of the Ramsey numbers in general is a very difficult unsolved problem. Lower bounds can be obtained by the construction of suitable graphs. Consider, for example, the four graphs in Figure 12.8.
+
+\begin{tcolorbox}
+拉姆齐数(Ramsey numbers)的确定总体上是个尚未解决的难题。通过构造适当图可以获得下界，例如考察图12.8中的四个图。
+\end{tcolorbox}
+
+\begin{center}
+\includegraphics[width=0.8\textwidth]{images/bo_d31e24n7aajc738tfcjg_214_289_173_968_969_0.jpg}
+\end{center}
+\hspace*{3em} 
+
+Fig. 12.8. (a) A (3,3)-Ramsey graph, (b) a (3,4)-Ramsey graph, (c) a (3,5)-Ramsey graph, (d) a (4,4)-Ramsey graph
+
+\begin{tcolorbox}
+图12.8. (a) (3,3)-拉姆齐图，(b) (3,4)-拉姆齐图，(c) (3,5)-拉姆齐图，(d) (4,4)-拉姆齐图
+\end{tcolorbox}
+
+The 5-cycle (Figure 12.8a) contains no clique of three vertices and no stable set of three vertices. It shows, therefore, that
+
+\begin{tcolorbox}
+五边形环(图12.8a)既不包含三个顶点的团，也不包含三个顶点的独立集。因此它表明
+\end{tcolorbox}
+
+\[
+r\left( {3,3}\right)  \geq  6 \tag{12.6}
+\]
+
+The graph of Figure 12.8b is the Wagner graph (see Section 10.5). It contains no clique of three vertices and no stable set of four vertices. Hence
+
+\begin{tcolorbox}
+图12.8b展示的是瓦格纳图(参见第10.5节)。该图既无三个顶点的团，也无四个顶点的独立集。由此可得
+\end{tcolorbox}
+
+\[
+r\left( {3,4}\right)  \geq  9 \tag{12.7}
+\]
+
+Similarly, the graph of Figure 12.8c shows that
+
+\begin{tcolorbox}
+类似地，图12.8c所示的图表明
+\end{tcolorbox}
+
+\[
+r\left( {3,5}\right)  \geq  {14} \tag{12.8}
+\]
+
+and the graph of Figure 12.8d yields
+
+\begin{tcolorbox}
+而图12.8d的图则得出
+\end{tcolorbox}
+
+\[
+r\left( {4,4}\right)  \geq  {18} \tag{12.9}
+\]
+
+With the aid of Theorem 12.5 and equations (12.4) we can now show that equality in fact holds in (12.6)-(12.9). Firstly, by (12.5) and (12.4),
+
+\begin{tcolorbox}
+借助定理12.5和等式(12.4)，我们现在可以证明等式(12.6)-(12.9)实际上成立。首先，根据(12.5)和(12.4)
+\end{tcolorbox}
+
+\[
+r\left( {3,3}\right)  \leq  r\left( {3,2}\right)  + r\left( {2,3}\right)  = 6 \tag{12.10}
+\]
+
+and therefore, using (12.6), we have \(r\left( {3,3}\right)  = 6\) . Noting that \(r\left( {3,3}\right)\) and \(r\left( {2,4}\right)\) are both even, we apply Theorem 12.5 and (12.4) to obtain
+
+\begin{tcolorbox}
+因此，利用(12.6)可得 \(r\left( {3,3}\right)  = 6\) 。注意到 \(r\left( {3,3}\right)\) 和 \(r\left( {2,4}\right)\) 均为偶数，我们应用定理12.5和(12.4)得到
+\end{tcolorbox}
+
+\[
+r\left( {3,4}\right)  \leq  r\left( {3,3}\right)  + r\left( {2,4}\right)  - 1 = 9
+\]
+
+With (12.7) this gives \(r\left( {3,4}\right)  = 9\) . Now we again apply (12.5) and (12.4) to obtain
+
+\begin{tcolorbox}
+结合(12.7)可推出 \(r\left( {3,4}\right)  = 9\) 。现再次运用(12.5)和(12.4)得出
+\end{tcolorbox}
+
+\[
+r\left( {3,5}\right)  \leq  r\left( {3,4}\right)  + r\left( {2,5}\right)  = {14}
+\]
+
+and
+
+\begin{tcolorbox}
+以及
+\end{tcolorbox}
+
+\[
+r\left( {4,4}\right)  \leq  r\left( {4,3}\right)  + r\left( {3,4}\right)  = {18}
+\]
+
+which, together with (12.8) and (12.9), respectively, yield \(r\left( {3,5}\right)  = {14}\) and \(r\left( {4,4}\right)  =\) 18.
+
+\begin{tcolorbox}
+这些结果分别与(12.8)和(12.9)联立，得到 \(r\left( {3,5}\right)  = {14}\) 和 \(r\left( {4,4}\right)  =\) 18。
+\end{tcolorbox}
+
+The following table shows all the Ramsey numbers \(r\left( {k,\ell }\right)\) known to date, where \(3 \leq  k \leq  \ell\) .
+
+\begin{tcolorbox}
+下表列出了目前已知的所有拉姆齐数 \(r\left( {k,\ell }\right)\) ，其中 \(3 \leq  k \leq  \ell\) 。
+\end{tcolorbox}
+
+\begin{center}
+\begin{tabular}{|c|c|c|c|c|c|c|c|c|}
+\hline
+\(k\) & 33 & 3 & 3 & 3 & 3 & 3 & 4 & 4 \\
+\cline{1-9}
+\(\ell\) & 34 & 5 & 6 & 7 & 8 & 9 & 4 & 5 \\
+\cline{1-9}
+\(r\left( {k,\ell }\right)\) & 69 & 14 & 18 & 23 & 28 & 36 & 18 & 25 \\
+\cline{1-9}
+\hline
+\end{tabular}
+\end{center}
+
+A \(\left( {k,\ell }\right)\) -Ramsey graph is a graph on \(r\left( {k,\ell }\right)  - 1\) vertices that contains neither a clique of \(k\) vertices nor a stable set of \(\ell\) vertices. By definition of \(r\left( {k,\ell }\right)\) , such graphs exist for all \(k \geq  2\) and \(\ell  \geq  2\) . Ramsey graphs often seem to possess interesting structures. All of the graphs in Figure 12.8 are Ramsey graphs; the last two can be obtained from finite fields in the following way. We get the(3,5)-Ramsey graph by regarding the thirteen vertices as elements of the field of integers modulo 13, and joining two vertices by an edge if their difference is a cubic residue of 13 (namely, 1,5,8, or 12); the(4,4)-Ramsey graph is obtained by regarding the vertices as elements of the field of integers modulo 17, and joining two vertices if their difference is a quadratic residue of 17 (namely,1,2,4,8,9,13,15, or 16). For \(k = 2,3\) , and 4, the(k, k)-Ramsey graphs are self-complementary (that is, isomorphic to their complements) (Exercise 12.3.2). Whether this is true for all values of \(k\) is an open question.
+
+\begin{tcolorbox}
+\(\left( {k,\ell }\right)\) -拉姆齐图是指具有 \(r\left( {k,\ell }\right)  - 1\) 个顶点、既不含 \(k\) 个顶点团也不含 \(\ell\) 个顶点独立集的图。根据 \(r\left( {k,\ell }\right)\) 的定义，这类图对所有 \(k \geq  2\) 和 \(\ell  \geq  2\) 都存在。拉姆齐图往往具有有趣的结构特征，图12.8中所有图形均为拉姆齐图；最后两个图可通过有限域构造:将13个顶点视为模13整数域的元素，当两顶点差值属于13的立方剩余(即1,5,8,12)时连接边，即得(3,5)-拉姆齐图；将17个顶点视为模17整数域的元素，当差值属于17的二次剩余(即1,2,4,8,9,13,15,16)时连接边，则得(4,4)-拉姆齐图。当 \(k = 2,3\) 取值为3和4时，(k, k)-拉姆齐图具有自补性(即与其补图同构)(习题12.3.2)。该性质是否对所有 \(k\) 值成立仍属未解之谜。
+\end{tcolorbox}
+
+\section*{BOUNDS ON RAMSEY NUMBERS【拉姆齐数的界】}
+
+Theorem 12.5 yields the following upper bound for the Ramsey numbers.
+
+\begin{tcolorbox}
+定理12.5给出了拉姆齐数的如下上界。
+\end{tcolorbox}
+
+Theorem 12.6 For all positive integers \(k\) and \(\ell\) ,
+
+\begin{tcolorbox}
+定理12.6 对所有正整数 \(k\) 和 \(\ell\)
+\end{tcolorbox}
+
+\[
+r\left( {k,\ell }\right)  \leq  \left( \begin{matrix} k + \ell  - 2 \\  k - 1 \end{matrix}\right)
+\]
+
+Proof By induction on \(k + \ell\) . Using (12.3) and (12.4), we see that the theorem holds when \(k + \ell  \leq  5\) . Let \(m\) and \(n\) be positive integers, and assume that the theorem is valid for all positive integers \(k\) and \(\ell\) such that \(5 \leq  k + \ell  < m + n\) . Then, by Theorem 12.5 and the induction hypothesis,
+
+\begin{tcolorbox}
+证明 对 \(k + \ell\) 进行归纳。由(12.3)和(12.4)可知当 \(k + \ell  \leq  5\) 时定理成立。设 \(m\) 和 \(n\) 为正整数，并假设定理对所有满足 \(5 \leq  k + \ell  < m + n\) 的正整数 \(k\) 和 \(\ell\) 成立。根据定理12.5和归纳假设
+\end{tcolorbox}
+
+\[
+r\left( {m,n}\right)  \leq  r\left( {m,n - 1}\right)  + r\left( {m - 1,n}\right)
+\]
+
+\[
+\leq  \left( \begin{matrix} m + n - 3 \\  m - 1 \end{matrix}\right)  + \left( \begin{matrix} m + n - 3 \\  m - 2 \end{matrix}\right)  = \left( \begin{matrix} m + n - 2 \\  m - 1 \end{matrix}\right)
+\]
+
+Thus the theorem holds for all values of \(k\) and \(\ell\) .
+
+\begin{tcolorbox}
+因此该定理对所有 \(k\) 和 \(\ell\) 的值均成立。
+\end{tcolorbox}
+
+On noting that \(\left( \begin{matrix} k + \ell  - 2 \\  k - 1 \end{matrix}\right)\) is the number of(k - 1)-subsets of a \(\left( {k + \ell  - 2}\right)\) -set, whereas \({2}^{k + \ell  - 2}\) is the total number of subsets of this set, we have
+
+\begin{tcolorbox}
+注意到 \(\left( \begin{matrix} k + \ell  - 2 \\  k - 1 \end{matrix}\right)\) 是 \(\left( {k + \ell  - 2}\right)\) 集合中(k-1)子集的数量，而 \({2}^{k + \ell  - 2}\) 是该集合所有子集的总数时，可得
+\end{tcolorbox}
+
+Corollary 12.7 For all positive integers \(k\) and \(\ell ,r\left( {k,\ell }\right)  \leq  {2}^{k + \ell  - 2}\) , with equality if and only if \(k = \ell  = 1\) .
+
+\begin{tcolorbox}
+推论12.7 对所有正整数 \(k\) 和 \(\ell ,r\left( {k,\ell }\right)  \leq  {2}^{k + \ell  - 2}\) 成立，当且仅当 \(k = \ell  = 1\) 时取等号。
+\end{tcolorbox}
+
+Corollary 12.7 shows, in particular, that the diagonal Ramsey numbers grow at most exponentially. We now give an exponential lower bound for these numbers. Due to Erdős (1947), it is obtained by means of a powerful counting technique known as the probabilistic method. This technique, introduced and developed by Erdős in collaboration with other Hungarian mathematicians, including P. Turán, has been applied to remarkable effect in combinatorics, number theory, and computer science, as well as in graph theory. A more formal and detailed account of the method is given in Chapter 13.
+
+\begin{tcolorbox}
+推论12.7特别表明，对角Ramsey数至多呈指数级增长。现在我们给出这些数的指数下界。由Erdős(1947)提出，这是通过称为概率方法的强大计数技术获得的。该技术由Erdős与包括P. Turán在内的匈牙利数学家合作提出并发展，已在组合数学、数论、计算机科学以及图论中取得显著成效。第13章将对该方法进行更正式详细的阐述。
+\end{tcolorbox}
+
+Theorem 12.8 For all positive integers \(k\) ,
+
+\begin{tcolorbox}
+定理12.8 对所有正整数 \(k\) 成立
+\end{tcolorbox}
+
+\[
+r\left( {k,k}\right)  \geq  {2}^{k/2}
+\]
+
+Proof Because \(r\left( {1,1}\right)  = 1\) and \(r\left( {2,2}\right)  = 2\) , we may assume that \(k \geq  3\) . As in Section 1.2, we denote by \({\mathcal{G}}_{n}\) the set of simple graphs with vertex set \(\left\{  {{v}_{1},{v}_{2},\ldots ,{v}_{n}}\right\}\) . Let \({\mathcal{G}}_{n}^{k}\) be the set of these labelled simple graphs which have a clique of \(k\) vertices.
+
+\begin{tcolorbox}
+证明 由于 \(r\left( {1,1}\right)  = 1\) 和 \(r\left( {2,2}\right)  = 2\) ，可设 \(k \geq  3\) 。如第1.2节所述，用 \({\mathcal{G}}_{n}\) 表示顶点集为 \(\left\{  {{v}_{1},{v}_{2},\ldots ,{v}_{n}}\right\}\) 的简单图集合。令 \({\mathcal{G}}_{n}^{k}\) 为这些标号简单图中含有 \(k\) 个顶点团的集合。
+\end{tcolorbox}
+
+Observe that
+
+\begin{tcolorbox}
+注意到
+\end{tcolorbox}
+
+\[
+\left| {\mathcal{G}}_{n}\right|  = {2}^{\left( \begin{matrix} n \\  2 \end{matrix}\right) } \tag{12.11}
+\]
+
+since each subset of the \(\left( \begin{array}{l} n \\  2 \end{array}\right)\) possible edges \({v}_{i}{v}_{j}\) determines a graph in \({\mathcal{G}}_{n}\) . Similarly, the number of graphs in \({\mathcal{G}}_{n}\) having a particular set of \(k\) vertices as a clique is \({2}^{\left( \begin{array}{l} n \\  2 \end{array}\right)  - \left( \begin{array}{l} k \\  2 \end{array}\right) }\) . Because there are \(\left( \begin{array}{l} n \\  k \end{array}\right)\) distinct \(k\) -element subsets of \(\left\{  {{v}_{1},{v}_{2},\ldots ,{v}_{n}}\right\}\) , we
+
+\begin{tcolorbox}
+因为 \(\left( \begin{array}{l} n \\  2 \end{array}\right)\) 条可能边 \({v}_{i}{v}_{j}\) 的每个子集都对应 \({\mathcal{G}}_{n}\) 中的一个图。同理， \({\mathcal{G}}_{n}\) 中以特定 \(k\) 个顶点为团的图数量是 \({2}^{\left( \begin{array}{l} n \\  2 \end{array}\right)  - \left( \begin{array}{l} k \\  2 \end{array}\right) }\) 。由于 \(\left\{  {{v}_{1},{v}_{2},\ldots ,{v}_{n}}\right\}\) 中存在 \(\left( \begin{array}{l} n \\  k \end{array}\right)\) 个不同的 \(k\) 元子集，我们
+\end{tcolorbox}
+
+have
+
+\begin{tcolorbox}
+有
+\end{tcolorbox}
+
+\[
+\left| {\mathcal{G}}_{n}^{k}\right|  \leq  \left( \begin{array}{l} n \\  k \end{array}\right) {2}^{\left( \begin{array}{l} n \\  2 \end{array}\right)  - \left( \begin{array}{l} k \\  2 \end{array}\right) } \tag{12.12}
+\]
+
+(The inequality arises because the graphs in \({\mathcal{G}}_{n}^{k}\) which have more than one \(k\) -clique are counted more than once by the expression on the right-hand side.)
+
+\begin{tcolorbox}
+(不等式成立是因为右侧表达式对含有多个 \(k\) 团的 \({\mathcal{G}}_{n}^{k}\) 中图进行了重复计数。)
+\end{tcolorbox}
+
+By (12.11) and (12.12),
+
+\begin{tcolorbox}
+根据(12.11)和(12.12)式，
+\end{tcolorbox}
+
+\[
+\frac{\left| {\mathcal{G}}_{n}^{k}\right| }{\left| {\mathcal{G}}_{n}\right| } \leq  \left( \begin{array}{l} n \\  k \end{array}\right) {2}^{-\left( \begin{array}{l} k \\  2 \end{array}\right) } < \frac{{n}^{k}{2}^{-\left( \begin{array}{l} k \\  2 \end{array}\right) }}{k!}
+\]
+
+Suppose that \(n < {2}^{k/2}\) . Then
+
+\begin{tcolorbox}
+假设 \(n < {2}^{k/2}\) ，则
+\end{tcolorbox}
+
+\[
+\frac{\left| {\mathcal{G}}_{n}^{k}\right| }{\left| {\mathcal{G}}_{n}\right| } < \frac{{2}^{{k}^{2}/2}{2}^{-\left( \begin{array}{l} k \\  2 \end{array}\right) }}{k!} = \frac{{2}^{k/2}}{k!} < \frac{1}{2}
+\]
+
+In other words, if \(n < {2}^{k/2}\) , then fewer than half of the graphs in \({\mathcal{G}}_{n}\) contain a clique of \(k\) vertices. Likewise, by complementarity, fewer than half of the graphs in \({\mathcal{G}}_{n}\) contain a stable set of \(k\) vertices. Hence some graph in \({\mathcal{G}}_{n}\) contains neither a clique of \(k\) vertices nor a stable set of \(k\) vertices. Because this holds for any \(n < {2}^{k/2}\) , we have \(r\left( {k,k}\right)  \geq  {2}^{k/2}\) .
+
+\begin{tcolorbox}
+换言之，若 \(n < {2}^{k/2}\) ，则 \({\mathcal{G}}_{n}\) 中少于半数的图含有 \(k\) 个顶点的团。同理，由互补性可知， \({\mathcal{G}}_{n}\) 中少于半数的图含有 \(k\) 个顶点的稳定集。因此 \({\mathcal{G}}_{n}\) 中存在既无 \(k\) 顶点团也无 \(k\) 顶点稳定集的图。由于这对任意 \(n < {2}^{k/2}\) 都成立，故有 \(r\left( {k,k}\right)  \geq  {2}^{k/2}\) 。
+\end{tcolorbox}
+
+Corollary 12.7 tells us that there exists a(k, k)-Ramsey graph of order less than \({2}^{{2k} - 2}\) . However, it does not show us how to find or construct such a graph. All known lower bounds for \(r\left( {k,k}\right)\) obtained by constructive arguments are much weaker than the one given by Theorem 12.8. The best is due to Frankl and Wilson (1981); their construction is described in Section 12.5.
+
+\begin{tcolorbox}
+推论12.7告诉我们存在阶数小于 \({2}^{{2k} - 2}\) 的(k, k)-拉姆齐图。然而，它并未展示如何寻找或构造这样的图。目前通过构造性论证获得的所有 \(r\left( {k,k}\right)\) 下界都远弱于定理12.8给出的结果。最佳构造由Frankl和Wilson(1981年)提出，其方法将在12.5节详述。
+\end{tcolorbox}
+
+The Ramsey numbers \(r\left( {k,\ell }\right)\) are sometimes defined in a slightly different manner from the way in which we introduced them. One easily sees that \(r\left( {k,\ell }\right)\) can be thought of as the smallest integer \(n\) such that every (not necessarily proper) 2-edge-colouring \(\left( {{E}_{1},{E}_{2}}\right)\) of \({K}_{n}\) contains either a complete subgraph on \(k\) vertices, all of whose edges are assigned colour 1, or a complete subgraph on \(\ell\) vertices, all of whose edges are assigned colour 2 .
+
+\begin{tcolorbox}
+拉姆齐数 \(r\left( {k,\ell }\right)\) 的定义方式与我们引入时略有不同。显然， \(r\left( {k,\ell }\right)\) 可视为满足以下条件的最小整数 \(n\) :对 \({K}_{n}\) 的任意(未必是正规的)2-边着色 \(\left( {{E}_{1},{E}_{2}}\right)\) ，总存在一个 \(k\) 阶完全子图其边全着颜色1，或存在一个 \(\ell\) 阶完全子图其边全着颜色2。
+\end{tcolorbox}
+
+Expressed in this form, the Ramsey numbers have a natural generalization. For positive integers \({t}_{i},1 \leq  i \leq  k\) , we define \(r\left( {{t}_{1},{t}_{2},\ldots ,{t}_{k}}\right)\) to be the smallest integer \(n\) such that every \(k\) -edge-colouring \(\left( {{E}_{1},{E}_{2},\ldots ,{E}_{k}}\right)\) of \({K}_{n}\) contains a complete subgraph on \({t}_{i}\) vertices all of whose edges belong to \({E}_{i}\) , for some \(i,1 \leq  i \leq  k\) .
+
+\begin{tcolorbox}
+这种表述形式自然推广了拉姆齐数。对正整数 \({t}_{i},1 \leq  i \leq  k\) ，定义 \(r\left( {{t}_{1},{t}_{2},\ldots ,{t}_{k}}\right)\) 为满足以下条件的最小整数 \(n\) :对 \({K}_{n}\) 的任意 \(k\) -边着色 \(\left( {{E}_{1},{E}_{2},\ldots ,{E}_{k}}\right)\) ，总存在某个 \(i,1 \leq  i \leq  k\) 使得 \({t}_{i}\) 阶完全子图的所有边都属于 \({E}_{i}\) 。
+\end{tcolorbox}
+
+The following theorem and corollary generalize inequality (12.5) and Theorem 12.6, and can be proved in a similar manner (Exercise 12.3.3).
+
+\begin{tcolorbox}
+下列定理和推论推广了不等式(12.5)和定理12.6，其证明方法类似(习题12.3.3)。
+\end{tcolorbox}
+
+Theorem 12.9 For all positive integers \({t}_{i},1 \leq  i \leq  k\) ,
+
+\begin{tcolorbox}
+定理12.9 对所有正整数 \({t}_{i},1 \leq  i \leq  k\) ，
+\end{tcolorbox}
+
+\[
+r\left( {{t}_{1},{t}_{2},\ldots ,{t}_{k}}\right)  \leq  r\left( {{t}_{1} - 1,{t}_{2},\ldots ,{t}_{k}}\right)  + r\left( {{t}_{1},{t}_{2} - 1,\ldots ,{t}_{k}}\right)  + \cdots
+\]
+
+\[
++ r\left( {{t}_{1},{t}_{2},\ldots ,{t}_{k} - 1}\right)  - k + 2
+\]
+
+Corollary 12.10 For all positive integers \({t}_{i},1 \leq  i \leq  k\) ,
+
+\begin{tcolorbox}
+推论12.10 对所有正整数 \({t}_{i},1 \leq  i \leq  k\) ，
+\end{tcolorbox}
+
+\[
+r\left( {{t}_{1} + 1,{t}_{2} + 1,\ldots ,{t}_{k} + 1}\right)  \leq  \frac{\left( {{t}_{1} + {t}_{2} + \cdots  + {t}_{k}}\right) !}{{t}_{1}!{t}_{2}!\ldots {t}_{k}!}
+\]
+
+\section*{An Application to Number Theory}
+
+\begin{tcolorbox}
+\section*{数论中的应用}
+\end{tcolorbox}
+
+We now describe an interesting application of Ramsey's theorem to combinatorial number theory.
+
+\begin{tcolorbox}
+现在描述拉姆齐定理在组合数论中的一个有趣应用。
+\end{tcolorbox}
+
+Consider the partition \(\left( {\{ 1,4,{10},{13}\} ,\{ 2,3,{11},{12}\} ,\{ 5,6,7,8,9\} }\right)\) of the set of integers \(\{ 1,2,\ldots ,{13}\}\) . Observe that in no subset of the partition are there three integers \(x,y\) , and \(z\) (not necessarily distinct) which satisfy the equation
+
+\begin{tcolorbox}
+考虑整数集 \(\{ 1,2,\ldots ,{13}\}\) 的划分 \(\left( {\{ 1,4,{10},{13}\} ,\{ 2,3,{11},{12}\} ,\{ 5,6,7,8,9\} }\right)\) 。注意到该划分的任何子集中都不存在三个(未必相异)整数 \(x,y\) 、 \(z\) 满足方程
+\end{tcolorbox}
+
+\[
+x + y = z \tag{12.13}
+\]
+
+Yet, no matter how we partition \(\{ 1,2,\ldots ,{14}\}\) into three subsets, there will always exist a subset of the partition which contains a solution to (12.13) (Exercise 12.3.8a). Schur (1916) proved that, in general, given any positive integer \(n\) , there exists an integer \({r}_{n}\) such that, for any partition of \(\left\{  {1,2,\ldots ,{r}_{n}}\right\}\) into \(n\) subsets, one of the subsets contains a solution to (12.13). We show that the Ramsey number \({r}_{n} \mathrel{\text{ := }} r\left( {{t}_{1},{t}_{2},\ldots ,{t}_{n}}\right)\) , where \({t}_{i} = 3,1 \leq  i \leq  n\) , satisfies this requirement.
+
+\begin{tcolorbox}
+然而，无论怎样将 \(\{ 1,2,\ldots ,{14}\}\) 划分为三个子集，总会存在包含方程(12.13)解的划分子集(习题12.3.8a)。Schur(1916年)证明:对任意正整数 \(n\) ，存在整数 \({r}_{n}\) 使得将 \(\left\{  {1,2,\ldots ,{r}_{n}}\right\}\) 划分为 \(n\) 个子集时，必有一个子集包含(12.13)的解。我们证明当 \({t}_{i} = 3,1 \leq  i \leq  n\) 时，拉姆齐数 \({r}_{n} \mathrel{\text{ := }} r\left( {{t}_{1},{t}_{2},\ldots ,{t}_{n}}\right)\) 满足该要求。
+\end{tcolorbox}
+
+\section*{Theorem 12.11 SCHUR's THEOREM}
+
+\begin{tcolorbox}
+\section*{定理12.11 舒尔定理}
+\end{tcolorbox}
+
+Let \(\left\{  {{A}_{1},{A}_{2},\ldots ,{A}_{n}}\right\}\) be a partition of the set of integers \(\left\{  {1,2,\ldots ,{r}_{n}}\right\}\) into \(n\) subsets. Then some \({A}_{i}\) contains three integers \(x,y\) , and \(z\) satisfying the equation \(x + y = z.\)
+
+\begin{tcolorbox}
+设 \(\left\{  {{A}_{1},{A}_{2},\ldots ,{A}_{n}}\right\}\) 是将整数集 \(\left\{  {1,2,\ldots ,{r}_{n}}\right\}\) 划分为 \(n\) 个子集的划分。则存在某个 \({A}_{i}\) 包含三个满足方程 \(x + y = z.\) 的整数 \(x,y\) 、 \(z\) 。
+\end{tcolorbox}
+
+Proof Consider the complete graph whose vertex set is \(\left\{  {1,2,\ldots ,{r}_{n}}\right\}\) . Colour the edges of this graph in colours \(1,2,\ldots ,n\) by the rule that the edge \({uv}\) is assigned colour \(i\) if \(\left| {u - v}\right|  \in  {A}_{i}\) . By Ramsey’s Theorem (12.9), there exists a monochromatic triangle in the graph; that is, there are three vertices \(a,b\) , and \(c\) such that the edges \({ab},{bc}\) , and \({ac}\) all have the same colour \(j\) . Assume, without loss of generality, that \(a > b > c\) and write \(x = a - b,y = b - c\) , and \(z = a - c\) . Then \(x,y,z \in  {A}_{j}\) , and \(x + y = z.\)
+
+\begin{tcolorbox}
+证明 考虑顶点集为 \(\left\{  {1,2,\ldots ,{r}_{n}}\right\}\) 的完全图。根据规则对该图的边进行 \(1,2,\ldots ,n\) 着色:若 \(\left| {u - v}\right|  \in  {A}_{i}\) ，则将边 \({uv}\) 标记为颜色 \(i\) 。根据拉姆齐定理(12.9)，图中必存在单色三角形；即存在三个顶点 \(a,b\) 、 \(c\) ，使得边 \({ab},{bc}\) 、 \({ac}\) 均具有相同颜色 \(j\) 。不失一般性，假设 \(a > b > c\) ，记 \(x = a - b,y = b - c\) 、 \(z = a - c\) ，则有 \(x,y,z \in  {A}_{j}\) 且 \(x + y = z.\)
+\end{tcolorbox}
+
+Let \({s}_{n}\) be the least integer such that, in any partition of \(\left\{  {1,2,\ldots ,{s}_{n}}\right\}\) into \(n\) subsets, there is a subset which contains a solution to (12.13). It can be checked that \({s}_{1} = 1,{s}_{2} = 5\) , and \({s}_{3} = {14}\) (Exercise 12.3.8a). Also, from Theorem 12.11 and Exercise 12.3.4 we have the upper bound
+
+\begin{tcolorbox}
+设 \({s}_{n}\) 为最小整数，使得在将 \(\left\{  {1,2,\ldots ,{s}_{n}}\right\}\) 划分为 \(n\) 个子集的任何分划中，都存在一个包含(12.13)式解的集合。可验证 \({s}_{1} = 1,{s}_{2} = 5\) 且 \({s}_{3} = {14}\) (习题12.3.8a)。此外，由定理12.11及习题12.3.4可得上界
+\end{tcolorbox}
+
+\[
+{s}_{n} \leq  \lfloor n!e\rfloor  + 1
+\]
+
+A lower bound for \({s}_{n}\) is the topic of Exercise 12.3.8c.
+
+\begin{tcolorbox}
+关于 \({s}_{n}\) 的下界讨论见习题12.3.8c
+\end{tcolorbox}
+
+\section*{Exercises}
+
+\begin{tcolorbox}
+\section*{习题集}
+\end{tcolorbox}
+
+\(\star  \mathbf{{12.3}.1}\) Show that, for all \(k\) and \(l,r\left( {k,\ell }\right)  = r\left( {\ell ,k}\right)\) .
+
+\begin{tcolorbox}
+\(\star  \mathbf{{12.3}.1}\) 证明对于所有 \(k\) 与 \(l,r\left( {k,\ell }\right)  = r\left( {\ell ,k}\right)\) 成立
+\end{tcolorbox}
+
+12.3.2 Show that the(4,4)-Ramsey graph (Figure 12.8d) is self-complementary.
+
+\begin{tcolorbox}
+12.3.2 证明(4,4)-拉姆齐图(图12.8d)是自补图
+\end{tcolorbox}
+
+12.3.3 Prove Theorem 12.9 and Corollary 12.10.
+
+\begin{tcolorbox}
+12.3.3 证明定理12.9及推论12.10
+\end{tcolorbox}
+
+12.3.4
+
+a) Show that \({r}_{n} \leq  n\left( {{r}_{n - 1} - 1}\right)  + 2\) .
+
+\begin{tcolorbox}
+a) 证明 \({r}_{n} \leq  n\left( {{r}_{n - 1} - 1}\right)  + 2\)
+\end{tcolorbox}
+
+b) Noting that \({r}_{2} = 6\) , use (a) to show that \({r}_{n} \leq  \lfloor n!e\rfloor  + 1\) .
+
+\begin{tcolorbox}
+b) 注意到 \({r}_{2} = 6\) ，利用(a)部分证明 \({r}_{n} \leq  \lfloor n!e\rfloor  + 1\)
+\end{tcolorbox}
+
+c) Deduce that \({r}_{3} \leq  {17}\) .
+
+\begin{tcolorbox}
+c) 推导得出 \({r}_{3} \leq  {17}\)
+\end{tcolorbox}
+
+12.3.5 Clebsch Graph
+
+\begin{tcolorbox}
+12.3.5 克莱布希图
+\end{tcolorbox}
+
+a) The Clebsch graph has as vertex set the even subsets of \(\{ 1,2,3,4,5\}\) , two being adjacent if their symmetric difference has cardinality four. A drawing of the Clebsch graph is shown in Figure 12.9. Find an appropriate labelling of its vertices.
+
+\begin{tcolorbox}
+a) 克莱布希图的顶点集由 \(\{ 1,2,3,4,5\}\) 的偶子集构成，当两顶点的对称差基数为四时相邻。图12.9展示了该图示意图，请给出其顶点的恰当标注
+\end{tcolorbox}
+
+\begin{center}
+\includegraphics[width=0.4\textwidth]{images/bo_d31e24n7aajc738tfcjg_219_508_667_517_494_0.jpg}
+\end{center}
+\hspace*{3em} 
+
+Fig. 12.9. The Clebsch graph
+
+\begin{tcolorbox}
+图12.9 克莱布希图
+\end{tcolorbox}
+
+b) Show that the Clebsch graph is vertex-transitive and triangle-free, and that the non-neighbours of any vertex induce a copy of the Petersen graph.
+
+\begin{tcolorbox}
+b) 证明克莱布希图具有顶点传递性且无三角形，且任意顶点的非邻域会诱导出彼得森图
+\end{tcolorbox}
+
+c) Consider two further graphs defined on the same set of vertices as the Cleb-sch graph. In the first, two vertices are adjacent if their symmetric difference belongs to the set \(\{ {12},{23},{34},{45},{51}\}\) (where we write \({ij}\) for \(\{ i,j\}\) ); in the second, two vertices are adjacent if their symmetric difference belongs to the set \(\{ {13},{24},{35},{41},{52}\}\) . Show that both of these graphs are isomorphic to the Clebsch graph.
+
+\begin{tcolorbox}
+c) 考虑在克莱布希图相同顶点集上定义的另两个图:第一个图中，两顶点相邻当且仅当其对称差属于集合 \(\{ {12},{23},{34},{45},{51}\}\) (记 \({ij}\) 表示 \(\{ i,j\}\) )；第二个图中，两顶点相邻当且仅当其对称差属于集合 \(\{ {13},{24},{35},{41},{52}\}\) 。证明这两个图均与克莱布希图同构
+\end{tcolorbox}
+
+d) Using the bound given in Exercise 12.3.4c, deduce that \({r}_{3} = {17}\) .
+
+\begin{tcolorbox}
+d) 利用习题12.3.4c给出的界，推导出 \({r}_{3} = {17}\)
+\end{tcolorbox}
+
+(R.E. Greenwood and A.M. Gleason)
+
+\begin{tcolorbox}
+(R.E.格林伍德与A.M.格里森)
+\end{tcolorbox}
+
+12.3.6 Let \(G = {K}_{3} \vee  {C}_{5}\) , the join of \({K}_{3}\) and \({C}_{5}\) . Show that:
+
+\begin{tcolorbox}
+12.3.6 设 \(G = {K}_{3} \vee  {C}_{5}\) 为 \({K}_{3}\) 与 \({C}_{5}\) 的联图。证明:
+\end{tcolorbox}
+
+a) \(G\) contains no copy of \({K}_{6}\) ,
+
+\begin{tcolorbox}
+a) \(G\) 不包含 \({K}_{6}\) 的副本，
+\end{tcolorbox}
+
+b) every 2-edge colouring of \(G\) contains a monochromatic triangle.
+
+\begin{tcolorbox}
+b) \(G\) 的任意2-边着色都包含单色三角形。
+\end{tcolorbox}
+
+(R.L. GraнАм)
+
+\begin{tcolorbox}
+(R.L.格拉汉姆)
+\end{tcolorbox}
+
+(Folkman (1970) has constructed a (huge) graph which contains no copy of \({K}_{4}\) , but every 2-edge colouring of which contains a monochromatic triangle; more generally, Nešetřil and Rödl (1975) have constructed, for every positive integer \(k\) , a graph containing no copy of \({K}_{4}\) , every \(k\) -edge colouring of which contains a monochromatic triangle.)
+
+\begin{tcolorbox}
+(福克曼(1970)构造了一个(巨大)图，该图不包含 \({K}_{4}\) 的副本，但其任意2-边着色都包含单色三角形；更一般地，涅谢特里尔与罗德(1975)对每个正整数 \(k\) 构造了一个图，该图不包含 \({K}_{4}\) 的副本，但其任意 \(k\) -边着色都包含单色三角形。)
+\end{tcolorbox}
+
+12.3.7 Let \({G}_{1},{G}_{2},\ldots ,{G}_{k}\) be simple graphs. The generalized Ramsey number \(r\left( {{G}_{1},{G}_{2},\ldots ,{G}_{k}}\right)\) is the smallest integer \(n\) such that every \(k\) -edge-colouring \(\left( {{E}_{1},{E}_{2},\ldots ,{E}_{k}}\right)\) of \({K}_{n}\) contains, for some \(i\) , a subgraph isomorphic to \({G}_{i}\) in colour i. Let \({P}_{3}\) denote the 3-path, \({C}_{4}\) the 4-cycle, and \({T}_{m}\) any tree on \(m\) vertices. Show that:
+
+\begin{tcolorbox}
+12.3.7 设 \({G}_{1},{G}_{2},\ldots ,{G}_{k}\) 为简单图。广义拉姆齐数 \(r\left( {{G}_{1},{G}_{2},\ldots ,{G}_{k}}\right)\) 是最小整数 \(n\) ，使得 \({K}_{n}\) 的任意 \(k\) -边着色 \(\left( {{E}_{1},{E}_{2},\ldots ,{E}_{k}}\right)\) 都包含某个 \(i\) ，其颜色i的子图同构于 \({G}_{i}\) 。令 \({P}_{3}\) 表示3-路径， \({C}_{4}\) 表示4-环， \({T}_{m}\) 表示 \(m\) 个顶点上的任意树。证明:
+\end{tcolorbox}
+
+a) \(r\left( {{P}_{3},{P}_{3}}\right)  = 5,r\left( {{P}_{3},{C}_{4}}\right)  = 5\) , and \(r\left( {{C}_{4},{C}_{4}}\right)  = 6\) ,
+
+\begin{tcolorbox}
+a) \(r\left( {{P}_{3},{P}_{3}}\right)  = 5,r\left( {{P}_{3},{C}_{4}}\right)  = 5\) ，且 \(r\left( {{C}_{4},{C}_{4}}\right)  = 6\) ，
+\end{tcolorbox}
+
+b) \(r\left( {{T}_{m},{K}_{1,n}}\right)  \leq  m + n - 1\) , with equality if \(n - 1 \equiv  0\left( {\;\operatorname{mod}\;\left( {m - 1}\right) }\right)\) ,
+
+\begin{tcolorbox}
+b) \(r\left( {{T}_{m},{K}_{1,n}}\right)  \leq  m + n - 1\) ，当 \(n - 1 \equiv  0\left( {\;\operatorname{mod}\;\left( {m - 1}\right) }\right)\) 时取等号，
+\end{tcolorbox}
+
+c) \(r\left( {{T}_{m},{K}_{n}}\right)  = \left( {m - 1}\right) \left( {n - 1}\right)  + 1\) . (V. Chvátal)
+
+\begin{tcolorbox}
+c) \(r\left( {{T}_{m},{K}_{n}}\right)  = \left( {m - 1}\right) \left( {n - 1}\right)  + 1\) 。(V.赫瓦塔尔)
+\end{tcolorbox}
+
+12.3.8
+
+a) Show that:
+
+\begin{tcolorbox}
+a) 证明:
+\end{tcolorbox}
+
+i) \({s}_{1} = 2,{s}_{2} = 5\) , and \({s}_{3} = {14}\) ,
+
+\begin{tcolorbox}
+i) \({s}_{1} = 2,{s}_{2} = 5\) ，且 \({s}_{3} = {14}\) ，
+\end{tcolorbox}
+
+ii) \({s}_{n + 1} \geq  3{s}_{n} - 1\) for all \(n\) .
+
+\begin{tcolorbox}
+ii) 对所有 \(n\) 有 \({s}_{n + 1} \geq  3{s}_{n} - 1\) 。
+\end{tcolorbox}
+
+b) Deduce that \({s}_{n} \geq  \frac{1}{2}\left( {{3}^{n} + 1}\right)\) for all \(n\) .
+
+\begin{tcolorbox}
+b) 推导出对所有 \(n\) 有 \({s}_{n} \geq  \frac{1}{2}\left( {{3}^{n} + 1}\right)\) 。
+\end{tcolorbox}
+
+(Abbott and Moser (1966) determined a sharper lower bound on \({s}_{n}\) .)
+
+\begin{tcolorbox}
+(阿博特与莫泽(1966)确定了 \({s}_{n}\) 的更精确下界。)
+\end{tcolorbox}
+
+\[
+\text{ \_\_\_\_\_㉒━━━━ }
+\]
+
+\section*{12.3.9 COMPOSITION}
+
+\begin{tcolorbox}
+\section*{12.3.9 复合}
+\end{tcolorbox}
+
+The composition, or lexicographic product, of simple graphs \(G\) and \(H\) is the simple graph \(G\left\lbrack  H\right\rbrack\) with vertex set \(V\left( G\right)  \times  V\left( H\right)\) in which(u, v)is adjacent to \(\left( {{u}^{\prime },{v}^{\prime }}\right)\) if and only if either \(u{u}^{\prime } \in  E\left( G\right)\) or \(u = {u}^{\prime }\) and \(v{v}^{\prime } \in  E\left( H\right)\) . (This amounts to replacing each vertex of \(G\) by a copy of \(H\) , and linking these copies by complete bipartite graphs according to the edges of \(G\) .)
+
+\begin{tcolorbox}
+简单图 \(G\) 与 \(H\) 的复合图(或称字典积)是这样一个简单图 \(G\left\lbrack  H\right\rbrack\) :其顶点集为 \(V\left( G\right)  \times  V\left( H\right)\) ，其中顶点对(u, v)与 \(\left( {{u}^{\prime },{v}^{\prime }}\right)\) 相邻当且仅当满足 \(u{u}^{\prime } \in  E\left( G\right)\) 或同时满足 \(u = {u}^{\prime }\) 与 \(v{v}^{\prime } \in  E\left( H\right)\) 。(这相当于用 \(H\) 的副本替换 \(G\) 的每个顶点，并根据 \(G\) 的边通过完全二分图连接这些副本。)
+\end{tcolorbox}
+
+a) Show that \(\alpha \left( {G\left\lbrack  H\right\rbrack  }\right)  \leq  \alpha \left( G\right) \alpha \left( H\right)\) .
+
+\begin{tcolorbox}
+a) 证明 \(\alpha \left( {G\left\lbrack  H\right\rbrack  }\right)  \leq  \alpha \left( G\right) \alpha \left( H\right)\) 。
+\end{tcolorbox}
+
+b) Using (a), show that
+
+\begin{tcolorbox}
+b) 利用(a)部分证明
+\end{tcolorbox}
+
+\[
+r\left( {{kl} + 1,{kl} + 1}\right)  - 1 \geq  \left( {r\left( {k + 1,k + 1}\right)  - 1}\right) \left( {r\left( {l + 1,l + 1}\right)  - 1}\right)
+\]
+
+c) Deduce that \(r\left( {{2}^{n} + 1,{2}^{n} + 1}\right)  \geq  {5}^{n} + 1\) for all \(n \geq  0\) . (H.L. ABBOTT)
+
+\begin{tcolorbox}
+c) 推导出对于所有 \(n \geq  0\) ， \(r\left( {{2}^{n} + 1,{2}^{n} + 1}\right)  \geq  {5}^{n} + 1\) 成立。(H.L. 阿博特)
+\end{tcolorbox}
+
+12.3.10 Let \(k,s\) , and \(t\) be positive integers with \(s \leq  t\) . Show that there exists an integer \(r \mathrel{\text{ := }} {r}_{k}\left( {s,t}\right)\) such that, for every \(k\) -edge-colouring \(\left( {{E}_{1},{E}_{2},\ldots ,{E}_{k}}\right)\) of the \(s\) - uniform complete hypergraph \(H\) on at least \(r\) vertices, \(H\) contains a monochromatic complete subhypergraph on \(t\) vertices.
+
+\begin{tcolorbox}
+12.3.10 设 \(k,s\) 、 \(t\) 为满足 \(s \leq  t\) 的正整数。证明存在整数 \(r \mathrel{\text{ := }} {r}_{k}\left( {s,t}\right)\) ，使得对于任何在不少于 \(r\) 个顶点上的 \(s\) 阶均匀完全超图 \(H\) 进行 \(k\) 边着色 \(\left( {{E}_{1},{E}_{2},\ldots ,{E}_{k}}\right)\) 时， \(H\) 都包含一个具有 \(t\) 个顶点的单色完全子超图。
+\end{tcolorbox}
+
+\section*{12.3.11}
+
+a) Show that every 2-edge-coloured countably infinite complete graph contains a countably infinite monochromatic complete subgraph.
+
+\begin{tcolorbox}
+a) 证明每个经过2边着色的可数无限完全图都包含一个可数无限的单色完全子图。
+\end{tcolorbox}
+
+b) Deduce the finite version of Ramsey's Theorem.
+
+\begin{tcolorbox}
+b) 由此推导出拉姆齐定理的有限版本。
+\end{tcolorbox}
+
+12.3.12 Let \(V\) be a set of points in the plane in general position (no three collinear), and let \(G\) be the complete geometric graph with vertex set \(V\) . Show that, for every 2-edge-colouring of \(G\) , there is a monochromatic spanning tree no two edges of which cross. (G. Károlyi, J. Pach, and G. Tóth)
+
+\begin{tcolorbox}
+12.3.12 设 \(V\) 为平面上处于一般位置(无三点共线)的点集， \(G\) 是以 \(V\) 为顶点集的完全几何图。证明对于 \(G\) 的任何2边着色，都存在一个单色生成树，其任意两条边均不相交。(G. 卡罗伊，J. 帕赫，G. 托特)
+\end{tcolorbox}
+
+\section{The Regularity Lemma}
+
+
+Somewhat paradoxically, the behaviour of random graphs (studied in Chapter 13) is often highly predictable. For example, when \(p\) is a constant, many properties of the random graph \({\mathcal{G}}_{n,p}\) hold almost surely. One of the difficulties in saying things about concrete graphs is that they are less homogeneous: their edges can be scattered about the graph in unpredictable ways, even if information is known about basic parameters of the graph such as its connectivity or chromatic number
+
+\begin{tcolorbox}
+看似矛盾的是，随机图(第13章研究对象)的行为往往高度可预测。例如当 \(p\) 为常数时，随机图 \({\mathcal{G}}_{n,p}\) 的许多性质几乎必然成立。具体图研究的难点在于其非均匀性:即使已知连通性或色数等基本参数，其边仍可能以不可预测的方式散布。
+\end{tcolorbox}
+
+Fortunately, it turns out that any sufficiently large dense graph can be split up in such a way that the resulting subgraphs are joined to one another in an essentially randomlike manner, and this allows one to establish many interesting properties of such graphs. This remarkable and surprising fact is known as the Regularity Lemma. It was developed by Szemerédi (1978) in order to prove a beautiful theorem in number theory: every dense subset of the positive integers contains arbitrarily long arithmetic progressions. In more recent years, it has been used to establish numerous results in extremal graph theory, as well as in number theory, geometry, and other fields, and is now a major tool in combinatorics.
+
+\begin{tcolorbox}
+幸运的是，任何足够大的稠密图都可被分解，使得子图间以类随机方式连接，这为研究此类图的性质提供了可能。这一惊人发现被称为正则引理，由塞迈雷迪(1978)为证明数论中"正整数稠密子集必含任意长等差数列"而提出。如今它已成为极值图论、数论、几何等领域的重要工具。
+\end{tcolorbox}
+
+\section*{REGULAR PAIRS AND REGULAR PARTITIONS正则对与正则划分}
+
+
+Let \(G = \left( {V,E}\right)\) be a graph and let \(X\) and \(Y\) be disjoint subsets of \(V\) . The density \(d\left( {X,Y}\right)\) is the proportion of the \(\left| X\right| \left| Y\right|\) possible edges of \(G\) that are actually present
+
+\begin{tcolorbox}
+设 \(G = \left( {V,E}\right)\) 为图， \(X\) 和 \(Y\) 是 \(V\) 的不交子集。密度 \(d\left( {X,Y}\right)\) 表示 \(G\) 中实际存在的边占 \(\left| X\right| \left| Y\right|\) 可能边数的比例
+\end{tcolorbox}
+
+in \(G\) :
+
+\begin{tcolorbox}
+于 \(G\) 中:
+\end{tcolorbox}
+
+\[
+d\left( {X,Y}\right)  \mathrel{\text{ := }} \frac{e\left( {X,Y}\right) }{\left| X\right| \left| Y\right| }
+\]
+
+In the case of a random graph \(G = {\mathcal{G}}_{n,p}\) , the expected value of \(e\left( {X,Y}\right)\) is \(p\left| X\right| \left| Y\right|\) , so the expected value of the density is simply \(p\) , no matter what the sets \(X\) and \(Y\) are. Moreover, Chernoff’s Inequality shows that \(d\left( {X,Y}\right)\) is always close to \(p\) with high probability (see Exercise 13.3.7).
+
+\begin{tcolorbox}
+在随机图 \(G = {\mathcal{G}}_{n,p}\) 的情况下， \(e\left( {X,Y}\right)\) 的期望值为 \(p\left| X\right| \left| Y\right|\) ，因此无论集合 \(X\) 和 \(Y\) 如何，密度的期望值恒为 \(p\) 。此外，切尔诺夫不等式表明 \(d\left( {X,Y}\right)\) 以高概率始终接近 \(p\) (参见练习13.3.7)。
+\end{tcolorbox}
+
+Let \(\epsilon\) be a small fixed positive constant. In what follows, all definitions are with respect to \(\epsilon\) , and it is convenient not to make explicit mention of this constant each time. We refer to a subset of a set \(X\) as a small subset of \(X\) if it is of cardinality at most \(\epsilon \left| X\right|\) , and a large subset of \(X\) if it is of cardinality greater than \(\epsilon \left| X\right|\) . With these conventions, a pair(X, Y)of disjoint subsets of \(V\) is called regular if the densities of \(\left( {{X}^{\prime },{Y}^{\prime }}\right)\) and(X, Y)differ by at most \(\epsilon\) whenever \({X}^{\prime }\) is a large subset of \(X\) and \({Y}^{\prime }\) is a large subset of \(Y\) ; otherwise, the pair is irregular. A regular partition of \(V\) with exceptional set \({X}_{0}\) is a partition \(\left\{  {{X}_{0},{X}_{1},{X}_{2},\ldots ,{X}_{r}}\right\}\) such that:
+
+\begin{tcolorbox}
+设 \(\epsilon\) 为固定的小正常数。下文所有定义均相对于 \(\epsilon\) 而言，为方便起见不再每次显式提及该常数。若集合 \(X\) 的子集基数不超过 \(\epsilon \left| X\right|\) ，则称其为 \(X\) 的小子集；若基数大于 \(\epsilon \left| X\right|\) ，则称为 \(X\) 的大子集。根据此约定，当 \({X}^{\prime }\) 是 \(X\) 的大子集且 \({Y}^{\prime }\) 是 \(Y\) 的大子集时，若 \(\left( {{X}^{\prime },{Y}^{\prime }}\right)\) 与(X, Y)的密度差至多为 \(\epsilon\) ，则称 \(V\) 的不相交子集对(X, Y)为正则对；否则称为非正则对。具有例外集 \({X}_{0}\) 的 \(V\) 的正则划分 \(\left\{  {{X}_{0},{X}_{1},{X}_{2},\ldots ,{X}_{r}}\right\}\) 需满足:
+\end{tcolorbox}
+
+\(\vartriangleright  {X}_{0}\) is a small subset of \(V\) ,
+
+\begin{tcolorbox}
+\(\vartriangleright  {X}_{0}\) 是 \(V\) 的小子集，
+\end{tcolorbox}
+
+\(\vartriangleright  \left| {X}_{i}\right|  = \left| {X}_{j}\right| ,1 \leq  i \leq  r\)
+
+\(\vartriangleright  \left( {{X}_{i},{X}_{j}}\right)\) is regular for all but at most \(\epsilon \left( \begin{array}{l} r \\  2 \end{array}\right)\) pairs \(\{ i,j\}  \subset  \{ 1,2,\ldots ,r\}\) .
+
+\begin{tcolorbox}
+除最多 \(\epsilon \left( \begin{array}{l} r \\  2 \end{array}\right)\) 对 \(\{ i,j\}  \subset  \{ 1,2,\ldots ,r\}\) 外， \(\vartriangleright  \left( {{X}_{i},{X}_{j}}\right)\) 对所有对均为正则。
+\end{tcolorbox}
+
+A partition \(\left\{  {{X}_{0},{X}_{1},{X}_{2},\ldots ,{X}_{r}}\right\}\) satisfying the first two conditions is an equipartition of \(V\) .
+
+\begin{tcolorbox}
+满足前两个条件的划分 \(\left\{  {{X}_{0},{X}_{1},{X}_{2},\ldots ,{X}_{r}}\right\}\) 称为 \(V\) 的等分划分。
+\end{tcolorbox}
+
+Szemerédi's Regularity Lemma guarantees that every sufficiently large graph admits a regular partition into not too many parts.
+
+\begin{tcolorbox}
+塞迈雷迪正则引理保证，每个足够大的图都能被划分为不太多的正则部分。
+\end{tcolorbox}
+
+\begin{theorem}{The REGULARITY LEMMA}
+Let \(p\) be an integer and \(\epsilon\) a positive real number. Then there is an integer \(q\) , depending only on \(p\) and \(\epsilon\) , such that any graph \(G\) on at least \(q\) vertices has a regular partition \(\left\{  {{X}_{0},{X}_{1},{X}_{2},\ldots ,{X}_{r}}\right\}\) with \(p \leq  r \leq  q\) .
+
+\begin{tcolorbox}
+设 \(p\) 为整数， \(\epsilon\) 为正实数。则存在仅取决于 \(p\) 和 \(\epsilon\) 的整数 \(q\) ，使得任何具有至少 \(q\) 个顶点的图 \(G\) 都存在满足 \(p \leq  r \leq  q\) 的正则划分 \(\left\{  {{X}_{0},{X}_{1},{X}_{2},\ldots ,{X}_{r}}\right\}\) 。
+\end{tcolorbox}
+\end{theorem}
+
+The proof of the Regularity Lemma, although not conceptually difficult, is a bit technical. For this reason, we first of all present one of its important applications, a celebrated theorem due to Erdős and Stone (1946), and another interesting application to Ramsey numbers. These, and many other applications of the Regularity Lemma, rely on the following basic property of regular pairs.
+
+\begin{tcolorbox}
+正则性引理的证明虽然在概念上不复杂，但技术上较为繁琐。为此，我们首先展示其重要应用之一——由Erdős和Stone(1946)提出的著名定理，以及另一个关于拉姆齐数的有趣应用。这些及正则性引理的许多其他应用，都依赖于正则对的下述基本性质。
+\end{tcolorbox}
+
+\begin{lemma}
+Let$(X, Y)$be a regular pair of density \(d\) , let \({Y}^{\prime }\) be a large subset of \(Y\) , and let \(S\) be the set of vertices of \(X\) which have fewer than \(\left( {d - \epsilon }\right) \left| {Y}^{\prime }\right|\) neighbours in \({Y}^{\prime }\) . Then \(S\) is a small subset of \(X\) .
+
+
+\begin{tcolorbox}
+引理12.13 设(X, Y)为密度 \(d\) 的正则对， \({Y}^{\prime }\) 是 \(Y\) 的较大子集， \(S\) 表示 \(X\) 中在 \({Y}^{\prime }\) 内邻居数少于 \(\left( {d - \epsilon }\right) \left| {Y}^{\prime }\right|\) 的顶点集。则 \(S\) 是 \(X\) 的较小子集。
+\end{tcolorbox}
+\end{lemma}
+\begin{proof}
+ Consider a large subset \({X}^{\prime }\) of \(X\) . Because$(X, Y)$is a regular pair, \(d\left( {{X}^{\prime },{Y}^{\prime }}\right)  \geq  d - \epsilon\) . Hence \(e\left( {{X}^{\prime },{Y}^{\prime }}\right)  \geq  \left( {d - \epsilon }\right) \left| {X}^{\prime }\right| \left| {Y}^{\prime }\right|\) , implying that some vertex of \({X}^{\prime }\) has at least \(\left( {d - \epsilon }\right) \left| {Y}^{\prime }\right|\) neighbours in \({Y}^{\prime }\) . Thus \({X}^{\prime } \neq  S\) . We conclude that \(S\) is not a large subset of \(X\) . The ERDÖS-Stone Theorem
+
+\begin{tcolorbox}
+证明 考虑 \(X\) 的较大子集 \({X}^{\prime }\) 。由于(X, Y)是正则对， \(d\left( {{X}^{\prime },{Y}^{\prime }}\right)  \geq  d - \epsilon\) 。因此 \(e\left( {{X}^{\prime },{Y}^{\prime }}\right)  \geq  \left( {d - \epsilon }\right) \left| {X}^{\prime }\right| \left| {Y}^{\prime }\right|\) ，这意味着 \({X}^{\prime }\) 中某顶点在 \({Y}^{\prime }\) 内至少有 \(\left( {d - \epsilon }\right) \left| {Y}^{\prime }\right|\) 个邻居。故 \({X}^{\prime } \neq  S\) 。由此可得 \(S\) 不是 \(X\) 的较大子集。ERDÖS-Stone定理
+\end{tcolorbox}
+\end{proof}
+Turán’s Theorem tells us that every graph \(G\) with at least \({t}_{k - 1}\left( n\right)  + 1\) edges contains a copy of the complete graph \({K}_{k}\) . The Erdős-Stone Theorem says, roughly speaking, that if \(n\) is sufficiently large and \(G\) has not too many more edges, then \(G\) contains a copy of the Turán graph \({T}_{k,{tk}}\) , the complete \(k\) -partite graph with \(t\) vertices in each part.
+
+\begin{tcolorbox}
+Turán定理指出，每条边数不少于 \({t}_{k - 1}\left( n\right)  + 1\) 的图 \(G\) 都包含完全图 \({K}_{k}\) 。Erdős-Stone定理大致说明:若 \(n\) 足够大且 \(G\) 边数不过多，则 \(G\) 包含Turán图 \({T}_{k,{tk}}\) ——每部分含 \(t\) 个顶点的完全 \(k\) 部图。
+\end{tcolorbox}
+
+\begin{theorem}{The ERDÖS-STONE THEOREM}
+
+Let \(k\) and \(t\) be integers, where \(k \geq  3\) and \(t \geq  2\) , and let \(d\) be a real number, where \(0 < d < \frac{1}{2}\) . Then there is an integer \(N\) , depending only on \(k,t\) , and \(d\) , such that every graph \(G\) with at least \(N\) vertices and at least \({t}_{k - 1}\left( n\right)  + d{n}^{2}\) edges contains a copy of the Turán graph \({T}_{k,{tk}}\) .
+
+\begin{tcolorbox}
+设 \(k\) 和 \(t\) 为整数，其中 \(k \geq  3\) 且 \(t \geq  2\) ， \(d\) 为满足 \(0 < d < \frac{1}{2}\) 的实数。则存在仅依赖于 \(k,t\) 和 \(d\) 的整数 \(N\) ，使得每个顶点数不少于 \(N\) 且边数不少于 \({t}_{k - 1}\left( n\right)  + d{n}^{2}\) 的图 \(G\) 都包含Turán图 \({T}_{k,{tk}}\) 。
+\end{tcolorbox}
+\
+\end{theorem}
+Proof We apply the Regularity Lemma with
+
+\begin{tcolorbox}
+证明 我们应用正则引理，其中
+\end{tcolorbox}
+
+\[
+\epsilon  \mathrel{\text{ := }} {\left( \frac{d}{2}\right) }^{\left( {k - 1}\right) t}\;p \mathrel{\text{ := }} \left\lceil  \frac{1}{d - {3\epsilon }}\right\rceil  \;\text{ and }\;N \mathrel{\text{ := }} \max \left\{  {q,\frac{k - 1}{8\epsilon }}\right\}   \tag{12.14}
+\]
+
+where \(q\) is the function of \(p\) and \(\epsilon\) defined in the Regularity Lemma. The choices of the parameters \(\epsilon ,p\) , and \(N\) in (12.14) are made simply to ensure that the computations below go through smoothly.
+
+\begin{tcolorbox}
+此处 \(q\) 是正则引理中定义的 \(p\) 和 \(\epsilon\) 的函数。参数 \(\epsilon ,p\) 和 \(N\) 在(12.14)式中的选择，旨在确保后续计算顺利进行。
+\end{tcolorbox}
+
+Assume that \(G\) is a graph on \(n\) vertices and at least \({t}_{k - 1}\left( n\right)  + d{n}^{2}\) edges, where \(n \geq  N\) . Then there is a regular partition \(\left\{  {{X}_{0},{X}_{1},\ldots ,{X}_{r}}\right\}\) of \(V\) such that \(p \leq  r \leq  q\) . We set \(\ell  \mathrel{\text{ := }} \left| {X}_{i}\right| ,1 \leq  i \leq  r\) . Thus \(r\ell  \geq  \left( {1 - \epsilon }\right) n\) .
+
+\begin{tcolorbox}
+假设 \(G\) 是具有 \(n\) 个顶点且不少于 \({t}_{k - 1}\left( n\right)  + d{n}^{2}\) 条边的图，其中 \(n \geq  N\) 。则存在 \(V\) 的正则划分 \(\left\{  {{X}_{0},{X}_{1},\ldots ,{X}_{r}}\right\}\) 使得 \(p \leq  r \leq  q\) 。令 \(\ell  \mathrel{\text{ := }} \left| {X}_{i}\right| ,1 \leq  i \leq  r\) ，因此 \(r\ell  \geq  \left( {1 - \epsilon }\right) n\) 。
+\end{tcolorbox}
+
+We now consider the subgraph \(H\) of \(G\) obtained by deleting:
+
+\begin{tcolorbox}
+现考虑通过删除以下元素得到的 \(G\) 子图 \(H\) :
+\end{tcolorbox}
+
+the exceptional set \({X}_{0}\) ,
+
+\begin{tcolorbox}
+例外集 \({X}_{0}\) ，
+\end{tcolorbox}
+
+\begin{itemize}
+\item all edges of \(G\left\lbrack  {X}_{i}\right\rbrack  ,1 \leq  i \leq  r\) ,
+\end{itemize}
+
+\begin{tcolorbox}
+\begin{itemize}
+\item \(G\left\lbrack  {X}_{i}\right\rbrack  ,1 \leq  i \leq  r\) 的所有边，
+\end{itemize}
+\end{tcolorbox}
+
+all edges between irregular pairs \(\left( {{X}_{i},{X}_{j}}\right)\) ,
+
+\begin{tcolorbox}
+所有非正则对 \(\left( {{X}_{i},{X}_{j}}\right)\) 间的边，
+\end{tcolorbox}
+
+all edges between regular pairs \(\left( {{X}_{i},{X}_{j}}\right)\) of density less than \(d\) .
+
+\begin{tcolorbox}
+所有密度小于 \(d\) 的正则对 \(\left( {{X}_{i},{X}_{j}}\right)\) 间的边。
+\end{tcolorbox}
+
+Then \(H\) is a graph on \(r\ell\) vertices, and the number of edges deleted from \(G\) to form \(H\) is at most
+
+\begin{tcolorbox}
+则 \(H\) 是一个具有 \(r\ell\) 个顶点的图，从 \(G\) 中删除以形成 \(H\) 的边数最多为
+\end{tcolorbox}
+
+\[
+{\epsilon n}\left( {n - 1}\right)  + r\left( \begin{array}{l} \ell \\  2 \end{array}\right)  + \epsilon \left( \begin{array}{l} r \\  2 \end{array}\right) {\ell }^{2} + \left( \begin{array}{l} r \\  2 \end{array}\right) d{\ell }^{2} < \epsilon {n}^{2} - {\epsilon n} + \frac{1}{2}r{\ell }^{2} + \frac{1}{2}\epsilon {r}^{2}{\ell }^{2} + \frac{1}{2}d{r}^{2}{\ell }^{2}
+\]
+
+Thus
+
+\begin{tcolorbox}
+因此
+\end{tcolorbox}
+
+\[
+e\left( H\right)  - {\epsilon n} > e\left( G\right)  - \left( {\epsilon {n}^{2} + \frac{1}{2}r{\ell }^{2} + \frac{1}{2}\epsilon {r}^{2}{\ell }^{2} + \frac{1}{2}d{r}^{2}{\ell }^{2}}\right)
+\]
+
+\[
+\geq  {t}_{k - 1}\left( n\right)  + \left( {d - \epsilon }\right) {n}^{2} - \frac{1}{2}\left( {d + \epsilon }\right) {r}^{2}{\ell }^{2} - \frac{1}{2}r{\ell }^{2}
+\]
+
+\[
+\geq  {t}_{k - 1}\left( n\right)  + \left( {d - \epsilon }\right) {r}^{2}{\ell }^{2} - \frac{1}{2}\left( {d + \epsilon }\right) {r}^{2}{\ell }^{2} - \frac{1}{2}r{\ell }^{2}
+\]
+
+\[
+= {t}_{k - 1}\left( n\right)  + \frac{1}{2}\left( {d - {3\epsilon }}\right) {r}^{2}{\ell }^{2} - \frac{1}{2}r{\ell }^{2}
+\]
+
+The fact that \(r \geq  p\) and the choice of \(p\) in (12.14) yield the inequalities
+
+\begin{tcolorbox}
+由 \(r \geq  p\) 的事实及(12.14)式中 \(p\) 的选择可推得不等式
+\end{tcolorbox}
+
+\[
+\frac{1}{2}\left( {d - {3\epsilon }}\right) {r}^{2}{\ell }^{2} \geq  \frac{1}{2}\left( {d - {3\epsilon }}\right) {pr}{\ell }^{2} \geq  \frac{1}{2}r{\ell }^{2}
+\]
+
+Combining the bound \({\epsilon n} \geq  {\epsilon N} \geq  \left( {k - 1}\right) /8\) implied by (12.14) with the bound (see Exercise 12.2.3a)
+
+\begin{tcolorbox}
+将(12.14)式隐含的界 \({\epsilon n} \geq  {\epsilon N} \geq  \left( {k - 1}\right) /8\) 与下述界限相结合(参见练习12.2.3a)
+\end{tcolorbox}
+
+\[
+{t}_{k - 1}\left( n\right)  \geq  \frac{1}{2}\left( \frac{k - 2}{k - 1}\right) {n}^{2} - \frac{k - 1}{8}
+\]
+
+we now have
+
+\begin{tcolorbox}
+现可得
+\end{tcolorbox}
+
+\[
+e\left( H\right)  > {t}_{k - 1}\left( n\right)  + {\epsilon n} \geq  {t}_{k - 1}\left( n\right)  + \frac{k - 1}{8} \geq  \frac{1}{2}\left( \frac{k - 2}{k - 1}\right) {n}^{2}
+\]
+
+Let \(R\) be the graph with vertex set \(\left\{  {{x}_{1},{x}_{2},\ldots ,{x}_{r}}\right\}\) , vertices \({x}_{i}\) and \({x}_{j}\) being joined if \(\left( {{X}_{i},{X}_{j}}\right)\) is a regular pair of density at least \(d\) . Then
+
+\begin{tcolorbox}
+设 \(R\) 为顶点集是 \(\left\{  {{x}_{1},{x}_{2},\ldots ,{x}_{r}}\right\}\) 的图，若 \(\left( {{X}_{i},{X}_{j}}\right)\) 是密度至少为 \(d\) 的正则对，则顶点 \({x}_{i}\) 与 \({x}_{j}\) 相连。于是
+\end{tcolorbox}
+
+\[
+e\left( R\right)  \geq  \frac{e\left( H\right) }{{\ell }^{2}} > \frac{1}{2}\left( \frac{k - 2}{k - 1}\right) \left( \frac{{n}^{2}}{{\ell }^{2}}\right)  \geq  \frac{1}{2}\left( \frac{k - 2}{k - 1}\right) {r}^{2}
+\]
+
+so \(R\) contains a copy of \({K}_{k}\) , by Turán’s Theorem. In other words, \(H\) has \(k\) sets \({X}_{i}\) any two of which form a regular pair of density at least \(d\) . Without loss of generality, we may assume that these sets are \({X}_{1},{X}_{2},\ldots ,{X}_{k}\) . We show that \(H\left\lbrack  {{ \cup  }_{i = 1}^{k}{X}_{i}}\right\rbrack\) contains a copy of the desired Turán graph.
+
+\begin{tcolorbox}
+根据Turán定理， \(R\) 包含 \({K}_{k}\) 的一个副本。换言之， \(H\) 具有 \(k\) 个子集 \({X}_{i}\) ，其中任意两个都构成密度至少为 \(d\) 的正则对。不失一般性，可设这些子集为 \({X}_{1},{X}_{2},\ldots ,{X}_{k}\) 。我们将证明 \(H\left\lbrack  {{ \cup  }_{i = 1}^{k}{X}_{i}}\right\rbrack\) 包含所需的Turán图副本。
+\end{tcolorbox}
+
+Consider a pair \(\left( {{X}_{1},{X}_{i}}\right)\) . By Lemma 12.13, at most \(\epsilon \ell\) vertices of \({X}_{1}\) have fewer than \(c\ell\) neighbours in \({X}_{i}\) , where \(c \mathrel{\text{ := }} d - \epsilon\) . Therefore at most \(\epsilon \left( {k - 1}\right) \ell\) vertices of \({X}_{1}\) have fewer than \(c\ell\) neighbours in one (or more) of the sets \({X}_{i},2 \leq  i \leq  k\) . In other words, at least \(\left( {1 - \left( {k - 1}\right) \epsilon }\right) \ell\) vertices of \({X}_{1}\) have at least \(c\ell\) neighbours in each set \({X}_{i},2 \leq  i \leq  k\) . Let \({v}_{1}\) be one such vertex, and let \({X}_{i}^{1}\) be its set of neighbours in \({X}_{i},2 \leq  i \leq  k\) . Because \(c > \left( {d/2}\right)  > \epsilon\) , this is a large subset of \({X}_{i}\) . Therefore, again by Lemma 12.13, at least \(\left( {1 - \left( {k - 1}\right) \epsilon }\right) \ell\) vertices of \({X}_{1}\) each has more than \({c}^{2}\ell\) neighbours in each set \({X}_{i}^{1},2 \leq  i \leq  k\) . Let \({v}_{2}\) be one such vertex, and let \({X}_{i}^{2}\) be its set of neighbours in \({X}_{i}^{1},2 \leq  i \leq  k\) . Continuing in this way, and noting that \({c}^{t - 1} \geq  {\left( d/2\right) }^{t - 1} \geq  \epsilon\) , we may find \(t\) vertices \({v}_{1},{v}_{2},\ldots ,{v}_{t}\) in \({X}_{1}\) , and a subset \({X}_{i}^{t}\) of more than \({c}^{t}\ell\) vertices of \({X}_{i},2 \leq  i \leq  r\) , such that each vertex \({v}_{i}\) is joined to every vertex of \({X}_{i}^{t},2 \leq  i \leq  k\) . By induction, because \({c}^{\left( {k - 1}\right) t} \geq  {\left( d/2\right) }^{\left( {k - 1}\right) t} = \epsilon\) , starting with the \(k - 1\) sets \({X}_{i}^{t},2 \leq  i \leq  k\) , we find a copy of \({T}_{k - 1,t\left( {k - 1}\right) }\) in \(H\left\lbrack  {{ \cup  }_{i = 2}^{k}{X}_{i}^{t}}\right\rbrack\) . Together with the vertices \({v}_{1},{v}_{2},\ldots ,{v}_{t}\) this yields a copy of \({T}_{k,{tk}}\) in \(H\) , and hence in \(G\) .
+
+\begin{tcolorbox}
+考虑一对 \(\left( {{X}_{1},{X}_{i}}\right)\) 。根据引理12.13，在 \({X}_{1}\) 中至多有 \(\epsilon \ell\) 个顶点在 \({X}_{i}\) 中的邻居数少于 \(c\ell\) ，其中 \(c \mathrel{\text{ := }} d - \epsilon\) 。因此，在 \({X}_{1}\) 中至多有 \(\epsilon \left( {k - 1}\right) \ell\) 个顶点在集合 \({X}_{i},2 \leq  i \leq  k\) 的一个(或多个)中邻居数少于 \(c\ell\) 。换言之，在 \({X}_{1}\) 中至少有 \(\left( {1 - \left( {k - 1}\right) \epsilon }\right) \ell\) 个顶点在每个集合 \({X}_{i},2 \leq  i \leq  k\) 中至少有 \(c\ell\) 个邻居。设 \({v}_{1}\) 为这样一个顶点， \({X}_{i}^{1}\) 为其在 \({X}_{i},2 \leq  i \leq  k\) 中的邻居集合。由于 \(c > \left( {d/2}\right)  > \epsilon\) ，这是 \({X}_{i}\) 的一个大子集。因此，再次根据引理12.13，在 \({X}_{1}\) 中至少有 \(\left( {1 - \left( {k - 1}\right) \epsilon }\right) \ell\) 个顶点在每个集合 \({X}_{i}^{1},2 \leq  i \leq  k\) 中的邻居数多于 \({c}^{2}\ell\) 。设 \({v}_{2}\) 为这样一个顶点， \({X}_{i}^{2}\) 为其在 \({X}_{i}^{1},2 \leq  i \leq  k\) 中的邻居集合。继续这一过程，并注意到 \({c}^{t - 1} \geq  {\left( d/2\right) }^{t - 1} \geq  \epsilon\) ，我们可以在 \({X}_{1}\) 中找到 \(t\) 个顶点 \({v}_{1},{v}_{2},\ldots ,{v}_{t}\) ，以及 \({X}_{i},2 \leq  i \leq  r\) 中超过 \({c}^{t}\ell\) 个顶点的子集 \({X}_{i}^{t}\) ，使得每个顶点 \({v}_{i}\) 都与 \({X}_{i}^{t},2 \leq  i \leq  k\) 的每个顶点相连。通过归纳法，由于 \({c}^{\left( {k - 1}\right) t} \geq  {\left( d/2\right) }^{\left( {k - 1}\right) t} = \epsilon\) ，从 \(k - 1\) 个集合 \({X}_{i}^{t},2 \leq  i \leq  k\) 开始，我们在 \(H\left\lbrack  {{ \cup  }_{i = 2}^{k}{X}_{i}^{t}}\right\rbrack\) 中找到一个 \({T}_{k - 1,t\left( {k - 1}\right) }\) 的副本。与顶点 \({v}_{1},{v}_{2},\ldots ,{v}_{t}\) 一起，这在 \(H\) 中产生了一个 \({T}_{k,{tk}}\) 的副本，进而在 \(G\) 中也是如此。
+\end{tcolorbox}
+
+An important consequence of the Erdős-Stone Theorem is that it highlights the intrinsic role played by the chromatic number in extremal graph theory. This striking fact was first noted by Erdős and Simonovits (1966), and the following result is known as the Erdős-Stone-Simonovits Theorem.
+
+\begin{tcolorbox}
+Erdős-Stone定理的一个重要推论是，它凸显了色数在极值图论中扮演的内在角色。这一显著事实最初由Erdős和Simonovits(1966)指出，以下结果被称为Erdős-Stone-Simonovits定理。
+\end{tcolorbox}
+
+Theorem 12.15 For any simple graph \(F\)
+
+\begin{tcolorbox}
+定理12.15 对于任何简单图 \(F\)
+\end{tcolorbox}
+
+\[
+\mathop{\lim }\limits_{{n \rightarrow  \infty }}\frac{\operatorname{ex}\left( {n,F}\right) }{{n}^{2}} = \frac{1}{2}\left( \frac{\chi \left( F\right)  - 2}{\chi \left( F\right)  - 1}\right)
+\]
+
+Proof Let \(k = \chi \left( F\right)\) and let \(t\) be the largest size of a colour class in a proper \(k\) -colouring of \(F\) . Then \(F \subseteq  {T}_{k,{tk}}\) . Therefore, by the Erdős-Stone Theorem, for any \(d > 0\) , there is an integer \(q\) , depending on \(k,t\) , and \(d\) , such that every graph \(G\) on at least \(q\) vertices and at least \({t}_{k - 1}\left( n\right)  + d{n}^{2}\) edges contains a copy of \(F\) . Hence, for all \(d > 0\) ,
+
+\begin{tcolorbox}
+证明 设 \(k = \chi \left( F\right)\) ，令 \(t\) 为 \(F\) 的真 \(k\) 着色中最大颜色类的尺寸，则 \(F \subseteq  {T}_{k,{tk}}\) 。根据Erdős-Stone定理，对任意 \(d > 0\) ，存在整数 \(q\) (取决于 \(k,t\) 和 \(d\) )，使得每个具有至少 \(q\) 个顶点和至少 \({t}_{k - 1}\left( n\right)  + d{n}^{2}\) 条边的图 \(G\) 都包含 \(F\) 的副本。因此，对所有 \(d > 0\) ，
+\end{tcolorbox}
+
+\[
+\frac{\operatorname{ex}\left( {n,F}\right) }{{n}^{2}} \leq  \frac{{t}_{k - 1}\left( n\right)  + d{n}^{2}}{{n}^{2}} = \frac{{t}_{k - 1}\left( n\right) }{{n}^{2}} + d
+\]
+
+On the other hand, because \(F\) is \(k\) -chromatic and the Turán graph \({T}_{k - 1,n}\) is(k - 1)- colourable, \(F \nsubseteq  {T}_{k - 1,n}\) . Therefore \(\operatorname{ex}\left( {n,F}\right)  > {t}_{k - 1}\left( n\right)\) and
+
+\begin{tcolorbox}
+另一方面，由于 \(F\) 是 \(k\) 色图且Turán图 \({T}_{k - 1,n}\) 可(k-1)着色，故 \(F \nsubseteq  {T}_{k - 1,n}\) 。因此 \(\operatorname{ex}\left( {n,F}\right)  > {t}_{k - 1}\left( n\right)\) 且
+\end{tcolorbox}
+
+\[
+\frac{\operatorname{ex}\left( {n,F}\right) }{{n}^{2}} > \frac{{t}_{k - 1}\left( n\right) }{{n}^{2}}
+\]
+
+These two inequalities imply that
+
+\begin{tcolorbox}
+这两个不等式意味着
+\end{tcolorbox}
+
+\[
+\mathop{\lim }\limits_{{n \rightarrow  \infty }}\frac{\operatorname{ex}\left( {n,F}\right) }{{n}^{2}} = \mathop{\lim }\limits_{{n \rightarrow  \infty }}\frac{{t}_{k - 1}\left( n\right) }{{n}^{2}} = \frac{1}{2}\left( \frac{\chi \left( F\right)  - 2}{\chi \left( F\right)  - 1}\right)
+\]
+
+It should be noted that Theorem 12.15 is only of interest for nonbipartite graphs: when \(F\) is bipartite, it asserts merely that \(\operatorname{ex}\left( {n,F}\right)  \ll  {n}^{2}\) , a fact which follows directly from the theorem of Kövári, Sós, and Turán (Exercise 12.2.11).
+
+\begin{tcolorbox}
+需注意定理12.15仅对非二部图有意义:当 \(F\) 为二部图时，其仅断言 \(\operatorname{ex}\left( {n,F}\right)  \ll  {n}^{2}\) ，这一事实可直接由Kövári-Sós-Turán定理得出(习题12.2.11)。
+\end{tcolorbox}
+
+\section*{Linear Ramsey Numbers}
+
+\begin{tcolorbox}
+\section*{线性Ramsey数}
+\end{tcolorbox}
+
+The Ramsey number of a simple graph \(G\) is the least integer \(p\) such that every 2-edge-colouring of \({K}_{p}\) yields a monochromatic copy of \(G\) (see Exercise 12.3.7). This number is denoted by \(r\left( {G,G}\right)\) . Because any simple graph \(G\) on \(n\) vertices is a subgraph of \({K}_{n}\) , one has the obvious upper bound \(r\left( {G,G}\right)  \leq  r\left( {n,n}\right)\) . However, this exponential bound in \(n\) (see Theorem 12.8) is very weak when \(G\) is a sparse graph, one with relatively few edges. Indeed, we show here how the Regularity Lemma can be applied to prove that the Ramsey numbers of graphs of bounded maximum degree grow only linearly with their order. This result is due to Chvátal et al. (1983).
+
+\begin{tcolorbox}
+简单图 \(G\) 的Ramsey数 \(r\left( {G,G}\right)\) 是最小整数 \(p\) ，使得 \({K}_{p}\) 的任何2边着色都产生单色 \(G\) 副本(见习题12.3.7)。由于任何具有 \(n\) 个顶点的简单图 \(G\) 都是 \({K}_{n}\) 的子图，显然有上界 \(r\left( {G,G}\right)  \leq  r\left( {n,n}\right)\) 。但当 \(G\) 是边数较少的稀疏图时，这个关于 \(n\) 的指数界(定理12.8)非常弱。我们在此展示如何应用正则引理证明:有界最大度图的Ramsey数随其阶数仅线性增长。该结果源于Chvátal等人(1983)。
+\end{tcolorbox}
+
+Theorem 12.16 For any graph \(G\) of maximum degree \(\Delta\) ,
+
+\begin{tcolorbox}
+定理12.16 对任何最大度为 \(\Delta\) 的图 \(G\) ，
+\end{tcolorbox}
+
+\[
+r\left( {G,G}\right)  \leq  {cn}
+\]
+
+where \(c\) depends only on \(\Delta\) .
+
+\begin{tcolorbox}
+其中 \(c\) 仅取决于 \(\Delta\) 。
+\end{tcolorbox}
+
+Proof We set
+
+\begin{tcolorbox}
+证明 设定
+\end{tcolorbox}
+
+\[
+\epsilon  \mathrel{\text{ := }} {4}^{-{2\Delta }}\text{ and }p \mathrel{\text{ := }} {\epsilon }^{-1} = {4}^{2\Delta }
+\]
+
+and take \(q\) to be the function of \(p\) and \(\epsilon\) defined in the Regularity Lemma. We now set \(c \mathrel{\text{ := }} {pq}\) . Note that \(c\) depends only on \(\Delta\) .
+
+\begin{tcolorbox}
+取 \(q\) 为正则引理中定义的 \(p\) 和 \(\epsilon\) 的函数。现设 \(c \mathrel{\text{ := }} {pq}\) 。注意 \(c\) 仅取决于 \(\Delta\) 。
+\end{tcolorbox}
+
+Let \(H\) be a graph on \({cn}\) vertices. Clearly, \({cn} \geq  q\) . Therefore, by the Regularity Lemma, \(H\) has a regular partition \(\left\{  {{X}_{0},{X}_{1},{X}_{2},\ldots ,{X}_{r}}\right\}\) , where \(p \leq  r \leq  q\) . This partition is also a regular partition of the complement \(\bar{H}\) of \(H\) , for the same value of \(\epsilon\) (Exercise 12.4.1). Let \(R\) be the graph with vertex set \(\left\{  {{x}_{1},{x}_{2},\ldots ,{x}_{r}}\right\}\) , vertices \({x}_{i}\) and \({x}_{j}\) being adjacent in \(R\) if \(\left( {{X}_{i},{X}_{j}}\right)\) is a regular pair. Then \(e\left( R\right)  \geq  \left( {1 - \epsilon }\right) \left( \begin{array}{l} r \\  2 \end{array}\right)\) . Because \(r > p - 1 = \left( {1 - \epsilon }\right) /\epsilon\) ,
+
+\begin{tcolorbox}
+设 \(H\) 是具有 \({cn}\) 个顶点的图。显然 \({cn} \geq  q\) 。根据正则引理， \(H\) 存在正则划分 \(\left\{  {{X}_{0},{X}_{1},{X}_{2},\ldots ,{X}_{r}}\right\}\) (其中 \(p \leq  r \leq  q\) )。该划分对于补图 \(\bar{H}\) 也是正则划分(采用相同 \(\epsilon\) 值，见习题12.4.1)。令 \(R\) 是以 \(\left\{  {{x}_{1},{x}_{2},\ldots ,{x}_{r}}\right\}\) 为顶点集的图，其中顶点 \({x}_{i}\) 与 \({x}_{j}\) 在 \(R\) 中相邻当且仅当 \(\left( {{X}_{i},{X}_{j}}\right)\) 是正则对。此时 \(e\left( R\right)  \geq  \left( {1 - \epsilon }\right) \left( \begin{array}{l} r \\  2 \end{array}\right)\) 。由于 \(r > p - 1 = \left( {1 - \epsilon }\right) /\epsilon\) ，
+\end{tcolorbox}
+
+\[
+\left( {1 - \epsilon }\right) \left( \begin{array}{l} r \\  2 \end{array}\right)  = \left( {1 - \epsilon }\right) \left( {1 - \frac{1}{r}}\right) \left( \frac{{r}^{2}}{2}\right)  > \left( {1 - {2\epsilon }}\right) \left( \frac{{r}^{2}}{2}\right)  \geq  {t}_{k}\left( r\right)
+\]
+
+where (see Exercise 12.2.3a) \(k = {\left( 2\epsilon \right) }^{-1} > {2}^{2\Delta }\) . By Turán’s Theorem, \(R\) contains a copy of the complete graph \({K}_{k}\) . Let \(F\) be the spanning subgraph of this complete graph whose edges correspond to the regular pairs \(\left( {{X}_{i},{X}_{j}}\right)\) of density at least one-half. Because \(k > {2}^{2\Delta }\) , either \(F\) or \(\bar{F}\) contains a complete subgraph of \(\Delta  + 1\) vertices, by Corollary 12.7. If this graph is \(F\) , we show that \(H\) contains a copy of \(G\) ; if it is \(\bar{F}\) , the same argument shows that \(\bar{H}\) contains a copy of \(G\) .
+
+\begin{tcolorbox}
+其中(参见练习12.2.3a) \(k = {\left( 2\epsilon \right) }^{-1} > {2}^{2\Delta }\) 。根据图兰定理(Turán’s Theorem)， \(R\) 包含一个完全图 \({K}_{k}\) 的副本。令 \(F\) 为该完全图的生成子图，其边对应于密度至少为二分之一的规则对 \(\left( {{X}_{i},{X}_{j}}\right)\) 。由于 \(k > {2}^{2\Delta }\) ，根据推论12.7，要么 \(F\) 要么 \(\bar{F}\) 包含一个具有 \(\Delta  + 1\) 个顶点的完全子图。若此图为 \(F\) ，则证明 \(H\) 包含 \(G\) 的副本；若为 \(\bar{F}\) ，同理可证 \(\bar{H}\) 包含 \(G\) 的副本。
+\end{tcolorbox}
+
+Suppose, then, that \(F\) contains a complete subgraph of \(\Delta  + 1\) vertices. Without loss of generality, we may assume that \(F\) has vertex set \(\left\{  {{x}_{1},{x}_{2},\ldots ,{x}_{\Delta  + 1}}\right\}\) . Let \({u}_{1},{u}_{2},\ldots ,{u}_{n}\) be an arbitrary ordering of the vertices of \(G\) . We show how vertices \({v}_{1},{v}_{2},\ldots ,{v}_{n}\) can be selected from the sets \({X}_{1},{X}_{2},\ldots ,{X}_{\Delta  + 1}\) so that \(H\left\lbrack  \left\{  {{v}_{1},{v}_{2},\ldots ,{v}_{j}}\right\}  \right\rbrack\) contains a copy of \(G\left\lbrack  \left\{  {{u}_{1},{u}_{2},\ldots ,{u}_{j}}\right\}  \right\rbrack  ,1 \leq  j \leq  n\) .
+
+\begin{tcolorbox}
+假设 \(F\) 包含一个具有 \(\Delta  + 1\) 个顶点的完全子图。不失一般性，可设 \(F\) 的顶点集为 \(\left\{  {{x}_{1},{x}_{2},\ldots ,{x}_{\Delta  + 1}}\right\}\) 。令 \({u}_{1},{u}_{2},\ldots ,{u}_{n}\) 为 \(G\) 顶点的任意排序。我们将说明如何从集合 \({X}_{1},{X}_{2},\ldots ,{X}_{\Delta  + 1}\) 中选取顶点 \({v}_{1},{v}_{2},\ldots ,{v}_{n}\) ，使得 \(H\left\lbrack  \left\{  {{v}_{1},{v}_{2},\ldots ,{v}_{j}}\right\}  \right\rbrack\) 包含 \(G\left\lbrack  \left\{  {{u}_{1},{u}_{2},\ldots ,{u}_{j}}\right\}  \right\rbrack  ,1 \leq  j \leq  n\) 的副本。
+\end{tcolorbox}
+
+Suppose that the vertices \({v}_{1},{v}_{2},\ldots ,{v}_{j}\) have already been selected, where \(0 \leq\)  \(j \leq  n - 1\) . We describe how to select the next vertex, \({v}_{j + 1}\) . For \(k \geq  j + 1\) , set
+
+\begin{tcolorbox}
+假设顶点 \({v}_{1},{v}_{2},\ldots ,{v}_{j}\) 已被选中，其中 \(0 \leq\)  \(j \leq  n - 1\) 。现描述如何选取下一个顶点 \({v}_{j + 1}\) 。对于 \(k \geq  j + 1\) ，设定
+\end{tcolorbox}
+
+\[
+{N}_{j,k} \mathrel{\text{ := }} \left\{  {{v}_{i} : 1 \leq  i \leq  j\text{ and }{u}_{i}{u}_{k} \in  E\left( G\right) }\right\}
+\]
+
+We refer to a set \({X}_{i}\) which is disjoint from \({N}_{j,k}\) as being eligible for \({v}_{k}\) at stage \(j\) . A candidate for \({v}_{k}\) , where \(k \geq  j + 1\) , is a vertex of \(H\) which:
+
+\begin{tcolorbox}
+我们将与 \({N}_{j,k}\) 不相交的集合 \({X}_{i}\) 称为在第 \(j\) 阶段对 \({v}_{k}\) 有效的候选集。对于 \(k \geq  j + 1\) 而言， \({v}_{k}\) 的候选顶点是 \(H\) 中满足以下条件的顶点:
+\end{tcolorbox}
+
+1. belongs to some eligible set,
+
+\begin{tcolorbox}
+1. 属于某个有效候选集，
+\end{tcolorbox}
+
+2. is adjacent in \(H\) to every vertex of \({N}_{j,k}\) .
+
+\begin{tcolorbox}
+2. 在 \(H\) 中与 \({N}_{j,k}\) 的每个顶点相邻。
+\end{tcolorbox}
+
+In order to guarantee that a suitable vertex \({v}_{j + 1}\) can be chosen at each stage, we shall require that, for \(0 \leq  j \leq  n - 1\) , every eligible set for \({v}_{k}\) have many candidates at stage \(j\) , at least \({4}^{-{d}_{j,k}}\ell\) of them, where \({d}_{j,k} \mathrel{\text{ := }} \left| {N}_{j,k}\right|\) and \(\ell\) is the common cardinality of the sets \({X}_{i}\) . This requirement is clearly fulfilled at stage 0 . Suppose that it is fulfilled at stage \(j\) , where \(0 \leq  j < n\) . We select an eligible set \({X}_{s}\) for \({v}_{j + 1}\) , and consider the set \({Y}_{s}\) of candidates for \({v}_{j + 1}\) in \({X}_{s}\) . We shall choose an element of \({Y}_{s}\) as \({v}_{j + 1}\) in such a way that, for all \(k \geq  j + 2\) , every eligible set for \({v}_{k}\) at stage \(j + 1\) has at least \({4}^{-{d}_{j + 1,k}}\ell\) candidates.
+
+\begin{tcolorbox}
+为确保在每一阶段都能选择合适的顶点 \({v}_{j + 1}\) ，我们要求对于 \(0 \leq  j \leq  n - 1\) ，每个 \({v}_{k}\) 的候选集在阶段 \(j\) 时需具备大量候选元素——至少 \({4}^{-{d}_{j,k}}\ell\) 个，其中 \({d}_{j,k} \mathrel{\text{ := }} \left| {N}_{j,k}\right|\) 且 \(\ell\) 是集合 \({X}_{i}\) 的公共基数。该要求在阶段0显然成立。假设其在阶段 \(j\) 时成立(此时 \(0 \leq  j < n\) )，我们为 \({v}_{j + 1}\) 选定一个候选集 \({X}_{s}\) ，并考察 \({X}_{s}\) 中 \({v}_{j + 1}\) 的候选元素集 \({Y}_{s}\) 。我们将从 \({Y}_{s}\) 中选择一个元素作为 \({v}_{j + 1}\) ，其选择方式需满足:对于所有 \(k \geq  j + 2\) ，阶段 \(j + 1\) 时 \({v}_{k}\) 的每个候选集至少包含 \({4}^{-{d}_{j + 1,k}}\ell\) 个候选元素。
+\end{tcolorbox}
+
+If \({u}_{k}\) is not adjacent to \({u}_{j + 1}\) in \(G\) , then \({d}_{j + 1,k} = {d}_{j,k}\) , and this condition automatically holds if it holds for \(j\) . Suppose, then, that \({u}_{k}\) is adjacent to \({u}_{j + 1}\) in \(G\) , so that \({d}_{j + 1,k} = {d}_{j,k} + 1\) . Consider any set \({X}_{t}\) eligible for \({v}_{k}\) at stage \(j\) ; there is at least one such set because \({d}_{j,k}\) is at most \(\Delta\) whereas there are \(\Delta  + 1\) sets \({X}_{i}\) . Let \({Y}_{t}\) be the set of candidates for \({v}_{k}\) in \({X}_{t}\) at this stage. Observe that \({Y}_{t}\) is a large subset of \({X}_{t}\) , because \({4}^{{d}_{j,k}}\epsilon  < {4}^{\Delta }\epsilon  < 1\) . We apply Lemma 12.13 with \(X = {X}_{s},Y = {X}_{t}\) , and density at least \(\frac{1}{2}\) . Thus the set of vertices of \({X}_{s}\) which are adjacent to at most \(\left( {\frac{1}{2} - \epsilon }\right) \left| {Y}_{t}\right|\) vertices of \({Y}_{t}\) is a small subset of \({X}_{s}\) ; their number is at most \(\epsilon \ell\) . Applying this reasoning to all sets \({X}_{t}\) eligible for \({v}_{k}\) at stage \(j\) (there are at most \(\Delta\) of them), and for all \(k \geq  j + 2\) (at most \(\Delta\) values of \(k\) ), we may conclude that there are at least \(\left| {Y}_{s}\right|  - {\Delta }^{2}\epsilon \ell\) vertices of \({Y}_{s}\) , each adjacent to more than \(\left( {\frac{1}{2} - \epsilon }\right) \left| {Y}_{t}\right|\) vertices of each \({Y}_{t}\) . Thus, assuming that \(\left| {Y}_{s}\right|  - {\Delta }^{2}\epsilon \ell  - j > 0\) , some vertex of \({Y}_{s}\) different from \({v}_{1},{v}_{2},\ldots ,{v}_{j}\) is adjacent to more than \(\left( {\frac{1}{2} - \epsilon }\right) \left| {Y}_{t}\right|\) vertices of each \({Y}_{t}\) such that \({X}_{t}\) is eligible for \({v}_{k}\) at stage \(j\) . Now \(\left| {X}_{0}\right|  \leq  {\epsilon cn}\) , so
+
+\begin{tcolorbox}
+若 \({u}_{k}\) 在 \(G\) 中不与 \({u}_{j + 1}\) 相邻，则 \({d}_{j + 1,k} = {d}_{j,k}\) ，且当此条件对 \(j\) 成立时自动成立。现假设 \({u}_{k}\) 在 \(G\) 中与 \({u}_{j + 1}\) 相邻，故有 \({d}_{j + 1,k} = {d}_{j,k} + 1\) 。考虑任何在阶段 \(j\) 符合 \({v}_{k}\) 资格的集合 \({X}_{t}\) ；至少存在一个这样的集合，因为 \({d}_{j,k}\) 至多为 \(\Delta\) ，而存在 \(\Delta  + 1\) 个集合 \({X}_{i}\) 。令 \({Y}_{t}\) 为此阶段 \({X}_{t}\) 中 \({v}_{k}\) 的候选集。注意到 \({Y}_{t}\) 是 \({X}_{t}\) 的一个大子集，因为 \({4}^{{d}_{j,k}}\epsilon  < {4}^{\Delta }\epsilon  < 1\) 。我们应用引理12.13，其中 \(X = {X}_{s},Y = {X}_{t}\) 且密度至少为 \(\frac{1}{2}\) 。因此， \({X}_{s}\) 中至多与 \(\left( {\frac{1}{2} - \epsilon }\right) \left| {Y}_{t}\right|\) 个 \({Y}_{t}\) 顶点相邻的顶点构成 \({X}_{s}\) 的小子集；其数量至多为 \(\epsilon \ell\) 。将此推理应用于阶段 \(j\) 所有符合 \({v}_{k}\) 资格的集合 \({X}_{t}\) (至多有 \(\Delta\) 个)，以及所有 \(k \geq  j + 2\) (至多有 \(\Delta\) 个 \(k\) 值)，可得出结论:存在至少 \(\left| {Y}_{s}\right|  - {\Delta }^{2}\epsilon \ell\) 个 \({Y}_{s}\) 顶点，每个顶点与每个 \({Y}_{t}\) 中超过 \(\left( {\frac{1}{2} - \epsilon }\right) \left| {Y}_{t}\right|\) 个顶点相邻。因此，假设 \(\left| {Y}_{s}\right|  - {\Delta }^{2}\epsilon \ell  - j > 0\) ，则 \({Y}_{s}\) 中不同于 \({v}_{1},{v}_{2},\ldots ,{v}_{j}\) 的某个顶点与每个在阶段 \(j\) 符合 \({v}_{k}\) 资格的 \({X}_{t}\) 所对应的 \({Y}_{t}\) 中超过 \(\left( {\frac{1}{2} - \epsilon }\right) \left| {Y}_{t}\right|\) 个顶点相邻。现因 \(\left| {X}_{0}\right|  \leq  {\epsilon cn}\) ，故
+\end{tcolorbox}
+
+\[
+\left( {1 - \epsilon }\right) {pqn} = \left( {1 - \epsilon }\right) {cn} \leq  \mathop{\sum }\limits_{{i = 1}}^{r}\left| {X}_{i}\right|  = r\ell  \leq  q\ell
+\]
+
+whence \(\left( {1 - \epsilon }\right) n \leq  \epsilon \ell\) and hence \(j < n \leq  {2\epsilon }\ell\) . Because \(\left| {Y}_{s}\right|  \geq  {4}^{-{d}_{j,k}}\ell  \geq  {4}^{-\Delta }\ell\) and \(\left( {{\Delta }^{2} + 2}\right) \epsilon  < {4}^{-\Delta }\)
+
+\begin{tcolorbox}
+由此得 \(\left( {1 - \epsilon }\right) n \leq  \epsilon \ell\) ，进而 \(j < n \leq  {2\epsilon }\ell\) 。由于 \(\left| {Y}_{s}\right|  \geq  {4}^{-{d}_{j,k}}\ell  \geq  {4}^{-\Delta }\ell\) 和 \(\left( {{\Delta }^{2} + 2}\right) \epsilon  < {4}^{-\Delta }\)
+\end{tcolorbox}
+
+\[
+\left| {Y}_{s}\right|  - {\Delta }^{2}\epsilon \ell  - j > {4}^{-\Delta }\ell  - {\Delta }^{2}\epsilon \ell  - {2\epsilon }\ell  = \left( {{4}^{-\Delta } - \left( {{\Delta }^{2} + 2}\right) \epsilon }\right) \ell  > 0
+\]
+
+Also, because \(\epsilon  < \frac{1}{4}\) and \(\left| {Y}_{t}\right|  \geq  {4}^{-{d}_{j,k}}\ell\) ,
+
+\begin{tcolorbox}
+又因 \(\epsilon  < \frac{1}{4}\) 与 \(\left| {Y}_{t}\right|  \geq  {4}^{-{d}_{j,k}}\ell\) ，
+\end{tcolorbox}
+
+\[
+\left( {\frac{1}{2} - \epsilon }\right) \left| {Y}_{t}\right|  \geq  \frac{1}{4}\left( {{4}^{-{d}_{j,k}}\ell }\right)  = {4}^{-{d}_{j,k} - 1}\ell  = {4}^{-{d}_{j + 1,k}}\ell
+\]
+
+We conclude that there is a candidate for \({v}_{j + 1}\) in \({X}_{s}\) such that, for all \(k \geq  j + 2\) , every eligible set for \({v}_{k}\) at stage \(j + 1\) has at least \({4}^{-{d}_{j + 1,k}}\ell\) candidates. The theorem follows by induction on \(j\) .
+
+\begin{tcolorbox}
+我们最终得出存在 \({X}_{s}\) 中 \({v}_{j + 1}\) 的候选，使得对所有 \(k \geq  j + 2\) ，阶段 \(j + 1\) 中符合 \({v}_{k}\) 资格的每个集合至少有 \({4}^{-{d}_{j + 1,k}}\ell\) 个候选。该定理通过对 \(j\) 的归纳得证。
+\end{tcolorbox}
+
+\section*{A Proof of the Regularity Lemma}
+
+\begin{tcolorbox}
+\section*{正则性引理的一个证明}
+\end{tcolorbox}
+
+The proof of the Regularity Lemma given here is based on a measure of how close a given partition is to being regular.
+
+\begin{tcolorbox}
+此处给出的正则引理证明基于衡量给定划分接近正则程度的指标。
+\end{tcolorbox}
+
+For a pair \(\{ X,Y\}\) of disjoint sets of vertices of a graph \(G\) , we define its index of regularity by:
+
+\begin{tcolorbox}
+对于图 \(G\) 中不相交的顶点集对 \(\{ X,Y\}\) ，我们通过以下方式定义其正则性指标:
+\end{tcolorbox}
+
+\[
+\rho \left( {X,Y}\right)  \mathrel{\text{ := }} \left| X\right| \left| Y\right| {\left( d\left( X,Y\right) \right) }^{2}
+\]
+
+This index is nonnegative. We extend it to a family \(\mathcal{P}\) of disjoint subsets of \(V\) by setting:
+
+\begin{tcolorbox}
+该指标为非负值。我们将其扩展到 \(V\) 的不相交子集族 \(\mathcal{P}\) ，设定:
+\end{tcolorbox}
+
+\[
+\begin{matrix} \rho \left( \mathcal{P}\right)  \mathrel{\text{ := }} \mathop{\sum }\limits_{{X,Y \in  \mathcal{P}}}\rho \left( {X,Y}\right) \\  X \neq  Y \end{matrix}
+\]
+
+In the case where \(\mathcal{P}\) is a partition of \(V\) , we have:
+
+\begin{tcolorbox}
+当 \(\mathcal{P}\) 是 \(V\) 的一个划分时，满足:
+\end{tcolorbox}
+
+\[
+\rho \left( \mathcal{P}\right)  = \mathop{\sum }\limits_{\substack{{X,Y \in  \mathcal{P}} \\  {X \neq  Y} }}\left| X\right| \left| Y\right| {\left( d\left( X,Y\right) \right) }^{2} \leq  \mathop{\sum }\limits_{\substack{{X,Y \in  \mathcal{P}} \\  {X \neq  Y} }}\left| X\right| \left| Y\right|  < \frac{{n}^{2}}{2} \tag{12.15}
+\]
+
+If \(\mathcal{P}\) is an irregular equipartition of \(V\) , we show that there is an equipartition \(\mathcal{Q}\) , a refinement of \(\mathcal{P}\) , whose index of regularity is significantly greater than that of \(\mathcal{P}\) . By applying this operation a constant number of times (the constant being a function of \(\epsilon\) ), we end up with a regular partition of \(V\) .
+
+\begin{tcolorbox}
+若 \(\mathcal{P}\) 是 \(V\) 的非正则等分划，我们证明存在 \(\mathcal{P}\) 的加细等分划 \(\mathcal{Q}\) ，其正则性指标显著大于 \(\mathcal{P}\) 。通过将该操作执行常数次(该常数是 \(\epsilon\) 的函数)，最终得到 \(V\) 的正则划分。
+\end{tcolorbox}
+
+The first step is to observe that refining a family of subsets never reduces the index of regularity.
+
+\begin{tcolorbox}
+第一步需观察到:对子集族进行加细绝不会降低其正则性指标。
+\end{tcolorbox}
+
+Proposition 12.17 Let \(G\) be a graph, let \(\mathcal{P}\) be a family of disjoint subsets of \(V\) , and let \(\mathcal{Q}\) be a refinement of \(\mathcal{P}\) . Then \(\rho \left( \mathcal{Q}\right)  \geq  \rho \left( \mathcal{P}\right)\) .
+
+\begin{tcolorbox}
+命题12.17 设 \(G\) 为图， \(\mathcal{P}\) 是 \(V\) 的不相交子集族， \(\mathcal{Q}\) 为 \(\mathcal{P}\) 的加细，则 \(\rho \left( \mathcal{Q}\right)  \geq  \rho \left( \mathcal{P}\right)\) 。
+\end{tcolorbox}
+
+Proof It suffices to show that the conclusion holds when \(\mathcal{Q}\) is obtained from \(\mathcal{P}\) by partitioning one set \(X \in  \mathcal{P}\) into two nonempty sets \({X}_{1},{X}_{2}\) . We have:
+
+\begin{tcolorbox}
+证明 只需证明当 \(\mathcal{Q}\) 是通过将 \(\mathcal{P}\) 中某个集合 \(X \in  \mathcal{P}\) 划分为两个非空集 \({X}_{1},{X}_{2}\) 得到时结论成立。此时有:
+\end{tcolorbox}
+
+\[
+\rho \left( \mathcal{Q}\right)  - \rho \left( \mathcal{P}\right)  = \rho \left( {{X}_{1},{X}_{2}}\right)  + \mathop{\sum }\limits_{\substack{{Y \in  \mathcal{P}} \\  {Y \neq  X} }}\left( {\rho \left( {{X}_{1},Y}\right)  + \rho \left( {{X}_{2},Y}\right)  - \rho \left( {X,Y}\right) }\right)
+\]
+
+Thus it suffices to show that, for \(Y \in  \mathcal{P},Y \neq  X\) ,
+
+\begin{tcolorbox}
+因此只需证明对于 \(Y \in  \mathcal{P},Y \neq  X\) 满足:
+\end{tcolorbox}
+
+\[
+\rho \left( {{X}_{1},Y}\right)  + \rho \left( {{X}_{2},Y}\right)  - \rho \left( {X,Y}\right)  \geq  0
+\]
+
+Set
+
+\begin{tcolorbox}
+设
+\end{tcolorbox}
+
+\[
+x \mathrel{\text{ := }} \left| X\right| ,\;y \mathrel{\text{ := }} \left| Y\right| ,\;d \mathrel{\text{ := }} d\left( {X,Y}\right)
+\]
+
+and, for \(i = 1,2\) ,
+
+\begin{tcolorbox}
+且对于 \(i = 1,2\) 有
+\end{tcolorbox}
+
+\[
+{x}_{i} \mathrel{\text{ := }} \left| {X}_{i}\right| ,\;{d}_{i} \mathrel{\text{ := }} d\left( {{X}_{i},Y}\right)
+\]
+
+Then
+
+\begin{tcolorbox}
+则
+\end{tcolorbox}
+
+\[
+x = {x}_{1} + {x}_{2}
+\]
+
+Also, because \(e\left( {X,Y}\right)  = e\left( {{X}_{1},Y}\right)  + e\left( {{X}_{2},Y}\right)\) ,
+
+\begin{tcolorbox}
+又因 \(e\left( {X,Y}\right)  = e\left( {{X}_{1},Y}\right)  + e\left( {{X}_{2},Y}\right)\) 故
+\end{tcolorbox}
+
+\[
+{xyd} = {x}_{1}y{d}_{1} + {x}_{2}y{d}_{2}
+\]
+
+Therefore, after rearranging terms,
+
+\begin{tcolorbox}
+经项重组后可得
+\end{tcolorbox}
+
+\[
+\rho \left( {{X}_{1},Y}\right)  + \rho \left( {{X}_{2},Y}\right)  - \rho \left( {X,Y}\right)  = {x}_{1}y{d}_{1}^{2} + {x}_{2}y{d}_{2}^{2} - {xy}{d}^{2} = \frac{{x}_{1}{x}_{2}y}{x}{\left( {d}_{1} - {d}_{2}\right) }^{2} \geq  0
+\]
+
+The conclusion follows.
+
+\begin{tcolorbox}
+结论得证。
+\end{tcolorbox}
+
+Next, we show that if(X, Y)is an irregular pair, then there is a refinement \(\mathcal{P}\) of \(\{ X,Y\}\) such that \(\rho \left( \mathcal{P}\right)\) is somewhat bigger than \(\rho \left( {X,Y}\right)\) .
+
+\begin{tcolorbox}
+接下来证明:若(X, Y)是非正则对，则存在 \(\{ X,Y\}\) 的加细 \(\mathcal{P}\) 使得 \(\rho \left( \mathcal{P}\right)\) 比 \(\rho \left( {X,Y}\right)\) 略大。
+\end{tcolorbox}
+
+Lemma 12.18 Let(X, Y)be an \(\epsilon\) -irregular pair in a graph \(G\) , with \(\mid  d\left( {{X}_{1},{Y}_{1}}\right)  -\)  \(d\left( {X,Y}\right)  \mid   > \epsilon\) , where \({X}_{1}\) is a large subset of \(X\) , and \({Y}_{1}\) is a large subset of \(Y\) . Define \({X}_{2} \mathrel{\text{ := }} X \smallsetminus  {X}_{1}\) and \({Y}_{2} \mathrel{\text{ := }} Y \smallsetminus  {Y}_{1}\) . Then
+
+\begin{tcolorbox}
+引理12.18 设(X, Y)为图 \(G\) 中的 \(\epsilon\) -不规则对，其中 \(\mid  d\left( {{X}_{1},{Y}_{1}}\right)  -\)  \(d\left( {X,Y}\right)  \mid   > \epsilon\) ，这里 \({X}_{1}\) 是 \(X\) 的较大子集， \({Y}_{1}\) 是 \(Y\) 的较大子集。定义 \({X}_{2} \mathrel{\text{ := }} X \smallsetminus  {X}_{1}\) 和 \({Y}_{2} \mathrel{\text{ := }} Y \smallsetminus  {Y}_{1}\) ，则有
+\end{tcolorbox}
+
+\[
+\rho \left( \left\{  {{X}_{1},{X}_{2},{Y}_{1},{Y}_{2}}\right\}  \right)  - \rho \left( {X,Y}\right)  \geq  \left( \frac{{\epsilon }^{4}}{1 - {\epsilon }^{2}}\right) \left| X\right| \left| Y\right|
+\]
+
+Proof Set
+
+\begin{tcolorbox}
+证明 设
+\end{tcolorbox}
+
+\[
+x \mathrel{\text{ := }} \left| X\right| ,\;y \mathrel{\text{ := }} \left| Y\right| ,\;d \mathrel{\text{ := }} d\left( {X,Y}\right)
+\]
+
+and
+
+\begin{tcolorbox}
+且
+\end{tcolorbox}
+
+\[
+{x}_{i} \mathrel{\text{ := }} \left| {X}_{i}\right| ,\;{y}_{j} = \left| {Y}_{j}\right| ,\;{d}_{ij} \mathrel{\text{ := }} d\left( {{X}_{i},{Y}_{j}}\right) ,\;i,j = 1,2
+\]
+
+In this notation, the hypotheses of the lemma can (essentially) be written as:
+
+\begin{tcolorbox}
+采用此记号时，该引理的前提条件可(基本)表述为:
+\end{tcolorbox}
+
+\[
+{x}_{1} \geq  {\epsilon x},\;{y}_{1} \geq  {\epsilon y},\;\text{ and }\;{\left( {d}_{11} - d\right) }^{2} \geq  {\epsilon }^{2} \tag{12.16}
+\]
+
+Also \({xyd} = \mathop{\sum }\limits_{{i,j = 1,2}}{x}_{i}{y}_{j}{d}_{ij}\) , so
+
+\begin{tcolorbox}
+又因 \({xyd} = \mathop{\sum }\limits_{{i,j = 1,2}}{x}_{i}{y}_{j}{d}_{ij}\) ，故
+\end{tcolorbox}
+
+\[
+{xyd} - {x}_{1}{y}_{1}{d}_{11} = {x}_{1}{y}_{2}{d}_{12} + {x}_{2}{y}_{1}{d}_{21} + {x}_{2}{y}_{2}{d}_{22}
+\]
+
+Applying the Cauchy-Schwarz Inequality \(\mathop{\sum }\limits_{i}{a}_{i}^{2}\mathop{\sum }\limits_{i}{b}_{i}^{2} \geq  {\left( \mathop{\sum }\limits_{i}{a}_{i}{b}_{i}\right) }^{2}\) with
+
+\begin{tcolorbox}
+对以下参数应用柯西-施瓦茨不等式 \(\mathop{\sum }\limits_{i}{a}_{i}^{2}\mathop{\sum }\limits_{i}{b}_{i}^{2} \geq  {\left( \mathop{\sum }\limits_{i}{a}_{i}{b}_{i}\right) }^{2}\) :
+\end{tcolorbox}
+
+\[
+{a}_{1} \mathrel{\text{ := }} \sqrt{{x}_{1}{y}_{2}},\;{a}_{2} \mathrel{\text{ := }} \sqrt{{x}_{2}{y}_{1}},\;{a}_{3} \mathrel{\text{ := }} \sqrt{{x}_{2}{y}_{2}}
+\]
+
+and
+
+\begin{tcolorbox}
+与
+\end{tcolorbox}
+
+\[
+{b}_{1} \mathrel{\text{ := }} \sqrt{{x}_{1}{y}_{2}}{d}_{12},\;{b}_{2} = \sqrt{{x}_{2}{y}_{1}}{d}_{21},\;{b}_{3} = \sqrt{{x}_{2}{y}_{2}}{d}_{22}
+\]
+
+yields
+
+\begin{tcolorbox}
+可得
+\end{tcolorbox}
+
+\[
+{x}_{1}{y}_{2}{d}_{12}^{2} + {x}_{2}{y}_{1}{d}_{21}^{2} + {x}_{2}{y}_{2}{d}_{22}^{2} \geq  \frac{{\left( xyd - {x}_{1}{y}_{1}{d}_{11}\right) }^{2}}{{xy} - {x}_{1}{y}_{1}}
+\]
+
+Therefore, by virtue of the inequalities (12.16),
+
+\begin{tcolorbox}
+因此根据不等式(12.16)，
+\end{tcolorbox}
+
+\[
+\rho \left( \left\{  {{X}_{1},{X}_{2},{Y}_{1},{Y}_{2}}\right\}  \right)  - \rho \left( {X,Y}\right)  \geq  \mathop{\sum }\limits_{{i,j = 1,2}}{x}_{i}{y}_{j}{d}_{ij}^{2} - {xy}{d}^{2}
+\]
+
+\[
+\geq  {x}_{1}{y}_{1}{d}_{11}^{2} + \frac{{\left( xyd - {x}_{1}{y}_{1}{d}_{11}\right) }^{2}}{{xy} - {x}_{1}{y}_{1}} - {xy}{d}^{2}
+\]
+
+\[
+= \frac{xy}{{xy} - {x}_{1}{y}_{1}}{x}_{1}{y}_{1}{\left( {d}_{11} - d\right) }^{2}
+\]
+
+\[
+\geq  \frac{{x}_{1}{y}_{1}}{1 - {\epsilon }^{2}}{\left( {d}_{11} - d\right) }^{2}
+\]
+
+\[
+\geq  \left( \frac{{\epsilon }^{4}}{1 - {\epsilon }^{2}}\right) {xy}
+\]
+
+Lemma 12.18 is the key to the proof of the Regularity Lemma. Given an irregular equipartition \(\mathcal{P}\) of \(V\) , we apply it to each irregular pair of \(\mathcal{P}\) , and in so doing show that \(\mathcal{P}\) can be refined to an equipartition \(\mathcal{Q}\) whose index of regularity is significantly greater than that of \(\mathcal{P}\) . For the purposes of the proof, it is convenient to define the index of an equipartition \(\left\{  {{X}_{0},{X}_{1},\ldots ,{X}_{k}}\right\}\) with exceptional set \({X}_{0}\) as the index of the partition obtained on splitting \({X}_{0}\) into singletons.
+
+\begin{tcolorbox}
+引理12.18是证明正则性引理的关键。给定 \(V\) 的非正则等分 \(\mathcal{P}\) ，我们将其应用于 \(\mathcal{P}\) 的每个不规则对，从而证明 \(\mathcal{P}\) 可细化为正则性指标显著优于 \(\mathcal{P}\) 的等分 \(\mathcal{Q}\) 。为便于证明，将具有例外集 \({X}_{0}\) 的等分 \(\left\{  {{X}_{0},{X}_{1},\ldots ,{X}_{k}}\right\}\) 的指标定义为:将 \({X}_{0}\) 拆分为单元素集时所得划分的指标。
+\end{tcolorbox}
+
+Lemma 12.19 Let \(\mathcal{P} = \left\{  {{X}_{0},{X}_{1},\ldots ,{X}_{k}}\right\}\) be an equipartition of \(V\) . If \(\mathcal{P}\) is not regular and \(\left| {X}_{0}\right|  \leq  \left( {\epsilon  - {2}^{-k}}\right) n\) , then there is an equipartition \(\mathcal{Q} \mathrel{\text{ := }} \left\{  {{Y}_{0},{Y}_{1},\ldots ,{Y}_{\ell }}\right\}\) of \(V\) such that
+
+\begin{tcolorbox}
+引理12.19 设 \(\mathcal{P} = \left\{  {{X}_{0},{X}_{1},\ldots ,{X}_{k}}\right\}\) 为 \(V\) 的等分。若 \(\mathcal{P}\) 不具正则性且 \(\left| {X}_{0}\right|  \leq  \left( {\epsilon  - {2}^{-k}}\right) n\) ，则存在 \(V\) 的等分 \(\mathcal{Q} \mathrel{\text{ := }} \left\{  {{Y}_{0},{Y}_{1},\ldots ,{Y}_{\ell }}\right\}\) 满足
+\end{tcolorbox}
+
+\[
+\left| {Y}_{0}\right|  < \left| {X}_{0}\right|  + \frac{n}{{2}^{k}},\;k \leq  \ell  \leq  k{4}^{k}\;\text{ and }\;\rho \left( \mathcal{Q}\right)  - \rho \left( \mathcal{P}\right)  \geq  \left( \frac{1 - \epsilon }{1 + \epsilon }\right) {\epsilon }^{5}{n}^{2}
+\]
+
+Proof By Lemma 12.18, the sets \({X}_{i}\) and \({X}_{j}\) in any irregular pair \(\left( {{X}_{i},{X}_{j}}\right)\) , can each be partitioned into two sets so that the index of regularity of the resulting partition \({\mathcal{P}}_{ij}\) satisfies
+
+\begin{tcolorbox}
+证明 根据引理12.18，对于任意不规则对 \(\left( {{X}_{i},{X}_{j}}\right)\) 中的集合 \({X}_{i}\) 和 \({X}_{j}\) ，均可各自划分为两个子集，使得所得划分 \({\mathcal{P}}_{ij}\) 的正则性指标满足
+\end{tcolorbox}
+
+\[
+\rho \left( {\mathcal{P}}_{ij}\right)  - \rho \left( {{X}_{i},{X}_{j}}\right)  \geq  \left( \frac{{\epsilon }^{4}}{1 - {\epsilon }^{2}}\right) \left| {X}_{i}\right| \left| {X}_{j}\right|  \geq  \left( \frac{{\epsilon }^{4}}{1 - {\epsilon }^{2}}\right) {\left( 1 - \epsilon \right) }^{2}\frac{{n}^{2}}{{k}^{2}} = \left( \frac{1 - \epsilon }{1 + \epsilon }\right) {\epsilon }^{4}\frac{{n}^{2}}{{k}^{2}}
+\]
+
+For each \(i,1 \leq  i \leq  k\) , each of the \(k - 1\) partitions \({\mathcal{P}}_{ij},j \neq  i\) , induces a partition of \({X}_{i}\) into two parts. Denoting by \({\mathcal{P}}_{i}\) the coarsest common refinement of these partitions of \({X}_{i}\) , we have \(\left| {\mathcal{P}}_{i}\right|  \leq  {2}^{k - 1}\) . Let \({\mathcal{P}}^{\prime }\) be the partition of \(V\) whose members are the members of \({\mathcal{P}}_{i},1 \leq  i \leq  k\) , and the singleton elements of \({X}_{0}\) . Because \(\left| {\mathcal{P}}_{i}\right|  < {2}^{k}\) , we have \(\left| {\mathcal{P}}^{\prime }\right|  < k{2}^{k}\) . Because there are more than \(\epsilon {k}^{2}\) irregular pairs,
+
+\begin{tcolorbox}
+对于每个 \(i,1 \leq  i \leq  k\) ， \(k - 1\) 的每个划分 \({\mathcal{P}}_{ij},j \neq  i\) 都会诱导出 \({X}_{i}\) 的一个二分划。用 \({\mathcal{P}}_{i}\) 表示这些 \({X}_{i}\) 划分的最粗公共细化，我们得到 \(\left| {\mathcal{P}}_{i}\right|  \leq  {2}^{k - 1}\) 。设 \({\mathcal{P}}^{\prime }\) 是 \(V\) 的划分，其成员由 \({\mathcal{P}}_{i},1 \leq  i \leq  k\) 的成员及 \({X}_{0}\) 的单元素组成。由于 \(\left| {\mathcal{P}}_{i}\right|  < {2}^{k}\) ，我们有 \(\left| {\mathcal{P}}^{\prime }\right|  < k{2}^{k}\) 。因为存在超过 \(\epsilon {k}^{2}\) 个不规则对，
+\end{tcolorbox}
+
+\[
+\rho \left( {\mathcal{P}}^{\prime }\right)  - \rho \left( \mathcal{P}\right)  \geq  \epsilon {k}^{2}\left( \frac{1 - \epsilon }{1 + \epsilon }\right) {\epsilon }^{4}\frac{{n}^{2}}{{k}^{2}} = \left( \frac{1 - \epsilon }{1 + \epsilon }\right) {\epsilon }^{5}{n}^{2}
+\]
+
+From \({\mathcal{P}}^{\prime }\) we now construct our desired equipartition \(\mathcal{Q}\) . Let \(\left\{  {{Y}_{i} : 1 \leq  i \leq  \ell }\right\}\) be a maximal family of disjoint subsets of \(V\) , each of cardinality \(\left\lceil  {n/\left( {k{4}^{k}}\right) }\right\rceil\) , and each contained in some member of \({\mathcal{P}}^{\prime }\) . Set \({Y}_{0} \mathrel{\text{ := }} V \smallsetminus  \left( {{ \cup  }_{i = 1}^{\ell }{Y}_{i}}\right)\) and \(\mathcal{Q} \mathrel{\text{ := }} \left\{  {{Y}_{0},{Y}_{1},\ldots ,{Y}_{\ell }}\right\}\) . Note that \({Y}_{0}\) contains at most \(n/\left( {k{4}^{k}}\right)\) elements of each member of \({\mathcal{P}}^{\prime }\) , so
+
+\begin{tcolorbox}
+从 \({\mathcal{P}}^{\prime }\) 出发，我们现在构造所需的等分划 \(\mathcal{Q}\) 。设 \(\left\{  {{Y}_{i} : 1 \leq  i \leq  \ell }\right\}\) 是 \(V\) 的一个极大不相交子集族，每个子集的基数为 \(\left\lceil  {n/\left( {k{4}^{k}}\right) }\right\rceil\) 且都包含于 \({\mathcal{P}}^{\prime }\) 的某个成员中。令 \({Y}_{0} \mathrel{\text{ := }} V \smallsetminus  \left( {{ \cup  }_{i = 1}^{\ell }{Y}_{i}}\right)\) 及 \(\mathcal{Q} \mathrel{\text{ := }} \left\{  {{Y}_{0},{Y}_{1},\ldots ,{Y}_{\ell }}\right\}\) 。注意 \({Y}_{0}\) 最多包含 \({\mathcal{P}}^{\prime }\) 每个成员的 \(n/\left( {k{4}^{k}}\right)\) 个元素，因此
+\end{tcolorbox}
+
+\[
+\left| {Y}_{0}\right|  < \left| {X}_{0}\right|  + \left( {k{2}^{k}}\right) \left( \frac{n}{k{4}^{k}}\right)  = \left| {X}_{0}\right|  + \frac{n}{{2}^{k}} \leq  {\epsilon n}
+\]
+
+Also, \(k \leq  \ell  \leq  k{4}^{k}\) . The refinement of \(\mathcal{Q}\) obtained by splitting all vertices of \({Y}_{0}\) into singletons is a refinement of \({\mathcal{P}}^{\prime }\) . Appealing to Proposition 12.17, we have \(\rho \left( \mathcal{Q}\right)  \geq  \rho \left( {\mathcal{P}}^{\prime }\right)\) . Therefore
+
+\begin{tcolorbox}
+此外， \(k \leq  \ell  \leq  k{4}^{k}\) 。通过将 \({Y}_{0}\) 的所有顶点拆分为单元素而获得的 \(\mathcal{Q}\) 细化，是 \({\mathcal{P}}^{\prime }\) 的一个细化。援引命题12.17，我们得到 \(\rho \left( \mathcal{Q}\right)  \geq  \rho \left( {\mathcal{P}}^{\prime }\right)\) 。因此
+\end{tcolorbox}
+
+\[
+\rho \left( \mathcal{Q}\right)  - \rho \left( \mathcal{P}\right)  = \left( {\rho \left( \mathcal{Q}\right)  - \rho \left( {\mathcal{P}}^{\prime }\right) }\right)  + \left( {\rho \left( {\mathcal{P}}^{\prime }\right)  - \rho \left( \mathcal{P}\right) }\right)  \geq  \left( \frac{1 - \epsilon }{1 + \epsilon }\right) {\epsilon }^{5}{n}^{2}
+\]
+
+The Regularity Lemma now follows on applying Lemma 12.19 iteratively, starting with an equipartition whose exceptional set has fewer than \(k\) elements, and noting the upper bound (12.15) on the index of a partition. We leave these technical details as an exercise (12.4.2). A quite different proof of the Regularity Lemma, based on ergodic theory, can be found in the book by Tao and Vu (2006).
+
+\begin{tcolorbox}
+正则引理现在通过迭代应用引理12.19即可得证，初始等分划的例外集元素少于 \(k\) 个，并注意划分指标的上界(12.15)。我们将这些技术细节留作练习(12.4.2)。陶哲轩和Vu(2006)的著作中给出了基于遍历理论的正则引理的完全不同的证明。
+\end{tcolorbox}
+
+A multitude of applications of the Regularity Lemma are described in the excellent survey articles by Komlós and Simonovits (1996) and Komlós et al. (2002). The version of the Regularity Lemma given here applies only to dense graphs, but there exist several variants, including versions for sparse graphs (Kohayakawa and Rödl (2003)) and hypergraphs (Gowers (2006), Rödl et al. (2005), Tao (2006)).
+
+\begin{tcolorbox}
+Komlós和Simonovits(1996)以及Komlós等人(2002)的优秀综述文章中描述了正则引理的众多应用。这里给出的正则引理版本仅适用于稠密图，但存在多种变体，包括稀疏图版本(Kohayakawa和Rödl(2003))和超图版本(Gowers(2006)、Rödl等人(2005)、陶哲轩(2006))。
+\end{tcolorbox}
+
+\section*{Exercises}
+
+\begin{tcolorbox}
+\section*{习题}
+\end{tcolorbox}
+
+12.4.1 Show that a regular partition of a graph \(G\) is also a regular partition of its complement \(\bar{G}\) (with the same parameter \(\epsilon\) and the same exceptional set).
+
+\begin{tcolorbox}
+12.4.1 证明图 \(G\) 的正则划分也是其补图 \(\bar{G}\) 的正则划分(具有相同参数 \(\epsilon\) 和相同例外集)。
+\end{tcolorbox}
+
+12.4.2 Deduce the Regularity Lemma from Lemma 12.19.
+
+\begin{tcolorbox}
+12.4.2 从引理12.19推导正则引理。
+\end{tcolorbox}
+
+\section{Related Reading}
+
+
+HYPERGRAPH EXTREMAL PROBLEMS
+
+\begin{tcolorbox}
+超图极值问题
+\end{tcolorbox}
+
+The questions treated in this chapter can of course be posed in the context of hyper-graphs. Ramsey's Theorem extends quite easily to hypergraphs (Exercise 12.3.10). Indeed, it was in this more general setting that Ramsey (1930) proved his theorem. On the other hand, the evaluation of hypergraph Ramsey numbers remains a totally intractable problem.
+
+\begin{tcolorbox}
+本章讨论的问题自然可推广至超图领域。拉姆齐定理(Ramsey's Theorem)能轻松扩展到超图(见习题12.3.10)。事实上，拉姆齐(1930)正是在这种更广义的设定下证明其定理的。然而，超图拉姆齐数的计算至今仍是完全无解的难题。
+\end{tcolorbox}
+
+The state of affairs with respect to questions of Turán type for hypergraphs is hardly better, even for 3-uniform hypergraphs. Turán's conjectures on the number of triples of an \(n\) -set needed to guarantee a \({K}_{4}^{\left( 3\right) }\) or a \({K}_{5}^{\left( 3\right) }\) remain unsolved (see Exercise 12.2.6). The difficulty of the former conjecture can perhaps be attributed to the fact that, should it be true, the number of nonisomorphic extremal configurations would be very large indeed. Kostochka (1982) has constructed \({2}^{k - 2}\) such 'extremal' examples.
+
+\begin{tcolorbox}
+对于超图的Turán型问题研究现状同样不容乐观，即便是3-一致超图情形。关于保证出现 \({K}_{4}^{\left( 3\right) }\) 或 \({K}_{5}^{\left( 3\right) }\) 所需 \(n\) 集三元组数量的Turán猜想仍未解决(参见习题12.2.6)。前一个猜想的困难或许源于:若猜想成立，非同构极值构型的数量将极其庞大。Kostochka(1982)已构造出 \({2}^{k - 2}\) 个此类"极值"范例。
+\end{tcolorbox}
+
+On the positive side, there have been a number of encouraging advances on hypergraph extremal problems in recent years. For instance, when \(n\) is sufficiently large, it was shown independently by Füredi and Simonovits (2005) and by Keevash and Sudakov (2005) that, as conjectured by Sós (1976), the only extremal 3- uniform hypergraph not containing a copy of the Fano hypergraph is the unique 2-colourable 3-uniform hypergraph with the maximum number of edges (see Exercise 12.2.6b). There are several informative surveys on this topic; see, for example, Füredi (1991) and Sidorenko (1995).
+
+\begin{tcolorbox}
+积极的一面是，近年来超图极值问题取得诸多鼓舞人心的进展。例如当 \(n\) 足够大时，Füredi与Simonovits(2005)、Keevash与Sudakov(2005)分别独立证明了Sós(1976)的猜想:不含法诺超图拷贝的极值3-一致超图，唯一地是具有最大边数的2-可着色3-一致超图(见习题12.2.6b)。该领域有多篇权威综述，如Füredi(1991)和Sidorenko(1995)。
+\end{tcolorbox}
+
+\section*{CONSTRUCTIONS FROM HYPERGRAPHS}
+
+\begin{tcolorbox}
+\section*{超图构造法}
+\end{tcolorbox}
+
+We have seen several examples of how hypergraphs can be used to construct graphs with special properties. In particular, the incidence graph of a projective plane of order \(k - 1\) is a(k,6)-cage (Exercise 3.1.13), and polarity graphs of projective planes provide examples of extremal graphs without 4-cycles (see Exercise 12.2.14). Frankl and Wilson (1981) made use of hypergraphs to obtain constructive lower bounds for Ramsey numbers.
+
+\begin{tcolorbox}
+我们已看到多个利用超图构造特殊性质图的案例。特别地， \(k - 1\) 阶射影平面的关联图构成(k,6)-笼(习题3.1.13)，而射影平面的极性图则提供了不含4-圈的极值图范例(见习题12.2.14)。Frankl和Wilson(1981)运用超图技术获得了拉姆齐数的构造性下界。
+\end{tcolorbox}
+
+Let \(S\) be an \(n\) -set, and let \(q\) be a prime power with \({q}^{2} \leq  n + 1\) . Consider the graph whose vertices are the \(\left( {{q}^{2} - 1}\right)\) -subsets of \(S\) , two such subsets \(X\) and \(Y\) being adjacent if and only if \(\left| {X \cap  Y}\right|  ≢  - 1\left( {\;\operatorname{mod}\;q}\right)\) . Frankl and Wilson (1981) showed that this graph has neither a stable set nor a clique of cardinality \(k \mathrel{\text{ := }} \left( \begin{matrix} n \\  q - 1 \end{matrix}\right)  + 1\) , yielding the Ramsey number bound \(r\left( {k,k}\right)  \geq  \left( \begin{matrix} n \\  {q}^{2} - 1 \end{matrix}\right)  + 1\) . Setting \(n = {q}^{3}\) results in the superpolynomial lower bound \(r\left( {k,k}\right)  \geq  {k}^{f\left( k\right) }\) , where \(f\left( k\right)  \sim  \log k/4\log \log k\) .
+
+\begin{tcolorbox}
+设 \(S\) 为 \(n\) 集， \(q\) 为满足 \({q}^{2} \leq  n + 1\) 的素数幂。构造以 \(S\) 的所有 \(\left( {{q}^{2} - 1}\right)\) -子集为顶点的图，其中两个子集 \(X\) 与 \(Y\) 相邻当且仅当 \(\left| {X \cap  Y}\right|  ≢  - 1\left( {\;\operatorname{mod}\;q}\right)\) 。Frankl和Wilson(1981)证明该图既无基数 \(k \mathrel{\text{ := }} \left( \begin{matrix} n \\  q - 1 \end{matrix}\right)  + 1\) 的稳定集也无此基数团，由此导出拉姆齐数界 \(r\left( {k,k}\right)  \geq  \left( \begin{matrix} n \\  {q}^{2} - 1 \end{matrix}\right)  + 1\) 。取 \(n = {q}^{3}\) 时可得到超多项式下界 \(r\left( {k,k}\right)  \geq  {k}^{f\left( k\right) }\) ，其中 \(f\left( k\right)  \sim  \log k/4\log \log k\) 。
+\end{tcolorbox}
+
+\section*{RAMSEY THEOREMS IN OTHER CONTEXTS}
+
+\begin{tcolorbox}
+\section*{其他语境中的拉姆齐定理}
+\end{tcolorbox}
+
+Ramsey's Theorem exemplifies the mathematical dictum, due to T.S. Motzkin, that complete disorder is impossible: if a large enough structure is partitioned arbitrarily into two or more classes, then one of the classes contains a 'regular' substructure of prescribed size. Such theorems appear in many areas of mathematics. One classical example is the theorem due to Van der Waerden (1927), which asserts that if the positive integers are partitioned into a finite number of classes, then one of the classes contains arbitrarily long arithmetic progressions. (This theorem has inspired some deep discoveries in number theory, notably the density theorem of E. Szemerédi mentioned in the section on the Regularity Lemma.)
+
+\begin{tcolorbox}
+拉姆齐定理印证了T.S. Motzkin的数学格言"完全无序是不可能的":若将足够大的结构任意划分成两个或多个类，则必有一类包含特定规模的"规则"子结构。此类定理遍及数学各领域。经典范例是Van der Waerden(1927)定理:若将正整数划分成有限类，则必有一类包含任意长度的算术级数。(该定理催生了数论领域的深刻发现，特别是正则引理章节提到的E. Szemerédi密度定理。)
+\end{tcolorbox}
+
+Ramsey's Theorem was rediscovered by Erdős and Szekeres (1935) while investigating a problem on combinatorial geometry. It led Erdős and his many collaborators to develop over the years an area of geometry known as euclidean Ramsey theory. One especially attractive theorem on this topic, due to Kříz (1991), states that if \(S\) is the set of points of a regular polygon, and if \(n\) is large enough, then in any 2-colouring of \({\mathbb{R}}^{n}\) , there exists a monochromatic subset which is congruent to \(S\) . The book by Graham et al. (1990) contains many other beautiful examples of such Ramsey theorems.
+
+\begin{tcolorbox}
+拉姆齐定理(Ramsey's Theorem)由埃尔德什(Erdős)和塞凯赖什(Szekeres)在1935年研究组合几何问题时重新发现。这引导埃尔德什及其众多合作者经年累月发展出一个几何学分支，称为欧几里德拉姆齐理论(euclidean Ramsey theory)。该领域一个特别引人注目的定理由克日什(Kříz)于1991年提出，指出若 \(S\) 是正多边形的顶点集，且当 \(n\) 足够大时，在 \({\mathbb{R}}^{n}\) 的任何双色着色方案中，必然存在一个与 \(S\) 全等的单色子集。格雷厄姆(Graham)等人1990年的著作中还收录了许多此类拉姆齐定理的精彩范例。
+\end{tcolorbox}

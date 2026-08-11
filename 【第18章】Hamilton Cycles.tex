@@ -1,0 +1,2377 @@
+\section{Hamiltonian and Nonhamiltonian Graphs【哈密顿图与非哈密顿图】}
+
+
+Recall that a path or cycle which contains every vertex of a graph is called a Hamilton path or Hamilton cycle of the graph. Such paths and cycles are named after Sir William Rowan Hamilton, who described, in a letter to his friend Graves in 1856, a mathematical game on the dodecahedron (Figure 18.1a) in which one person sticks pins in any five consecutive vertices and the other is required to complete the path so formed to a spanning cycle (see Biggs et al. (1986) or Hamilton (1931)). Hamilton was prompted to consider such cycles in his early investigations into group theory, the three edges incident to a vertex corresponding to three generators of a group.
+
+\begin{tcolorbox}
+需知，若某条路径或圈包含图的所有顶点，则称之为该图的哈密顿路径或哈密顿圈。此概念得名于威廉·罗恩·哈密顿爵士——他于1856年致友人格雷夫斯的信中描述了一个关于十二面体(图18.1a)的数学游戏:一人将图钉固定在任意五个连续顶点上，另一人需将形成的路径补全为生成圈(参见Biggs等人(1986)或Hamilton(1931))。哈密顿在早期群论研究中受此启发，认为每个顶点关联的三条边对应群的三个生成元。
+\end{tcolorbox}
+
+A graph is traceable if it contains a Hamilton path, and hamiltonian if it contains a Hamilton cycle. The dodecahedron is hamiltonian; a Hamilton cycle is indicated in Figure 18.1a. On the other hand, the Herschel graph of Figure 18.1b is nonhamiltonian, because it is bipartite and has an odd number of vertices. This graph is, however, traceable.
+
+\begin{tcolorbox}
+若图包含哈密顿路径则称可追溯的，若含哈密顿圈则称哈密顿图。十二面体是哈密顿图，图18.1a标出了其哈密顿圈；而图18.1b所示的赫歇尔图因是二分图且顶点数为奇数，故为非哈密顿图，但仍具可追溯性。
+\end{tcolorbox}
+
+\begin{center}
+\includegraphics[width=0.9\textwidth]{images/bo_d31e24n7aajc738tfcjg_374_256_662_1019_469_0.jpg}
+\end{center}
+\hspace*{3em} 
+
+Fig. 18.1. Hamiltonian and nonhamiltonian graphs: (a) the dodecahedron, (b) the Herschel graph
+
+\begin{tcolorbox}
+图18.1. 哈密顿图与非哈密顿图:(a)十二面体，(b)赫歇尔图
+\end{tcolorbox}
+
+\section*{TOUGH GRAPHS}
+
+\begin{tcolorbox}
+\section*{坚韧图}
+\end{tcolorbox}
+
+As we saw in Section 8.3, the problem of deciding whether a given graph is hamiltonian is \(\mathcal{{NP}}\) -complete. It is therefore natural to look for reasonable necessary or sufficient conditions for the existence of Hamilton cycles. The following simple necessary condition turns out to be surprisingly useful.
+
+\begin{tcolorbox}
+如第8.3节所述，判定给定图是否哈密顿图属于 \(\mathcal{{NP}}\) 完全问题。因此寻求哈密顿圈存在的合理必要或充分条件显得尤为重要。下述简单必要条件在实践中展现出惊人的实用性。
+\end{tcolorbox}
+
+\begin{theorem}
+Theorem 18.1 Let \(S\) be a set of vertices of a hamiltonian graph \(G\) . Then
+
+\begin{tcolorbox}
+定理18.1 设 \(S\) 为哈密顿图 \(G\) 的顶点集，则
+\end{tcolorbox}
+
+\[
+c\left( {G - S}\right)  \leq  \left| S\right|  \tag{18.1}
+\]
+
+Moreover, if equality holds in (18.1), then each of the \(\left| S\right|\) components of \(G - S\) is traceable, and every Hamilton cycle of \(G\) includes a Hamilton path in each of these components.
+
+\begin{tcolorbox}
+此外，若(18.1)式取等，则 \(G - S\) 的每个 \(\left| S\right|\) 分支皆可追溯，且 \(G\) 的每个哈密顿圈都包含这些分支中的哈密顿路径。
+\end{tcolorbox}
+\end{theorem}
+
+Proof Let \(C\) be a Hamilton cycle of \(G\) . Then \(C - S\) clearly has at most \(\left| S\right|\) components. But this implies that \(G - S\) also has at most \(\left| S\right|\) components, because \(C\) is a spanning subgraph of \(G\) .
+
+\begin{tcolorbox}
+证明 令 \(C\) 为 \(G\) 的哈密顿圈，显然 \(C - S\) 至多有 \(\left| S\right|\) 个分支。因 \(C\) 是 \(G\) 的生成子图，故 \(G - S\) 的分支数亦不超过 \(\left| S\right|\) 。
+\end{tcolorbox}
+
+If \(G - S\) has exactly \(\left| S\right|\) components, \(C - S\) also has exactly \(\left| S\right|\) components, and the components of \(C - S\) are spanning subgraphs of the components of \(G - S\) . In other words, \(C\) includes a Hamilton path in each component of \(G - S\) .
+
+\begin{tcolorbox}
+若 \(G - S\) 恰好具有 \(\left| S\right|\) 个分支，则 \(C - S\) 也恰好具有 \(\left| S\right|\) 个分支，且 \(C - S\) 的各分支是 \(G - S\) 对应分支的生成子图。换言之， \(C\) 在 \(G - S\) 的每个分支中都包含一条哈密顿路径。
+\end{tcolorbox}
+
+A graph \(G\) is called tough if (18.1) holds for every nonempty proper subset \(S\) of \(V\) . By Theorem 18.1, a graph which is not tough cannot be hamiltonian. As an illustration, consider the graph \(G\) of Figure 18.2a. This graph has nine vertices. On deleting the set \(S\) of three vertices indicated, four components remain. This shows that the graph is not tough, and we infer from Theorem 18.1 that it is nonhamiltonian.
+
+\begin{tcolorbox}
+若对 \(V\) 的每个非空真子集 \(S\) 都满足(18.1)式，则称图 \(G\) 为坚韧图。根据定理18.1，非坚韧图不可能是哈密顿图。例如图18.2a所示的图 \(G\) ，该图有九个顶点。当删除指定的三个顶点集合 \(S\) 后，剩余四个分支。这表明该图不坚韧，根据定理18.1可推断其为非哈密顿图。
+\end{tcolorbox}
+
+Although condition (18.1) has a simple form, it is not always easy to apply. In fact, as was shown by Bauer et al. (1990), recognizing tough graphs is \(\mathcal{{NP}}\) -hard.
+
+\begin{tcolorbox}
+尽管条件(18.1)形式简单，但实际应用并不容易。事实上，Bauer等人(1990)证明，识别坚韧图属于 \(\mathcal{{NP}}\) 困难问题。
+\end{tcolorbox}
+
+\begin{center}
+\includegraphics[width=0.9\textwidth]{images/bo_d31e24n7aajc738tfcjg_375_256_726_1022_454_0.jpg}
+\end{center}
+\hspace*{3em} 
+
+Fig. 18.2. (a) A nontough graph \(G\) ,(b) the components of \(G - S\)
+
+\begin{tcolorbox}
+图18.2. (a)非坚韧图 \(G\) ，(b) \(G - S\) 的分支构成
+\end{tcolorbox}
+
+\section*{HYPOHAMILTONIAN GRAPHS}
+
+\begin{tcolorbox}
+\section*{亚哈密顿图}
+\end{tcolorbox}
+
+As the above example shows, Theorem 18.1 can sometimes be applied to deduce that a graph is nonhamiltonian. Such an approach does not always work. The Petersen graph is nonhamiltonian (Exercises 2.2.6, 17.1.8), but one cannot deduce this fact from Theorem 18.1. Indeed, the Petersen graph has a very special property: not only is it nonhamiltonian, but the deletion of any one vertex results in a hamiltonian graph (Exercise 18.1.16a). Such graphs are called hypohamiltonian. Deleting a single vertex from a hypohamiltonian graph results in a subgraph with just one component, and deleting a set \(S\) of at least two vertices produces no more than \(\left| S\right|  - 1\) components, because each vertex-deleted subgraph is hamiltonian, hence tough. The Petersen graph is an example of a vertex-transitive hypohamil-tonian graph. Such graphs appear to be extremely rare. Another example is the Coxeter graph (see Exercises 18.1.14 and 18.1.16c); the attractive drawing of this graph shown in Figure 18.3 is due to Randíc (1981). Its geometric origins and many of its interesting properties are described in Coxeter (1983).
+
+\begin{tcolorbox}
+如上述示例所示，定理18.1有时可用于判定图的非哈密顿性。但这种方法并非总是有效。彼得森图是非哈密顿图(练习题2.2.6,17.1.8)，却无法通过定理18.1得出此结论。实际上，彼得森图具有特殊性质:不仅自身非哈密顿，且删除任一顶点后得到的子图都是哈密顿图(练习题18.1.16a)。这类图称为亚哈密顿图。从亚哈密顿图中删除单个顶点将得到单分支子图，而删除至少两个顶点的集合 \(S\) 时，产生的分支数不超过 \(\left| S\right|  - 1\) ，因为每个删除顶点后的子图都是哈密顿图，故具有坚韧性。彼得森图是顶点传递亚哈密顿图的典例，这类图极为罕见。另一例子是考克斯特图(见练习题18.1.14和18.1.16c)；图18.3所示精美绘图出自Randíc(1981)，其几何起源及诸多有趣性质详见Coxeter(1983)。
+\end{tcolorbox}
+
+\begin{center}
+\includegraphics[width=0.5\textwidth]{images/bo_d31e24n7aajc738tfcjg_376_447_176_641_629_0.jpg}
+\end{center}
+\hspace*{3em} 
+
+Fig. 18.3. The Coxeter graph
+
+\begin{tcolorbox}
+图18.3. 考克斯特图
+\end{tcolorbox}
+
+\section*{Exercises}
+
+\begin{comment}
+    
+
+
+18.1.1 By applying Theorem 18.1, show that the Herschel graph (Figure 18.1b) is nonhamiltonian. (It is, in fact, the smallest nonhamiltonian 3-connected planar graph.)
+
+\begin{tcolorbox}
+18.1.1 应用定理18.1证明赫歇尔图(图18.1b)是非哈密顿图。(实际上，这是最小的非哈密顿3连通平面图。)
+\end{tcolorbox}
+
+18.1.2 Let \(G\) be a cubic graph, and let \(H\) be the cubic graph obtained from \(G\) by expanding a vertex to a triangle. Exhibit a bijection between the Hamilton cycles of \(G\) and those of \(H\) .
+
+\begin{tcolorbox}
+18.1.2 设 \(G\) 为三次图， \(H\) 是通过将 \(G\) 中某顶点扩展为三角形得到的三次图。试构造 \(G\) 与 \(H\) 哈密顿环之间的双射关系。
+\end{tcolorbox}
+
+18.1.3 Show that the Meredith graph (Figure 17.6) is nonhamiltonian.
+
+\begin{tcolorbox}
+18.1.3 证明梅雷迪斯图(图17.6)是非哈密顿图。
+\end{tcolorbox}
+
+18.1.4
+
+a) Let \(G\) be a graph and let \(X\) be a nonempty proper subset of \(V\) . If \(G/X\) is a nonhamiltonian cubic graph, show that any path of \(G\) either misses a vertex of \(V \smallsetminus  X\) or has an end in \(V \smallsetminus  X\) .
+
+\begin{tcolorbox}
+a) 设 \(G\) 为图， \(X\) 是 \(V\) 的非空真子集。若 \(G/X\) 是非哈密顿三次图，证明 \(G\) 的任何路径要么不经过 \(V \smallsetminus  X\) 的顶点，要么以 \(V \smallsetminus  X\) 中顶点为端点。
+\end{tcolorbox}
+
+b) Construct a nontraceable 3-connected cubic graph.
+
+\begin{tcolorbox}
+b) 构造一个不可追踪的3连通三次图。
+\end{tcolorbox}
+
+18.1.5 Find a 3-connected planar bipartite graph on fourteen vertices which is not traceable.
+
+\begin{tcolorbox}
+18.1.5 找出一个14顶点、3连通、平面二分且不可追踪的图。
+\end{tcolorbox}
+
+18.1.6 A graph is traceable from a vertex \(x\) if it has a Hamilton \(x\) -path, Hamilton-connected if any two vertices are connected by a Hamilton path, and 1-hamiltonian if it and all its vertex-deleted subgraphs are hamiltonian.
+
+\begin{tcolorbox}
+18.1.6 若图存在从顶点 \(x\) 出发的哈密顿路径则称其可从 \(x\) 追踪；若任意两顶点间存在哈密顿路径则称哈密顿连通；若图本身及其所有删除顶点子图均为哈密顿图则称1-哈密顿图。
+\end{tcolorbox}
+
+Let \(G\) be a graph and let \(H\) be the graph obtained from \(G\) by adding a new vertex and joining it to every vertex of \(G\) . Show that:
+
+\begin{tcolorbox}
+设 \(G\) 为图， \(H\) 是通过向 \(G\) 添加新顶点并连接其与 \(G\) 所有顶点得到的新图。证明:
+\end{tcolorbox}
+
+a) \(H\) is hamiltonian if and only if \(G\) is traceable,
+
+\begin{tcolorbox}
+a) \(H\) 是哈密顿图当且仅当 \(G\) 是可追溯的，
+\end{tcolorbox}
+
+b) \(H\) is traceable from every vertex if and only if \(G\) is traceable,
+
+\begin{tcolorbox}
+b) \(H\) 从每个顶点都可追溯当且仅当 \(G\) 是可追溯的，
+\end{tcolorbox}
+
+c) \(H\) is Hamilton-connected if and only if \(G\) is traceable from every vertex,
+
+\begin{tcolorbox}
+c) \(H\) 是哈密顿连通图当且仅当 \(G\) 从每个顶点都可追溯，
+\end{tcolorbox}
+
+d) \(H\) is 1-hamiltonian if and only if \(G\) is hamiltonian. 18.1.7
+
+\begin{tcolorbox}
+d) \(H\) 是1-哈密顿图当且仅当 \(G\) 是哈密顿图。18.1.7
+\end{tcolorbox}
+
+a) Show that the graph of Figure 18.4 is 1-hamiltonian but not Hamilton-connected. (T. Zamfirescu)
+
+\begin{tcolorbox}
+a) 证明图18.4是1-哈密顿图但不是哈密顿连通图。(T. Zamfirescu)
+\end{tcolorbox}
+
+\begin{center}
+\includegraphics[width=0.3\textwidth]{images/bo_d31e24n7aajc738tfcjg_377_570_585_392_396_0.jpg}
+\end{center}
+\hspace*{3em} 
+
+Fig. 18.4. A 1-hamiltonian graph which is not Hamilton-connected (Exercise 18.1.7)
+
+\begin{tcolorbox}
+图18.4 一个非哈密顿连通的1-哈密顿图(习题18.1.7)
+\end{tcolorbox}
+
+b) Find a Hamilton-connected graph which is not 1-hamiltonian.
+
+\begin{tcolorbox}
+b) 找出一个非1-哈密顿的哈密顿连通图。
+\end{tcolorbox}
+
+18.1.8 Find a 2-diregular hypohamiltonian digraph on six vertices.
+
+\begin{tcolorbox}
+18.1.8 找出一个六顶点2-正则有向亚哈密顿有向图。
+\end{tcolorbox}
+
+(J.-L. Fouquet and J.-L. Jolivet)
+
+\begin{tcolorbox}
+(J.-L. Fouquet 和 J.-L. Jolivet)
+\end{tcolorbox}
+
+18.1.9 \(k\) -WALK
+
+\begin{tcolorbox}
+18.1.9 \(k\) -游走
+\end{tcolorbox}
+
+A \(k\) -walk in a graph is a spanning closed walk which visits each vertex at most \(k\) times. (Thus a 1-walk is a Hamilton cycle.) If \(G\) has a \(k\) -walk, show that \(G\) is \(\left( {1/k}\right)\) -tough.
+
+\begin{tcolorbox}
+图中的 \(k\) -游走是指访问每个顶点最多 \(k\) 次的生成闭游走。(因此1-游走即哈密顿圈。)若 \(G\) 存在 \(k\) -游走，证明 \(G\) 具有 \(\left( {1/k}\right)\) -韧性。
+\end{tcolorbox}
+
+(Jackson and Wormald (1990) showed that, for \(k \geq  3\) , every \(\left( {1/\left( {k - 2}\right) }\right)\) -tough graph has a \(k\) -walk.)
+
+\begin{tcolorbox}
+(Jackson和Wormald(1990年)证明，对于 \(k \geq  3\) ，每个 \(\left( {1/\left( {k - 2}\right) }\right)\) -韧性图都存在 \(k\) -游走。)
+\end{tcolorbox}
+
+\section*{18.1.10 Path Partition Number}
+
+\begin{tcolorbox}
+\section*{18.1.10 路径划分数}
+\end{tcolorbox}
+
+A path partition of a graph is a partition of its vertex set into paths. The path partition number of a graph \(G\) , denoted \(\pi \left( G\right)\) , is the minimum number of paths into which its vertex set \(V\) can be partitioned. (Thus traceable graphs are those whose path partition number is one.) Let \(G\) be a graph containing an edge \(e\) which lies in no Hamilton cycle, and let \(H\) be the graph formed by taking \(m\) disjoint copies of \(G\) and adding all possible edges between the ends of the \(m\) copies of \(e\) , so as to form a clique of \({2m}\) vertices. Show that the path partition number of \(H\) is at least \(m/2\) .
+
+\begin{tcolorbox}
+图的路径划分是指将其顶点集划分为若干路径。图 \(G\) 的路径划分数记作 \(\pi \left( G\right)\) ，是将顶点集 \(V\) 划分为路径的最小数目。(因此可追溯图即路径划分数为1的图。)设 \(G\) 是包含边 \(e\) 且该边不在任何哈密顿圈中的图，令 \(H\) 为由 \(m\) 个 \(G\) 的不相交拷贝并通过在 \(e\) 的 \(m\) 个拷贝端点间添加所有可能边(以形成 \({2m}\) 个顶点的团)构成的图。证明 \(H\) 的路径划分数至少为 \(m/2\) 。
+\end{tcolorbox}
+
+18.1.11 A graph \(G\) is path-tough if \(\pi \left( {G - S}\right)  \leq  \left| S\right|\) for every proper subset \(S\) of \(V\) .
+
+\begin{tcolorbox}
+18.1.11 若对 \(V\) 的每个真子集 \(S\) 都有 \(\pi \left( {G - S}\right)  \leq  \left| S\right|\) ，则称图 \(G\) 是路径韧性的。
+\end{tcolorbox}
+
+a) Show that:
+
+\begin{tcolorbox}
+a) 证明:
+\end{tcolorbox}
+
+i) every hamiltonian graph is path-tough,
+
+\begin{tcolorbox}
+i) 每个哈密顿图(hamiltonian graph)都是路径坚韧的(path-tough)，
+\end{tcolorbox}
+
+ii) every path-tough graph is tough.
+
+\begin{tcolorbox}
+ii) 每个路径坚韧图(path-tough graph)都是坚韧图(tough graph)。
+\end{tcolorbox}
+
+b) Give an example of a nonhamiltonian path-tough graph.
+
+\begin{tcolorbox}
+b) 给出一个非哈密顿的路径坚韧图示例。
+\end{tcolorbox}
+
+18.1.12 Let \(G\) be a vertex-transitive graph of prime order. Show that \(G\) is hamiltonian.
+
+\begin{tcolorbox}
+18.1.12 设 \(G\) 是一个素数阶的点传递图(vertex-transitive graph)。证明 \(G\) 是哈密顿图。
+\end{tcolorbox}
+
+18.1.13 Let \(G\) be the graph whose vertices are the thirty-five 3-element subsets of \(\{ 1,2,3,4,5,6,7\}\) , two vertices being joined if the subsets are disjoint. Let \(X\) be a set of vertices of \(G\) forming a Fano plane. Show that \(G - X\) is isomorphic to the Coxeter graph.
+
+\begin{tcolorbox}
+18.1.13 设 \(G\) 是由 \(\{ 1,2,3,4,5,6,7\}\) 的所有35个3元素子集构成的图，若两个子集不相交则对应的顶点相连。设 \(X\) 是 \(G\) 中构成法诺平面(Fano plane)的顶点集。证明 \(G - X\) 与考克斯特图(Coxeter graph)同构。
+\end{tcolorbox}
+
+\begin{center}
+\includegraphics[width=0.3\textwidth]{images/bo_d31e24n7aajc738tfcjg_378_571_698_393_53_0.jpg}
+\end{center}
+\hspace*{3em} 
+
+18.1.14 Show that the Petersen graph, the Coxeter graph, and the two graphs derived from them by expanding each vertex to a triangle, are all vertex-transitive nonhamiltonian graphs. (These four graphs are the only examples of such graphs known.)
+
+\begin{tcolorbox}
+18.1.14 证明彼得森图(Petersen graph)、考克斯特图，以及通过将每个顶点扩展为三角形得到的两个派生图，都是点传递的非哈密顿图。(这四类图是目前已知的唯一此类示例。)
+\end{tcolorbox}
+
+18.1.15 A graph is maximally nonhamiltonian if it is nonhamiltonian but every pair of nonadjacent vertices are connected by a Hamilton path.
+
+\begin{tcolorbox}
+18.1.15 若一个图是非哈密顿的，但任意两个不相邻顶点间都存在哈密顿路径，则称其为极大非哈密顿图(maximally nonhamiltonian)。
+\end{tcolorbox}
+
+a) Show that:
+
+\begin{tcolorbox}
+a) 证明:
+\end{tcolorbox}
+
+i) the Petersen graph and the Coxeter graph are maximally nonhamiltonian,
+
+\begin{tcolorbox}
+i) 彼得森图和考克斯特图是极大非哈密顿图，
+\end{tcolorbox}
+
+ii) the Herschel graph is not maximally nonhamiltonian.
+
+\begin{tcolorbox}
+ii) 赫歇尔图(Herschel graph)不是极大非哈密顿图。
+\end{tcolorbox}
+
+b) Find a maximally nonhamiltonian spanning supergraph of the Herschel graph.
+
+\begin{tcolorbox}
+b) 寻找赫歇尔图(Herschel graph)的一个极大非哈密尔顿生成母图。
+\end{tcolorbox}
+
+\section*{18.1.16 Show that:}
+
+\begin{tcolorbox}
+\section*{18.1.16 证明:}
+\end{tcolorbox}
+
+a) the Petersen graph is hypohamiltonian,
+
+\begin{tcolorbox}
+a) 佩特森图(Petersen graph)是亚哈密尔顿图(hypohamiltonian)，
+\end{tcolorbox}
+
+b) there is no smaller hypohamiltonian graph,
+
+\begin{tcolorbox}
+b) 不存在更小的亚哈密尔顿图，
+\end{tcolorbox}
+
+(J.C. HERZ, J.J. Duby, AND F. VIGUÉ)
+
+\begin{tcolorbox}
+(J.C. 赫尔兹、J.J. 杜比与F. 维古埃)
+\end{tcolorbox}
+
+c) the Coxeter graph is hypohamiltonian.
+
+\begin{tcolorbox}
+c) 考克斯特图(Coxeter graph)是亚哈密尔顿图。
+\end{tcolorbox}
+
+\section*{18.1.17 HYPOTRACEABLE GRAPH}
+
+\begin{tcolorbox}
+\section*{18.1.17 亚可迹图}
+\end{tcolorbox}
+
+A graph is hypotraceable if it is not traceable but each of its vertex-deleted subgraphs is traceable. Show that the graph in Figure 18.5 is hypotraceable.
+
+\begin{tcolorbox}
+若一个图本身不可迹(traceable)，但其所有顶点删除子图均可迹，则称其为亚可迹图(hypotraceable)。证明图18.5中的图是亚可迹图。
+\end{tcolorbox}
+
+(C. Thomassen)
+
+\begin{tcolorbox}
+(C. 托马森)
+\end{tcolorbox}
+
+\section*{18.1.18 Pancyclic Graph}
+
+\begin{tcolorbox}
+\section*{18.1.18 泛圈图}
+\end{tcolorbox}
+
+A simple graph on \(n\) vertices is pancyclic if it contains at least one cycle of each length \(l,3 \leq  l \leq  n\) .
+
+\begin{tcolorbox}
+若一个 \(n\) 阶简单图包含所有长度 \(l,3 \leq  l \leq  n\) 的圈，则称其为泛圈图(pancyclic)。
+\end{tcolorbox}
+
+a) Let \(G\) be a simple graph and \(v\) a vertex of \(G\) . Suppose that \(G - v\) is hamiltonian and that \(d\left( v\right)  \geq  n/2\) . Show that \(G\) is pancyclic.
+
+\begin{tcolorbox}
+a) 设 \(G\) 为简单图， \(v\) 是 \(G\) 的顶点。若 \(G - v\) 是哈密尔顿图且满足 \(d\left( v\right)  \geq  n/2\) ，证明 \(G\) 是泛圈图。
+\end{tcolorbox}
+
+b) Prove, by induction on \(n\) , that if \(G\) is a simple hamiltonian graph with more than \({n}^{2}/4\) edges, then \(G\) is pancyclic.
+
+\begin{tcolorbox}
+b) 通过对 \(n\) 的归纳法证明:若 \(G\) 是边数超过 \({n}^{2}/4\) 的简单哈密尔顿图，则 \(G\) 是泛圈图。
+\end{tcolorbox}
+
+\begin{center}
+\includegraphics[width=0.5\textwidth]{images/bo_d31e24n7aajc738tfcjg_379_476_176_583_509_0.jpg}
+\end{center}
+\hspace*{3em} 
+
+Fig. 18.5. A hypotraceable graph
+
+\begin{tcolorbox}
+图18.5. 一个亚可迹图
+\end{tcolorbox}
+
+c) For all \(n \geq  4\) , give an example of a simple graph \(G\) with \({n}^{2}/4\) edges which is hamiltonian but not pancyclic.
+
+\begin{tcolorbox}
+c) 对任意 \(n \geq  4\) ，给出一个具有 \({n}^{2}/4\) 条边的简单图 \(G\) 的例子，该图是哈密尔顿图但非泛圈图。
+\end{tcolorbox}
+
+18.1.19 A simple graph on \(n\) vertices is uniquely pancyclic if it contains precisely one cycle of each length \(l,3 \leq  l \leq  n\) .
+
+\begin{tcolorbox}
+18.1.19 若一个 \(n\) 阶简单图对每个长度 \(l,3 \leq  l \leq  n\) 恰好包含一个圈，则称其为唯一泛圈图(uniquely pancyclic)。
+\end{tcolorbox}
+
+a) For \(n = 3,5,8,{14}\) , find a uniquely pancyclic graph on \(n\) vertices.
+
+\begin{tcolorbox}
+a) 对于 \(n = 3,5,8,{14}\) ，找出一个在 \(n\) 个顶点上唯一泛圈的图。
+\end{tcolorbox}
+
+b) Let \(G\) be a uniquely pancyclic graph. Show that:
+
+\begin{tcolorbox}
+b) 设 \(G\) 为唯一泛圈图。证明:
+\end{tcolorbox}
+
+i) \(m \geq  \left( {n - 1}\right)  + {\log }_{2}\left( {n - 1}\right)\) ,
+
+ii) if \(n = \left( \begin{matrix} r + 1 \\  2 \end{matrix}\right)  + 2\) , then \(m \leq  n + r - 1\) .
+
+\begin{tcolorbox}
+ii) 若 \(n = \left( \begin{matrix} r + 1 \\  2 \end{matrix}\right)  + 2\) ，则 \(m \leq  n + r - 1\) 。
+\end{tcolorbox}
+
+18.1.20 Let \(D\) be a 2-strong tournament, and let(x, y)be an arc of \(D\) such that \({d}^{ - }\left( x\right)  + {d}^{ + }\left( y\right)  \geq  n - 1\) . Show that(x, y)lies in a directed cycle of each length \(l\) , \(3 \leq  l \leq  n\) . (A. Yeo)
+
+\begin{tcolorbox}
+18.1.20 设 \(D\) 为2-强竞赛图，且令(x, y)为 \(D\) 的一条弧，使得 \({d}^{ - }\left( x\right)  + {d}^{ + }\left( y\right)  \geq  n - 1\) 。证明(x, y)位于每个长度 \(l\) 、 \(3 \leq  l \leq  n\) 的有向环中。(A. Yeo)
+\end{tcolorbox}
+
+18.1.21 Let \(H\) be a vertex-deleted subgraph of the Petersen graph \(P\) . Define a sequence \({G}_{i},i \geq  0\) , of 3-connected cubic graphs, as follows.
+
+\begin{tcolorbox}
+18.1.21 设 \(H\) 为彼得森图 \(P\) 的顶点删除子图。定义一系列3连通三次图 \({G}_{i},i \geq  0\) ，如下所示。
+\end{tcolorbox}
+
+\(\vartriangleright  {G}_{0} = P\) .
+
+\(\vartriangleright  {G}_{i + 1}\) is obtained from \({G}_{i}\) and \(v\left( {G}_{i}\right)\) copies \(\left( {{H}_{v} : v \in  V\left( {G}_{i}\right) }\right)\) of \(H\) , by splitting each vertex \(v\) of \({G}_{i}\) into three vertices of degree one and identifying these vertices with the three vertices of degree two in \({H}_{v}\) .
+
+\begin{tcolorbox}
+\(\vartriangleright  {G}_{i + 1}\) 由 \({G}_{i}\) 和 \(H\) 的 \(\left( {{H}_{v} : v \in  V\left( {G}_{i}\right) }\right)\) 个副本 \(v\left( {G}_{i}\right)\) 构成，方法是将 \({G}_{i}\) 的每个顶点 \(v\) 分裂为三个度数为1的顶点，并将这些顶点与 \({H}_{v}\) 中三个度数为2的顶点重合。
+\end{tcolorbox}
+
+Set \(G \mathrel{\text{ := }} {G}_{k}\) .
+
+\begin{tcolorbox}
+设 \(G \mathrel{\text{ := }} {G}_{k}\) 。
+\end{tcolorbox}
+
+a) Show that:
+
+\begin{tcolorbox}
+a) 证明:
+\end{tcolorbox}
+
+i) \(n = {10} \cdot  {9}^{k}\) ,
+
+ii) the circumference of \(G\) is \(9 \cdot  {8}^{k} = c{n}^{\gamma }\) , where \(\gamma  = \log 8/\log 9\) , and \(c\) is a suitable positive constant.
+
+\begin{tcolorbox}
+ii) \(G\) 的周长是 \(9 \cdot  {8}^{k} = c{n}^{\gamma }\) ，其中 \(\gamma  = \log 8/\log 9\) ，且 \(c\) 为适当正常数。
+\end{tcolorbox}
+
+b) By appealing to Exercise 9.1.13, deduce that \(G\) has no path of length more than \({c}^{\prime }{n}^{\gamma }\) , where \({c}^{\prime }\) is a suitable positive constant. (Jackson (1986) has shown that every 3-connected cubic graph \(G\) has a cycle of length at least \({n}^{\gamma }\) for a suitable positive constant \(\gamma\) . For all \(d \geq  3\) , Jackson and Parsons (1982) have constructed an infinite family of \(d\) -connected \(d\) -regular graphs \(G\) with circumference less than \({n}^{\gamma }\) , where \(\gamma  < 1\) is a suitable positive constant depending on \(d\) .)
+
+\begin{tcolorbox}
+b) 通过引用习题9.1.13，推导出 \(G\) 没有长度超过 \({c}^{\prime }{n}^{\gamma }\) 的路径，其中 \({c}^{\prime }\) 为适当正常数。(Jackson (1986) 已证明每个3连通三次图 \(G\) 都有长度至少为 \({n}^{\gamma }\) 的环，其中 \(\gamma\) 为适当正常数。对于所有 \(d \geq  3\) ，Jackson和Parsons (1982) 构造了一个无限族的 \(d\) 连通 \(d\) 正则图 \(G\) ，其周长小于 \({n}^{\gamma }\) ，其中 \(\gamma  < 1\) 为取决于 \(d\) 的适当正常数。)
+\end{tcolorbox}
+
+18.1.22 Let \(t\) be a positive real number. A connected graph \(G\) is \(t\) -tough if \(c(G -\)  \(S) \leq  \left| S\right| /t\) for every vertex cut \(S\) of \(V\) . (Thus 1-tough graphs are the same as tough graphs.) The largest value of \(t\) for which a graph is \(t\) -tough is called its toughness.
+
+\begin{tcolorbox}
+18.1.22 设 \(t\) 为正实数。若连通图 \(G\) 对每个顶点割 \(S\) 满足 \(c(G -\)  \(S) \leq  \left| S\right| /t\) ，则称其为 \(t\) -坚韧图。(因此1-坚韧图即坚韧图。)使图成为 \(t\) -坚韧图的最大 \(t\) 值称为其坚韧度。
+\end{tcolorbox}
+
+a) Determine the toughness of the Petersen graph.
+
+\begin{tcolorbox}
+a) 确定彼得森图的坚韧度。
+\end{tcolorbox}
+
+b) Show that every 1-tough graph on an even number of vertices has a 1-factor.
+
+\begin{tcolorbox}
+b) 证明每个具有偶数个顶点的1-坚韧图都有1-因子。
+\end{tcolorbox}
+
+c) Consider the graph \(H\) described in Exercise 18.1.10, where \(G\) is the graph shown in Figure 18.6 and \(m = 5\) . Show that \(H \vee  {K}_{2}\) is 2 -tough but not path-tough (hence not hamiltonian).
+
+\begin{tcolorbox}
+c) 考虑习题18.1.10中描述的图 \(H\) ，其中 \(G\) 为图18.6所示之图且 \(m = 5\) 。证明 \(H \vee  {K}_{2}\) 是2-坚韧图但非路径坚韧(故非哈密顿图)。
+\end{tcolorbox}
+
+(D. Bauer, H.J. Broersha, and H.J. Veldman)
+
+\begin{tcolorbox}
+(D. Bauer, H.J. Broersha, 和 H.J. Veldman)
+\end{tcolorbox}
+
+(Chvátal (1973) has conjectured the existence of a constant \(t\) such that every \(t\) -tough graph is hamiltonian.)
+
+\begin{tcolorbox}
+(Chvátal (1973) 猜想存在常数 \(t\) 使得每个 \(t\) -坚韧图都是哈密顿图。)
+\end{tcolorbox}
+
+\begin{center}
+\includegraphics[width=0.3\textwidth]{images/bo_d31e24n7aajc738tfcjg_380_601_1018_332_325_0.jpg}
+\end{center}
+\hspace*{3em} 
+
+Fig. 18.6. An element in the construction of a nonhamiltonian 2-tough graph (Exercise 18.1.22)
+
+\begin{tcolorbox}
+图18.6 非哈密顿2-坚韧图构造中的元素(习题18.1.22)
+\end{tcolorbox}
+\end{comment}
+\section{Nonhamiltonian Planar Graphs【非哈密顿平面图】}
+
+GRINBERG'S THEOREM
+
+\begin{tcolorbox}
+格林伯格定理
+\end{tcolorbox}
+
+Recall (from Section 11.1) that Tait (1880) showed the Four-Colour Conjecture to be equivalent to the statement that every 3-connected cubic planar graph is 3-edge-colourable. Tait thought that he had thereby proved Four-Colour Conjecture, because he believed that every such graph was hamiltonian, and hence 3-edge-colourable. However, Tutte (1946) showed this to be false by constructing a nonhamiltonian 3-connected cubic planar graph (depicted in Figure 18.7) using ingenious ad hoc arguments (Exercise 18.2.1). For many years, the Tutte graph was
+
+\begin{tcolorbox}
+回顾(第11.1节)泰特(1880年)证明四色猜想等价于每个3连通三次平面图都可3边着色的命题。泰特认为他由此证明了四色猜想，因为他相信所有这类图都是哈密顿图，因而可3边着色。然而，塔特(1946年)通过精妙的特例论证(习题18.2.1)构造出一个非哈密顿3连通三次平面图(如图18.7所示)，推翻了这一观点。多年来，塔特图是
+\end{tcolorbox}
+
+\begin{center}
+\includegraphics[width=0.7\textwidth]{images/bo_d31e24n7aajc738tfcjg_381_383_175_768_671_0.jpg}
+\end{center}
+\hspace*{3em} 
+
+Fig. 18.7. The Tutte graph
+
+\begin{tcolorbox}
+图18.7 塔特图
+\end{tcolorbox}
+
+the only known example of a nonhamiltonian 3-connected cubic planar graph. But then Grinberg (1968) discovered a simple necessary condition for a plane graph to be hamiltonian. His discovery led to the construction of many nonhamiltonian planar graphs.
+
+\begin{tcolorbox}
+唯一已知的非哈密顿3连通三次平面图实例。直到格林伯格(1968年)发现平面图成为哈密顿图的一个简单必要条件，该发现催生了许多非哈密顿平面图的构造方法。
+\end{tcolorbox}
+
+
+\begin{theorem}{GRINBERG's THEOREM}
+Let \(G\) be a plane graph with a Hamilton cycle \(C\) . Then
+\begin{tcolorbox}
+设 \(G\) 为具有哈密顿圈 \(C\) 的平面图，则
+\end{tcolorbox}
+
+\[
+\mathop{\sum }\limits_{{i = 1}}^{n}\left( {i - 2}\right) \left( {{\phi }_{i}^{\prime } - {\phi }_{i}^{\prime \prime }}\right)  = 0 \tag{18.2}
+\]
+
+where \({\phi }_{i}^{\prime }\) and \({\phi }_{i}^{\prime \prime }\) are the numbers of faces of degree \(i\) contained in Int \(C\) and Ext \(C\) , respectively.
+
+\begin{tcolorbox}
+其中 \({\phi }_{i}^{\prime }\) 和 \({\phi }_{i}^{\prime \prime }\) 分别表示内部 \(C\) 与外部 \(C\) 所含 \(i\) 度面的数量。
+\end{tcolorbox}
+
+\end{theorem}
+Proof Denote by \({E}^{\prime }\) the subset of \(E\left( G\right)  \smallsetminus  E\left( C\right)\) contained in Int \(C\) , and set \({m}^{\prime } \mathrel{\text{ := }}\)  \(\left| {E}^{\prime }\right|\) . Then Int \(C\) contains exactly \({m}^{\prime } + 1\) faces (see Figure 18.8, where \({m}^{\prime } = 3\) and the four faces all have degree four).
+
+\begin{tcolorbox}
+证明 记 \(E\left( G\right)  \smallsetminus  E\left( C\right)\) 在内部 \(C\) 的子集为 \({E}^{\prime }\) ，并设 \({m}^{\prime } \mathrel{\text{ := }}\)  \(\left| {E}^{\prime }\right|\) 。则内部 \(C\) 恰好包含 \({m}^{\prime } + 1\) 个面(见图18.8，其中 \({m}^{\prime } = 3\) 且四个面均为四度面)。
+\end{tcolorbox}
+
+Therefore
+
+\begin{tcolorbox}
+因此
+\end{tcolorbox}
+
+\[
+\mathop{\sum }\limits_{{i = 1}}^{n}{\phi }_{i}^{\prime } = {m}^{\prime } + 1 \tag{18.3}
+\]
+
+Now each edge in \({E}^{\prime }\) lies on the boundary of two faces in Int \(C\) , and each edge of \(C\) lies on the boundary of exactly one face in Int \(C\) . Therefore
+
+\begin{tcolorbox}
+注意到 \({E}^{\prime }\) 中每条边属于内部 \(C\) 两个面的边界，而 \(C\) 的每条边仅属于内部 \(C\) 一个面的边界。故有
+\end{tcolorbox}
+
+\[
+\mathop{\sum }\limits_{{i = 1}}^{n}i{\phi }_{i}^{\prime } = 2{m}^{\prime } + n \tag{18.4}
+\]
+
+\begin{center}
+\includegraphics[width=0.3\textwidth]{images/bo_d31e24n7aajc738tfcjg_382_570_177_392_370_0.jpg}
+\end{center}
+\hspace*{3em} 
+
+Fig. 18.8. An illustration for Grinberg's Identity (18.2)
+
+\begin{tcolorbox}
+图18.8 格林伯格恒等式(18.2)示意图
+\end{tcolorbox}
+
+Using (18.3), we can eliminate \({m}^{\prime }\) from (18.4) to obtain
+
+\begin{tcolorbox}
+利用式(18.3)，可从式(18.4)中消去 \({m}^{\prime }\) 得到
+\end{tcolorbox}
+
+\[
+\mathop{\sum }\limits_{{i = 1}}^{n}\left( {i - 2}\right) {\phi }_{i}^{\prime } = n - 2 \tag{18.5}
+\]
+
+Likewise,
+
+\begin{tcolorbox}
+同理可得
+\end{tcolorbox}
+
+\[
+\mathop{\sum }\limits_{{i = 1}}^{n}\left( {i - 2}\right) {\phi }_{i}^{\prime \prime } = n - 2 \tag{18.6}
+\]
+
+Equations (18.5) and (18.6) now yield (18.2).
+
+\begin{tcolorbox}
+联立方程(18.5)与(18.6)即得式(18.2)。
+\end{tcolorbox}
+
+Equation (18.2) is known as Grinberg's Identity. With the aid of this identity, it is a simple matter to show, for example, that the Grinberg graph, depicted in Figure 18.9, is nonhamiltonian. Suppose that this graph is hamiltonian. Noting that it only has faces of degrees five, eight, and nine, Grinberg's Identity (18.2) yields
+
+\begin{tcolorbox}
+式(18.2)被称为格林伯格恒等式(Grinberg's Identity)。借助该恒等式，可以简便地证明图18.9所示的格林伯格图是非哈密顿图。假设该图存在哈密顿回路，注意到其仅包含五度、八度和九度面，代入格林伯格恒等式(18.2)可得
+\end{tcolorbox}
+
+\[
+3\left( {{\phi }_{5}^{\prime } - {\phi }_{5}^{\prime \prime }}\right)  + 6\left( {{\phi }_{8}^{\prime } - {\phi }_{8}^{\prime \prime }}\right)  + 7\left( {{\phi }_{9}^{\prime } - {\phi }_{9}^{\prime \prime }}\right)  = 0
+\]
+
+\begin{center}
+\includegraphics[width=0.5\textwidth]{images/bo_d31e24n7aajc738tfcjg_382_448_1324_639_631_0.jpg}
+\end{center}
+\hspace*{3em} 
+
+Fig. 18.9. The Grinberg graph
+
+\begin{tcolorbox}
+图18.9 格林伯格图
+\end{tcolorbox}
+
+We deduce that
+
+\begin{tcolorbox}
+由此可得
+\end{tcolorbox}
+
+\[
+7\left( {{\phi }_{9}^{\prime } - {\phi }_{9}^{\prime \prime }}\right)  \equiv  0\;\left( {\text{ modulo }3}\right)
+\]
+
+But this is clearly impossible, because the value of the left-hand side is 7 or -7, depending on whether the unique face of degree nine lies in Int \(C\) or in Ext \(C\) . Therefore the graph cannot be hamiltonian.
+
+\begin{tcolorbox}
+但这显然不成立，因为等式左侧取值取决于唯一的九度面位于内部 \(C\) 还是外部 \(C\) ，结果只能是7或-7。因此该图不可能是哈密顿图。
+\end{tcolorbox}
+
+The Grinberg graph is an example of a nonhamiltonian 3-connected essentially 4-edge-connected cubic planar graph. Tutte (1956) showed, on the other hand, that every 4-connected planar graph is hamiltonian. (Thomassen (1983b) found a shorter proof of this theorem, but his proof is still too complicated to be presented here. The basic idea is discussed in Section 18.6.)
+
+\begin{tcolorbox}
+格林伯格图是三维连通、本质四边连通的立方平面非哈密顿图范例。而塔特(Tutte,1956)证明了所有四连通平面图都是哈密顿图。(托马森(Thomassen,1983b)给出了该定理的简化证明，但其证明过程仍过于复杂，此处不予详述。基本思路将在18.6节讨论。)
+\end{tcolorbox}
+
+In applying Grinberg's Identity, the parities of the face degrees play a crucial role. This approach fails to provide examples of bipartite nonhamiltonian 3-connected cubic planar graphs. Indeed, Barnette (1969), and independently Kel-mans and Lomonosov (1975), conjectured that there are no such graphs.
+
+\begin{tcolorbox}
+应用格林伯格恒等式时，面度数的奇偶性至关重要。该方法无法构造二分非哈密顿三维连通立方平面图的实例。事实上，巴尼特(Barnette,1969)与凯尔曼斯(Kel-mans)、洛莫诺索夫(Lomonosov,1975)分别独立猜想此类图不存在。
+\end{tcolorbox}
+
+\section*{BARNETTE'S CONJECTURE}
+
+\begin{tcolorbox}
+\section*{巴尼特猜想}
+\end{tcolorbox}
+
+\begin{proposition}
+Conjecture 18.3 Every 3-connected cubic planar bipartite graph is hamiltonian.
+
+\begin{tcolorbox}
+猜想18.3 所有三维连通立方平面二分图都是哈密顿图。
+\end{tcolorbox}
+\end{proposition}
+
+Planarity is essential here. An example of a nonhamiltonian 3-connected cubic bipartite graph was constructed by J. D. Horton (see Bondy and Murty (1976), p.240). The smallest example known of such a graph was found independently by Kelmans (1986, 1994) and Georges (1989). It is shown in Figure 18.10.
+
+\begin{tcolorbox}
+平面性在此具有决定性意义。霍顿(J. D. Horton)构造了三维连通立方二分非哈密顿图的实例(见邦迪与默蒂(Bondy and Murty,1976)第240页)。凯尔曼斯(1986,1994)和乔治(Georges,1989)分别独立发现了目前已知最小规模的此类图，如图18.10所示。
+\end{tcolorbox}
+
+Historical note. Interestingly, and ironically, Grinberg's Identity (18.2) was known already to Kirkman (1881), some ninety years earlier. But Kirkman, convinced that every 3-connected cubic planar graph was hamiltonian, used it as a tool in searching for Hamilton cycles in particular examples of such graphs.
+
+\begin{tcolorbox}
+历史注记。耐人寻味的是，格林伯格恒等式(18.2)早在约九十年前就已被柯克曼(Kirkman,1881)发现。但坚信所有三维连通立方平面图都是哈密顿图的柯克曼，仅将其作为寻找具体图例中哈密顿回路的工具。
+\end{tcolorbox}
+
+In the next section, we derive various sufficient conditions for hamiltonicity.
+
+\begin{tcolorbox}
+下一节我们将推导哈密顿性的若干充分条件。
+\end{tcolorbox}
+
+\section*{Exercises}
+
+\begin{comment}
+    
+
+
+\section*{18.2.1}
+
+a) Show that no Hamilton cycle in the pentagonal prism (the graph \({G}_{1}\) in Figure 18.11) can contain both of the edges \(e\) and \({e}^{\prime }\) .
+
+\begin{tcolorbox}
+a) 证明五棱柱(图18.11中的 \({G}_{1}\) 图)的哈密顿回路不可能同时包含边 \(e\) 和 \({e}^{\prime }\) 。
+\end{tcolorbox}
+
+b) Using (a), show that no Hamilton cycle in the graph \({G}_{2}\) can contain both of the edges \(e\) and \({e}^{\prime }\) .
+
+\begin{tcolorbox}
+b) 利用(a)结论，证明 \({G}_{2}\) 图中的哈密顿回路不可能同时包含边 \(e\) 和 \({e}^{\prime }\) 。
+\end{tcolorbox}
+
+\begin{center}
+\includegraphics[width=0.7\textwidth]{images/bo_d31e24n7aajc738tfcjg_384_355_176_826_545_0.jpg}
+\end{center}
+\hspace*{3em} 
+
+Fig. 18.10. The Kelmans-Georges graph: a nonhamiltonian 3-connected cubic bipartite graph
+
+\begin{tcolorbox}
+图18.10 凯尔曼斯-乔治图:三维连通立方二分非哈密顿图
+\end{tcolorbox}
+
+c) Using (b), show that every Hamilton cycle in the graph \({G}_{3}\) must contain the edge \(e\) .
+
+\begin{tcolorbox}
+c) 基于(b)结论，证明 \({G}_{3}\) 图中的所有哈密顿回路都必须包含边 \(e\) 。
+\end{tcolorbox}
+
+d) Deduce that the Tutte graph (Figure 18.7) is nonhamiltonian.
+
+\begin{tcolorbox}
+d) 推导出图特图(图18.7)是非哈密顿图。
+\end{tcolorbox}
+
+\begin{center}
+\includegraphics[width=1.0\textwidth]{images/bo_d31e24n7aajc738tfcjg_384_193_1109_1149_393_0.jpg}
+\end{center}
+\hspace*{3em} 
+
+Fig. 18.11. Three steps in the construction of the Tutte graph
+
+\begin{tcolorbox}
+图18.11. 图特图构造过程的三个步骤
+\end{tcolorbox}
+
+18.2.2 Give an example of a simple nonhamiltonian cubic planar graph of connectivity two.
+
+\begin{tcolorbox}
+18.2.2 给出一个连通度为二的简单非哈密顿三次平面图的例子。
+\end{tcolorbox}
+
+18.2.3 Let \(G = {G}_{k}\) , where \({G}_{0}\) is the plane graph \({K}_{4}\) , and \({G}_{i}\) the plane triangulation obtained from \({G}_{i - 1},i \geq  1\) , by inserting a vertex in each face and joining it to the three vertices on the boundary of the face. Let \(l\) be the circumference of \(G\) .
+
+\begin{tcolorbox}
+18.2.3 设 \(G = {G}_{k}\) ，其中 \({G}_{0}\) 为平面图 \({K}_{4}\) ， \({G}_{i}\) 是通过在每个面内插入顶点并将其连接到该面边界上的三个顶点所获得的平面三角剖分。设 \(l\) 为 \(G\) 的周长。
+\end{tcolorbox}
+
+a) Show that \(n = 2 \cdot  \left( {{3}^{k} + 1}\right)\) and \(l \leq  {2}^{k + 2}\) .
+
+\begin{tcolorbox}
+a) 证明 \(n = 2 \cdot  \left( {{3}^{k} + 1}\right)\) 和 \(l \leq  {2}^{k + 2}\) 。
+\end{tcolorbox}
+
+b) Deduce that \(l < c{n}^{\log 2/\log 3}\) for a suitable constant \(c\) .
+
+\begin{tcolorbox}
+b) 推导出对于适当常数 \(c\) ，有 \(l < c{n}^{\log 2/\log 3}\) 。
+\end{tcolorbox}
+
+(J.W. Moon and L. Moser)
+
+\begin{tcolorbox}
+(J.W. Moon与L. Moser)
+\end{tcolorbox}
+
+18.2.4 Let \(G\) be a cubic plane graph which admits a Hamilton double cover (a double cover by three Hamilton cycles).
+
+\begin{tcolorbox}
+18.2.4 设 \(G\) 为允许哈密顿双重覆盖(由三个哈密顿环构成的双重覆盖)的三次平面图。
+\end{tcolorbox}
+
+a) Show that each of these Hamilton cycles induces the same 4-face-colouring of \(G\) (see Exercise 11.2.5).
+
+\begin{tcolorbox}
+a) 证明这些哈密顿环中的每一个都会诱导出 \(G\) 的相同四面色着色(参见练习11.2.5)。
+\end{tcolorbox}
+
+b) For \(i \geq  1\) and \(1 \leq  j \leq  4\) , let \({\phi }_{ij}\) be the number of faces of degree \(i\) assigned colour \(j\) . Show that \(\mathop{\sum }\limits_{{i = 1}}^{n}\left( {i - 2}\right) {\phi }_{ij} = \left( {n - 2}\right) /2,1 \leq  j \leq  4\) (and thus is independent of the colour \(j\) ).
+
+\begin{tcolorbox}
+b) 对于 \(i \geq  1\) 和 \(1 \leq  j \leq  4\) ，设 \({\phi }_{ij}\) 为被赋予颜色 \(j\) 的 \(i\) 度面的数量。证明 \(\mathop{\sum }\limits_{{i = 1}}^{n}\left( {i - 2}\right) {\phi }_{ij} = \left( {n - 2}\right) /2,1 \leq  j \leq  4\) (因此与颜色 \(j\) 无关)。
+\end{tcolorbox}
+
+c) Deduce that no cubic planar bipartite graph on \(0\left( {\;\operatorname{mod}\;4}\right)\) vertices admits a Hamilton double cover. (H. FETTER)
+
+\begin{tcolorbox}
+c) 推导出在 \(0\left( {\;\operatorname{mod}\;4}\right)\) 个顶点上的三次平面二分图不存在哈密顿双重覆盖。(H. FETTER)
+\end{tcolorbox}
+
+d) Find an example of such a graph.
+
+\begin{tcolorbox}
+d) 找出这样一个图的例子。
+\end{tcolorbox}
+
+\section*{18.2.5}
+
+a) Using the fact that the Petersen graph, drawn in Figure 18.12a, has no Hamilton cycle, show that the graph in Figure 18.12b has no Hamilton cycle through both of the edges \(e\) and \(f\) .
+
+\begin{tcolorbox}
+a) 利用图18.12a所示的彼得森图没有哈密顿环的事实，证明图18.12b中的图不存在同时通过边 \(e\) 和 \(f\) 的哈密顿环。
+\end{tcolorbox}
+
+b) The graph shown in Figure 18.12c is a redrawing of the one in Figure 18.12b. The Kelmans-Georges graph, depicted in Figure 18.10, is obtained from the Petersen graph of Figure 18.12a by substituting two copies of the graph of Figure 18.12c for the two edges \(e\) and \(f\) . Deduce from (a) that this graph has no Hamilton cycle. (A.K. KELMANS)
+
+\begin{tcolorbox}
+b) 图18.12c展示的图是图18.12b的重新绘制。图18.10所示的凯尔曼斯-乔治图是通过将图18.12c的两个副本替换图18.12a彼得森图中的两条边 \(e\) 和 \(f\) 而得到的。根据(a)推导出该图没有哈密顿环。(A.K. KELMANS)
+\end{tcolorbox}
+
+\begin{center}
+\includegraphics[width=1.0\textwidth]{images/bo_d31e24n7aajc738tfcjg_385_195_1208_1146_470_0.jpg}
+\end{center}
+\hspace*{3em} 
+
+Fig. 18.12. Kelmans' construction of the Kelmans-Georges graph
+
+\begin{tcolorbox}
+图18.12. 凯尔曼斯构造凯尔曼斯-乔治图的过程
+\end{tcolorbox}
+\end{comment}
+\section{Path and Cycle Exchanges【路径与环交换】}
+
+
+
+In this section, we describe how paths and cycles can be transformed into other paths and cycles by means of simple operations. These operations turn out to be very helpful in searching for long paths and cycles (in particular, Hamilton paths and cycles).
+
+\begin{tcolorbox}
+本节阐述如何通过简单操作将路径与环转化为其他路径与环。这些操作在寻找长路径和长环(特别是哈密顿路径与哈密顿环)时极为有效。
+\end{tcolorbox}
+
+First, a little notation. If \(v\) is a vertex of a path \(P\) or cycle \(C\) with a specified sense of traversal, we denote by \({v}^{ - }\) and \({v}^{ + }\) the predecessor and successor of \(v\) , respectively, on \(P\) or \(C\) (provided that these vertices exist) (see Figure 18.13).
+
+\begin{tcolorbox}
+首先说明符号约定。若 \(v\) 是带有指定遍历方向的路径 \(P\) 或环 \(C\) 中的顶点，则分别用 \({v}^{ - }\) 和 \({v}^{ + }\) 表示 \(v\) 在 \(P\) 或 \(C\) 上的前驱与后继顶点(当这些顶点存在时)(见图18.13)。
+\end{tcolorbox}
+
+\begin{center}
+\includegraphics[width=1.0\textwidth]{images/bo_d31e24n7aajc738tfcjg_386_162_451_1222_426_0.jpg}
+\end{center}
+\hspace*{3em} 
+
+Fig. 18.13. Predecessors and successors on a path \(P\) and a cycle \(C\)
+
+\begin{tcolorbox}
+图18.13 路径 \(P\) 与环 \(C\) 上的前驱与后继
+\end{tcolorbox}
+
+This notation is extended to subsets \(S\) of \(V\left( P\right)\) or \(V\left( C\right)\) as one would expect:
+
+\begin{tcolorbox}
+该符号约定可如预期扩展至 \(V\left( P\right)\) 或 \(V\left( C\right)\) 的子集 \(S\) :
+\end{tcolorbox}
+
+\[
+{S}^{ - } \mathrel{\text{ := }} \left\{  {{v}^{ - } : v \in  S}\right\}  \;\text{ and }\;{S}^{ + } \mathrel{\text{ := }} \left\{  {{v}^{ + } : v \in  S}\right\}
+\]
+
+\section*{PATH EXCHANGES}
+
+\begin{tcolorbox}
+\section*{路径交换}
+\end{tcolorbox}
+
+A natural way of searching for a Hamilton path in a graph is as follows. Let \(x\) be an arbitrary vertex. Suppose that an \(x\) -path \({xPy}\) has already been found. If \(y\) is adjacent to a vertex \(z\) which does not lie on \(P\) , we can simply extend \(P\) by adding the vertex \(z\) and the edge \({yz}\) . On the other hand, if \(z\) is a neighbour of \(y\) on \(P\) , but not the immediate predecessor of \(y\) , we can transform \(P\) to an \(x\) -path \({P}^{\prime }\) of equal length by adding the edge \({yz}\) to \(P\) (thereby forming a lollipop, the union of a path and a cycle having exactly one common vertex) and deleting the edge \(z{z}^{ + }\) (see Figure 18.14). This transformation from \(P\) to \({P}^{\prime }\) is called a path exchange. Of course, if it so happens that \({z}^{ + }\) is adjacent to a vertex not on \({P}^{\prime }\) , the path \({P}^{\prime }\) can then be extended to a path longer than \(P\) .
+
+\begin{tcolorbox}
+在图中寻找哈密顿路径的自然方法如下:设 \(x\) 为任意顶点。假设已找到一条 \(x\) -路径 \({xPy}\) 。若 \(y\) 与不在 \(P\) 上的顶点 \(z\) 相邻，可直接通过添加顶点 \(z\) 和边 \({yz}\) 来扩展 \(P\) 。反之，若 \(z\) 是 \(y\) 在 \(P\) 上的非直接前驱邻点，则可通过向 \(P\) 添加边 \({yz}\) (形成棒棒糖结构——即一条路径与一个环的并集，二者恰有一个公共顶点)并删除边 \(z{z}^{ + }\) ，将 \(P\) 转换为等长的 \(x\) -路径 \({P}^{\prime }\) (见图18.14)。这种从 \(P\) 到 \({P}^{\prime }\) 的转换称为路径交换。显然，若 \({z}^{ + }\) 恰好与不在 \({P}^{\prime }\) 上的顶点相邻，则 \({P}^{\prime }\) 可进一步扩展为比 \(P\) 更长的路径。
+\end{tcolorbox}
+
+\begin{center}
+\includegraphics[width=1.0\textwidth]{images/bo_d31e24n7aajc738tfcjg_386_165_1743_1211_179_0.jpg}
+\end{center}
+\hspace*{3em} 
+
+Fig. 18.14. A path exchange
+
+\begin{tcolorbox}
+图18.14 路径交换示意图
+\end{tcolorbox}
+
+\section*{Cycle Exchanges}
+
+\begin{tcolorbox}
+\section*{环交换}
+\end{tcolorbox}
+
+There is also a simple way of transforming one cycle \(C\) into another cycle \({C}^{\prime }\) of the same length. If there are nonconsecutive vertices \(x\) and \(y\) on \(C\) such that both \({xy}\) and \({x}^{ + }{y}^{ + }\) are edges of the graph, the cycle \({C}^{\prime }\) obtained by adding these two edges to \(C\) , and deleting the edges \(x{x}^{ + }\) and \(y{y}^{ + }\) from \(C\) , is said to be derived from \(C\) by means of a cycle exchange (see Figure 18.15).
+
+\begin{tcolorbox}
+将环 \(C\) 转换为等长环 \({C}^{\prime }\) 亦有简单方法:若 \(C\) 上存在非连续顶点 \(x\) 与 \(y\) ，且 \({xy}\) 和 \({x}^{ + }{y}^{ + }\) 均为图的边，则通过向 \(C\) 添加这两条边并删除 \(C\) 上的边 \(x{x}^{ + }\) 与 \(y{y}^{ + }\) 所得环 \({C}^{\prime }\) ，称为通过环交换从 \(C\) 导出(见图18.15)。
+\end{tcolorbox}
+
+\begin{center}
+\includegraphics[width=0.8\textwidth]{images/bo_d31e24n7aajc738tfcjg_387_325_509_885_387_0.jpg}
+\end{center}
+\hspace*{3em} 
+
+Fig. 18.15. A cycle exchange
+
+\begin{tcolorbox}
+图18.15 环交换示意图
+\end{tcolorbox}
+
+Let us remark in passing that cycle exchanges lead to an obvious heuristic for the Travelling Salesman Problem (2.6). If \(C\) is a Hamilton cycle in a weighted graph(G, w), and
+
+\begin{tcolorbox}
+顺带指出，环交换为旅行商问题(2.6)提供了直观启发式解法。若加权图(G, w)中 \(C\) 是哈密顿环，且
+\end{tcolorbox}
+
+\[
+w\left( {xy}\right)  + w\left( {{x}^{ + }{y}^{ + }}\right)  < w\left( {x{x}^{ + }}\right)  + w\left( {y{y}^{ + }}\right)
+\]
+
+then the cycle \({C}^{\prime }\) will be an improvement on \(C\) .
+
+\begin{tcolorbox}
+则环 \({C}^{\prime }\) 将较 \(C\) 有所改进。
+\end{tcolorbox}
+
+Path and cycle exchanges are the key to establishing the existence of Hamilton paths and cycles in many classes of graphs.
+
+\begin{tcolorbox}
+路径交换与环交换是证明多类图中存在哈密顿路径与哈密顿环的关键技术。
+\end{tcolorbox}
+
+\section*{DIRAC's THEOREM}
+
+\begin{tcolorbox}
+\section*{狄拉克定理}
+\end{tcolorbox}
+
+Every complete graph on at least three vertices is evidently hamiltonian; indeed, the vertices of a Hamilton cycle can be selected one by one, in an arbitrary order. But suppose that our graph has considerably fewer edges. In particular, we may ask how large the minimum degree must be in order to guarantee the existence of a Hamilton cycle. The following theorem of Dirac (1952b) answers this question.
+
+\begin{tcolorbox}
+显然，所有不少于三个顶点的完全图都是哈密顿图；实际上其哈密顿环的顶点可按任意顺序逐个选取。但若图中边数显著减少，我们尤其需要探究:确保哈密顿环存在的最低度数门槛是多少？狄拉克(1952b)的以下定理给出了答案。
+\end{tcolorbox}
+
+\begin{theorem}{DIRAC's THEOREM}
+
+Let \(G\) be a simple graph of minimum degree \(\delta\) , where \(\delta  \geq  n/2\) and \(n \geq  3\) . Then \(G\) is hamiltonian.
+
+\begin{tcolorbox}
+设 \(G\) 为最小度 \(\delta\) 的简单图，其中 \(\delta  \geq  n/2\) 且 \(n \geq  3\) 。则 \(G\) 是哈密顿图。
+\end{tcolorbox}
+\end{theorem}
+
+Proof Form a 2-edge-coloured complete graph \(K\) with vertex set \(V\) by colouring the edges of \(G\) blue and the edges of its complement \(\bar{G}\) red. Let \(C\) be a Hamilton cycle of \(K\) with as many blue edges as possible. We show that every edge of \(C\) is blue, in other words, that \(C\) is a Hamilton cycle of \(G\) .
+
+\begin{tcolorbox}
+证明 通过将 \(G\) 的边染蓝、补图 \(\bar{G}\) 的边染红，构造顶点集为 \(V\) 的2-边着色完全图 \(K\) 。令 \(C\) 为 \(K\) 中蓝色边尽可能多的哈密顿圈。我们将证明 \(C\) 的每条边均为蓝色，换言之， \(C\) 是 \(G\) 的哈密顿圈。
+\end{tcolorbox}
+
+Suppose not, and let \(x{x}^{ + }\) be a red edge of \(C\) , where \({x}^{ + }\) is the successor of \(x\) on \(C\) . If \(S \mathrel{\text{ := }} {N}_{G}\left( x\right)\) is the set of vertices joined to \(x\) by blue edges and \(T \mathrel{\text{ := }} {N}_{G}\left( {x}^{ + }\right)\) is the set of vertices joined to \({x}^{ + }\) by blue edges, then
+
+\begin{tcolorbox}
+假设不成立，令 \(C\) 中的红色边为 \(x{x}^{ + }\) ，其中 \({x}^{ + }\) 是 \(C\) 上 \(x\) 的后继顶点。若 \(S \mathrel{\text{ := }} {N}_{G}\left( x\right)\) 表示通过蓝色边连接 \(x\) 的顶点集合， \(T \mathrel{\text{ := }} {N}_{G}\left( {x}^{ + }\right)\) 表示通过蓝色边连接 \({x}^{ + }\) 的顶点集合，则
+\end{tcolorbox}
+
+\[
+\left| {S}^{ + }\right|  + \left| T\right|  = \left| S\right|  + \left| T\right|  = {d}_{G}\left( x\right)  + {d}_{G}\left( {x}^{ + }\right)  \geq  {2\delta } \geq  n
+\]
+
+Because \({x}^{ + } \notin  {S}^{ + }\) and \({x}^{ + } \notin  T\) , we have \({S}^{ + } \cup  T \subseteq  V \smallsetminus  \left\{  {x}^{ + }\right\}\) , so
+
+\begin{tcolorbox}
+由于 \({x}^{ + } \notin  {S}^{ + }\) 和 \({x}^{ + } \notin  T\) ，可得 \({S}^{ + } \cup  T \subseteq  V \smallsetminus  \left\{  {x}^{ + }\right\}\) ，因此
+\end{tcolorbox}
+
+\[
+\left| {{S}^{ + } \cap  T}\right|  = \left| {S}^{ + }\right|  + \left| T\right|  - \left| {{S}^{ + } \cup  T}\right|  \geq  n - \left( {n - 1}\right)  = 1
+\]
+
+Let \({y}^{ + } \in  {S}^{ + } \cap  T\) . Then the Hamilton cycle \({C}^{\prime }\) obtained from \(C\) by exchanging the edges \(x{x}^{ + }\) and \(y{y}^{ + }\) for the blue edges \({xy}\) and \({x}^{ + }{y}^{ + }\) has more blue edges than \(C\) , contradicting the choice of \(C\) (see Figure 18.15). Thus every edge of \(C\) is indeed blue.
+
+\begin{tcolorbox}
+令 \({y}^{ + } \in  {S}^{ + } \cap  T\) 。通过将 \(C\) 中的边 \(x{x}^{ + }\) 和 \(y{y}^{ + }\) 替换为蓝色边 \({xy}\) 和 \({x}^{ + }{y}^{ + }\) ，所得哈密顿圈 \({C}^{\prime }\) 比 \(C\) 含有更多蓝色边，这与 \(C\) 的选取矛盾(见图18.15)。故 \(C\) 的每条边确实均为蓝色。
+\end{tcolorbox}
+
+We remark that Theorem 18.4 can also be proved by means of path exchanges (Exercise 18.3.1).
+
+\begin{tcolorbox}
+注记 定理18.4亦可借助路径交换法证明(习题18.3.1)。
+\end{tcolorbox}
+
+\section*{The Closure of a Graph}
+
+\begin{tcolorbox}
+\section*{图的闭包}
+\end{tcolorbox}
+
+Observe that the proof of Theorem 18.4 does not make full use of the hypothesis that \(\delta  \geq  n/2\) , but only of the weaker condition that the sum of the degrees of the two nonadjacent vertices \(x\) and \({x}^{ + }\) is at least \(n\) . The same method of proof can therefore be used to establish the following lemma.
+
+\begin{tcolorbox}
+注意定理18.4的证明并未完全利用 \(\delta  \geq  n/2\) 的假设，仅用到了两个不邻接顶点 \(x\) 与 \({x}^{ + }\) 的度和至少为 \(n\) 这一较弱条件。因此相同证明方法可推导出如下引理。
+\end{tcolorbox}
+
+\begin{lemma}
+Lemma 18.5 Let \(G\) be a simple graph and let \(u\) and \(v\) be nonadjacent vertices in \(G\) whose degree sum is at least \(n\) . Then \(G\) is hamiltonian if and only if \(G + {uv}\) is hamiltonian.
+
+\begin{tcolorbox}
+引理18.5 设 \(G\) 为简单图， \(u\) 和 \(v\) 是 \(G\) 中度和至少为 \(n\) 的不邻接顶点。则 \(G\) 是哈密顿图当且仅当 \(G + {uv}\) 是哈密顿图。
+\end{tcolorbox}
+
+\end{lemma}
+Proof If \(G\) is hamiltonian, so too is \(G + {uv}\) . Conversely, suppose that \(G + {uv}\) has a Hamilton cycle \(C\) . Then, as in the proof of Theorem 18.4 (with \(x \mathrel{\text{ := }} u\) and \({x}^{ + } \mathrel{\text{ := }} v)\) , there is a cycle exchange transforming \(C\) to a Hamilton cycle \({C}^{\prime }\) of \(G\) .
+
+\begin{tcolorbox}
+证明 若 \(G\) 是哈密顿图，则 \(G + {uv}\) 亦然。反之，设 \(G + {uv}\) 存在哈密顿圈 \(C\) 。则仿照定理18.4的证明(以 \(x \mathrel{\text{ := }} u\) 和 \({x}^{ + } \mathrel{\text{ := }} v)\) 为参数)，可通过圈交换将 \(C\) 转化为 \(G\) 的哈密顿圈 \({C}^{\prime }\) 。
+\end{tcolorbox}
+
+Lemma 18.5 motivates the following definition. The closure of a graph \(G\) is the graph obtained from \(G\) by recursively joining pairs of nonadjacent vertices whose degree sum is at least \(n\) until no such pair remains. The order in which edges are added to \(G\) in forming the closure has no effect on the final result (Exercise 18.3.2).
+
+\begin{tcolorbox}
+引理18.5引出了以下定义。图 \(G\) 的闭包是指通过递归地连接度和至少为 \(n\) 的不邻接顶点对，直至无此类顶点对存在而得到的图。在构造闭包过程中，边的添加顺序不影响最终结果(习题18.3.2)。
+\end{tcolorbox}
+
+\begin{lemma}
+Lemma 18.6 The closure of \(G\) is well-defined.
+
+\begin{tcolorbox}
+引理18.6 \(G\) 的闭包是良定义的。
+\end{tcolorbox}
+\end{lemma}
+
+Figure 18.16 illustrates the formation of the closure \({G}^{\prime }\) of a graph \(G\) on six vertices. In this example, it so happens that the closure is complete. The pertinence of the closure operation to the study of Hamilton cycles resides in the following observation, due to Bondy and Chvátal (1976).
+
+\begin{tcolorbox}
+图18.16展示了六顶点图 \(G\) 的闭包 \({G}^{\prime }\) 形成过程。此例中闭包恰好是完全图。闭包运算与哈密顿圈研究的关联性在于Bondy和Chvátal(1976)提出的下述观察结果。
+\end{tcolorbox}
+
+\begin{theorem}
+Theorem 18.7 A simple graph is hamiltonian if and only if its closure is hamiltonian.
+
+\begin{tcolorbox}
+定理18.7 简单图是哈密顿图当且仅当其闭包是哈密顿图。
+\end{tcolorbox}
+\end{theorem}
+
+\begin{center}
+\includegraphics[width=1.0\textwidth]{images/bo_d31e24n7aajc738tfcjg_389_196_177_1146_310_0.jpg}
+\end{center}
+\hspace*{3em} 
+
+Fig. 18.16. The closure of a graph
+
+\begin{tcolorbox}
+图18.16 图的闭包
+\end{tcolorbox}
+
+Proof Apply Lemma 18.5 each time an edge is added in the formation of the closure.
+
+\begin{tcolorbox}
+证明 在闭包形成过程中每添加一条边时应用引理18.5
+\end{tcolorbox}
+
+
+Theorem 18.7 has a number of interesting consequences. First, because all complete graphs on at least three vertices are evidently hamiltonian, we obtain the following result.
+
+\begin{tcolorbox}
+定理18.7具有若干重要推论。首先，由于所有至少包含三个顶点的完全图显然都是哈密顿图，我们得到以下结论。
+\end{tcolorbox}
+
+
+\begin{corollary}
+Corollary 18.8 Let \(G\) be a simple graph on at least three vertices whose closure is complete. Then \(G\) is hamiltonian.
+
+\begin{tcolorbox}
+推论18.8 设 \(G\) 为至少有三个顶点的简单图，其闭包是完全图。则 \(G\) 为哈密顿图。
+\end{tcolorbox}
+\end{corollary}
+
+Consider, for example, the graph of Figure 18.17. One readily checks that its closure is complete. By Corollary 18.8, this graph is therefore hamiltonian. It is perhaps interesting to note that the graph of Figure 18.17 can be obtained from the graph of Figure 18.2 by altering just one end of one edge, and yet we have results (Corollary 18.8 and Theorem 18.1) which tell us that this graph is hamiltonian whereas the other is not.
+
+\begin{tcolorbox}
+例如考虑图18.17的图结构。容易验证其闭包是完全图。根据推论18.8，该图因此是哈密顿图。值得注意的是，图18.17的图可通过仅改变图18.2中某条边的一个端点获得，然而我们现有结论(推论18.8与定理18.1)表明此图是哈密顿图而另一图不是。
+\end{tcolorbox}
+
+\begin{center}
+\includegraphics[width=0.4\textwidth]{images/bo_d31e24n7aajc738tfcjg_389_514_1304_510_449_0.jpg}
+\end{center}
+\hspace*{3em} 
+
+Fig. 18.17. A graph whose closure is complete
+
+\begin{tcolorbox}
+图18.17 闭包为完全图的图结构
+\end{tcolorbox}
+
+Corollary 18.8 can be used to derive various sufficient conditions for a graph to be hamiltonian in terms of its vertex degrees. For example, because the closure is clearly complete when \(\delta  \geq  n/2\) , Dirac’s Theorem (18.4) is an immediate corollary. Chvátal (1972) extended Dirac's Theorem to a wider class of graphs.
+
+\begin{tcolorbox}
+推论18.8可用于根据顶点度数推导图结构成为哈密顿图的各种充分条件。例如，由于当 \(\delta  \geq  n/2\) 时闭包显然为完全图，迪拉克定理(18.4)即为其直接推论。Chvátal(1972)将迪拉克定理推广至更广泛的图类。
+\end{tcolorbox}
+
+\begin{theorem}
+Theorem 18.9 Let \(G\) be a simple graph with degree sequence \(\left( {{d}_{1},{d}_{2},\ldots ,{d}_{n}}\right)\) , where \({d}_{1} \leq  {d}_{2} \leq  \cdots  \leq  {d}_{n}\) and \(n \geq  3\) . Suppose that there is no integer \(k < n/2\) such that \({d}_{k} \leq  k\) and \({d}_{n - k} < n - k\) . Then \(G\) is hamiltonian.
+
+\begin{tcolorbox}
+定理18.9 设 \(G\) 为度数序列 \(\left( {{d}_{1},{d}_{2},\ldots ,{d}_{n}}\right)\) 的简单图，其中 \({d}_{1} \leq  {d}_{2} \leq  \cdots  \leq  {d}_{n}\) 且 \(n \geq  3\) 。若不存在满足 \({d}_{k} \leq  k\) 与 \({d}_{n - k} < n - k\) 的整数 \(k < n/2\) ，则 \(G\) 为哈密顿图。
+\end{tcolorbox}
+\end{theorem}
+
+Proof Let \({G}^{\prime }\) be the closure of \(G\) . We show that \({G}^{\prime }\) is complete. The conclusion then follows from Corollary 18.8. We denote the degree of a vertex \(v\) in \({G}^{\prime }\) by \({d}^{\prime }\left( v\right)\) .
+
+\begin{tcolorbox}
+证明 设 \({G}^{\prime }\) 为 \(G\) 的闭包。我们证明 \({G}^{\prime }\) 是完全图。结论即可由推论18.8得出。我们用 \({d}^{\prime }\left( v\right)\) 表示顶点 \(v\) 在 \({G}^{\prime }\) 中的度数。
+\end{tcolorbox}
+
+Assume, to the contrary, that \({G}^{\prime }\) is not complete, and let \(u\) and \(v\) be two nonadjacent vertices in \({G}^{\prime }\) with
+
+\begin{tcolorbox}
+假设 \({G}^{\prime }\) 不是完全图，并设 \(u\) 和 \(v\) 为 \({G}^{\prime }\) 中两个不相邻的顶点，且满足
+\end{tcolorbox}
+
+\[
+{d}^{\prime }\left( u\right)  \leq  {d}^{\prime }\left( v\right)  \tag{18.7}
+\]
+
+and \({d}^{\prime }\left( u\right)  + {d}^{\prime }\left( v\right)\) as large as possible. Because no two nonadjacent vertices in \({G}^{\prime }\) can have degree sum \(n\) or more, we have
+
+\begin{tcolorbox}
+且 \({d}^{\prime }\left( u\right)  + {d}^{\prime }\left( v\right)\) 尽可能大。由于 \({G}^{\prime }\) 中任意两个不相邻顶点的度数之和不可能达到 \(n\) 或更大，我们有
+\end{tcolorbox}
+
+\[
+{d}^{\prime }\left( u\right)  + {d}^{\prime }\left( v\right)  < n \tag{18.8}
+\]
+
+Now denote by \(S\) the set of vertices in \(V \smallsetminus  \{ v\}\) which are nonadjacent to \(v\) in \({G}^{\prime }\) , and by \(T\) the set of vertices in \(V \smallsetminus  \{ u\}\) which are nonadjacent to \(u\) in \({G}^{\prime }\) . Clearly
+
+\begin{tcolorbox}
+现用 \(S\) 表示 \({G}^{\prime }\) 中与 \(v\) 不相邻的顶点集合，用 \(T\) 表示 \({G}^{\prime }\) 中与 \(u\) 不相邻的顶点集合。显然
+\end{tcolorbox}
+
+\[
+\left| S\right|  = n - 1 - {d}^{\prime }\left( v\right) ,\text{ and }\left| T\right|  = n - 1 - {d}^{\prime }\left( u\right)  \tag{18.9}
+\]
+
+Furthermore, by the choice of \(u\) and \(v\) , each vertex of \(S\) has degree at most \({d}^{\prime }\left( u\right)\) and each vertex of \(T \cup  \{ u\}\) has degree at most \({d}^{\prime }\left( v\right)\) . Setting \(k \mathrel{\text{ := }} {d}^{\prime }\left( u\right)\) and using (18.8) and (18.9), we find that \({G}^{\prime }\) has at least \(k\) vertices of degree not exceeding \(k\) and at least \(n - k\) vertices of degree strictly less than \(n - k\) . Because \(G\) is a spanning subgraph of \({G}^{\prime }\) , the same is true of \(G\) ; that is, \({d}_{k} \leq  k\) and \({d}_{n - k} < n - k\) . But this is contrary to the hypothesis, because \(k < n/2\) by (18.7) and (18.8). We conclude that the closure \({G}^{\prime }\) of \(G\) is indeed complete, and hence that \(G\) is hamiltonian, by Corollary 18.8.
+
+\begin{tcolorbox}
+此外，通过选择 \(u\) 和 \(v\) ， \(S\) 的每个顶点度数至多为 \({d}^{\prime }\left( u\right)\) ，而 \(T \cup  \{ u\}\) 的每个顶点度数至多为 \({d}^{\prime }\left( v\right)\) 。设定 \(k \mathrel{\text{ := }} {d}^{\prime }\left( u\right)\) 并运用(18.8)和(18.9)式，我们发现 \({G}^{\prime }\) 至少有 \(k\) 个顶点度数不超过 \(k\) ，且至少有 \(n - k\) 个顶点度数严格小于 \(n - k\) 。由于 \(G\) 是 \({G}^{\prime }\) 的生成子图，这一性质同样适用于 \(G\) ；即 \({d}_{k} \leq  k\) 和 \({d}_{n - k} < n - k\) 。但这与假设矛盾，因为根据(18.7)和(18.8)式有 \(k < n/2\) 。由此我们断定 \(G\) 的闭包 \({G}^{\prime }\) 确为完全图，故由推论18.8可知 \(G\) 是哈密顿图。
+\end{tcolorbox}
+
+One can often deduce that a given graph is hamiltonian simply by computing its degree sequence and applying Theorem 18.9. This method works with the graph of Figure 18.17, but not with the graph \(G\) of Figure 18.16, even though the closure of the latter graph is complete. From these examples, we see that Theorem 18.9 is stronger than Theorem 18.4 but not as strong as Corollary 18.8.
+
+\begin{tcolorbox}
+通过计算给定图的度序列并应用定理18.9，常可直接判定该图为哈密顿图。此方法适用于图18.17所示之图，却不适用于图18.16中的 \(G\) ——尽管后者的闭包是完全图。由此可知，定理18.9虽强于定理18.4，却不及推论18.8的效力。
+\end{tcolorbox}
+
+\section*{The Chvátal-Erdós Theorem}
+
+\begin{tcolorbox}
+\section*{赫瓦塔尔-厄尔多斯定理}
+\end{tcolorbox}
+
+We conclude this section with a sufficient condition for hamiltonicity involving a remarkably simple relationship between the stability number and the connectivity, due to Chvátal and Erdős (1972). Its proof makes use of bridges, introduced in Section 10.4.
+
+\begin{tcolorbox}
+本节最后给出一个基于稳定数与连通性之间简明关系的哈密顿性充分条件，该定理由赫瓦塔尔和厄尔多斯(1972年)提出。其证明需运用第10.4节引入的桥概念。
+\end{tcolorbox}
+
+\begin{theorem}
+Theorem 18.10 THE CHVÁTAL-ERDÖS THEOREM
+
+\begin{tcolorbox}
+定理18.10 赫瓦塔尔-厄尔多斯定理
+\end{tcolorbox}
+\end{theorem}
+
+Let \(G\) be a graph on at least three vertices with stability number \(\alpha\) and connectivity \(\kappa\) , where \(\alpha  \leq  \kappa\) . Then \(G\) is hamiltonian.
+
+\begin{tcolorbox}
+设 \(G\) 为至少含三个顶点的图，其稳定数为 \(\alpha\) ，连通度为 \(\kappa\) ，且满足 \(\alpha  \leq  \kappa\) 。则 \(G\) 必为哈密顿图。
+\end{tcolorbox}
+
+Proof Let \(C\) be a longest cycle in \(G\) . Suppose that \(C\) is not a Hamilton cycle. Let \(B\) be a proper bridge of \(C\) in \(G\) , and denote by \(S\) its set of vertices of attachment to \(C\) . For any two vertices \(x\) and \(y\) of \(S\) , there is a path \({xPy}\) in \(B\) ; this path is internally disjoint from \(C\) and of length at least two (see Figure 18.18). Because \(C\) is a longest cycle, it follows that \(x\) and \(y\) are not consecutive vertices of \(C\) . For the same reason, \({x}^{ + }\) and \({y}^{ + }\) are nonadjacent; otherwise, the cycle obtained by exchanging the edges \(x{x}^{ + }\) and \(y{y}^{ + }\) of \(C\) for the path \({xPy}\) and the edge \({x}^{ + }{y}^{ + }\) would be longer than \(C\) . Thus \({S}^{ + }\) is a stable set of \(G\) , and is disjoint from \(S\) .
+
+\begin{tcolorbox}
+证明 令 \(C\) 为 \(G\) 中的最长圈。假设 \(C\) 不是哈密顿圈。设 \(B\) 为 \(G\) 中 \(C\) 的真桥， \(S\) 表示其在 \(C\) 上的附着顶点集。对于 \(S\) 中任意两顶点 \(x\) 与 \(y\) ， \(B\) 内存在路径 \({xPy}\) ；该路径与 \(C\) 内部不相交且长度至少为二(见图18.18)。因 \(C\) 是最长圈，故 \(x\) 与 \(y\) 不是 \(C\) 的相邻顶点。同理， \({x}^{ + }\) 与 \({y}^{ + }\) 不相邻；否则，用路径 \({xPy}\) 和边 \({x}^{ + }{y}^{ + }\) 替换 \(C\) 的边 \(x{x}^{ + }\) 和 \(y{y}^{ + }\) 将获得更长的圈。因此 \({S}^{ + }\) 构成 \(G\) 的稳定集，且与 \(S\) 互不相交。
+\end{tcolorbox}
+
+\begin{center}
+\includegraphics[width=0.4\textwidth]{images/bo_d31e24n7aajc738tfcjg_391_512_567_507_583_0.jpg}
+\end{center}
+\hspace*{3em} 
+
+Fig. 18.18. Proof of the Chvátal-Erdós Theorem (18.10)
+
+\begin{tcolorbox}
+图18.18. 赫瓦塔尔-厄尔多斯定理(18.10)的证明
+\end{tcolorbox}
+
+Let \(z\) be an internal vertex of \(B\) . Every neighbour of \(z\) on \(C\) belongs to \(S\) . Because \(S\) and \({S}^{ + }\) are disjoint, \({S}^{ + } \cup  \{ z\}\) is a stable set. This implies that \(\left| {S}^{ + }\right|  < \alpha\) . On the other hand, \(S\) is a vertex cut of \(G\) because \(B - S\) is a component of \(G - S\) , so \(\left| S\right|  \geq  \kappa\) . Hence
+
+\begin{tcolorbox}
+设 \(z\) 为 \(B\) 的内部顶点。 \(z\) 在 \(C\) 上的所有邻点均属于 \(S\) 。因 \(S\) 与 \({S}^{ + }\) 不相交， \({S}^{ + } \cup  \{ z\}\) 构成稳定集。这意味着 \(\left| {S}^{ + }\right|  < \alpha\) 。另一方面， \(S\) 是 \(G\) 的顶点割，因 \(B - S\) 是 \(G - S\) 的分支，故 \(\left| S\right|  \geq  \kappa\) 。因此
+\end{tcolorbox}
+
+\[
+\kappa  \leq  \left| S\right|  = \left| {S}^{ + }\right|  < \alpha
+\]
+
+But this contradicts the hypothesis. Therefore \(C\) is indeed a Hamilton cycle of \(G\) .
+
+\begin{tcolorbox}
+但这与假设相矛盾。因此， \(C\) 确实是 \(G\) 的哈密顿环。
+\end{tcolorbox}
+
+Theorem 18.10 was generalized in a very nice way by Kouider (1994). A Hamilton cycle is a spanning cycle, that is, one which covers the entire vertex set of the graph. Kouider proved that the vertex set of any 2-connected graph \(G\) can be covered by a family of at most \(\lceil \alpha /\kappa \rceil\) cycles. When \(\alpha  \leq  \kappa\) , this is just Theorem 18.10. In Section 19.3, we discuss an analogous theorem for digraphs.
+
+\begin{tcolorbox}
+Kouider(1994年)以极其精妙的方式推广了定理18.10。哈密顿环是一种覆盖图全部顶点集的生成环。Kouider证明了任何2-连通图 \(G\) 的顶点集都可以被最多 \(\lceil \alpha /\kappa \rceil\) 个环所覆盖。当 \(\alpha  \leq  \kappa\) 时，这正是定理18.10。在第19.3节中，我们将讨论有向图的类似定理。
+\end{tcolorbox}
+
+\section*{Exercises}
+
+\begin{comment}
+    
+
+
+18.3.1 Let \(G\) be a simple graph on at least three vertices in which the degree sum of any two nonadjacent vertices is at least \(n\) . Consider a vertex \(x\) of \(G\) and an \(x\) -path \(P\) .
+
+\begin{tcolorbox}
+18.3.1 设 \(G\) 为至少包含三个顶点的简单图，其中任意两个不相邻顶点的度数之和至少为 \(n\) 。考虑 \(G\) 中的一个顶点 \(x\) 和一条 \(x\) -路径 \(P\) 。
+\end{tcolorbox}
+
+a) Show that \(P\) can be transformed to a Hamilton path \(Q\) of \(G\) , by means of path extensions and path exchanges.
+
+\begin{tcolorbox}
+a) 证明通过路径延伸和路径交换，可以将 \(P\) 转化为 \(G\) 的哈密顿路径 \(Q\) 。
+\end{tcolorbox}
+
+b) By considering the degree sum of the two ends of \(Q\) , deduce that \(G\) contains a Hamilton cycle.
+
+\begin{tcolorbox}
+b) 通过考察 \(Q\) 两端顶点的度数之和，推导出 \(G\) 包含一个哈密顿环。
+\end{tcolorbox}
+
+\section*{18.3.2 Prove Lemma 18.6.}
+
+\begin{tcolorbox}
+\section*{18.3.2 证明引理18.6。}
+\end{tcolorbox}
+
+\section*{18.3.3}
+
+a) Let \(G\) be a nontrivial simple graph with degree sequence \(\left( {{d}_{1},{d}_{2},\ldots ,{d}_{n}}\right)\) , where \({d}_{1} \leq  {d}_{2} \leq  \ldots  \leq  {d}_{n}\) . Suppose that there is no integer \(k < \left( {n + 1}\right) /2\) such that \({d}_{k} < k\) and \({d}_{n - k + 1} < n - k\) . Show that \(G\) is traceable.
+
+\begin{tcolorbox}
+a) 设 \(G\) 为具有度数序列 \(\left( {{d}_{1},{d}_{2},\ldots ,{d}_{n}}\right)\) 的非平凡简单图，其中 \({d}_{1} \leq  {d}_{2} \leq  \ldots  \leq  {d}_{n}\) 。假设不存在整数 \(k < \left( {n + 1}\right) /2\) 使得 \({d}_{k} < k\) 且 \({d}_{n - k + 1} < n - k\) 。证明 \(G\) 是可追踪的。
+\end{tcolorbox}
+
+b) Deduce that every self-complementary graph is traceable.
+
+\begin{tcolorbox}
+b) 推导出每个自补图都是可追踪的。
+\end{tcolorbox}
+
+(C.R.J. CLAPHAM)
+
+\begin{tcolorbox}
+(C.R.J. CLAPHAM)
+\end{tcolorbox}
+
+18.3.4 Show that a simple graph and its complement cannot both satisfy the hypotheses of Theorem 18.9. (A.V. KosтоснкА АND D.B. WEST)
+
+\begin{tcolorbox}
+18.3.4 证明简单图与其补图不可能同时满足定理18.9的假设条件。(A.V. KOSTOCHKA AND D.B. WEST)
+\end{tcolorbox}
+
+18.3.5 Let \(G\) be a simple graph of minimum degree \(\delta\) . Show that:
+
+\begin{tcolorbox}
+18.3.5 设 \(G\) 为最小度数为 \(\delta\) 的简单图。证明:
+\end{tcolorbox}
+
+a) \(G\) contains a path of length \({2\delta }\) if \(G\) is connected and \(\delta  \leq  \left( {n - 1}\right) /2\) ,
+
+\begin{tcolorbox}
+a) 若 \(G\) 连通且 \(\delta  \leq  \left( {n - 1}\right) /2\) ，则 \(G\) 包含长度为 \({2\delta }\) 的路径；
+\end{tcolorbox}
+
+b) \(G\) is traceable if \(\delta  \geq  \left( {n - 1}\right) /2\) .
+
+\begin{tcolorbox}
+b) 若 \(\delta  \geq  \left( {n - 1}\right) /2\) ，则 \(G\) 是可追踪的。
+\end{tcolorbox}
+
+18.3.6 Let \(G\) be a graph with stability number \(\alpha\) and connectivity \(\kappa\) , where \(\alpha  \leq\)  \(\kappa  + 1\) . Show that \(G\) is traceable.
+
+\begin{tcolorbox}
+18.3.6 设 \(G\) 为稳定数为 \(\alpha\) 、连通度为 \(\kappa\) 的图，其中 \(\alpha  \leq\)  \(\kappa  + 1\) 。证明 \(G\) 是可追踪的。
+\end{tcolorbox}
+
+\[
+\text{ \_\_\_\_\_22\_\_\_\_\_ }
+\]
+
+18.3.7 Let \(G\) be a simple graph, and let \(X\) be the set of vertices of \(G\) of degree at least \(n/2\) . If \(\left| X\right|  \geq  3\) , show that \(G\) has a cycle which includes \(X\) .
+
+\begin{tcolorbox}
+18.3.7 设 \(G\) 为简单图， \(X\) 为 \(G\) 中度数至少为 \(n/2\) 的顶点集合。若 \(\left| X\right|  \geq  3\) ，证明 \(G\) 存在包含 \(X\) 的环。
+\end{tcolorbox}
+
+(R. SHI)
+
+18.3.8 A graph \(G\) is degree-majorized by a graph \(H\) if \(v\left( G\right)  = v\left( H\right)\) and the degree sequence of \(G\) (in nondecreasing order) is majorized by that of \(H\) (see Exercise 12.2.5).
+
+\begin{tcolorbox}
+18.3.8 若图 \(G\) 与图 \(H\) 满足 \(v\left( G\right)  = v\left( H\right)\) ，且 \(G\) 的度序列(按非递减顺序排列)被 \(H\) 的度序列优超(参见练习12.2.5)，则称 \(G\) 被 \(H\) 度优超。
+\end{tcolorbox}
+
+a) Let \(m\) and \(n\) be positive integers with \(m < n/2\) and \(n \geq  3\) . Show that the graph \({K}_{m} \vee  \left( {{K}_{n - {2m}} + \overline{{K}_{m}}}\right)\) is nonhamiltonian.
+
+\begin{tcolorbox}
+a) 设 \(m\) 和 \(n\) 为正整数，且满足 \(m < n/2\) 与 \(n \geq  3\) 。证明图 \({K}_{m} \vee  \left( {{K}_{n - {2m}} + \overline{{K}_{m}}}\right)\) 是非哈密顿图。
+\end{tcolorbox}
+
+b) Show that every nonhamiltonian simple graph on \(n\) vertices, where \(n \geq  3\) , is degree-majorized by \({K}_{m} \vee  \left( {{K}_{n - {2m}} + \overline{{K}_{m}}}\right)\) for some \(m < n/2\) . (V. CHVÁTAL)
+
+\begin{tcolorbox}
+b) 证明对于具有 \(n\) 个顶点(其中 \(n \geq  3\) )的每个非哈密顿简单图，都存在某个 \(m < n/2\) 使得该图被 \({K}_{m} \vee  \left( {{K}_{n - {2m}} + \overline{{K}_{m}}}\right)\) 度优超。(V. 赫瓦塔尔)
+\end{tcolorbox}
+
+18.3.9 Let \(G \mathrel{\text{ := }} G\left\lbrack  {X,Y}\right\rbrack\) be a simple bipartite graph, where \(\left| X\right|  = \left| Y\right|  \geq  2\) , with degree sequence \(\left( {{d}_{1},{d}_{2},\ldots ,{d}_{n}}\right)\) , where \({d}_{1} \leq  {d}_{2} \leq  \cdots  \leq  {d}_{n}\) . Suppose that there is no integer \(k \leq  n/4\) such that \({d}_{k} \leq  k\) and \({d}_{n/2} \leq  n/2 - k\) . Show that \(G\) is hamiltonian.
+
+\begin{tcolorbox}
+18.3.9 设 \(G \mathrel{\text{ := }} G\left\lbrack  {X,Y}\right\rbrack\) 是简单二分图，其中 \(\left| X\right|  = \left| Y\right|  \geq  2\) ，其度序列为 \(\left( {{d}_{1},{d}_{2},\ldots ,{d}_{n}}\right)\) ( \({d}_{1} \leq  {d}_{2} \leq  \cdots  \leq  {d}_{n}\) )。假设不存在整数 \(k \leq  n/4\) 使得 \({d}_{k} \leq  k\) 且 \({d}_{n/2} \leq  n/2 - k\) 。证明 \(G\) 是哈密顿图。
+\end{tcolorbox}
+
+18.3.10
+
+a) Let \(G\) be a simple graph with \(m > \left( \begin{matrix} n - 1 \\  2 \end{matrix}\right)  + 1\) and \(n \geq  3\) . Show that \(G\) is hamiltonian.
+
+\begin{tcolorbox}
+a) 设 \(G\) 是简单图，满足 \(m > \left( \begin{matrix} n - 1 \\  2 \end{matrix}\right)  + 1\) 且 \(n \geq  3\) 。证明 \(G\) 是哈密顿图。
+\end{tcolorbox}
+
+b) Show that the only nonhamiltonian simple graphs with \(n\) vertices and \(\left( \begin{matrix} n - 1 \\  2 \end{matrix}\right)  + 1\) edges are the graphs \({K}_{1} \vee  \left( {{K}_{n - 2} + {K}_{1}}\right)\) and, for \(n = 5\) , the graph \({K}_{2} \vee  \overline{{K}_{3}}\) .
+
+\begin{tcolorbox}
+b) 证明在具有 \(n\) 个顶点和 \(\left( \begin{matrix} n - 1 \\  2 \end{matrix}\right)  + 1\) 条边的非哈密顿简单图中，仅有的例外是图 \({K}_{1} \vee  \left( {{K}_{n - 2} + {K}_{1}}\right)\) ，以及当 \(n = 5\) 时的图 \({K}_{2} \vee  \overline{{K}_{3}}\) 。
+\end{tcolorbox}
+
+18.3.11
+
+a) Let \(G\) be a Hamilton-connected graph with \(n \geq  4\) . Show that \(m \geq  {3n}/2\) .
+
+\begin{tcolorbox}
+a) 设 \(G\) 是哈密顿连通图，且 \(n \geq  4\) 。证明 \(m \geq  {3n}/2\) 。
+\end{tcolorbox}
+
+b) For all even \(n \geq  4\) , construct a Hamilton-connected graph \(G\) with \(m = {3n}/2\) .
+
+\begin{tcolorbox}
+b) 对于所有偶数 \(n \geq  4\) ，构造一个满足 \(m = {3n}/2\) 的哈密顿连通图 \(G\) 。
+\end{tcolorbox}
+
+c) For all odd \(n \geq  5\) , construct a Hamilton-connected graph \(G\) with \(m = ({3n} +\) 1)/2. (J.W. Moon)
+
+\begin{tcolorbox}
+c) 对于所有奇数 \(n \geq  5\) ，构造一个满足 \(m = ({3n} +\) 1)/2的哈密顿连通图 \(G\) 。(J.W. 穆恩)
+\end{tcolorbox}
+
+18.3.12 Deduce from Theorem 18.10 the following two results.
+
+\begin{tcolorbox}
+18.3.12 由定理18.10推导以下两个结论。
+\end{tcolorbox}
+
+a) Let \(G\) be a simple graph with \(n \geq  3\) in which the degree sum of any two nonadjacent vertices is at least \(n\) . Then \(G\) is hamiltonian. (This is also a direct consequence of Corollary 18.8.)
+
+\begin{tcolorbox}
+a) 设 \(G\) 是简单图，满足 \(n \geq  3\) ，且任意两个不相邻顶点的度数之和至少为 \(n\) 。则 \(G\) 是哈密顿图。(这也是推论18.8的直接推论)
+\end{tcolorbox}
+
+b) Let \(G\) be a simple \(k\) -regular graph on \({2k} + 1\) vertices, where \(k \geq  2\) . Then \(G\) is hamiltonian. (C.St.J.A. Nash-Williams)
+
+\begin{tcolorbox}
+b) 设 \(G\) 是 \(k\) 正则简单图，具有 \({2k} + 1\) 个顶点(其中 \(k \geq  2\) )。则 \(G\) 是哈密顿图。(C.St.J.A. 纳什-威廉姆斯)
+\end{tcolorbox}
+
+18.3.13 A vertex \(v\) is insertable into a path \(P\) if \(v\) is adjacent to two consecutive vertices \(z,{z}^{ + }\) of \(P\) . Let \({xPy}\) and \({uQv}\) be disjoint paths. The path \(Q\) is absorbable into \(P\) if there is a path with vertex set \(V\left( P\right)  \cup  V\left( Q\right)\) . Suppose that each vertex of \(Q\) is insertable into \(P\) . Show that \(Q\) is absorbable into \(P\) . (A. AINOUCHE)
+
+\begin{tcolorbox}
+18.3.13 当顶点 \(v\) 与路径 \(P\) 中两个连续顶点 \(z,{z}^{ + }\) 相邻时，称 \(v\) 可插入路径 \(P\) 。设 \({xPy}\) 和 \({uQv}\) 为不相交路径。若存在顶点集为 \(V\left( P\right)  \cup  V\left( Q\right)\) 的路径，则称路径 \(Q\) 可被 \(P\) 吸收。假设 \(Q\) 的每个顶点都可插入 \(P\) ，证明 \(Q\) 可被 \(P\) 吸收。(A. 艾努什)
+\end{tcolorbox}
+
+18.3.14 Let \(G\) be a connected graph which contains a path of length \(k\) , and in which every such path is contained in a cycle of length at least \(l\) .
+
+\begin{tcolorbox}
+18.3.14 设 \(G\) 为包含长度 \(k\) 路径的连通图，且所有此类路径都包含在长度至少为 \(l\) 的环路中。
+\end{tcolorbox}
+
+a) Show that each path in \(G\) of length less than \(k\) is contained in a path of length \(k\) .
+
+\begin{tcolorbox}
+a) 证明 \(G\) 中所有长度小于 \(k\) 的路径都包含在长度 \(k\) 的路径中。
+\end{tcolorbox}
+
+b) Deduce that each path in \(G\) of length less than \(k\) is contained in a cycle of length at least \(l\) . (T.D. Parsons)
+
+\begin{tcolorbox}
+b) 推导出 \(G\) 中所有长度小于 \(k\) 的路径都包含在长度至少为 \(l\) 的环路中。(T.D. 帕森斯)
+\end{tcolorbox}
+
+\section*{18.3.15}
+
+a) Let \(G\) be a simple 2-connected graph, and let \({xPy}\) be a longest path in \(G\) . For a vine \(\left( {{x}_{i}{Q}_{i}{y}_{i} : 1 \leq  i \leq  r}\right)\) on \(P\) , consider the cycles \({C}_{i} \mathrel{\text{ := }} {P}_{i} \cup  {Q}_{i}\) , where \({P}_{i} \mathrel{\text{ := }} {x}_{i}P{y}_{i},1 \leq  i \leq  r\) , and the cycle \(C \mathrel{\text{ := }} {\bigtriangleup }_{i = 1}^{r}{C}_{i}\) . Suppose the vine chosen so that:
+
+\begin{tcolorbox}
+a) 设 \(G\) 为简单2-连通图， \({xPy}\) 是 \(G\) 中最长路径。对于 \(P\) 上的藤 \(\left( {{x}_{i}{Q}_{i}{y}_{i} : 1 \leq  i \leq  r}\right)\) ，考虑环路 \({C}_{i} \mathrel{\text{ := }} {P}_{i} \cup  {Q}_{i}\) (其中 \({P}_{i} \mathrel{\text{ := }} {x}_{i}P{y}_{i},1 \leq  i \leq  r\) )及环路 \(C \mathrel{\text{ := }} {\bigtriangleup }_{i = 1}^{r}{C}_{i}\) 。假设所选的藤满足:
+\end{tcolorbox}
+
+\(\vartriangleright  r\) is as small as possible,
+
+\begin{tcolorbox}
+\(\vartriangleright  r\) 尽可能小，
+\end{tcolorbox}
+
+\(\vartriangleright\) subject to this condition, \(\left| {V\left( C\right)  \cap  V\left( P\right) }\right|\) is as large as possible.
+
+\begin{tcolorbox}
+\(\vartriangleright\) 在此条件下， \(\left| {V\left( C\right)  \cap  V\left( P\right) }\right|\) 尽可能大。
+\end{tcolorbox}
+
+Show that:
+
+\begin{tcolorbox}
+证明:
+\end{tcolorbox}
+
+i) \(\{ x\}  \cup  \{ y\}  \cup  N\left( x\right)  \cup  N\left( y\right)  \subseteq  V\left( C\right)\) ,
+
+ii) \(C\) is either a Hamilton cycle of \(G\) or a cycle of length at least \(d\left( x\right)  + d\left( y\right)\) . b) Deduce the following statements.
+
+\begin{tcolorbox}
+ii) \(C\) 要么是 \(G\) 的哈密顿环路，要么是长度至少为 \(d\left( x\right)  + d\left( y\right)\) 的环路。b) 推导下列命题。
+\end{tcolorbox}
+
+i) If \(G\) is a simple 2-connected graph with \(\delta  \leq  n/2\) , then \(G\) contains a cycle of length at least \({2\delta }\) . (G.A. Dirac)
+
+\begin{tcolorbox}
+i) 若 \(G\) 是满足 \(\delta  \leq  n/2\) 的简单2-连通图，则 \(G\) 包含长度至少为 \({2\delta }\) 的环路。(G.A. 狄拉克)
+\end{tcolorbox}
+
+ii) If \(G \mathrel{\text{ := }} G\left( {x,y}\right)\) is a simple 2-connected graph such that \(d\left( v\right)  \geq  k\) for all \(v \neq  x,y\) , then \(G\) contains an \({xy}\) -path of length at least \(k\) .
+
+\begin{tcolorbox}
+ii) 若 \(G \mathrel{\text{ := }} G\left( {x,y}\right)\) 是简单2-连通图且对所有 \(v \neq  x,y\) 满足 \(d\left( v\right)  \geq  k\) ，则 \(G\) 包含长度至少为 \(k\) 的 \({xy}\) 路径。
+\end{tcolorbox}
+
+(P. ERDÖS AND T. GALLAI)
+
+\begin{tcolorbox}
+(P. 厄尔多斯与T. 加拉伊)
+\end{tcolorbox}
+
+18.3.16 Let \(G\) be a claw-free graph.
+
+\begin{tcolorbox}
+18.3.16 设 \(G\) 为无爪图。
+\end{tcolorbox}
+
+a) Show that the subgraph of \(G\) induced by the neighbours of any vertex is either connected (Type 1) or has exactly two components, both of which are complete (Type 2).
+
+\begin{tcolorbox}
+a) 证明由任意顶点邻域生成的 \(G\) 子图要么连通(类型1)，要么恰有两个完全分支(类型2)。
+\end{tcolorbox}
+
+b) Let \(v\) be a vertex of Type 1 in \(G\) whose neighbourhood is not a clique, and let \({G}^{\prime }\) be a graph obtained from \(G\) by adding an edge joining two nonadjacent neighbours of \(v\) . Show that \({G}^{\prime }\) is hamiltonian if and only if \(G\) is hamiltonian.
+
+\begin{tcolorbox}
+b) 设 \(v\) 是 \(G\) 中邻域非团的类型1顶点， \({G}^{\prime }\) 是通过在 \(G\) 中添加 \(v\) 两个非相邻邻点边获得的图。证明 \({G}^{\prime }\) 是哈密顿图当且仅当 \(G\) 是哈密顿图。
+\end{tcolorbox}
+
+c) The Ryjáček closure of \(G\) is the graph \(H\) obtained by recursively applying the operation described in (b) until the neighbourhood of every vertex of Type 1 is a clique. Show that:
+
+\begin{tcolorbox}
+c) \(G\) 的里亚切克闭包是通过递归应用(b)中操作得到的图 \(H\) ，直至所有类型1顶点的邻域都成为团。证明:
+\end{tcolorbox}
+
+i) \(H\) is the line graph of a triangle-free graph,
+
+\begin{tcolorbox}
+i) \(H\) 是无三角形图的线图，
+\end{tcolorbox}
+
+ii) \(H\) is hamiltonian if and only if \(G\) is hamiltonian. (Z. RyJáček)
+
+\begin{tcolorbox}
+ii) \(H\) 是哈密顿图的充要条件是 \(G\) 为哈密顿图。(Z. 雷亚切克)
+\end{tcolorbox}
+\end{comment}
+\section{Path Exchanges and Parity【路径交换与奇偶性】}
+
+
+In the previous section, we saw that a simple graph each vertex of which is adjacent to more than half of the other vertices contains a Hamilton cycle. More surprising, perhaps, is the fact that one can say something about Hamilton cycles in cubic graphs. Such graphs need not have any Hamilton cycles at all (the Petersen and Coxeter graphs being two familiar examples). However, as C. A. B. Smith proved, each edge of a cubic graph lies in an even number of Hamilton cycles (see Tutte (1946)). From this one can deduce that if a cubic graph has one Hamilton cycle, it has at least three of them (Exercise 18.4.1a). Smith's Theorem was extended by Thomason (1978) using the exchange operation between \(x\) -paths introduced in Section 18.1. We now describe his idea.
+
+\begin{tcolorbox}
+前文已述，若简单图中每个顶点都与超半数其他顶点相邻，则该图必含哈密顿圈。更令人惊异的是，我们竟能对三次图的哈密顿圈作出论断——这类图可能根本不含任何哈密顿圈(彼得森图和考克斯特图即为典型例证)。然而C.A.B.史密斯证明:三次图中每条边都包含在偶数个哈密顿圈内(参见塔特1946年论文)。由此可推知，若三次图存在一个哈密顿圈，则至少存在三个(练习18.4.1a)。托马森(1978年)通过18.1节引入的 \(x\) 路径交换操作推广了史密斯定理，现将阐述其理论。
+\end{tcolorbox}
+
+\section*{THE LOLLIPOP LEMMA}
+
+\begin{tcolorbox}
+\section*{棒棒糖引理}
+\end{tcolorbox}
+
+Let \(G\) be a graph (not necessarily simple). The \(x\) -path graph of \(G\) is the graph whose vertices are the longest \(x\) -paths of \(G\) , two such paths being adjacent if and only if they are related by a path exchange (see Figure 18.19). Thomason (1978) made use of this concept to establish a basic property of \(x\) -paths.
+
+\begin{tcolorbox}
+设 \(G\) 为任意图(未必简单)，其 \(x\) 路径图定义为:顶点表示 \(G\) 中最长 \(x\) 路径，两顶点相邻当且仅当对应路径可通过路径交换相互转化(见图18.19)。托马森(1978年)运用此概念确立了 \(x\) 路径的基本性质。
+\end{tcolorbox}
+
+
+
+
+
+\begin{theorem}{THE LOLLIPOP LEMMA}
+Let \(G\) be a connected graph on at least two vertices, and let \(x\) be a vertex of \(G\) . Then the number of longest \(x\) -paths of \(G\) that terminate in a vertex of even degree is even.
+
+\begin{tcolorbox}
+设 \(G\) 为至少含两个顶点的连通图， \(x\) 为其中某顶点。则在 \(G\) 中，终止于偶度顶点的最长 \(x\) 路径数量恒为偶数。
+\end{tcolorbox}
+\end{theorem}
+
+Proof Let \(H\) denote the \(x\) -path graph of \(G\) and let \(P\) be a longest \(x\) -path of \(G\) . If \(P\) terminates in \(y\) ,
+
+\begin{tcolorbox}
+证明 令 \(H\) 表示 \(G\) 的 \(x\) 路径图， \(P\) 为 \(G\) 中最长 \(x\) 路径。若 \(P\) 终止于 \(y\) ，
+\end{tcolorbox}
+
+\[
+{d}_{H}\left( P\right)  = {d}_{G}\left( y\right)  - 1
+\]
+
+\begin{center}
+\includegraphics[width=1.0\textwidth]{images/bo_d31e24n7aajc738tfcjg_395_196_176_1146_389_0.jpg}
+\end{center}
+\hspace*{3em} 
+
+Fig. 18.19. (a) A graph \(G\) ,(b) the \(x\) -path graph of \(G\)
+
+\begin{tcolorbox}
+图18.19. (a)图 \(G\) ，(b) \(G\) 的 \(x\) 路径图
+\end{tcolorbox}
+
+Thus \(y\) is of even degree in \(G\) if and only if \(P\) is of odd degree in \(H\) . Because the number of vertices of odd degree in \(H\) is even by Corollary 1.2, the number of longest \(x\) -paths in \(G\) that terminate in a vertex of even degree is also even.
+
+\begin{tcolorbox}
+故 \(y\) 在 \(G\) 中具偶度当且仅当 \(P\) 在 \(H\) 中具奇度。根据推论1.2， \(H\) 中奇度顶点数量为偶数，因此 \(G\) 中终止于偶度顶点的最长 \(x\) 路径数量亦为偶数。
+\end{tcolorbox}
+
+\begin{corollary}
+Corollary 18.12 Let \(G\) be a graph on at least three vertices, and let \(x\) and \(y\) be two vertices of \(G\) . Suppose that each vertex of \(G\) other than \(x\) and \(y\) is of odd degree. Then the number of Hamilton xy-paths in \(G\) is even. In particular, if \(G\) is a graph in which all vertices are of odd degree, then each edge of \(G\) lies in an even number of Hamilton cycles.
+
+\begin{tcolorbox}
+推论18.12 设 \(G\) 为至少含三个顶点的图， \(x\) 与 \(y\) 为其两顶点。若 \(G\) 中除 \(x\) 和 \(y\) 外所有顶点均为奇度，则 \(G\) 中哈密顿xy路径数量必为偶数。特别地，若 \(G\) 为全奇度图，则其每条边都包含在偶数个哈密顿圈中。
+\end{tcolorbox}
+\end{corollary}
+
+Proof We may assume that \(G\) has at least one Hamilton \({xy}\) -path, otherwise the conclusion is trivial. Set \({G}^{\prime } \mathrel{\text{ := }} G - y\) . The longest \(x\) -paths of \({G}^{\prime }\) are Hamilton paths of \({G}^{\prime }\) , and each Hamilton \({xy}\) -path of \(G\) is an extension of such a path. Let \(x{P}^{\prime }z\) be a Hamilton path of \({G}^{\prime }\) . If \(z\) is of odd degree in \({G}^{\prime }\) , the number of edges between \(y\) and \(z\) is even, because \(z\) is of odd degree in \(G\) . Thus \({P}^{\prime }\) gives rise to an even number of Hamilton \({xy}\) -paths of \(G\) in this case. On the other hand, if \(z\) is of even degree in \({G}^{\prime }\) , then \({P}^{\prime }\) gives rise to an odd number of Hamilton \({xy}\) -paths of \(G\) . But, by Theorem 18.11, the number of Hamilton \(x\) -paths of \({G}^{\prime }\) ending in a vertex of even degree is even. Hence the total number of Hamilton \({xy}\) -paths in \(G\) is even.
+
+\begin{tcolorbox}
+证明 我们可以假设 \(G\) 至少存在一条哈密尔顿 \({xy}\) 路径，否则结论显然成立。设 \({G}^{\prime } \mathrel{\text{ := }} G - y\) 。 \({G}^{\prime }\) 中最长的 \(x\) 路径即为其哈密尔顿路径，且 \(G\) 的每条哈密尔顿 \({xy}\) 路径都是此类路径的延伸。令 \(x{P}^{\prime }z\) 为 \({G}^{\prime }\) 的一条哈密尔顿路径。若 \(z\) 在 \({G}^{\prime }\) 中为奇度顶点，由于该点在 \(G\) 中具有奇度， \(y\) 与 \(z\) 之间的边数为偶数。因此 \({P}^{\prime }\) 在这种情况下会生成偶数条 \(G\) 的哈密尔顿 \({xy}\) 路径。反之，若 \(z\) 在 \({G}^{\prime }\) 中为偶度顶点，则 \({P}^{\prime }\) 会生成奇数条哈密尔顿 \({xy}\) 路径。但根据定理18.11， \({G}^{\prime }\) 中以偶度顶点结尾的哈密尔顿 \(x\) 路径数量为偶数。故 \(G\) 中哈密尔顿 \({xy}\) 路径总数必为偶数。
+\end{tcolorbox}
+
+A special case of Corollary 18.12 is the theorem of C. A. B. Smith referred to earlier.
+
+\begin{tcolorbox}
+推论18.12的一个特例即前文所述的C.A.B.史密斯定理。
+\end{tcolorbox}
+
+\begin{theorem}{SMITH's THEOREM}
+In any cubic graph, each edge lies in an even number of Hamilton cycles.
+
+\begin{tcolorbox}
+在任何三次图中，每条边都包含在偶数个哈密尔顿圈中。
+\end{tcolorbox}
+\end{theorem}
+
+The results of this section give rise to intriguing algorithmic questions. Smith's Theorem implies that every cubic graph with one Hamilton cycle has a second Hamilton cycle. Chrobak and Poljak (1988) asked how hard it is to find a second Hamilton cycle in such a graph when supplied with one of them. The answer is unknown. In particular, no polynomial-time algorithm has been devised for solving this problem.
+
+\begin{tcolorbox}
+本节结论引发出耐人寻味的算法问题。史密斯定理表明，每个具有一条哈密尔顿圈的三次图必然存在第二条哈密尔顿圈。Chrobak与Poljak(1988年)提出:当给定其中一条哈密尔顿圈时，寻找第二条的难度如何？该问题至今悬而未决，尤其尚未设计出解决此问题的多项式时间算法。
+\end{tcolorbox}
+
+\section*{Uniquely Hamiltonian Graphs}
+
+\begin{tcolorbox}
+\section*{唯一哈密顿图}
+\end{tcolorbox}
+
+A graph is called uniquely hamiltonian if it has exactly one Hamilton cycle. Corollary 18.12 implies that no regular graph of odd degree is uniquely hamiltonian. Sheehan (1975) conjectured that the same is true of regular simple graphs of even degree four or more.
+
+\begin{tcolorbox}
+若一个图恰好包含一条哈密顿环，则称其为唯一哈密顿图。推论18.12表明，不存在奇数度的正则图是唯一哈密顿图。Sheehan (1975)猜想，对于度数为四或更大的偶数度正则简单图，这一结论同样成立。
+\end{tcolorbox}
+
+Sheehan's Conjecture can be restricted without loss of generality to 4-regular graphs, as stated below. For if \(C\) is a Hamilton cycle of \(G\) , then the spanning subgraph \(G \smallsetminus  E\left( C\right)\) is regular of positive even degree, and hence has a 2-factor \(F\) (Exercise 16.4.16b). The graph \(H \mathrel{\text{ := }} F \cup  C\) is a 4-regular spanning subgraph with a Hamilton cycle \(C\) . If we could prove that \(H\) had a second Hamilton cycle, then \(G\) would also have this second Hamilton cycle.
+
+\begin{tcolorbox}
+不失一般性，Sheehan猜想可限定于4-正则图，如下所述。因为若 \(C\) 是 \(G\) 的哈密顿环，则生成子图 \(G \smallsetminus  E\left( C\right)\) 具有正偶数度的正则性，因而存在2-因子 \(F\) (习题16.4.16b)。图 \(H \mathrel{\text{ := }} F \cup  C\) 作为具有哈密顿环 \(C\) 的4-正则生成子图，若能证明 \(H\) 存在第二条哈密顿环，则 \(G\) 也将继承该哈密顿环。
+\end{tcolorbox}
+
+SHEEHAN'S CONJECTURE
+
+\begin{tcolorbox}
+SHEEHAN猜想
+\end{tcolorbox}
+
+\begin{proposition}
+Conjecture 18.14 Every hamiltonian 4-regular simple graph has at least two Hamilton cycles.
+
+\begin{tcolorbox}
+猜想18.14 每个哈密顿4-正则简单图至少包含两条哈密顿环。
+\end{tcolorbox}
+\end{proposition}
+
+Note that the conditions of simplicity and regularity here are essential. Examples of uniquely hamiltonian 4-regular graphs with multiple edges and of uniquely hamiltonian simple graphs of minimum degree four were constructed by Fleischner (1994, 2007).
+
+\begin{tcolorbox}
+需注意简单性与正则性条件在此不可或缺。Fleischner (1994, 2007) 构造了含多重边的唯一哈密顿4-正则图实例，以及最小度为四的唯一哈密顿简单图实例。
+\end{tcolorbox}
+
+By applying the methods described in this chapter, Thomassen (1998) obtained a general sufficient condition for the existence of at least two Hamilton cycles in a hamiltonian graph. Thomassen's argument is based on the following concepts.
+
+\begin{tcolorbox}
+通过运用本章所述方法，Thomassen (1998) 获得了哈密顿图中存在至少两条哈密顿环的普适充分条件。其证明基于以下核心概念。
+\end{tcolorbox}
+
+Consider a (not necessarily proper) 2-edge-colouring of a graph \(G\) in red and blue. A set \(S\) of vertices of \(G\) is called red-stable if no two vertices of \(S\) are joined by a red edge, and blue-dominating if every vertex of \(V \smallsetminus  S\) is adjacent by a blue edge to at least one vertex of \(S\) .
+
+\begin{tcolorbox}
+考虑图 \(G\) 的红蓝双色边着色(不必为正常着色)。顶点子集 \(S\) 若满足:其内无红边相连称为红稳定集；若 \(V \smallsetminus  S\) 中每个顶点都通过蓝边与 \(S\) 某顶点相邻，则称其蓝支配集。
+\end{tcolorbox}
+
+\begin{theorem}
+Theorem 18.15 Let \(G\) be a graph and let \(C\) be a Hamilton cycle of \(G\) . Colour the edges of \(C\) red and the remaining edges of \(G\) blue. Suppose that there is a red-stable blue-dominating set \(S\) in \(G\) . Then \(G\) has a second Hamilton cycle.
+
+\begin{tcolorbox}
+定理18.15 设 \(G\) 为图， \(C\) 为其哈密顿环。将 \(C\) 边染红，其余边染蓝。若存在红稳定蓝支配集 \(S\) ，则 \(G\) 必存在第二条哈密顿环。
+\end{tcolorbox}
+\end{theorem}
+
+Proof Let \(S\) be a red-stable blue-dominating set, and let \(T \mathrel{\text{ := }} {S}^{ - } \cup  {S}^{ + }\) . Consider the spanning subgraph \(H\) of \(G\) the edge set of which consists of all red edges and, for each vertex \(y \in  T\) , one blue edge joining \(y\) to a vertex of \(S\) . In \(H\) , each vertex of \(T\) has degree three, whereas every other vertex of \(V \smallsetminus  S\) has degree two. Because \(S\) is red-stable, it follows that \(H - S\) has exactly \(\left| S\right|\) components, each of which is a path whose ends are in \(T\) . By Theorem 18.1, every Hamilton cycle of \(H\) includes all of these paths. Let \(e = {xy} \in  E\left( C\right)\) , where \(x \in  S\) and \(y \in  T\) . By Theorem 18.11, the number of longest \(x\) -paths of \(H \smallsetminus  e\) that terminate in a vertex of even degree is even. But the Hamilton path \(C \smallsetminus  e\) is one such path, because \(y\) has degree two
+
+\begin{tcolorbox}
+证明 令 \(S\) 为红稳定蓝支配集， \(T \mathrel{\text{ := }} {S}^{ - } \cup  {S}^{ + }\) 。考虑 \(G\) 的生成子图 \(H\) ，其边集由所有红边及每个顶点 \(y \in  T\) 连接 \(S\) 的一条蓝边构成。在 \(H\) 中， \(T\) 各顶点度为三，其余顶点度为二。因 \(S\) 红稳定，故 \(H - S\) 恰有 \(\left| S\right|\) 个分支，每个分支都是端点位于 \(T\) 的路径。根据定理18.1， \(H\) 的每条哈密顿环都包含这些路径。设 \(e = {xy} \in  E\left( C\right)\) ，其中 \(x \in  S\) 与 \(y \in  T\) 。由定理18.11，终止于偶数度顶点的最长 \(x\) -路径数量为偶数。而哈密顿路径 \(C \smallsetminus  e\) 即为此类路径，因 \(y\) 的度为二
+\end{tcolorbox}
+
+in \(H \smallsetminus  e\) . Let \(P\) be another such path. Then \(P + e\) is a second Hamilton cycle of \(H\) , hence also of \(G\) .
+
+\begin{tcolorbox}
+于 \(H \smallsetminus  e\) 中。令 \(P\) 为另一此类路径，则 \(P + e\) 构成 \(H\) 的第二条哈密顿环，亦即 \(G\) 的第二条哈密顿环。
+\end{tcolorbox}
+
+One easy consequence of Theorem 18.15 is the following result for bipartite graphs.
+
+\begin{tcolorbox}
+定理18.15的一个直接推论是关于二分图的如下结论。
+\end{tcolorbox}
+
+\begin{corollary}
+Corollary 18.16 Let \(G\left\lbrack  {X,Y}\right\rbrack\) be a simple hamiltonian bipartite graph in which each vertex of \(Y\) has degree three or more. Then \(G\) has at least two Hamilton cycles.
+
+\begin{tcolorbox}
+推论18.16 设 \(G\left\lbrack  {X,Y}\right\rbrack\) 为简单哈密顿二分图，若 \(Y\) 中每个顶点度不小于三，则 \(G\) 至少包含两条哈密顿环。
+\end{tcolorbox}
+
+\end{corollary}
+Proof Let \(C\) be a Hamilton cycle of \(G\) . Colour the edges of \(C\) red and the remaining edges of \(G\) blue. Each vertex of \(Y\) is then incident to at least one blue edge, so \(X\) is a red-stable blue-dominating set in \(G\) . By Theorem 18.15, \(G\) has a second Hamilton cycle.
+
+\begin{tcolorbox}
+证明 设 \(C\) 为 \(G\) 的哈密顿圈。将 \(C\) 的边染红， \(G\) 其余边染蓝。此时 \(Y\) 的每个顶点至少关联一条蓝边，故 \(X\) 构成 \(G\) 中的红稳定蓝支配集。根据定理18.15， \(G\) 存在第二个哈密顿圈。
+\end{tcolorbox}
+
+Thomassen (1998) applied the Local Lemma (Theorem 13.12) to show that if \(k\) is sufficiently large, then every simple hamiltonian \(k\) -regular graph fulfills the requirements of Theorem 18.15 and hence has at least two Hamilton cycles.
+
+\begin{tcolorbox}
+Thomassen (1998)运用局部引理(定理13.12)证明:当 \(k\) 充分大时，所有简单的哈密顿 \(k\) -正则图都满足定理18.15的条件，因而至少含有两个哈密顿圈。
+\end{tcolorbox}
+
+\begin{theorem}
+Theorem 18.17 For \(k \geq  {73}\) , every simple hamiltonian \(k\) -regular graph has at least two Hamilton cycles.
+
+\begin{tcolorbox}
+定理18.17 对于 \(k \geq  {73}\) ，每个简单的哈密顿 \(k\) -正则图至少包含两个哈密顿圈。
+\end{tcolorbox}
+\end{theorem}
+
+Proof Let \(G\) be a simple hamiltonian \(k\) -regular graph, and let \(C\) be a Hamilton cycle of \(G\) . As in Theorem 18.15, we colour the edges of \(C\) red and the remaining edges of \(G\) blue. We now select each vertex of \(G\) independently, each with probability \(p\) , so as to obtain a random subset \(S\) of \(V\) . We show that, for an appropriate choice of \(p\) , this set \(S\) is, with positive probability, a red-stable blue-dominating set. The theorem then follows on applying Theorem 18.15.
+
+\begin{tcolorbox}
+证明 设 \(G\) 为简单的哈密顿 \(k\) -正则图， \(C\) 是其哈密顿圈。如定理18.15所述，将 \(C\) 的边染红， \(G\) 其余边染蓝。现以概率 \(p\) 独立选取 \(G\) 的每个顶点，得到随机子集 \(S\) 。证明当 \(p\) 取值适当时，该集合 \(S\) 具有正概率成为红稳定蓝支配集。应用定理18.15即得证。
+\end{tcolorbox}
+
+For each element of \(E\left( C\right)  \cup  V\left( G\right)\) , we define a ’bad’ event, as follows.
+
+\begin{tcolorbox}
+对 \(E\left( C\right)  \cup  V\left( G\right)\) 的每个元素定义"坏"事件如下:
+\end{tcolorbox}
+
+\({A}_{e}\) : both ends of edge \(e\) of \(C\) belong to \(S\) .
+
+\begin{tcolorbox}
+\({A}_{e}\) : \(C\) 的边 \(e\) 两端点均属于 \(S\) 。
+\end{tcolorbox}
+
+\({B}_{v}\) : neither vertex \(v\) of \(G\) nor any vertex joined to \(v\) by a blue edge belongs to \(S\) .
+
+\begin{tcolorbox}
+\({B}_{v}\) : \(G\) 的顶点 \(v\) 及其通过蓝边相连的所有顶点均不属于 \(S\) 。
+\end{tcolorbox}
+
+We have \(p\left( {A}_{e}\right)  = {p}^{2}\) and \(P\left( {B}_{v}\right)  = {\left( 1 - p\right) }^{k - 1}\) , because each vertex \(v\) has blue degree \(k - 2\) . We define a dependency graph \(H\) for these events, with vertex set \(E\left( C\right)  \cup  V\left( G\right)\) , by declaring two vertices to be adjacent in \(H\) if the sets of vertices involved in the corresponding events intersect. The vertices involved in \({A}_{e}\) , namely the two ends of \(e\) , are each involved in one other event \({A}_{f}\) and \(k - 1\) events \({B}_{v}\) . Thus \(e\) has degree at most \(2 + \left( {{2k} - 2}\right)\) in the dependency graph \(H\) . The \(k - 1\) vertices involved in \({B}_{v}\) are each involved in two events \({A}_{e}\) , and are together involved in a total of at most \({\left( k - 2\right) }^{2}\) other events \({B}_{w}\) . Thus \(v\) has degree at most \(\left( {{2k} - 2}\right)  + {\left( k - 2\right) }^{2}\) in \(H\) . In order to apply the Local Lemma, we must therefore select a value for \(p\) and numbers \(x\) (associated with each event \({A}_{e}\) ) and \(y\) (associated with each event \({B}_{v}\) ) such that:
+
+\begin{tcolorbox}
+由各顶点 \(v\) 的蓝度为 \(k - 2\) ，可得 \(p\left( {A}_{e}\right)  = {p}^{2}\) 和 \(P\left( {B}_{v}\right)  = {\left( 1 - p\right) }^{k - 1}\) 。定义这些事件的依赖图 \(H\) ，其顶点集为 \(E\left( C\right)  \cup  V\left( G\right)\) ，当两事件涉及顶点集相交时，其对应顶点在 \(H\) 中相邻。 \({A}_{e}\) 涉及的顶点(即 \(e\) 两端点)各参与另一个事件 \({A}_{f}\) 及 \(k - 1\) 个事件 \({B}_{v}\) ，故 \(e\) 在依赖图 \(H\) 中度数至多为 \(2 + \left( {{2k} - 2}\right)\) 。 \({B}_{v}\) 涉及的 \(k - 1\) 个顶点各参与两个 \({A}_{e}\) 事件，总计至多参与 \({\left( k - 2\right) }^{2}\) 个其他事件 \({B}_{w}\) ，因此 \(v\) 在 \(H\) 中度数至多为 \(\left( {{2k} - 2}\right)  + {\left( k - 2\right) }^{2}\) 。应用局部引理时需选取 \(p\) 值及数字 \(x\) (对应每个 \({A}_{e}\) 事件)和 \(y\) (对应每个 \({B}_{v}\) 事件)满足:
+\end{tcolorbox}
+
+\[
+{p}^{2} \leq  x{\left( 1 - x\right) }^{2}{\left( 1 - y\right) }^{{2k} - 2}\;\text{ and }\;{\left( 1 - p\right) }^{k - 1} \leq  y{\left( 1 - x\right) }^{{2k} - 2}{\left( 1 - y\right) }^{{\left( k - 2\right) }^{2}}
+\]
+
+We may simplify these expressions by setting \(x \mathrel{\text{ := }} {a}^{2}\) and \(y \mathrel{\text{ := }} {b}^{k - 1}\) :
+
+\begin{tcolorbox}
+设 \(x \mathrel{\text{ := }} {a}^{2}\) 和 \(y \mathrel{\text{ := }} {b}^{k - 1}\) 可简化表达式为:
+\end{tcolorbox}
+
+\[
+p \leq  a\left( {1 - {a}^{2}}\right) {\left( 1 - {b}^{k - 1}\right) }^{k - 1}\;\text{ and }\;1 - p \leq  b{\left( 1 - {a}^{2}\right) }^{2}{\left( 1 - {b}^{k - 1}\right) }^{k - 3}
+\]
+
+Thus
+
+\begin{tcolorbox}
+故得
+\end{tcolorbox}
+
+\[
+1 \leq  a\left( {1 - {a}^{2}}\right) {\left( 1 - {b}^{k - 1}\right) }^{k - 1} + b{\left( 1 - {a}^{2}\right) }^{2}{\left( 1 - {b}^{k - 1}\right) }^{k - 3}
+\]
+
+For \(k \geq  {73}\) , a solution to this inequality is obtained by setting \(a = {.25}\) and \(b = {.89}\) , resulting in a value of .2305 for \(p\) .
+
+\begin{tcolorbox}
+当 \(k \geq  {73}\) 时，令 \(a = {.25}\) 和 \(b = {.89}\) 可解此不等式，此时 \(p\) 取值为0.2305。
+\end{tcolorbox}
+
+The bound \(k \geq  {73}\) in Theorem 18.17 was reduced to \(k \geq  {23}\) by Haxell et al. (2007). However, Sheehan's Conjecture remains open.
+
+\begin{tcolorbox}
+Haxell等人(2007)将定理18.17中的界 \(k \geq  {73}\) 降低至 \(k \geq  {23}\) 。然而，Sheehan猜想仍未解决。
+\end{tcolorbox}
+
+To conclude this discussion of Sheehan's Conjecture, let us note a more recent conjecture, due to Fleischner (2007), which bears a close resemblance to it.
+
+\begin{tcolorbox}
+在结束关于Sheehan猜想的讨论前，我们注意到Fleischner(2007)提出的一个与之高度相似的新猜想。
+\end{tcolorbox}
+
+\begin{proposition}{Conjecture 18.18 FLEISCHNER'S CONJECTURE}
+Every hamiltonian 4-connected graph has at least two Hamilton cycles.
+
+\begin{tcolorbox}
+每个哈密尔顿4连通图至少包含两个哈密尔顿圈。
+\end{tcolorbox}
+\end{proposition}
+This conjecture holds for planar graphs (see Section 18.6).
+
+\begin{tcolorbox}
+该猜想对平面图成立(参见18.6节)。
+\end{tcolorbox}
+
+\section*{Exercises}
+
+\begin{comment}
+    
+
+
+\section*{18.4.1}
+
+a) Show that:
+
+\begin{tcolorbox}
+a) 证明:
+\end{tcolorbox}
+
+i) every hamiltonian cubic graph has at least three Hamilton cycles,
+
+\begin{tcolorbox}
+i) 每个哈密尔顿三次图至少包含三个哈密尔顿圈，
+\end{tcolorbox}
+
+ii) both the complete graph \({K}_{4}\) and the generalized Petersen graph \({P}_{2,9}\) have exactly three Hamilton cycles.
+
+\begin{tcolorbox}
+ii) 完全图 \({K}_{4}\) 与广义Petersen图 \({P}_{2,9}\) 都恰好有三个哈密尔顿圈。
+\end{tcolorbox}
+
+b) For each integer \(n \geq  2\) , construct a simple cubic graph on \({2n}\) vertices with exactly three Hamilton cycles.
+
+\begin{tcolorbox}
+b) 对每个整数 \(n \geq  2\) ，构造一个具有 \({2n}\) 个顶点且恰好包含三个哈密尔顿圈的简单三次图。
+\end{tcolorbox}
+
+18.4.2 Let \(G\) be a cubic hamiltonian graph and let \(e\) be an edge of \(G\) . Form a bipartite graph \(H\left\lbrack  {\mathcal{C},\mathcal{F}}\right\rbrack\) , where \(\mathcal{C}\) is the set of proper 3-edge colourings of \(G\) and \(\mathcal{F}\) is the set of even 2-factors of \(G\) (that is,2-factors all components of which are even cycles) that include the edge \(e\) , with \(c \in  \mathcal{C}\) joined to \(F \in  \mathcal{F}\) if and only if \(F\) is induced by the union of two of the colours in the 3-edge-colouring \(c\) .
+
+\begin{tcolorbox}
+18.4.2 设 \(G\) 为三次哈密尔顿图，<b1></b0>为其一边。构造二分图 \(H\left\lbrack  {\mathcal{C},\mathcal{F}}\right\rbrack\) ，其中 \(\mathcal{C}\) 表示 \(G\) 的所有真3-边着色集合， \(\mathcal{F}\) 表示包含边 \(e\) 的偶2-因子集合(即所有分支皆为偶圈的2-因子)，当且仅当 \(F\) 由3-边着色 \(c\) 中两种颜色的并集导出时，将 \(c \in  \mathcal{C}\) 与 \(F \in  \mathcal{F}\) 相连。
+\end{tcolorbox}
+
+a) Show that:
+
+\begin{tcolorbox}
+a) 证明:
+\end{tcolorbox}
+
+i) every vertex in \(\mathcal{C}\) has degree two,
+
+\begin{tcolorbox}
+i) \(\mathcal{C}\) 中每个顶点的度数均为二，
+\end{tcolorbox}
+
+ii) a vertex \(F \in  \mathcal{F}\) with \(k\) components has degree \({2}^{k - 1}\) .
+
+\begin{tcolorbox}
+ii) 具有 \(k\) 个分支的顶点 \(F \in  \mathcal{F}\) 的度数为 \({2}^{k - 1}\) 。
+\end{tcolorbox}
+
+b) Deduce Smith's Theorem (18.13).
+
+\begin{tcolorbox}
+b) 推导Smith定理(18.13)。
+\end{tcolorbox}
+
+\section*{18.4.3 Consider the graph \(G\) of Figure 18.20.}
+
+\begin{tcolorbox}
+\section*{18.4.3 考虑图18.20中的图 \(G\) 。}
+\end{tcolorbox}
+
+a) Show that:
+
+\begin{tcolorbox}
+a) 证明:
+\end{tcolorbox}
+
+i) the edge \(e\) lies in no Hamilton cycle and no Hamilton \({xy}\) -path of \(G\) ,
+
+\begin{tcolorbox}
+i) 边 \(e\) 不位于任何哈密顿环和任何哈密顿 \({xy}\) -路径中，
+\end{tcolorbox}
+
+ii) \(G\) has exactly one Hamilton cycle and exactly one Hamilton \({xy}\) -path. b) Deduce that:
+
+\begin{tcolorbox}
+ii) \(G\) 恰好有一个哈密顿环和一条哈密顿 \({xy}\) -路径。 b) 推导:
+\end{tcolorbox}
+
+i) the graph \(G + {xy}\) , in which one vertex is of degree four and the rest are of degree three, has exactly two Hamilton cycles, ii) the graph \(H\) of Figure 18.20, in which two vertices are of degree four and the rest are of degree three, has a unique Hamilton cycle.
+
+\begin{tcolorbox}
+i) 在 \(G + {xy}\) 图中，一个顶点度为四其余顶点度为三，恰好存在两个哈密顿环；ii) 图18.20中的 \(H\) 图，两个顶点度为四其余顶点度为三，具有唯一哈密顿环。
+\end{tcolorbox}
+
+(R.C. Entringer and H. Swart)
+
+\begin{tcolorbox}
+(R.C. 恩特林格与H. 斯瓦特)
+\end{tcolorbox}
+
+\begin{center}
+\includegraphics[width=1.0\textwidth]{images/bo_d31e24n7aajc738tfcjg_399_196_388_1147_433_0.jpg}
+\end{center}
+\hspace*{3em} 
+
+Fig. 18.20. Construction of a uniquely hamiltonian almost cubic graph
+
+\begin{tcolorbox}
+图18.20 构造唯一哈密顿近三次图
+\end{tcolorbox}
+
+\begin{center}
+\includegraphics[width=0.3\textwidth]{images/bo_d31e24n7aajc738tfcjg_399_571_1000_393_51_0.jpg}
+\end{center}
+\hspace*{3em} 
+
+18.4.4 Show that every cubic bipartite graph on at least four vertices has an even number of Hamilton cycles. (A. KorzIG)
+
+\begin{tcolorbox}
+18.4.4 证明所有至少四个顶点的立方二分图都有偶数个哈密顿环。(A. 科齐格)
+\end{tcolorbox}
+
+\section*{18.4.5}
+
+a) Let \(G\) be a simple cubic graph. Show that the line graph of \(G\) admits a Hamilton decomposition if and only if \(G\) is 3-edge-colourable. (A. KOTZIG)
+
+\begin{tcolorbox}
+a) 设 \(G\) 为简单立方图。证明其线图存在哈密顿分解当且仅当 \(G\) 可三边着色。(A. 科齐格)
+\end{tcolorbox}
+
+b) Deduce that the line graph of the Petersen graph is a 4-connected 4-regular graph which admits no Hamilton decomposition.
+
+\begin{tcolorbox}
+b) 推导出Petersen图的线图是4连通4正则图，且不存在哈密顿分解。
+\end{tcolorbox}
+
+\section*{18.4.6}
+
+a) Let \(G\) be a 4-regular plane graph that admits a decomposition into two Hamilton cycles, \(C\) and \(D\) . Denote by \({F}_{11},{F}_{12},{F}_{21}\) , and \({F}_{22}\) the sets of faces of \(G\) interior to both \(C\) and \(D\) , interior to \(C\) but exterior to \(D\) , interior to \(D\) but exterior to \(C\) , and exterior to both \(C\) and \(D\) , respectively. Show that \(g\left( {F}_{11}\right)  = g\left( {F}_{22}\right)\) and \(g\left( {F}_{12}\right)  = g\left( {F}_{21}\right)\) , where \(g\left( {F}_{ij}\right)  \mathrel{\text{ := }} \mathop{\sum }\limits_{{f \in  {F}_{ij}}}\left( {d\left( f\right)  - 2}\right)\) .
+
+\begin{tcolorbox}
+a) 设 \(G\) 是可分解为两个哈密顿环 \(C\) 和 \(D\) 的4正则平面图。分别用 \({F}_{11},{F}_{12},{F}_{21}\) 、 \({F}_{22}\) 表示 \(G\) 中同时位于 \(C\) 和 \(D\) 内部、位于 \(C\) 内但 \(D\) 外、位于 \(D\) 内但 \(C\) 外以及同时位于两者外部的面集。证明 \(g\left( {F}_{11}\right)  = g\left( {F}_{22}\right)\) 和 \(g\left( {F}_{12}\right)  = g\left( {F}_{21}\right)\) ，其中 \(g\left( {F}_{ij}\right)  \mathrel{\text{ := }} \mathop{\sum }\limits_{{f \in  {F}_{ij}}}\left( {d\left( f\right)  - 2}\right)\) 。
+\end{tcolorbox}
+
+b) i) Draw the medial graph of the Herschel graph (Figure 18.1b).
+
+\begin{tcolorbox}
+b) i) 绘制Herschel图(图18.1b)的中介图。
+\end{tcolorbox}
+
+ii) Deduce from (a) that if \(G\) is a plane graph and if either \(G\) or \({G}^{ * }\) fails to satisfy Grinberg's Identity, then its medial graph has no Hamilton decomposition.
+
+\begin{tcolorbox}
+ii) 由(a)推导:若 \(G\) 是平面图且 \(G\) 或 \({G}^{ * }\) 不满足格林伯格恒等式，则其中介图无哈密顿分解。
+\end{tcolorbox}
+
+iii) Conclude that the medial graph of the Herschel graph is a 4-connected 4-regular plane graph which admits no Hamilton decomposition. (J.A. Bondy and R. Häggkvist)
+
+\begin{tcolorbox}
+iii) 得出结论:Herschel图的中介图是4连通4正则平面图，且不存在哈密顿分解。(J.A. 邦迪与R. 海格奎斯特)
+\end{tcolorbox}
+
+\section*{18.4.7}
+
+a) Let \(G\) be a 4-regular graph on at least three vertices, and let \(e\) and \(f\) be two edges of \(G\) . Show that:
+
+\begin{tcolorbox}
+a) 设 \(G\) 是至少三个顶点的4正则图， \(e\) 和 \(f\) 为其两条边。证明:
+\end{tcolorbox}
+
+i) the number of decompositions of \(G\) into two Hamilton cycles, one containing \(e\) and the other containing \(f\) , is even,
+
+\begin{tcolorbox}
+i) 将 \(G\) 分解为分别包含 \(e\) 和 \(f\) 的两个哈密顿环的方式数为偶数；
+\end{tcolorbox}
+
+ii) the number of decompositions of \(G\) into two Hamilton cycles, one of which contains both \(e\) and \(f\) , is even.
+
+\begin{tcolorbox}
+ii) 将 \(G\) 分解为含 \(e\) 和 \(f\) 于同一哈密顿环的两个哈密顿环的方式数亦为偶数。
+\end{tcolorbox}
+
+b) Deduce that the number of decompositions of \(G\) into two Hamilton cycles is even.
+
+\begin{tcolorbox}
+b) 推导出将 \(G\) 分解为两个哈密顿圈(Hamilton cycles)的分解方式数量为偶数。
+\end{tcolorbox}
+
+c) Deduce also that a \({2k}\) -regular graph with one Hamilton decomposition has at least \({3}^{k - 1}\left( {k - 1}\right)\) ! such decompositions. (A.G. ThoMASON)
+
+\begin{tcolorbox}
+c) 进一步推导:若一个 \({2k}\) 正则图存在一种哈密顿分解，则该图至少具有 \({3}^{k - 1}\left( {k - 1}\right)\) ！种此类分解方式。(A.G. 托马森)
+\end{tcolorbox}
+
+18.4.8 By applying Exercise 18.4.7, show that, for \(k \geq  4\) , the only uniquely \(k\) - edge-colourable simple graph is the star \({K}_{1,k}\) . (A.G. Thomason)
+
+\begin{tcolorbox}
+18.4.8 应用习题18.4.7证明:对于 \(k \geq  4\) ，唯一具有 \(k\) 种边着色方案的简单图是星形图 \({K}_{1,k}\) 。(A.G. 托马森)
+\end{tcolorbox}
+
+18.4.9 Deduce Theorem 18.15 from Corollary 18.16. (C. Thomassen)
+
+\begin{tcolorbox}
+18.4.9 由推论18.16推导定理18.15。(C. 托马森)
+\end{tcolorbox}
+
+18.4.10 Let \(G\) be a graph and \(x\) a vertex of \(G\) . For \(k \geq  1\) , denote by \({p}_{k}\) the number of \(x\) -paths in \(G\) of length \(k\) and by \({q}_{k}\) the number of \(x\) -paths in \(G\) of length \(k\) ending in a vertex of even degree.
+
+\begin{tcolorbox}
+18.4.10 设 \(G\) 为图， \(x\) 为其顶点。对于 \(k \geq  1\) ，用 \({p}_{k}\) 表示 \(G\) 中长度为 \(k\) 的 \(x\) -路径数量， \({q}_{k}\) 表示 \(G\) 中长度为 \(k\) 且终止于偶度数顶点的 \(x\) -路径数量。
+\end{tcolorbox}
+
+a) Show that \({p}_{k} \equiv  {q}_{k - 1}\left( {\;\operatorname{mod}\;2}\right)\) .
+
+\begin{tcolorbox}
+a) 证明 \({p}_{k} \equiv  {q}_{k - 1}\left( {\;\operatorname{mod}\;2}\right)\) 。
+\end{tcolorbox}
+
+b) Deduce that:
+
+\begin{tcolorbox}
+b) 由此推导:
+\end{tcolorbox}
+
+i) if \(G\) is even, then \({p}_{k}\) is even for all \(k \geq  1\) ,
+
+\begin{tcolorbox}
+i) 若 \(G\) 为偶数，则对所有 \(k \geq  1\) ， \({p}_{k}\) 均为偶数；
+\end{tcolorbox}
+
+ii) if \(G\) is odd, then \({p}_{k}\) is even for all \(k \geq  2\) .
+
+\begin{tcolorbox}
+ii) 若 \(G\) 为奇数，则对所有 \(k \geq  2\) ， \({p}_{k}\) 均为偶数。
+\end{tcolorbox}
+
+(J.A. Bondy and F. Halberstam)
+
+\begin{tcolorbox}
+(J.A. 邦迪与F. 哈尔伯斯塔姆)
+\end{tcolorbox}
+
+18.4.11 Let \(G\) be a graph and let \(f\) be a nonnegative integer-valued function on \(V\) . An \(f\) -tree of \(G\) is an \(f\) -factor which is a spanning tree of \(G\) .
+
+\begin{tcolorbox}
+18.4.11 设 \(G\) 为图， \(f\) 为定义在 \(V\) 上的非负整数值函数。 \(G\) 的 \(f\) -树指既是 \(f\) 因子又是 \(G\) 生成树的子图。
+\end{tcolorbox}
+
+a) Suppose that \(d\left( v\right)  - f\left( v\right)\) is odd for all \(v \in  V\) . Show that \(G\) has an even number of \(f\) -trees. (K.A. BERMAN)
+
+\begin{tcolorbox}
+a) 假设对所有 \(v \in  V\) ， \(d\left( v\right)  - f\left( v\right)\) 为奇数。证明 \(G\) 具有偶数个 \(f\) -树。(K.A. 伯曼)
+\end{tcolorbox}
+
+b) Let \(g\) be a nonnegative integer-valued function on \(V\) . Show that the number of decompositions of \(G\) into an \(f\) -tree and a \(g\) -tree is even. (K.A. BERMAN)
+
+\begin{tcolorbox}
+b) 设 \(g\) 为定义在 \(V\) 上的非负整数值函数。证明将 \(G\) 分解为一个 \(f\) -树和一个 \(g\) -树的方式数量为偶数。(K.A. 伯曼)
+\end{tcolorbox}
+
+\section*{18.4.12}
+
+a) Let \(G\) be a path or cycle of length \(n\) . Show that the composition \(G\left\lbrack  {2{K}_{1}}\right\rbrack\) is decomposable into two cycles of length \({2n}\) .
+
+\begin{tcolorbox}
+a) 设 \(G\) 为长度为 \(n\) 的路径或环。证明复合图 \(G\left\lbrack  {2{K}_{1}}\right\rbrack\) 可分解为两个长度为 \({2n}\) 的环。
+\end{tcolorbox}
+
+b) Deduce that if \(G\) admits a decomposition into Hamilton cycles, then \(G\left\lbrack  {2{K}_{1}}\right\rbrack\) admits a decomposition into any list of even 2-factors \({F}_{1},{F}_{2},\ldots ,{F}_{k}\) such that: \(\vartriangleright  \;\mathop{\sum }\limits_{{i = 1}}^{k}e\left( {F}_{i}\right)  = {4e}\left( G\right) ,\)
+
+\begin{tcolorbox}
+b) 由此推导:若 \(G\) 可分解为哈密顿圈，则 \(G\left\lbrack  {2{K}_{1}}\right\rbrack\) 可分解为满足以下条件的任意偶数2因子列表 \({F}_{1},{F}_{2},\ldots ,{F}_{k}\) : \(\vartriangleright  \;\mathop{\sum }\limits_{{i = 1}}^{k}e\left( {F}_{i}\right)  = {4e}\left( G\right) ,\)
+\end{tcolorbox}
+
+\(\vartriangleright\) each \({F}_{i}\) is isomorphic to a subgraph of \(G\left\lbrack  {2{K}_{1}}\right\rbrack\) ,
+
+\begin{tcolorbox}
+\(\vartriangleright\) 每个 \({F}_{i}\) 同构于 \(G\left\lbrack  {2{K}_{1}}\right\rbrack\) 的子图，
+\end{tcolorbox}
+
+\(\vartriangleright\) each subgraph of \(G\left\lbrack  {2{K}_{1}}\right\rbrack\) occurs as an \({F}_{i}\) an even number of times (possibly zero).
+
+\begin{tcolorbox}
+\(\vartriangleright\) 的每个子图 \(G\left\lbrack  {2{K}_{1}}\right\rbrack\) 都作为 \({F}_{i}\) 出现偶数次(可能为零次)。
+\end{tcolorbox}
+
+c) Show that \({K}_{{4n} + 2} \smallsetminus  M \cong  {K}_{{2n} + 1}\left\lbrack  {2{K}_{1}}\right\rbrack\) , where \(M\) is a perfect matching of \({K}_{{4n} + 2}\) , and that \({K}_{{4n},{4n}} \cong  {K}_{{2n},{2n}}\left\lbrack  {2{K}_{1}}\right\rbrack\) . d) Deduce that each of the graphs in (c) admits a decomposition into any list \({F}_{1},{F}_{2},\ldots ,{F}_{k}\) of even 2-factors satisfying the three conditions listed in (b). (R. HÄGGKVIST)
+
+\begin{tcolorbox}
+c) 证明 \({K}_{{4n} + 2} \smallsetminus  M \cong  {K}_{{2n} + 1}\left\lbrack  {2{K}_{1}}\right\rbrack\) ，其中 \(M\) 是 \({K}_{{4n} + 2}\) 的完美匹配，且 \({K}_{{4n},{4n}} \cong  {K}_{{2n},{2n}}\left\lbrack  {2{K}_{1}}\right\rbrack\) 。d) 推导出(c)中每个图都能分解为满足(b)所列三个条件的任意偶数2-因子列表 \({F}_{1},{F}_{2},\ldots ,{F}_{k}\) 。(R. HÄGGKVIST)
+\end{tcolorbox}
+\end{comment}
+\section{Hamilton Cycles in Random Graphs【随机图中的哈密顿圈】}
+
+The graph \({K}_{k,k + 1}\) shows that the bound on the minimum degree required by Dirac's Theorem cannot be reduced. This graph is, however, far from typical. For example, its stability number is \(k + 1\) , roughly half its order, whereas the stability number of a random graph \(G \in  {\mathcal{G}}_{n,1/2}\) is almost surely close to \(2{\log }_{2}n\) , just twice the logarithm of its order (see Exercise 13.2.11 and Theorem 13.9). We show here that a random graph need only have a very small average degree to be almost surely hamiltonian. The proof is due to Pósa (1976), and makes clever use of path exchanges.
+
+\begin{tcolorbox}
+图 \({K}_{k,k + 1}\) 表明狄拉克定理要求的最小度下界不可降低。但该图远非典型，例如其稳定数为 \(k + 1\) (约为阶数的一半)，而随机图 \(G \in  {\mathcal{G}}_{n,1/2}\) 的稳定数几乎必然接近 \(2{\log }_{2}n\) (仅为阶数对数的两倍)(见习题13.2.11和定理13.9)。本文证明随机图只需极小的平均度就几乎必然具有哈密顿性。该证明由波萨(Pósa，1976)给出，巧妙利用了路径交换。
+\end{tcolorbox}
+
+\section*{Pósa's Lemma}
+
+\begin{tcolorbox}
+\section*{波萨引理}
+\end{tcolorbox}
+
+As we have seen, the naïve approach to finding a long path in a graph is to grow a maximal \(x\) -path \(P\) and consider the \(x\) -paths obtainable from \(P\) by means of path exchanges. If one of these is not maximal, then it can be extended to a longer \(x\) - path. The procedure may then be repeated. Although this approach fails badly on certain graphs, Pósa (1976) proved that it works remarkably well on most graphs. His argument hinges on the following result.
+
+\begin{tcolorbox}
+如前所述，寻找图中长路径的朴素方法是生长极大 \(x\) -路径 \(P\) ，并通过路径交换获得 \(x\) -路径。若某条路径非极大，则可扩展为更长 \(x\) -路径。此过程可重复进行。虽然该方法在某些图上效果极差，但波萨(1976)证明其对多数图非常有效，其论证基于以下结果。
+\end{tcolorbox}
+
+\section*{Theorem 18.19 Pósa's LEMMA}
+
+\begin{tcolorbox}
+\section*{定理18.19 波萨引理}
+\end{tcolorbox}
+
+Let \({xPy}\) be a longest path in a graph \(G\) . Denote by \(\mathcal{P}\) the set of all \(x\) -paths of \(G\) obtainable from \(P\) by path exchanges, by \(T\) the set of all terminal vertices of paths in \(\mathcal{P}\) , and by \({T}^{ - }\) and \({T}^{ + }\) , respectively, the sets of vertices immediately preceding and following the vertices of \(T\) on \(P\) . Define \(S \mathrel{\text{ := }} V \smallsetminus  \left( {T \cup  {T}^{ - } \cup  {T}^{ + }}\right)\) . Then \(e\left( {S,T}\right)  = 0.\)
+
+\begin{tcolorbox}
+设 \({xPy}\) 为图 \(G\) 中最长路径。令 \(\mathcal{P}\) 表示通过路径交换从 \(P\) 获得的所有 \(x\) -路径集合， \(T\) 为 \(\mathcal{P}\) 中路径的终端顶点集， \({T}^{ - }\) 和 \({T}^{ + }\) 分别表示 \(T\) 在 \(P\) 上紧邻前驱和后继的顶点集。定义 \(S \mathrel{\text{ := }} V \smallsetminus  \left( {T \cup  {T}^{ - } \cup  {T}^{ + }}\right)\) ，则 \(e\left( {S,T}\right)  = 0.\)
+\end{tcolorbox}
+
+Proof Let \(u \in  S\) and \(v \in  T\) . By the definition of \(T\) , there exists a path \({xQv}\) in \(\mathcal{P}\) . If \(u \in  V\left( G\right)  \smallsetminus  V\left( P\right)\) , then \(u\) and \(v\) cannot be adjacent because \(Q\) is a longest path in \(G\) . So suppose that \(u \in  V\left( P\right)\) . Then \(u\) has the same neighbours on each path in \(\mathcal{P}\) , because an elementary exchange that removed one of these neighbours would, at the same time, establish either it or \(u\) as an element of \(T\) , contradicting the definition of \(S\) . If \(u\) and \(v\) were adjacent, an elementary exchange applied to \(Q\) would yield a \(x\) -path terminating in a neighbour of \(u\) on \(P\) , a contradiction. Thus, in both cases, \(u\) and \(v\) are nonadjacent.
+
+\begin{tcolorbox}
+证明 设 \(u \in  S\) 和 \(v \in  T\) 。根据 \(T\) 的定义，在 \(\mathcal{P}\) 中存在一条路径 \({xQv}\) 。若 \(u \in  V\left( G\right)  \smallsetminus  V\left( P\right)\) ，则 \(u\) 与 \(v\) 不可能相邻，因为 \(Q\) 是 \(G\) 中的最长路径。现假设 \(u \in  V\left( P\right)\) ，则 \(u\) 在 \(\mathcal{P}\) 的每条路径上具有相同邻点——因为任何移除其中一个邻点的基本交换操作，都会同时使得该邻点或 \(u\) 成为 \(T\) 的元素，这与 \(S\) 的定义矛盾。若 \(u\) 与 \(v\) 相邻，对 \(Q\) 进行基本交换将产生一条终止于 \(P\) 上 \(u\) 某邻点的 \(x\) 路径，导致矛盾。因此在两种情况下， \(u\) 与 \(v\) 均不相邻。
+\end{tcolorbox}
+
+We now apply Pósa’s Lemma to show that the set \(T\) defined there is almost surely large when \(G\) is a random graph whose edge probability is sufficiently high.
+
+\begin{tcolorbox}
+我们现在应用波萨引理来证明:当 \(G\) 是边概率足够高的随机图时，其中定义的集合 \(T\) 几乎必然很大。
+\end{tcolorbox}
+
+Corollary 18.20 Let \(G \in  {\mathcal{G}}_{n,p}\) , where \(p = 9\log n/n\) , and let \(T\) be as defined in the statement of Pósa’s Lemma. Then \(P\left( {\left| T\right|  < \lfloor n/4\rfloor }\right)  \ll  {n}^{-1}\) .
+
+\begin{tcolorbox}
+推论18.20 设 \(G \in  {\mathcal{G}}_{n,p}\) (其中 \(p = 9\log n/n\) )，并令 \(T\) 如波萨引理所述。则 \(P\left( {\left| T\right|  < \lfloor n/4\rfloor }\right)  \ll  {n}^{-1}\) 。
+\end{tcolorbox}
+
+Proof Suppose that \(\left| T\right|  = k\) . Then \(\left| {T}^{ - }\right|  \leq  k\) and \(\left| {T}^{ + }\right|  \leq  k\) . By Theorem 18.19, there is therefore a subset \(S\) of \(V\) , disjoint from \(T\) , such that \(\left| S\right|  \geq  n - 1 - {3k}\) and \(e\left( {S,T}\right)  = 0\) . The probability that \(G\) has a set of \(k\) vertices all of which are nonadjacent to a set of \(n - 1 - {3k}\) vertices is at most \(\left( \begin{array}{l} n \\  k \end{array}\right) {\left( 1 - p\right) }^{k\left( {n - 1 - {3k}}\right) }\) . Thus the probability that \(T\) has at most \(l \mathrel{\text{ := }} \lfloor n/4\rfloor  - 1\) vertices is at most
+
+\begin{tcolorbox}
+证明 假设 \(\left| T\right|  = k\) ，则 \(\left| {T}^{ - }\right|  \leq  k\) 且 \(\left| {T}^{ + }\right|  \leq  k\) 。根据定理18.19，存在 \(V\) 的子集 \(S\) (与 \(T\) 不相交)，使得 \(\left| S\right|  \geq  n - 1 - {3k}\) 且 \(e\left( {S,T}\right)  = 0\) 。在 \(G\) 中出现 \(k\) 个顶点全部不与 \(n - 1 - {3k}\) 个顶点相邻的概率至多为 \(\left( \begin{array}{l} n \\  k \end{array}\right) {\left( 1 - p\right) }^{k\left( {n - 1 - {3k}}\right) }\) 。因此 \(T\) 至多含有 \(l \mathrel{\text{ := }} \lfloor n/4\rfloor  - 1\) 个顶点的概率不超过
+\end{tcolorbox}
+
+\[
+\mathop{\sum }\limits_{{k = 1}}^{l}\left( \begin{array}{l} n \\  k \end{array}\right) {\left( 1 - p\right) }^{k\left( {n - 1 - {3k}}\right) } < \mathop{\sum }\limits_{{k = 1}}^{l}{n}^{k}{e}^{-{pk}\left( {n - 1 - {3k}}\right) } < \mathop{\sum }\limits_{{k = 1}}^{l}{\left( n{e}^{-{pn}/4}\right) }^{k}
+\]
+
+\[
+= \mathop{\sum }\limits_{{k = 1}}^{l}{\left( {n}^{-5/4}\right) }^{k} = {n}^{-5/4}\left( \frac{1 - {n}^{-{5l}/4}}{1 - {n}^{-5/4}}\right)  \ll  {n}^{-1}
+\]
+
+Our goal is to show that a random graph in \({\mathcal{G}}_{n,p}\) , where \(p = {10}\log n/n\) , is almost surely hamiltonian. We do so in two stages, establishing first of all that such a graph is almost surely traceable.
+
+\begin{tcolorbox}
+我们的目标是证明 \({\mathcal{G}}_{n,p}\) 中的随机图(其中 \(p = {10}\log n/n\) )几乎必然含有哈密顿圈。分两个阶段进行证明，首先确立此类图几乎必然是可追溯的。
+\end{tcolorbox}
+
+Theorem 18.21 Let \(G \in  {\mathcal{G}}_{n,p}\) , where \(p = 9\log n/n\) . Then \(G\) is almost surely traceable.
+
+\begin{tcolorbox}
+定理18.21 设 \(G \in  {\mathcal{G}}_{n,p}\) (其中 \(p = 9\log n/n\) )，则 \(G\) 几乎必然是可追溯的。
+\end{tcolorbox}
+
+Proof For \(v \in  V\) , the vertex-deleted subgraph \(G - v\) is a random graph on \(n - 1\) vertices with independent edge probability \(p\) . Let \({T}_{v}\) be the set \(T\) as defined in the statement of Pósa’s Lemma, applied to this random graph \(G - v\) . We consider the following two events.
+
+\begin{tcolorbox}
+证明 对于 \(v \in  V\) ，顶点删除子图 \(G - v\) 是具有独立边概率 \(p\) 的 \(n - 1\) 顶点随机图。令 \({T}_{v}\) 为应用于该随机图 \(G - v\) 的波萨引理所定义的集合 \(T\) 。我们考虑以下两个事件。
+\end{tcolorbox}
+
+\(\vartriangleright  {A}_{v} : \left| {T}_{v}\right|  < \lfloor \left( {n - 1}\right) /4\rfloor\) .
+
+\(\vartriangleright  {B}_{v} : \left| {T}_{v}\right|  \geq  \lfloor \left( {n - 1}\right) /4\rfloor\) and there exists a longest path in \(G\) which does not include \(v\) .
+
+\begin{tcolorbox}
+\(\vartriangleright  {B}_{v} : \left| {T}_{v}\right|  \geq  \lfloor \left( {n - 1}\right) /4\rfloor\) 且在 \(G\) 中存在不包含 \(v\) 的最长路径。
+\end{tcolorbox}
+
+By Corollary 18.20, \(P\left( {A}_{v}\right)  \ll  {n}^{-1}\) . On the other hand, if \(\left| {T}_{v}\right|  \geq  \lfloor \left( {n - 1}\right) /4\rfloor\) and there is a longest path in \(G\) which does not include \(v\) , none of the longest paths in \(G - v\) which terminate in a vertex of \({T}_{v}\) can be extended to include \(v\) , so \(v\) is nonadjacent to each vertex of \({T}_{v}\) . Thus
+
+\begin{tcolorbox}
+根据推论18.20， \(P\left( {A}_{v}\right)  \ll  {n}^{-1}\) 。另一方面，若 \(\left| {T}_{v}\right|  \geq  \lfloor \left( {n - 1}\right) /4\rfloor\) 且 \(G\) 中存在不包含 \(v\) 的最长路径，则 \(G - v\) 中所有终止于 \({T}_{v}\) 顶点的最长路径都无法延伸至包含 \(v\) ，因此 \(v\) 与 \({T}_{v}\) 的每个顶点均不相邻。由此可得
+\end{tcolorbox}
+
+\[
+P\left( {B}_{v}\right)  \leq  {\left( 1 - p\right) }^{\lfloor \left( {n - 1}\right) /4\rfloor } < {e}^{-p\lfloor \left( {n - 1}\right) /4\rfloor } \ll  {n}^{-2}
+\]
+
+and
+
+\begin{tcolorbox}
+且
+\end{tcolorbox}
+
+\[
+\mathop{\sum }\limits_{{v \in  V}}\left( {P\left( {A}_{v}\right)  + P\left( {B}_{v}\right) }\right)  \leq  n\left( {P\left( {A}_{v}\right)  + P\left( {B}_{v}\right) }\right)  \rightarrow  0
+\]
+
+We conclude that almost surely every vertex of \(G\) lies on every longest path. But this implies that almost surely \(G\) is traceable.
+
+\begin{tcolorbox}
+我们得出结论:几乎必然地， \(G\) 的每个顶点都位于所有最长路径上。这意味着 \(G\) 几乎必然是可追溯的。
+\end{tcolorbox}
+
+Theorem 18.22 Let \(G \in  {\mathcal{G}}_{n,p}\) , where \(p = {10}\log n/n\) . Then \(G\) is almost surely hamiltonian.
+
+\begin{tcolorbox}
+定理18.22 设 \(G \in  {\mathcal{G}}_{n,p}\) ，其中 \(p = {10}\log n/n\) 。则 \(G\) 几乎必然是哈密顿图。
+\end{tcolorbox}
+
+Proof Let \(H = {G}_{1} \cup  {G}_{2}\) , where \({G}_{i} \in  {\mathcal{G}}_{n,{p}_{i}},i = 1,2\) , with \({p}_{1} = 9\log n/n\) and \({p}_{2} = \log n/n\) . Then \(H \in  {\mathcal{G}}_{n,p}\) , where \(p = {10}\left( {\log n/n}\right)  - 9{\left( \log n/n\right) }^{2}\) . It suffices to show that \(H\) is almost surely hamiltonian.
+
+\begin{tcolorbox}
+证明 令 \(H = {G}_{1} \cup  {G}_{2}\) ，其中 \({G}_{i} \in  {\mathcal{G}}_{n,{p}_{i}},i = 1,2\) ，且 \({p}_{1} = 9\log n/n\) 与 \({p}_{2} = \log n/n\) 。则 \(H \in  {\mathcal{G}}_{n,p}\) ，其中 \(p = {10}\left( {\log n/n}\right)  - 9{\left( \log n/n\right) }^{2}\) 。只需证明 \(H\) 几乎必然是哈密顿图。
+\end{tcolorbox}
+
+By Theorem 18.21, the random graph \({G}_{1}\) is almost surely traceable. Let \({T}_{1}\) be the set \(T\) as defined in the statement of Pósa’s Lemma, applied to \({G}_{1}\) . By Corollary 18.20, almost surely \(\left| {T}_{1}\right|  \geq  \lfloor n/4\rfloor\) . Let \(u\) be the initial vertex of the Hamilton paths in \({G}_{1}\) terminating in \({T}_{1}\) . The probability that \(u\) is joined in \({G}_{2}\) to no vertex of \({T}_{1}\) is at most \({\left( 1 - {p}_{2}\right) }^{\lfloor n/4\rfloor }\) . Since
+
+\begin{tcolorbox}
+根据定理18.21，随机图 \({G}_{1}\) 几乎必然可追溯。设 \({T}_{1}\) 为应用于 \({G}_{1}\) 的波萨引理所定义的集合 \(T\) 。由推论18.20，几乎必然 \(\left| {T}_{1}\right|  \geq  \lfloor n/4\rfloor\) 。令 \(u\) 为 \({G}_{1}\) 中终止于 \({T}_{1}\) 的哈密顿路径的起始顶点。 \(u\) 在 \({G}_{2}\) 中不与 \({T}_{1}\) 任何顶点相连的概率至多为 \({\left( 1 - {p}_{2}\right) }^{\lfloor n/4\rfloor }\) 。由于
+\end{tcolorbox}
+
+\[
+{\left( 1 - {p}_{2}\right) }^{\lfloor n/4\rfloor } < {e}^{-{p}_{2}\lfloor n/4\rfloor } \rightarrow  0\text{ as }n \rightarrow  \infty
+\]
+
+almost surely \(u\) is joined in \({G}_{2}\) to at least one vertex of \({T}_{1}\) , resulting in a Hamilton cycle in \(H = {G}_{1} \cup  {G}_{2}\) .
+
+\begin{tcolorbox}
+几乎必然地， \(u\) 在 \({G}_{2}\) 中至少与 \({T}_{1}\) 的一个顶点相连，从而在 \(H = {G}_{1} \cup  {G}_{2}\) 中形成哈密顿环。
+\end{tcolorbox}
+
+\section*{Exercises}
+\begin{comment}
+    
+
+
+18.5.1 Let \(G\) be a simple graph and let \(k\) and \(l\) be integers, where \(k \geq   - 1,l \geq  1\) and \(k \leq  l\) . Suppose that \(d\left( X\right)  \geq  2\left| X\right|  + k\) for every nonempty set \(X\) of vertices such that \(\left| X\right|  \leq  \lceil \left( {l - k + 1}\right) /3\rceil\) . Show that \(G\) contains a path of length \(l\) .
+
+\begin{tcolorbox}
+18.5.1 设 \(G\) 为简单图， \(k\) 和 \(l\) 为整数，其中 \(k \geq   - 1,l \geq  1\) 且 \(k \leq  l\) 。假设对于每个非空顶点集 \(X\) 满足 \(\left| X\right|  \leq  \lceil \left( {l - k + 1}\right) /3\rceil\) 时，有 \(d\left( X\right)  \geq  2\left| X\right|  + k\) 。证明 \(G\) 中存在长度为 \(l\) 的路径。
+\end{tcolorbox}
+
+\_\_\_\_\_22\_\_\_\_\_
+\end{comment}
+\section{Related Reading【延伸阅读】}
+
+
+The Bridge Lemma
+
+\begin{tcolorbox}
+桥引理
+\end{tcolorbox}
+
+We remarked in Section 18.2 that every 4-connected planar graph is hamiltonian. Tutte (1956) proved this theorem by establishing inductively the following stronger assertion concerning bridges in plane graphs.
+
+\begin{tcolorbox}
+我们在18.2节提到，每个4-连通平面图都是哈密顿图。Tutte(1956)通过归纳证明以下关于平面图中桥的更强命题，从而证明了该定理。
+\end{tcolorbox}
+
+The Bridge Lemma
+
+\begin{tcolorbox}
+桥引理
+\end{tcolorbox}
+
+Let \(G\) be a 2-connected plane graph, e an edge of \(G,{C}^{\prime }\) and \({C}^{\prime \prime }\) the facial cycles of \(G\) which include \(e\) , and \({e}^{\prime }\) any edge of \({C}^{\prime }\) . Then there is a cycle \(C\) in \(G\) including both \(e\) and \({e}^{\prime }\) such that:
+
+\begin{tcolorbox}
+设 \(G\) 为2-连通平面图，e是 \(G,{C}^{\prime }\) 的一条边， \({C}^{\prime \prime }\) 为包含 \(e\) 的 \(G\) 的面环， \({e}^{\prime }\) 为 \({C}^{\prime }\) 的任意边。则存在 \(G\) 中的一个环 \(C\) 同时包含 \(e\) 和 \({e}^{\prime }\) ，且满足:
+\end{tcolorbox}
+
+i) each bridge of \(C\) in \(G\) has either two or three vertices of attachment,
+
+\begin{tcolorbox}
+i) \(G\) 中 \(C\) 的每个桥恰有二或三个附着顶点，
+\end{tcolorbox}
+
+ii) each bridge of \(C\) in \(G\) that includes an edge of \({C}^{\prime }\) or \({C}^{\prime \prime }\) has exactly two vertices of attachment.
+
+\begin{tcolorbox}
+ii) \(G\) 中包含 \({C}^{\prime }\) 或 \({C}^{\prime \prime }\) 边的每个桥恰有两个附着顶点。
+\end{tcolorbox}
+
+A cycle satisfying the properties described in the Bridge Lemma is called a Tutte cycle. The Bridge Lemma implies not only Tutte's theorem but also several other interesting results on cycles in planar graphs, including the truth of Fleischner's Conjecture (18.18) for planar graphs. Refinements and variants of the Bridge Lemma were employed by Thomassen (1983b) to show that every 4-connected planar graph is Hamilton-connected (see also Sanders (1997)), by Thomas and Yu (1994) to extend Tutte's theorem to graphs embeddable on the projective plane, and by Chen and Yu (2002) to prove that every 3-connected planar graph on \(n\) vertices has a cycle of length at least \(c{n}^{\gamma }\) for some positive constant \(c\) , where \(\gamma  = \log 2/\log 3\) . (This bound is best possible in view of the constructive upper bound obtained by Moon and Moser (1963), see Exercise 18.2.3). The Hopping Lemma
+
+\begin{tcolorbox}
+满足桥引理所述性质的环称为Tutte环。该引理不仅蕴含Tutte定理，还衍生出平面图环结构的多个重要结论，包括Fleischner猜想(18.18)在平面图情形成立。Thomassen(1983b)通过改进桥引理证明4-连通平面图都是哈密顿连通图(参见Sanders(1997))；Thomas与Yu(1994)将其推广到射影平面可嵌入图；Chen和Yu(2002)据此证明:对于某个正常数 \(c\) (其中 \(\gamma  = \log 2/\log 3\) )，每个具有 \(n\) 个顶点的3-连通平面图都存在长度至少为 \(c{n}^{\gamma }\) 的环。(根据Moon和Moser(1963)构造性上界，此界最优，见习题18.2.3)。跳跃引理
+\end{tcolorbox}
+
+As Pósa's Lemma (Theorem 18.19) illustrates, the approach of iterating path exchanges can be highly effective. This technique was first employed, in the framework of cycles, by Woodall (1973), who proved the following theorem.
+
+\begin{tcolorbox}
+如Pósa引理(定理18.19)所示，路径交换的迭代方法极为有效。Woodall(1973)首次在环框架中运用该技术，证明了以下定理。
+\end{tcolorbox}
+
+THE HOPPING LEMMA
+
+\begin{tcolorbox}
+跳跃引理
+\end{tcolorbox}
+
+Let \(G\) be a graph and \(C\) a longest cycle of \(G\) such that \(H \mathrel{\text{ := }} G - V\left( C\right)\) has as few components as possible. Suppose that some component of \(H\) is an isolated vertex x. Set \({X}_{0} \mathrel{\text{ := }} \{ x\}\) and \({Y}_{0} \mathrel{\text{ := }} N\left( x\right)\) , and define recursively sets \({X}_{i},{Y}_{i},i \geq  1\) , by
+
+\begin{tcolorbox}
+设 \(G\) 为图， \(C\) 是 \(G\) 的最长环且 \(H \mathrel{\text{ := }} G - V\left( C\right)\) 的分支数最少。假设 \(H\) 的某个分支是孤立顶点x。令 \({X}_{0} \mathrel{\text{ := }} \{ x\}\) 和 \({Y}_{0} \mathrel{\text{ := }} N\left( x\right)\) ，并递归定义集合 \({X}_{i},{Y}_{i},i \geq  1\) 如下:
+\end{tcolorbox}
+
+\[
+{X}_{i} \mathrel{\text{ := }} {X}_{i - 1} \cup  \left( {{Y}_{i - 1}^{ - } \cap  {Y}_{i - 1}^{ + }}\right) \;\text{ and }\;{Y}_{i} \mathrel{\text{ := }} N\left( {X}_{i}\right)
+\]
+
+Then \(X \mathrel{\text{ := }} { \cup  }_{i = 0}^{\infty }{X}_{i}\) is a stable set and \(N\left( X\right)  \subseteq  V\left( C\right)\) .
+
+\begin{tcolorbox}
+则 \(X \mathrel{\text{ := }} { \cup  }_{i = 0}^{\infty }{X}_{i}\) 是稳定集且 \(N\left( X\right)  \subseteq  V\left( C\right)\) 。
+\end{tcolorbox}
+
+As with the Bridge Lemma, there exist a number of variants and extensions of the Hopping Lemma. It was developed by Woodall (1973) in order to prove that a simple 2-connected graph \(G\) of minimum degree at least \(\left( {n + 2}\right) /3\) is hamiltonian if \(d\left( X\right)  \geq  \left( {n + \left| X\right|  - 1}\right) /3\) for all subsets \(X\) of \(V\) with \(2 \leq  \left| X\right|  \leq  \left( {n + 1}\right) /2\) . Jackson (1980) applied it to show that every 2-connected \(d\) -regular graph \(G\) with \(d \geq  n/3\) is hamiltonian; see also Broersma et al. (1996). A variant of the Hopping Lemma was devised by Häggkvist and Thomassen (1982) in order to establish a theorem on cycles containing specified edges in \(k\) -connected graphs; see also Kawarabayashi (2002).
+
+\begin{tcolorbox}
+与桥引理类似，跳跃引理也存在多种变体和扩展形式。该引理由伍德尔(Woodall 1973)提出，用于证明当 \(G\) 的最小度不小于 \(\left( {n + 2}\right) /3\) 且对所有满足 \(2 \leq  \left| X\right|  \leq  \left( {n + 1}\right) /2\) 的 \(V\) 子集 \(X\) 都有 \(d\left( X\right)  \geq  \left( {n + \left| X\right|  - 1}\right) /3\) 时，这个简单2连通图具有哈密顿性。杰克逊(Jackson 1980)运用该引理证明了所有 \(d \geq  n/3\) 的2连通 \(d\) 正则图 \(G\) 都是哈密顿图；另见布鲁尔斯马等人(Broersma et al. 1996)的研究。黑格奎斯特和托马森(Häggkvist and Thomassen 1982)设计了跳跃引理的一个变体，用以建立关于 \(k\) 连通图中包含特定边的圈定理；亦可参见川林(Kawarabayashi 2002)的论述。
+\end{tcolorbox}
+
+\section*{LONG PATHS AND CYCLES}
+
+\begin{tcolorbox}
+\section*{长路径与圈}
+\end{tcolorbox}
+
+As we have seen throughout this chapter, investigations into Hamilton cycles inevitably lead to the study of long paths and cycles. For further information on this topic, we refer the reader to the surveys by Bondy (1995a), Broersma (2002), Ellingham (1996), and Gould (2003).
+
+\begin{tcolorbox}
+正如本章所述，对哈密顿圈的研究必然导向对长路径和圈的探索。关于此主题的更多信息，读者可参阅邦迪(Bondy 1995a)、布鲁尔斯马(Broersma 2002)、埃林厄姆(Ellingham 1996)和古尔德(Gould 2003)的综述文章。
+\end{tcolorbox}

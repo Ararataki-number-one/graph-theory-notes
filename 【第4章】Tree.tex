@@ -1,0 +1,1367 @@
+
+\section{Forests and Trees森林与树}
+
+\begin{definition}{tree}
+ A \underline{connected acyclic} graph is called a\textbf{ tree}. 
+\end{definition}
+
+\begin{proposition}
+In a tree, any two vertices are connected by \underline{exactly one path}.
+\end{proposition}
+
+\begin{remark}
+    we denote the unique path connecting vertices \(x\) and \(y\) in a tree \(T\) by \({xTy}\) .
+\end{remark}
+
+\begin{proposition}
+\underline{Every nontrivial tree} has at least two leaves.
+\end{proposition}
+
+
+\begin{tcolorbox}
+\textbf{命题4.2} 每棵非平凡树至少有两片树叶。
+\end{tcolorbox}
+
+If \(x\) is a leaf of a tree \(T\) , the subgraph \(T - x\) is a tree with \(v\left( {T - x}\right)  = v\left( T\right)  - 1\) and \(e\left( {T - x}\right)  = e\left( T\right)  - 1\) . Because the trivial tree has no edges, we have, by induction on the number of vertices, the following relationship between the numbers of edges and vertices of a tree.
+
+\begin{tcolorbox}
+若 \(x\) 是树 \(T\) 的树叶，则子图 \(T - x\) 是满足 \(v\left( {T - x}\right)  = v\left( T\right)  - 1\) 和 \(e\left( {T - x}\right)  = e\left( T\right)  - 1\) 的树。由于平凡树无边，通过顶点数归纳可得树边数与顶点数的关系。
+\end{tcolorbox}
+
+\begin{theorem}
+If \(T\) is a tree, then \(e\left( T\right)  = v\left( T\right)  - 1\) .
+\end{theorem}
+
+
+\subsection{ROOTED TREES AND BRANCHINGS有根树与分支结构}
+
+
+\begin{definition}{\(x\) -tree or \(x\) -branching}
+\begin{enumerate}
+    \item A \textbf{\textbf{rooted tree \(T\left( x\right)\)}} is a tree \(T\) with a specified vertex \(x\) , called the root of \(T\) .
+    
+    \item An orientation of a rooted tree in which every vertex but the root has indegree one is called a \textbf{\textbf{branching}}. 
+    
+    \item We refer to a rooted tree or branching with root \(x\) as an \underline{\textbf{\(x\) -tree}} or \underline{\textbf{\(x\) -branching}}, respectively.
+\end{enumerate}
+\end{definition}
+
+\begin{tcolorbox}
+有根树 \(T\left( x\right)\) 是指带有指定根顶点 \(x\) 的树 \(T\) 。若将有根树定向为除根外各顶点入度均为一的图，则称为分支结构。我们分别称以 \(x\) 为根的有根树和分支结构为 \(x\) -树和 \(x\) -分支。
+\end{tcolorbox}
+
+\begin{remark}
+    There is an evident bijection between \(x\) -trees and \(x\) -branchings. 
+\end{remark}
+
+An \(x\) -path thus give rise to a simple example of a branching, a directed \(x\) -path. Another example of a branching is shown in Figure 4.2.
+
+\begin{tcolorbox}
+\(x\) -树与 \(x\) -分支存在明显双射关系。例如 \(x\) -路径可产生简单分支结构——有向 \(x\) -路径。图4.2展示了另一种分支结构实例。
+\end{tcolorbox}
+
+Observe that the root of this branching is a source. This is always so, because the sum of the indegrees of a digraph is equal to its number of arcs (Exercise 1.5.2) which, in the case of a branching \(B\) , is \(v\left( B\right)  - 1\) by Theorem 4.3. Observe, also, that every vertex of a branching is reachable from its root by a unique directed path. Conversely, in any digraph, reachability from a vertex may be expressed in terms of its branchings. We leave the proof of this fact as an exercise (4.1.6).
+
+\begin{tcolorbox}
+注意到该分支结构的根节点是一个源点。这一性质始终成立，因为有向图的入度之和等于其弧的数量(习题1.5.2)，对于分支结构 \(B\) 而言，根据定理4.3可知其值为 \(v\left( B\right)  - 1\) 。还需注意的是，分支结构中每个顶点都能通过唯一的有向路径从其根节点到达。反之，在任何有向图中，顶点的可达性都可以通过其分支结构来表达。我们将此事实的证明留作练习(4.1.6)。
+\end{tcolorbox}
+
+\begin{center}
+\includegraphics[width=0.4\textwidth]{images/bo_d31e24n7aajc738tfcjg_8_540_1639_454_351_0.jpg}
+\end{center}
+\hspace*{3em} 
+
+Fig. 4.2. A branching
+
+\begin{tcolorbox}
+图4.2 一个分支结构
+\end{tcolorbox}
+
+\begin{theorem}
+Let \(x\) be a vertex of a digraph \(D\) , and let \(X\) be the set of vertices of \(D\) which are reachable from \(x\) . Then there is an \(x\) -branching in \(D\) with vertex set \(X\) . 
+\end{theorem}
+\begin{tcolorbox}
+\textbf{定理4.4} 设 \(x\) 是有向图 \(D\) 的一个顶点， \(X\) 表示 \(D\) 中可从 \(x\) 到达的顶点集合。则存在一个顶点集为 \(X\) 的 \(x\) -分支结构。
+\end{tcolorbox}
+
+\subsection{Proof Technique: Ordering Vertices 证明技巧:顶点排序}
+
+
+In general, graphs contain copies of many different trees. \textbf{Indeed, every simple graph with minimum degree \(k\) contains a copy of each rooted tree on \(k + 1\) vertices, rooted at any given vertex of the graph} (Exercise 4.1.9). The analogous question for digraphs (with rooted trees replaced by branchings) is much more difficult. However, in the case of tournaments it can be answered by considering a rather natural ordering of the vertices of the tournament.
+
+\begin{tcolorbox}
+通常，图中包含多种不同树的副本。事实上，每个最小度为 \(k\) 的简单图都包含以图中任意给定顶点为根的、具有 \(k + 1\) 个顶点的所有根树副本(习题4.1.9)。对于有向图(将根树替换为分支结构)的类似问题则困难得多。但在竞赛图情形下，可通过考虑其顶点的一种自然排序来解答。
+\end{tcolorbox}
+
+A median order of a digraph \(D = \left( {V,A}\right)\) is a linear order \({v}_{1},{v}_{2},\ldots ,{v}_{n}\) of its vertex set \(V\) such that \(\left| \left\{  {\left( {{v}_{i},{v}_{j}}\right)  : i < j}\right\}  \right|\) (the number of arcs directed from left to right) is as large as possible. In the case of a tournament, such an order can be viewed as a ranking of the players which minimizes the number of upsets (matches won by the lower-ranked player). As we shall see, median orders of tournaments reveal a number of interesting structural properties. Let us first note two basic properties of median orders of tournaments (Exercise 4.1.10). Let \(T\) be a tournament and \({v}_{1},{v}_{2},\ldots ,{v}_{n}\) a median order of \(T\) . Then, for any two indices \(i,j\) with \(1 \leq  i < j \leq  n\) :
+
+\begin{tcolorbox}
+有向图 \(D = \left( {V,A}\right)\) 的中位序是其顶点集 \(V\) 的一个线性序 \({v}_{1},{v}_{2},\ldots ,{v}_{n}\) ，使得 \(\left| \left\{  {\left( {{v}_{i},{v}_{j}}\right)  : i < j}\right\}  \right|\) (从左到右方向的弧数量)最大化。对于竞赛图，该排序可视为最小化爆冷次数(低排名选手获胜)的选手排名。我们将看到，竞赛图的中位序能揭示许多有趣的结构性质。首先注意竞赛图中位序的两个基本性质(习题4.1.10):设 \(T\) 为竞赛图， \({v}_{1},{v}_{2},\ldots ,{v}_{n}\) 是 \(T\) 的中位序，则对于任意满足 \(1 \leq  i < j \leq  n\) 的两个索引 \(i,j\) :
+\end{tcolorbox}
+
+(M1) the interval \({v}_{i},{v}_{i + 1},\ldots ,{v}_{j}\) is a median order of the induced subtourna-ment \(T\left\lbrack  \left\{  {{v}_{i},{v}_{i + 1},\ldots ,{v}_{j}}\right\}  \right\rbrack\) ,
+
+\begin{tcolorbox}
+(M1) 区间 \({v}_{i},{v}_{i + 1},\ldots ,{v}_{j}\) 是诱导子竞赛图 \(T\left\lbrack  \left\{  {{v}_{i},{v}_{i + 1},\ldots ,{v}_{j}}\right\}  \right\rbrack\) 的中位序，
+\end{tcolorbox}
+
+(M2) vertex \({v}_{i}\) dominates at least half of the vertices \({v}_{i + 1},{v}_{i + 2},\ldots ,{v}_{j}\) , and vertex \({v}_{j}\) is dominated by at least half of the vertices \({v}_{i},{v}_{i + 1},\ldots ,{v}_{j - 1}\) . In particular, each vertex \({v}_{i},1 \leq  i < n\) , dominates its successor \({v}_{i + 1}\) . The sequence \(\left( {{v}_{1},{v}_{2},\ldots ,{v}_{n}}\right)\) is thus a directed Hamilton path, providing an alternative proof (see Locke (1995)) of Rédei's Theorem (2.3): every tournament has a directed Hamilton path.
+
+\begin{tcolorbox}
+(M2) 顶点 \({v}_{i}\) 支配至少半数顶点 \({v}_{i + 1},{v}_{i + 2},\ldots ,{v}_{j}\) ，且顶点 \({v}_{j}\) 被至少半数顶点 \({v}_{i},{v}_{i + 1},\ldots ,{v}_{j - 1}\) 支配。特别地，每个顶点 \({v}_{i},1 \leq  i < n\) 都支配其后继顶点 \({v}_{i + 1}\) 。因此序列 \(\left( {{v}_{1},{v}_{2},\ldots ,{v}_{n}}\right)\) 构成一条有向哈密顿路径，这为雷德伊定理(2.3)提供了另一种证明(参见Locke (1995)):每个竞赛图都包含一条有向哈密顿路径。
+\end{tcolorbox}
+
+\begin{note}
+入度和与出度和是一样的，如果每个点出度全都小于n/2,那么入度都大于n/2,产生矛盾。所以有点的出度大于n/2,所以最大的那个肯定大于n/2
+\end{note}
+
+By exploiting the properties of median orders, Havet and Thomassé (2000) showed that large tournaments contain all large branchings.
+
+\begin{tcolorbox}
+通过利用中位序的性质，Havet和Thomassé (2000) 证明了大规模竞赛图包含所有大型分支结构。
+\end{tcolorbox}
+
+\begin{theorem}
+Any tournament on \({2k}\) vertices contains a copy of each branching on \(k + 1\) vertices.
+\end{theorem}
+
+
+\begin{tcolorbox}
+\textbf{定理4.5 }任何具有 \({2k}\) 个顶点的竞赛图都包含具有 \(k + 1\) 个顶点的所有分支结构的副本。
+\end{tcolorbox}
+
+\begin{proof}
+Let \({v}_{1},{v}_{2},\ldots ,{v}_{2k}\) be a median order of a tournament \(T\) on \({2k}\) vertices, and let \(B\) be a branching on \(k + 1\) vertices. Consider the intervals \({v}_{1},{v}_{2},\ldots ,{v}_{i}\) , \(1 \leq  i \leq  {2k}\) . We show, by induction on \(k\) , that there is a copy of \(B\) in \(T\) whose vertex set includes at least half the vertices of any such interval.
+\end{proof}
+
+
+\begin{tcolorbox}
+证明 设 \({v}_{1},{v}_{2},\ldots ,{v}_{2k}\) 为具有 \({2k}\) 个顶点的竞赛图 \(T\) 的中位序， \(B\) 为具有 \(k + 1\) 个顶点的分支结构。考虑区间 \({v}_{1},{v}_{2},\ldots ,{v}_{i}\) 、 \(1 \leq  i \leq  {2k}\) 。我们通过对 \(k\) 的归纳证明，在 \(T\) 中存在 \(B\) 的副本，其顶点集包含任何此类区间中至少半数的顶点。
+\end{tcolorbox}
+
+This is clearly true for \(k = 1\) . Suppose, then, that \(k \geq  2\) . Delete a leaf \(y\) of \(B\) to obtain a branching \({B}^{\prime }\) on \(k\) vertices, and set \({T}^{\prime } \mathrel{\text{ := }} T - \left\{  {{v}_{{2k} - 1},{v}_{2k}}\right\}\) . By (M1), \({v}_{1},{v}_{2},\ldots ,{v}_{{2k} - 2}\) is a median order of the tournament \({T}^{\prime }\) , so there is a copy of \({B}^{\prime }\) in \({T}^{\prime }\) whose vertex set includes at least half the vertices of any interval \({v}_{1},{v}_{2},\ldots ,{v}_{i},1 \leq  i \leq  {2k} - 2\) . Let \(x\) be the predecessor of \(y\) in \(B\) . Suppose that \(x\) is located at vertex \({v}_{i}\) of \({T}^{\prime }\) . In \(T\) , by (M2), \({v}_{i}\) dominates at least half of the vertices \({v}_{i + 1},{v}_{i + 2},\ldots ,{v}_{2k}\) , thus at least \(k - i/2\) of these vertices. On the other hand, \({B}^{\prime }\) includes at least \(\left( {i - 1}\right) /2\) of the vertices \({v}_{1},{v}_{2},\ldots ,{v}_{i - 1}\) , thus at most \(k - \left( {i + 1}\right) /2\) of the vertices \({v}_{i + 1},{v}_{i + 2},\ldots ,{v}_{2k}\) . It follows that, in \(T\) , there is an outneighbour \({v}_{j}\) of \({v}_{i}\) , where \(i + 1 \leq  j \leq  {2k}\) , which is not in \({B}^{\prime }\) . Locating \(y\) at \({v}_{j}\) , and adding the vertex \(y\) and arc(x, y)to \({B}^{\prime }\) , we now have a copy of \(B\) in \(T\) . It is readily checked that this copy of \(B\) satisfies the required additional property.
+
+\begin{tcolorbox}
+对于 \(k = 1\) 而言，这一结论显然成立。假设 \(k \geq  2\) ，删除 \(B\) 中的叶子节点 \(y\) ，得到在 \(k\) 个顶点上的分支结构 \({B}^{\prime }\) ，并设 \({T}^{\prime } \mathrel{\text{ := }} T - \left\{  {{v}_{{2k} - 1},{v}_{2k}}\right\}\) 。根据(M1)， \({T}^{\prime }\) 锦标赛的中间序是 \({v}_{1},{v}_{2},\ldots ,{v}_{{2k} - 2}\) ，因此在 \({T}^{\prime }\) 中存在 \({B}^{\prime }\) 的副本，其顶点集至少包含任意区间 \({v}_{1},{v}_{2},\ldots ,{v}_{i},1 \leq  i \leq  {2k} - 2\) 中半数顶点。令 \(x\) 表示 \(B\) 中 \(y\) 的前驱节点。假设 \(x\) 位于 \({T}^{\prime }\) 的顶点 \({v}_{i}\) 处。在 \(T\) 中，根据(M2)， \({v}_{i}\) 至少支配半数顶点 \({v}_{i + 1},{v}_{i + 2},\ldots ,{v}_{2k}\) ，即至少 \(k - i/2\) 个顶点。另一方面， \({B}^{\prime }\) 至少包含 \({v}_{1},{v}_{2},\ldots ,{v}_{i - 1}\) 中 \(\left( {i - 1}\right) /2\) 比例的顶点，故至多包含 \({v}_{i + 1},{v}_{i + 2},\ldots ,{v}_{2k}\) 中 \(k - \left( {i + 1}\right) /2\) 比例的顶点。由此可得，在 \(T\) 中存在 \({v}_{i}\) 的外邻点 \({v}_{j}\) (其中 \(i + 1 \leq  j \leq  {2k}\) )不属于 \({B}^{\prime }\) 。将 \(y\) 定位于 \({v}_{j}\) ，并向 \({B}^{\prime }\) 添加顶点 \(y\) 及弧$(x, y)$，此时在 \(T\) 中获得了 \(B\) 的副本。经简单验证可知，该 \(B\) 副本满足所需的附加属性。
+\end{tcolorbox}
+
+Three further applications of median orders are described in Exercises4.1.16,4.1.17, and 4.1.18.
+
+\begin{tcolorbox}
+习题4.1.16、4.1.17和4.1.18中描述了中位序的另外三个应用场景。
+\end{tcolorbox}
+
+
+\section*{Exercises}
+
+
+\begin{comment}
+4.1.1
+a) Show that every tree with maximum degree \(k\) has at least \(k\) leaves.
+
+\begin{tcolorbox}
+a) 证明每个最大度为 \(k\) 的树至少具有 \(k\) 片叶子。
+\end{tcolorbox}
+
+b) Which such trees have exactly \(k\) leaves?
+
+\begin{tcolorbox}
+b) 哪些此类树恰好有 \(k\) 片叶子？
+\end{tcolorbox}
+
+4.1.2 Show that the following three statements are equivalent.
+
+\begin{tcolorbox}
+4.1.2 证明下列三个命题等价。
+\end{tcolorbox}
+
+a) \(G\) is connected and has \(n - 1\) edges.
+
+\begin{tcolorbox}
+a) \(G\) 连通且具有 \(n - 1\) 条边。
+\end{tcolorbox}
+
+b) \(G\) is a forest and has \(n - 1\) edges.
+
+\begin{tcolorbox}
+b) \(G\) 是森林且具有 \(n - 1\) 条边。
+\end{tcolorbox}
+
+c) \(G\) is a tree.
+
+\begin{tcolorbox}
+c) \(G\) 是树。
+\end{tcolorbox}
+
+4.1.3 A saturated hydrocarbon is a molecule \({C}_{m}{H}_{n}\) in which every carbon atom (C) has four bonds, every hydrogen atom (H) has one bond, and no sequence of bonds forms a cycle. Show that, for any positive integer \(m\) , the molecule \({C}_{m}{H}_{n}\) can exist only if \(n = {2m} + 2\) .
+
+\begin{tcolorbox}
+4.1.3 饱和烃分子 \({C}_{m}{H}_{n}\) 需满足:每个碳原子(C)形成四个键，每个氢原子(H)形成一个键，且键序列不构成环。证明对于任意正整数 \(m\) ，仅当 \(n = {2m} + 2\) 时该分子结构可能存在。
+\end{tcolorbox}
+
+4.1.4 Let \(G\) be a graph and \(F\) a maximal forest of \(G\) . Show that \(e\left( F\right)  = v\left( G\right)  -\)  \(c\left( G\right)\) .
+
+\begin{tcolorbox}
+4.1.4 设 \(G\) 为图， \(F\) 是 \(G\) 的极大森林。证明 \(e\left( F\right)  = v\left( G\right)  -\)  \(c\left( G\right)\) 。
+\end{tcolorbox}
+
+4.1.5 Prove Theorem 4.3 by induction on the number of edges of \(G\) .
+
+\begin{tcolorbox}
+4.1.5 通过对 \(G\) 的边数进行归纳来证明定理4.3。
+\end{tcolorbox}
+
+*4.1.6 Prove Theorem 4.4.
+
+\begin{tcolorbox}
+*4.1.6 证明定理4.4。
+\end{tcolorbox}
+
+4.1.7 Show that a sequence \(\left( {{d}_{1},{d}_{2},\ldots ,{d}_{n}}\right)\) of positive integers is a degree sequence of a tree if and only if \(\mathop{\sum }\limits_{{i = 1}}^{n}{d}_{i} = 2\left( {n - 1}\right)\) .
+
+\begin{tcolorbox}
+4.1.7 证明一个正整数序列 \(\left( {{d}_{1},{d}_{2},\ldots ,{d}_{n}}\right)\) 是树的度序列当且仅当 \(\mathop{\sum }\limits_{{i = 1}}^{n}{d}_{i} = 2\left( {n - 1}\right)\) 。
+\end{tcolorbox}
+
+4.1.8 CENTRE OF A GRAPH
+
+4.1.8 图的中心
+
+A centre of a graph \(G\) is a vertex \(u\) such that \(\max \{ d\left( {u,v}\right)  : v \in  V\}\) is as small as possible.
+
+\begin{tcolorbox}
+图 \(G\) 的中心是指顶点 \(u\) 使得 \(\max \{ d\left( {u,v}\right)  : v \in  V\}\) 尽可能小。
+\end{tcolorbox}
+
+a) Let \(T\) be a tree on at least three vertices, and let \({T}^{\prime }\) be the tree obtained from \(T\) by deleting all its leaves. Show that \(T\) and \({T}^{\prime }\) have the same centres.
+
+\begin{tcolorbox}
+a) 设 \(T\) 为至少有三个顶点的树， \({T}^{\prime }\) 是通过删除 \(T\) 所有叶子节点得到的树。证明 \(T\) 与 \({T}^{\prime }\) 具有相同的中心。
+\end{tcolorbox}
+
+b) Deduce that every tree has either exactly one centre or two, adjacent, centres.
+
+\begin{tcolorbox}
+b) 由此推断每棵树要么恰有一个中心，要么有两个相邻的中心。
+\end{tcolorbox}
+
+4.1.9
+
+a) Show that any simple graph with minimum degree \(k\) contains a copy of each rooted tree on \(k + 1\) vertices, rooted at any given vertex of the graph.
+
+\begin{tcolorbox}
+a) 证明任何最小度为 \(k\) 的简单图都包含以图中任意给定顶点为根的、具有 \(k + 1\) 个顶点的所有根树副本。
+\end{tcolorbox}
+
+b) Deduce that any simple graph with average degree at least \(2\left( {k - 1}\right)\) , where \(k - 1\) is a positive integer, contains a copy of each tree on \(k + 1\) vertices.
+
+\begin{tcolorbox}
+b) 推导出任何平均度至少为 \(2\left( {k - 1}\right)\) 的简单图(其中 \(k - 1\) 为正整数)都包含具有 \(k + 1\) 个顶点的所有树的副本。
+\end{tcolorbox}
+
+(P. Erdős and V.T. Sós (see Erdős (1964)) have conjectured that any simple graph with average degree greater than \(k - 1\) contains a copy of each tree on \(k + 1\) vertices; see Appendix A.)
+
+\begin{tcolorbox}
+(P. Erdős和V.T. Sós(见Erdős (1964))猜想:任何平均度大于 \(k - 1\) 的简单图都包含具有 \(k + 1\) 个顶点的所有树的副本，参见附录A。)
+\end{tcolorbox}
+
+4.1.10 Verify the properties (M1) and (M2) of median orders of tournaments.
+
+\begin{tcolorbox}
+4.1.10 验证锦标赛中位数阶的性质(M1)和(M2)。
+\end{tcolorbox}
+
+\[
+\text{ \_\_\_\_\_22\_\_\_\_\_ }
+\]
+
+4.1.11 Let \(G\) be a simple graph with vertex set \(V \mathrel{\text{ := }} \{ 1,2,\ldots ,n\}\) .
+
+\begin{tcolorbox}
+4.1.11 设 \(G\) 为顶点集是 \(V \mathrel{\text{ := }} \{ 1,2,\ldots ,n\}\) 的简单图。
+\end{tcolorbox}
+
+a) Show that the set of transpositions \(S \mathrel{\text{ := }} \{ \left( {i,j}\right)  : {ij} \in  E\}\) generates all permutations of \(V\) if and only if \(G\) is connected.
+
+\begin{tcolorbox}
+a) 证明置换集 \(S \mathrel{\text{ := }} \{ \left( {i,j}\right)  : {ij} \in  E\}\) 能生成 \(V\) 的所有排列当且仅当 \(G\) 是连通的。
+\end{tcolorbox}
+
+b) Deduce that \(S\) is a minimal set of transpositions that generates all permutations of \(V\) if and only if \(G\) is a tree.
+
+\begin{tcolorbox}
+b) 由此得出 \(S\) 是生成 \(V\) 所有排列的最小置换集当且仅当 \(G\) 是树。
+\end{tcolorbox}
+
+4.1.12 Let \(S \mathrel{\text{ := }} \left\{  {{x}_{1},{x}_{2},\ldots ,{x}_{n}}\right\}\) be an \(n\) -set, and let \(\mathcal{A} \mathrel{\text{ := }} \left\{  {{A}_{1},{A}_{2},\ldots ,{A}_{n}}\right\}\) be a family of \(n\) distinct subsets of \(S\) . Construct a graph \(G\) with vertex set \(\mathcal{A}\) , two vertices \({A}_{i}\) and \({A}_{j}\) being joined by an edge if their symmetric difference \({A}_{i}\bigtriangleup {A}_{j}\) is a singleton. Label the edge \({A}_{i}{A}_{j}\) by this singleton. By studying this labelled graph, prove that there is an element \({x}_{m} \in  S\) such that the sets \({A}_{1} \cup  \left\{  {x}_{m}\right\}  ,{A}_{2} \cup\)  \(\left\{  {x}_{m}\right\}  ,\ldots ,{A}_{n} \cup  \left\{  {x}_{m}\right\}\) are distinct. (J.A. Bondy)
+
+\begin{tcolorbox}
+4.1.12 设 \(S \mathrel{\text{ := }} \left\{  {{x}_{1},{x}_{2},\ldots ,{x}_{n}}\right\}\) 为 \(n\) 元集， \(\mathcal{A} \mathrel{\text{ := }} \left\{  {{A}_{1},{A}_{2},\ldots ,{A}_{n}}\right\}\) 是 \(S\) 的 \(n\) 个不同子集族。构造顶点集为 \(\mathcal{A}\) 的图 \(G\) ，若两顶点 \({A}_{i}\) 与 \({A}_{j}\) 的对称差 \({A}_{i}\bigtriangleup {A}_{j}\) 是单元素集，则用边连接并标记该边为 \({A}_{i}{A}_{j}\) 。通过研究此标记图，证明存在元素 \({x}_{m} \in  S\) 使得集合 \({A}_{1} \cup  \left\{  {x}_{m}\right\}  ,{A}_{2} \cup\)  \(\left\{  {x}_{m}\right\}  ,\ldots ,{A}_{n} \cup  \left\{  {x}_{m}\right\}\) 互不相同。(J.A. Bondy)
+\end{tcolorbox}
+
+4.1.13 Give an alternative proof of Exercise 4.1.12 by proceeding as follows. Suppose, by way of contradiction, that there is no such element \({x}_{m} \in  S\) , so that, for all \(i \in  \left\lbrack  {1,n}\right\rbrack\) , there exist distinct indices \(j\left( i\right)\) and \(k\left( i\right)\) such that \({A}_{j\left( i\right) } \cup  \left\{  {x}_{i}\right\}   = {A}_{k\left( i\right) }\) .
+
+\begin{tcolorbox}
+4.1.13 用反证法给出练习4.1.12的替代证明:假设不存在这样的元素 \({x}_{m} \in  S\) ，则对所有 \(i \in  \left\lbrack  {1,n}\right\rbrack\) 都存在不同下标 \(j\left( i\right)\) 和 \(k\left( i\right)\) 使得 \({A}_{j\left( i\right) } \cup  \left\{  {x}_{i}\right\}   = {A}_{k\left( i\right) }\) 。
+\end{tcolorbox}
+
+Let \(\mathbf{M}\) be the incidence matrix of the hypergraph(S, A)(so that \({m}_{ij} = 1\) if \({x}_{i} \in  {A}_{j}\) and \({m}_{ij} = 0\) otherwise), let \({\mathbf{c}}_{i}\) denote the column vector with -1 in position \(j\left( i\right) ,1\) in position \(k\left( i\right)\) , and 0 s elsewhere, let \(\mathbf{C}\) denote the \(n \times  n\) matrix whose \(i\) th column is \({\mathbf{c}}_{i}\) , and let \(\mathbf{j}\) be the row vector all of whose entries are 1 . Show that \(\mathbf{{MC}} = \mathbf{I}\) and \(\mathbf{{jC}} = \mathbf{0}\) , and derive a contradiction. (J. Greene)
+
+\begin{tcolorbox}
+设 \(\mathbf{M}\) 为超图(S, A)的关联矩阵(即当 \({x}_{i} \in  {A}_{j}\) 时 \({m}_{ij} = 1\) =1，否则 \({m}_{ij} = 0\) =0)，设 \({\mathbf{c}}_{i}\) 表示在第 \(j\left( i\right) ,1\) 位为-1、第 \(k\left( i\right)\) 位为1其余全零的列向量，设 \(\mathbf{C}\) 是由 \({\mathbf{c}}_{i}\) 作为第 \(i\) 列构成的 \(n \times  n\) 矩阵，设 \(\mathbf{j}\) 为全1行向量。证明 \(\mathbf{{MC}} = \mathbf{I}\) 与 \(\mathbf{{jC}} = \mathbf{0}\) 矛盾。(J. Greene)
+\end{tcolorbox}
+
+4.1.14 \(m\) identical pizzas are to be shared equally amongst \(n\) students.
+
+\begin{tcolorbox}
+4.1.14 将 \(m\) 个相同的披萨平均分配给 \(n\) 名学生。
+\end{tcolorbox}
+
+a) Show how this goal can be achieved by dividing the pizzas into a total of \(m + n - d\) pieces, where \(d\) is the greatest common divisor of \(m\) and \(n\) .
+
+\begin{tcolorbox}
+a) 通过将披萨分割成 \(d\) 块实现公平分配，其中 \(d\) 是 \(m\) 与 \(n\) 的最大公约数。
+\end{tcolorbox}
+
+b) By considering a suitable bipartite graph, show that no division into a smaller number of pieces will achieve the same objective. (H. Bass)
+
+\begin{tcolorbox}
+b) 通过构建二分图证明:若分割块数少于<b1></b1>则无法实现公平分配。(H. Bass)
+\end{tcolorbox}
+
+4.1.15 Rooted trees \({T}_{1}\left( {x}_{1}\right)\) and \({T}_{2}\left( {x}_{2}\right)\) are isomorphic if there is an isomorphism from \({T}_{1}\) to \({T}_{2}\) mapping \({x}_{1}\) to \({x}_{2}\) . A rooted tree is uniform if the degree of a vertex depends only on its distance from the root. Prove that every \(x\) -tree on \(n\) vertices has exactly \(n\) nonisomorphic uniform \(x\) -subtrees.
+
+\begin{tcolorbox}
+4.1.15 当存在从 \({T}_{1}\) 到 \({T}_{2}\) 的同构映射将 \({x}_{1}\) 映射至 \({x}_{2}\) 时，称有根树 \({T}_{1}\left( {x}_{1}\right)\) 与 \({T}_{2}\left( {x}_{2}\right)\) 同构。若树中顶点度数仅与其到根节点的距离相关，则称该有根树为均匀树。证明每个具有 \(n\) 个顶点的 \(x\) -树恰有 \(n\) 个互不同构的均匀 \(x\) -子树。
+\end{tcolorbox}
+
+(M.K. Goldberg and I.A. Klipker)
+
+\begin{tcolorbox}
+(M.K. Goldberg与I.A. Klipker)
+\end{tcolorbox}
+
+4.1.16 Let \({v}_{1},{v}_{2},\ldots ,{v}_{n}\) be a median order of an even tournament \(T\) . Show that \(\left( {{v}_{1},{v}_{2},\ldots ,{v}_{n},{v}_{1}}\right)\) is a directed Hamilton cycle of \(T\) . (S. Thomassé)
+
+\begin{tcolorbox}
+4.1.16 设 \({v}_{1},{v}_{2},\ldots ,{v}_{n}\) 为偶数阶竞赛图 \(T\) 的中位序，证明 \(\left( {{v}_{1},{v}_{2},\ldots ,{v}_{n},{v}_{1}}\right)\) 构成 \(T\) 的有向哈密顿圈。(S. Thomassé)
+\end{tcolorbox}
+
+4.1.17 A king in a tournament is a vertex \(v\) from which every vertex is reachable by a directed path of length at most two. Show that every tournament \(T\) has a king by proceeding as follows.
+
+\begin{tcolorbox}
+4.1.17 竞赛图中的国王顶点 \(v\) 满足:任何顶点都可通过长度不超过2的有向路径到达。按下列步骤证明每个竞赛图 \(T\) 都存在国王顶点。
+\end{tcolorbox}
+
+Let \({v}_{1},{v}_{2},\ldots ,{v}_{n}\) be a median order of \(T\) .
+
+\begin{tcolorbox}
+设 \({v}_{1},{v}_{2},\ldots ,{v}_{n}\) 为 \(T\) 的中位序。
+\end{tcolorbox}
+
+a) Suppose that \({v}_{j}\) dominates \({v}_{i}\) , where \(i < j\) . Show that there is an index \(k\) with \(i < k < j\) such that \({v}_{i}\) dominates \({v}_{k}\) and \({v}_{k}\) dominates \({v}_{j}\) .
+
+\begin{tcolorbox}
+a) 假设 \({v}_{j}\) 支配 \({v}_{i}\) (其中 \(i < j\) )，证明存在下标 \(k\) (满足 \(i < k < j\) )使得 \({v}_{i}\) 支配 \({v}_{k}\) 且 \({v}_{k}\) 支配 \({v}_{j}\) 。
+\end{tcolorbox}
+
+b) Deduce that \({v}_{1}\) is a king in \(T\) . (F. Havet and S. Thomassé)
+
+\begin{tcolorbox}
+b) 由此推导 \({v}_{1}\) 是 \(T\) 中的国王顶点。(F. Havet与S. Thomassé)
+\end{tcolorbox}
+
+4.1.18 A second outneighbour of a vertex \(v\) in a digraph is a vertex whose distance from \(v\) is exactly two. Show that every tournament \(T\) has a vertex with at least as many second outneighbours as (first) outneighbours, by proceeding as follows.
+
+\begin{tcolorbox}
+4.1.18 有向图中顶点 \(v\) 的二级外邻指与其距离恰为2的顶点。按下列步骤证明:每个竞赛图 \(T\) 都存在顶点，其二级外邻数量不少于(一级)外邻数量。
+\end{tcolorbox}
+
+Let \({v}_{1},{v}_{2},\ldots ,{v}_{n}\) be a median order of a tournament \(T\) . Colour the outneigh-bours of \({v}_{n}\) red, both \({v}_{n}\) and those of its in-neighbours which dominate every red vertex preceding them in the median order black, and the remaining in-neighbours of \({v}_{n}\) blue. (Note that every vertex of \(T\) is thereby coloured, because \(T\) is a tournament.)
+
+\begin{tcolorbox}
+设 \({v}_{1},{v}_{2},\ldots ,{v}_{n}\) 为竞赛图 \(T\) 的中位序。将 \({v}_{n}\) 的外邻染红，将 \({v}_{n}\) 及其满足"在中位序中支配所有前驱红顶点"的内邻染黑，其余内邻染蓝。(注意:由于 \(T\) 是竞赛图，所有顶点均被染色。)
+\end{tcolorbox}
+
+a) Show that every blue vertex is a second outneighbour of \({v}_{n}\) .
+
+\begin{tcolorbox}
+a) 证明每个蓝顶点都是 \({v}_{n}\) 的二级外邻。
+\end{tcolorbox}
+
+b) Consider the intervals of the median order into which it is subdivided by the black vertices. Using property(M2), show that each such interval includes at least as many blue vertices as red vertices.
+
+\begin{tcolorbox}
+b) 考虑中位序区间被黑色顶点划分后的子区间。利用性质(M2)，证明每个此类子区间包含的蓝色顶点数不少于红色顶点数。
+\end{tcolorbox}
+
+c) Deduce that \({v}_{n}\) has at least as many second outneighbours as outneighbours. (F. Havet and S. Thomassé)
+
+\begin{tcolorbox}
+c) 推导出 \({v}_{n}\) 的第二外邻数不少于其外邻数。(F. Havet与S. Thomassé)
+\end{tcolorbox}
+
+(P. D. Seymour has conjectured that every oriented graph has a vertex with at least as many second outneighbours as outneighbours; see Appendix A)
+
+\begin{tcolorbox}
+(P. D. Seymour猜想每个有向图都存在一个顶点，其第二外邻数不少于外邻数；参见附录A)
+\end{tcolorbox}
+
+4.1.19
+
+a) Show that the cube of a tree on at least three vertices has a Hamilton cycle. (M. Sekanina)
+
+\begin{tcolorbox}
+a) 证明至少含三个顶点的树的立方图存在哈密顿圈。(M. Sekanina)
+\end{tcolorbox}
+
+b) Find a tree whose square has no Hamilton cycle.
+
+\begin{tcolorbox}
+b) 找出一个平方图不含哈密顿圈的树。
+\end{tcolorbox}
+
+(Fleischner (1974) characterized the graphs whose squares have Hamilton cycles; see also Ríha (1991).)
+
+\begin{tcolorbox}
+(Fleischner (1974) 刻画了平方图具有哈密顿圈的性质；另见Ríha (1991)。)
+\end{tcolorbox}
+
+\(\star  {4.1.20}\)
+
+a) Let \({T}_{1}\) and \({T}_{2}\) be subtrees of a tree \(T\) . Show that \({T}_{1} \cap  {T}_{2}\) and \({T}_{1} \cup  {T}_{2}\) are subtrees of \(T\) if and only if \({T}_{1} \cap  {T}_{2} \neq  \varnothing\) .
+
+\begin{tcolorbox}
+a) 设 \({T}_{1}\) 和 \({T}_{2}\) 是树 \(T\) 的子树。证明 \({T}_{1} \cap  {T}_{2}\) 与 \({T}_{1} \cup  {T}_{2}\) 同为 \(T\) 的子树当且仅当 \({T}_{1} \cap  {T}_{2} \neq  \varnothing\) 。
+\end{tcolorbox}
+
+b) Let \(\mathcal{T}\) be a family of subtrees of a tree \(T\) . Deduce, by induction on \(\left| \mathcal{T}\right|\) , that if any two members of \(\mathcal{T}\) have a vertex in common, then there is a vertex of \(T\) which belongs to all members of \(\mathcal{T}\) . (In other words, show that the family of subtrees of a tree have the Helly Property (defined in Exercise 1.3.7).)
+
+\begin{tcolorbox}
+b) 设 \(\mathcal{T}\) 是树 \(T\) 的子树族。通过对 \(\left| \mathcal{T}\right|\) 进行归纳推导:若 \(\mathcal{T}\) 中任意两棵子树存在公共顶点，则 \(T\) 存在一个顶点属于 \(\mathcal{T}\) 所有成员。(换言之，证明树的子树族具有Helly性质(定义见习题1.3.7)。)
+\end{tcolorbox}
+
+4.1.21 König's Lemma
+
+\begin{tcolorbox}
+4.1.21 柯尼希引理
+\end{tcolorbox}
+
+Show that every locally-finite infinite tree contains a one-way infinite path. (D. König)
+
+\begin{tcolorbox}
+证明每个局部有限的无限树都包含一条单向无限路径。(D. König)
+\end{tcolorbox}
+\end{comment}
+\section{Spanning Trees生成树}
+
+
+\begin{definition}{subtree,spanning tree}
+A \textbf{subtree} of a graph is a \underline{subgraph} which is a tree. If this tree is a \underline{spanning subgraph}, it is called a \textbf{spanning tree} of the graph. Figure 4.3 shows a decomposition of the wheel \({W}_{4}\) into two spanning trees.
+\end{definition}
+
+\begin{tcolorbox}
+图的子树是指作为子图的树。若该树是生成子图，则称为图的生成树。图4.3展示了轮图 \({W}_{4}\) 分解为两棵生成树的情形。
+\end{tcolorbox}
+
+\begin{center}
+\includegraphics[width=0.2\textwidth]{images/bo_d31e24n7aajc738tfcjg_13_662_1548_210_208_0.jpg}
+\end{center}
+\hspace*{3em} 
+
+Fig. 4.3. Two spanning trees of the wheel \({W}_{4}\)
+
+
+
+If a graph \(G\) has a spanning tree \(T\) , then \(G\) is connected because any two vertices of \(G\) are connected by a path in \(T\) , and hence in \(G\) . On the other hand, if \(G\) is a connected graph which is not a tree, and \(e\) is an edge of a cycle of \(G\) , then \(G \smallsetminus  e\) is a spanning subgraph of \(G\) which is also connected because, by Proposition3.2
+
+\begin{tcolorbox}
+若图 \(G\) 有生成树 \(T\) ，则 \(G\) 连通——因 \(G\) 中任意两顶点都可通过 \(T\) (进而在 \(G\) 中)的路径相连。反之，若非树的连通图 \(G\) 的某条边 \(e\) 位于循环中，则根据命题3.2， \(G \smallsetminus  e\) 作为 \(G\) 的生成子图仍保持连通性
+\end{tcolorbox}
+
+\(e\) is not a cut edge of \(G\) . By repeating this process of deleting edges in cycles until every edge which remains is a cut edge, we obtain a spanning tree of \(G\) . Thus we have the following theorem, which provides yet another characterization of connected graphs.
+
+\begin{tcolorbox}
+\({3.2},e\) 不是 \(G\) 的割边。通过持续删除循环中的边直至剩余边均为割边，最终得到 \(G\) 的生成树。因此我们得到以下定理，这为连通图提供了另一种等价刻画。
+\end{tcolorbox}
+
+\begin{theorem}
+A graph is \underline{connected} if and only if it has a \underline{spanning tree}.
+\end{theorem}
+
+
+\begin{tcolorbox}
+\textbf{定理4.6} 图是连通的当且仅当它存在生成树。
+\end{tcolorbox}
+
+It is easy to see that \underline{every tree is bipartite}. We now use Theorem 4.6 to derive a characterization of bipartite graphs.
+
+\begin{tcolorbox}
+显而易见，每棵树都是二分图。现在我们利用定理4.6来推导二分图的特征性质。
+\end{tcolorbox}
+
+\begin{theorem}
+A graph is \underline{bipartite} if and only if it contains\underline{ no odd cycle}.
+\end{theorem}
+
+
+\begin{tcolorbox}
+\textbf{定理4.7} 一个图是二分图当且仅当它不包含奇数长度的环。
+\end{tcolorbox}
+
+\begin{proof}
+Clearly, a graph is bipartite if and only if each of its components is bipartite, and contains an odd cycle if and only if one of its components contains an odd cycle. Thus, it suffices to prove the theorem for connected graphs.
+\end{proof}
+
+
+\begin{tcolorbox}
+证明 显然，一个图是二分图当且仅当其每个连通分量都是二分图，且包含奇数环当且仅当某个连通分量包含奇数环。因此，只需对连通图证明该定理即可。
+\end{tcolorbox}
+
+Let \(G\left\lbrack  {X,Y}\right\rbrack\) be a connected bipartite graph. Then the vertices of any path in \(G\) belong alternately to \(X\) and to \(Y\) . Thus, all paths connecting vertices in different parts are of odd length and all paths connecting vertices in the same part are of even length. Because, by definition, each edge of \(G\) has one end in \(X\) and one end in \(Y\) , it follows that every cycle of \(G\) is of even length.
+
+\begin{tcolorbox}
+设 \(G\left\lbrack  {X,Y}\right\rbrack\) 为连通二分图，则 \(G\) 中任意路径的顶点交替属于 \(X\) 和 \(Y\) 。因此，连接不同分区的顶点路径长度为奇数，而连接同一分区顶点的路径长度为偶数。根据定义， \(G\) 的每条边一端在 \(X\) 、另一端在 \(Y\) ，故 \(G\) 的每个环都是偶数长度。
+\end{tcolorbox}
+
+Conversely, suppose that \(G\) is a connected graph without odd cycles. By Theorem 4.6, \(G\) has a spanning tree \(T\) . Let \(x\) be a vertex of \(T\) . By Proposition 4.1, any vertex \(v\) of \(T\) is connected to \(x\) by a unique path in \(T\) . Let \(X\) denote the set of vertices \(v\) for which this path is of even length, and set \(Y \mathrel{\text{ := }} V \smallsetminus  X\) . Then(X, Y) is a bipartition of \(T\) . We claim that(X, Y)is also a bipartition of \(G\) .
+
+\begin{tcolorbox}
+反之，设 \(G\) 是不含奇数环的连通图。根据定理4.6， \(G\) 存在生成树 \(T\) 。取 \(T\) 的顶点 \(x\) ，由命题4.1可知， \(T\) 中任意顶点 \(v\) 通过唯一路径与 \(x\) 相连。令 \(X\) 表示路径长度为偶数的顶点 \(v\) 集合，并设 \(Y \mathrel{\text{ := }} V \smallsetminus  X\) ，则$(X, Y)$构成 \(T\) 的二分划分。我们断言$(X, Y)$也是 \(G\) 的二分划分。
+\end{tcolorbox}
+
+To see this, consider an edge \(e = {uv}\) of \(E\left( G\right)  \smallsetminus  E\left( T\right)\) , and let \(P \mathrel{\text{ := }} {uTv}\) be the unique \({uv}\) -path in \(T\) . By hypothesis, the cycle \(P + e\) is even, so \(P\) is odd. Therefore the ends of \(P\) , and hence the ends of \(e\) , belong to distinct parts. It follows that (X, Y)is indeed a bipartition of \(G\) .
+
+\begin{tcolorbox}
+验证如下:考虑 \(E\left( G\right)  \smallsetminus  E\left( T\right)\) 的边 \(e = {uv}\) ，设 \(P \mathrel{\text{ := }} {uTv}\) 为 \(T\) 中的唯一 \({uv}\) -路径。根据假设，环 \(P + e\) 为偶数长度，故 \(P\) 为奇数长度。因此 \(P\) 的端点(即 \(e\) 的端点)必属不同分区，由此证得(X, Y)确实是 \(G\) 的二分划分。
+\end{tcolorbox}
+
+
+\subsection{CAYLEY'S FORMULA凯莱公式}
+
+There is a remarkably simple formula for the number of labelled trees on \(n\) vertices (or, equivalently, for the number of spanning trees in the complete graph \({K}_{n}\) ). This formula was discovered by Cayley (1889), who was interested in representing certain hydrocarbons by graphs and, in particular, by trees (see Exercise 4.1.3). A wide variety of proofs have since been found for Cayley's Formula (see Moon (1967)). We present here a particularly elegant one, due to Pitman (1999). It makes use of the concept of a branching forest, that is, a digraph each of whose components is a branching.
+
+\begin{tcolorbox}
+关于 \(n\) 个顶点的标号树数量(等价于完全图 \({K}_{n}\) 中生成树的数量)，存在一个极其简洁的公式。该公式由凯莱(1889)发现，他当时正致力于用图论表示特定碳氢化合物，尤其是树结构(见习题4.1.3)。此后学界为凯莱公式找到了多种证明方法(参见Moon(1967))。此处我们展示Pitman(1999)提出的优雅证明，其中运用了分支森林的概念——即每个连通分量都是分支的有向图。
+\end{tcolorbox}
+
+\begin{theorem}{CAYLEY'S FORMULA}
+The number of labelled trees on \(n\) vertices is \({n}^{n - 2}\) .
+
+\end{theorem}
+
+
+\begin{tcolorbox}
+具有 \(n\) 个顶点的标号树数量为 \({n}^{n - 2}\) 。
+\end{tcolorbox}
+
+\begin{proof}
+We show, by counting in two ways, that the number of labelled branchings on \(n\) vertices is \({n}^{n - 1}\) . Cayley’s Formula then follows directly, because each labelled tree on \(n\) vertices gives rise to \(n\) labelled branchings, one for each choice of the root vertex.
+
+
+
+\begin{tcolorbox}
+证明 我们通过双重计数法证明: \(n\) 个顶点上的标号分支数量是 \({n}^{n - 1}\) 。凯莱公式由此直接得证，因为每个 \(n\) 顶点的标号树对应 \(n\) 个标号分支(每个根顶点选择对应一个分支)。
+\end{tcolorbox}
+
+Consider, first, the number of ways in which a labelled branching on \(n\) vertices can be built up, one edge at a time, starting with the empty graph on \(n\) vertices. In order to end up with a branching, the subgraph constructed at each stage must be a branching forest. Initially, this branching forest has \(n\) components, each consisting of an isolated vertex. At each stage, the number of components decreases by one. If there are \(k\) components, the number of choices for the new edge(u, v)is \(n\left( {k - 1}\right)\) : any one of the \(n\) vertices may play the role of \(u\) , whereas \(v\) must be the root of one of the \(k - 1\) components which do not contain \(u\) . The total number of ways of constructing a branching on \(n\) vertices in this way is thus
+
+\begin{tcolorbox}
+首先考虑在 \(n\) 个顶点上构建带标号分支图的方式数目，每次添加一条边，从 \(n\) 个顶点的空图开始。为了最终得到分支图，每个阶段构造的子图必须是分支森林。初始时，该分支森林包含 \(n\) 个连通分量，每个分量是一个孤立顶点。每添加一条边，连通分量数减一。若当前有 \(k\) 个连通分量，则新边$(u, v)$的选择方式共有 \(n\left( {k - 1}\right)\) 种:其中 \(n\) 个顶点均可作为 \(u\) ，而 \(v\) 必须是不包含 \(u\) 的 \(k - 1\) 个连通分量之一的根顶点。因此，通过此方法在 \(n\) 个顶点上构建分支图的总方式数为
+\end{tcolorbox}
+
+\[
+\mathop{\prod }\limits_{{i = 1}}^{{n - 1}}n\left( {n - i}\right)  = {n}^{n - 1}\left( {n - 1}\right) !
+\]
+
+On the other hand, any individual branching on \(n\) vertices is constructed exactly (n - 1)! times by this procedure, once for each of the orders in which its \(n - 1\) edges are selected. It follows that the number of labelled branchings on \(n\) vertices is \({n}^{n - 1}\) .
+
+\begin{tcolorbox}
+另一方面，每个 \(n\) 顶点上的特定分支图在此过程中恰好被构造$(n-1)!$次，对应其 \(n - 1\) 条边被选中的不同顺序。由此可得， \(n\) 个顶点上带标号分支图的数量为 \({n}^{n - 1}\) 。
+\end{tcolorbox}
+\end{proof}
+Another proof of Cayley's Formula is outlined in Exercise 4.2.11.
+
+\begin{tcolorbox}
+凯莱公式的另一种证明方法见习题4.2.11。
+\end{tcolorbox}
+
+We denote the number of spanning trees in an arbitrary graph \(G\) by \(t\left( G\right)\) . Cayley’s Formula says that \(t\left( {K}_{n}\right)  = {n}^{n - 2}\) . There is a simple recursive formula relating the number of spanning trees of a graph \(G\) to the numbers of spanning trees in the two graphs \(G \smallsetminus  e\) and \(G/e\) obtained from \(G\) by deleting and contracting a link \(e\) (Exercise 4.2.1).
+
+\begin{tcolorbox}
+我们用 \(t\left( G\right)\) 表示任意图 \(G\) 的生成树数目。凯莱公式指出 \(t\left( {K}_{n}\right)  = {n}^{n - 2}\) 。存在一个简单递归公式，将图 \(G\) 的生成树数目与通过删除和收缩边 \(e\) 得到的两个图 \(G \setminus  e\) 和 \(G/e\) 的生成树数目相关联(习题4.2.1)。
+\end{tcolorbox}
+
+\begin{proposition}
+Let \(G\) be a graph and \(e\) a link of \(G\) . Then
+
+\begin{tcolorbox}
+\textbf{命题4.9 }设 \(G\) 为图， \(e\) 是 \(G\) 的一条边，则
+\end{tcolorbox}
+
+\[
+t\left( G\right)  = t\left( {G \smallsetminus  e}\right)  + t\left( {G/e}\right)
+\]
+\end{proposition}
+\section*{Exercises}
+
+\begin{comment}
+
+\(\star  \mathbf{{4.2.1}}\) Let \(G\) be a connected graph and \(e\) a link of \(G\) .
+
+\begin{tcolorbox}
+\(\star  \mathbf{{4.2.1}}\) 设 \(G\) 为连通图， \(e\) 是 \(G\) 的一条边。
+\end{tcolorbox}
+
+a) Describe a one-to-one correspondence between the set of spanning trees of \(G\) that contain \(e\) and the set of spanning trees of \(G/e\) .
+
+\begin{tcolorbox}
+a) 描述包含边 \(e\) 的 \(G\) 的生成树集合与 \(G/e\) 的生成树集合之间的一一对应关系。
+\end{tcolorbox}
+
+b) Deduce Proposition 4.9.
+
+\begin{tcolorbox}
+b) 推导命题4.9。
+\end{tcolorbox}
+
+4.2 .2
+
+a) Let \(G\) be a graph with no loops or cut edges. Show that \(t\left( G\right)  \geq  e\left( G\right)\) .
+
+\begin{tcolorbox}
+a) 设 \(G\) 为无自环且无割边的图。证明 \(t\left( G\right)  \geq  e\left( G\right)\) 。
+\end{tcolorbox}
+
+b) For which such graphs does equality hold?
+
+\begin{tcolorbox}
+b) 对于哪些此类图等号成立？
+\end{tcolorbox}
+
+4.2.3 Let \(G\) be a connected graph and let \(x\) be a specified vertex of \(G\) . A spanning \(x\) -tree \(T\) of \(G\) is called a distance tree of \(G\) with root \(x\) if \({d}_{T}\left( {x,v}\right)  = {d}_{G}\left( {x,v}\right)\) for all \(v \in  V\) .
+
+\begin{tcolorbox}
+4.2.3 设 \(G\) 为连通图， \(x\) 是 \(G\) 的指定顶点。若 \(G\) 的生成 \(x\) -树 \(T\) 满足对所有 \(v \in  V\) 有 \({d}_{T}\left( {x,v}\right)  = {d}_{G}\left( {x,v}\right)\) ，则称其为以 \(x\) 为根的距离树。
+\end{tcolorbox}
+
+a) Show that \(G\) has a distance tree with root \(x\) .
+
+\begin{tcolorbox}
+a) 证明 \(G\) 存在以 \(x\) 为根的距离树。
+\end{tcolorbox}
+
+b) Deduce that a connected graph of diameter \(d\) has a spanning tree of diameter at most \({2d}\) .
+
+\begin{tcolorbox}
+b) 推导直径为 \(d\) 的连通图必存在直径不超过 \({2d}\) 的生成树。
+\end{tcolorbox}
+
+\(\star  \mathbf{{4.2}.4}\) Show that the incidence matrix of a graph is totally unimodular (defined in Exercise 1.5.7) if and only if the graph is bipartite.
+
+\begin{tcolorbox}
+\(\star  \mathbf{{4.2}.4}\) 证明图的关联矩阵完全幺模(定义见习题1.5.7)当且仅当该图为二分图。
+\end{tcolorbox}
+
+4.2.5 A fan is the join \(P \vee  {K}_{1}\) of a path \(P\) and a single vertex. Determine the numbers of spanning trees in:
+
+\begin{tcolorbox}
+4.2.5 扇图是路径 \(P\) 与单顶点的联图 \(P \vee  {K}_{1}\) 。求下列图的生成树数目:
+\end{tcolorbox}
+
+a) the fan \({F}_{n}\) on \(n\) vertices, \(n \geq  2\) ,
+
+\begin{tcolorbox}
+a) 顶点数为 \({F}_{n}\) 的扇形图 \(n\) ， \(n \geq  2\) ，
+\end{tcolorbox}
+
+b) the wheel \({W}_{n}\) with \(n\) spokes, \(n \geq  3\) .
+
+\begin{tcolorbox}
+b) 具有 \({W}_{n}\) 条辐条的轮形图 \(n\) ， \(n \geq  3\) 。
+\end{tcolorbox}
+
+4.2.6 Let \(G\) be an edge-transitive graph.
+
+\begin{tcolorbox}
+4.2.6 设 \(G\) 为边传递图。
+\end{tcolorbox}
+
+a) Show that each edge of \(G\) lies in exactly \(\left( {n - 1}\right) t\left( G\right) /m\) spanning trees of \(G\) .
+
+\begin{tcolorbox}
+a) 证明 \(G\) 的每条边恰好属于 \(\left( {n - 1}\right) t\left( G\right) /m\) 棵 \(G\) 的生成树。
+\end{tcolorbox}
+
+b) Deduce that \(t\left( {G \smallsetminus  e}\right)  = \left( {m - n + 1}\right) t\left( G\right) /m\) and \(t\left( {G/e}\right)  = \left( {n - 1}\right) t\left( G\right) /m\) .
+
+\begin{tcolorbox}
+b) 推导出 \(t\left( {G \smallsetminus  e}\right)  = \left( {m - n + 1}\right) t\left( G\right) /m\) 和 \(t\left( {G/e}\right)  = \left( {n - 1}\right) t\left( G\right) /m\) 。
+\end{tcolorbox}
+
+c) Deduce that \(t\left( {K}_{n}\right)\) is divisible by \(n\) , if \(n \geq  3\) , and that \(t\left( {K}_{n,n}\right)\) is divisible by \({n}^{2}\) .
+
+\begin{tcolorbox}
+c) 推导出:若 \(n \geq  3\) ，则 \(t\left( {K}_{n}\right)\) 可被 \(n\) 整除；且 \(t\left( {K}_{n,n}\right)\) 可被 \({n}^{2}\) 整除。
+\end{tcolorbox}
+
+d) Without appealing to Cayley’s Formula (Theorem 4.8), determine \(t\left( {K}_{4}\right)\) , \(t\left( {K}_{5}\right)\) , and \(t\left( {K}_{3,3}\right)\) .
+
+\begin{tcolorbox}
+d) 在不引用凯莱公式(定理4.8)的情况下，确定 \(t\left( {K}_{4}\right)\) 、 \(t\left( {K}_{5}\right)\) 和 \(t\left( {K}_{3,3}\right)\) 。
+\end{tcolorbox}
+
+4.2 .7
+
+a) Let \(G\) be a simple graph on \(n\) vertices, and let \(H\) be the graph obtained from \(G\) by replacing each edge of \(G\) by \(k\) multiple edges. Show that \(t\left( H\right)  = {k}^{n - 1}t\left( G\right)\) .
+
+\begin{tcolorbox}
+a) 设 \(G\) 是具有 \(n\) 个顶点的简单图， \(H\) 是通过将 \(G\) 的每条边替换为 \(k\) 条多重边得到的图。证明 \(t\left( H\right)  = {k}^{n - 1}t\left( G\right)\) 。
+\end{tcolorbox}
+
+b) Let \(G\) be a graph on \(n\) vertices and \(m\) edges, and let \(H\) be the graph obtained from \(G\) by subdividing each edge of \({Gk} - 1\) times. Show that \(t\left( H\right)  = {k}^{m - n + 1}t\left( G\right) .\)
+
+\begin{tcolorbox}
+b) 设 \(G\) 是具有 \(n\) 个顶点和 \(m\) 条边的图， \(H\) 是通过将 \({Gk} - 1\) 的每条边细分 \(t\left( H\right)  = {k}^{m - n + 1}t\left( G\right) .\) 次得到的图。证明 \(t\left( H\right)  = {k}^{m - n + 1}t\left( G\right) .\)
+\end{tcolorbox}
+
+\(\star  \mathbf{{4.2.8}}\) Using Theorem 4.7 and Exercise 3.4.11b, show that a digraph contains a directed odd cycle if and only if some strong component is not bipartite.
+
+\begin{tcolorbox}
+\(\star  \mathbf{{4.2.8}}\) 运用定理4.7和习题3.4.11b，证明有向图包含有向奇环当且仅当某个强连通分量不是二分图。
+\end{tcolorbox}
+
+\(\star  \mathbf{{4.2.9}}\) A branching in a digraph is a spanning branching if it includes all vertices of the digraph.
+
+\begin{tcolorbox}
+\(\star  \mathbf{{4.2.9}}\) 有向图中的分支若包含该图所有顶点，则称为生成分支。
+\end{tcolorbox}
+
+a) Show that a digraph \(D\) has a spanning \(x\) -branching if and only if \({\partial }^{ + }\left( X\right)  \neq  \varnothing\) for every proper subset \(X\) of \(V\) that includes \(x\) .
+
+\begin{tcolorbox}
+a) 证明有向图 \(D\) 存在生成 \(x\) -分支当且仅当:对于每个包含 \(x\) 的 \(V\) 真子集 \(X\) ，都有 \({\partial }^{ + }\left( X\right)  \neq  \varnothing\) 。
+\end{tcolorbox}
+
+b) Deduce that a digraph is strongly connected if and only if it has a spanning \(v\) -branching for every vertex \(v\) .
+
+\begin{tcolorbox}
+b) 推导出:有向图是强连通的当且仅当对于每个顶点 \(v\) ，都存在生成 \(v\) -分支。
+\end{tcolorbox}
+
+4.2.10 NonRECONSTRUCTIBLE INFINITE GRAPHS
+
+
+4.2.10 不可重构的无限图
+
+
+Let \(T \mathrel{\text{ := }} {T}_{\infty }\) denote the infinite tree in which each vertex is of countably infinite degree, and let \(F \mathrel{\text{ := }} 2{T}_{\infty }\) denote the forest consisting of two disjoint copies of \({T}_{\infty }\) . Show that(T, F)is a nonreconstructible pair.
+
+\begin{tcolorbox}
+设 \(T \mathrel{\text{ := }} {T}_{\infty }\) 表示每个顶点都具有可数无限度的无限树， \(F \mathrel{\text{ := }} 2{T}_{\infty }\) 表示由两棵不相交的 \({T}_{\infty }\) 副本组成的森林。证明(T, F)构成不可重构对。
+\end{tcolorbox}
+
+4.2.11 Prüfer Code
+
+\begin{tcolorbox}
+4.2.11 普鲁弗编码
+\end{tcolorbox}
+
+Let \({K}_{n}\) be the labelled complete graph with vertex set \(\{ 1,2,\ldots ,n\}\) , where \(n \geq  3\) . With each spanning tree \(T\) of \({K}_{n}\) one can associate a unique sequence \(\left( {{t}_{1},{t}_{2},\ldots ,{t}_{n - 2}}\right)\) , known as the Prüfer code of \(T\) , as follows. Let \({s}_{1}\) denote the first vertex (in the the ordered set \(\left( {1,2,\ldots ,n}\right)\) ) which is a leaf of \(T\) , and let \({t}_{1}\) be the neighbour of \({s}_{1}\) in \(T\) . Now let \({s}_{2}\) denote the first vertex which is a leaf of \(T - {s}_{1}\) , and \({t}_{2}\) the neighbour of \({s}_{2}\) in \(T - {s}_{1}\) . Repeat this operation until \({t}_{n - 2}\) is defined and a tree with just two vertices remains. (If \(n \leq  2\) , the Prüfer code of \(T\) is taken to be the empty sequence.)
+
+\begin{tcolorbox}
+设 \({K}_{n}\) 是顶点集为 \(\{ 1,2,\ldots ,n\}\) (其中 \(n \geq  3\) )的带标号完全图。对于 \({K}_{n}\) 的每个生成树 \(T\) ，可按如下方式关联唯一序列 \(\left( {{t}_{1},{t}_{2},\ldots ,{t}_{n - 2}}\right)\) (称为 \(T\) 的普鲁弗码):设 \({s}_{1}\) 是 \(T\) 的第一个叶顶点(按有序集 \(\left( {1,2,\ldots ,n}\right)\) 排序)， \({t}_{1}\) 是 \({s}_{1}\) 在 \(T\) 中的邻点。接着设 \({s}_{2}\) 是 \(T - {s}_{1}\) 的第一个叶顶点， \({t}_{2}\) 是 \({s}_{2}\) 在 \(T - {s}_{1}\) 中的邻点。重复此操作直至 \({t}_{n - 2}\) 被定义且仅剩两个顶点的树。(若 \(n \leq  2\) ，则 \(T\) 的普鲁弗码记为空序列。)
+\end{tcolorbox}
+
+a) List all the spanning trees of \({K}_{4}\) and their Prüfer codes.
+
+\begin{tcolorbox}
+a) 列出 \({K}_{4}\) 的所有生成树及其Prüfer编码。
+\end{tcolorbox}
+
+b) Show that every sequence \(\left( {{t}_{1},{t}_{2},\ldots ,{t}_{n - 2}}\right)\) of integers from the set \(\{ 1,2,\ldots ,n\}\) is the Prüfer code of a unique spanning tree of \({K}_{n}\) .
+
+\begin{tcolorbox}
+b) 证明集合 \(\{ 1,2,\ldots ,n\}\) 中每个整数序列 \(\left( {{t}_{1},{t}_{2},\ldots ,{t}_{n - 2}}\right)\) 都是 \({K}_{n}\) 唯一生成树的Prüfer编码。
+\end{tcolorbox}
+
+c) Deduce Cayley's Formula (see Theorem 4.8).
+
+\begin{tcolorbox}
+c) 推导凯莱公式(参见定理4.8)。
+\end{tcolorbox}
+
+(H. Prüfer)
+
+4.2 .12
+
+a) For a sequence \({d}_{1},{d}_{2},\ldots ,{d}_{n}\) of \(n\) positive integers whose sum is equal to \({2n} - 2\) , let \(t\left( {n;{d}_{1},{d}_{2},\ldots ,{d}_{n}}\right)\) denote the number of trees on \(n\) vertices \({v}_{1},{v}_{2},\ldots ,{v}_{n}\) such that \(d\left( {v}_{i}\right)  = {d}_{i},1 \leq  i \leq  n\) . Show that
+
+\begin{tcolorbox}
+a) 对于和为 \({2n} - 2\) 的 \(n\) 个正整数序列 \({d}_{1},{d}_{2},\ldots ,{d}_{n}\) ，设 \(t\left( {n;{d}_{1},{d}_{2},\ldots ,{d}_{n}}\right)\) 表示满足 \(d\left( {v}_{i}\right)  = {d}_{i},1 \leq  i \leq  n\) 的 \(n\) 顶点树 \({v}_{1},{v}_{2},\ldots ,{v}_{n}\) 的数量。证明:
+\end{tcolorbox}
+
+\[
+t\left( {n;{d}_{1},{d}_{2},\ldots ,{d}_{n}}\right)  = \left( \begin{matrix} n - 2 \\  {d}_{1} - 1,{d}_{2} - 1,\ldots ,{d}_{n} - 1 \end{matrix}\right)
+\]
+
+b) Apply the Multinomial Theorem to deduce Cayley's Formula.
+
+\begin{tcolorbox}
+b) 应用多项式定理推导凯莱公式。
+\end{tcolorbox}
+
+4.2.13 By counting the number of branchings whose root lies in the \(m\) -set of \({K}_{m,n}\) , show that \(t\left( {K}_{m,n}\right)  = {m}^{n - 1}{n}^{m - 1}\) .
+
+\begin{tcolorbox}
+4.2.13 通过计算根在 \({K}_{m,n}\) 的 \(m\) 集中的分支数量，证明 \(t\left( {K}_{m,n}\right)  = {m}^{n - 1}{n}^{m - 1}\) 。
+\end{tcolorbox}
+
+4.2.14 Show that the Petersen graph has 2000 spanning trees.
+
+\begin{tcolorbox}
+4.2.14 证明Petersen图有2000棵生成树。
+\end{tcolorbox}
+
+4.2.15 Let \(T\) be a tree with vertex set \(V\) , and let \(f : V \rightarrow  V\) be a mapping with no fixed point. For \(v \in  V\) , denote by \({v}^{ + }\) the successor of \(v\) on the path \({vTf}\left( v\right)\) , and by \({D}_{f}\) the digraph with vertex set \(V\) and arc set \(\left\{  {\left( {v,{v}^{ + }}\right)  : v \in  V}\right\}\) .
+
+\begin{tcolorbox}
+4.2.15 设 \(T\) 是顶点集为 \(V\) 的树， \(f : V \rightarrow  V\) 是无不动点的映射。对于 \(v \in  V\) ，用 \({v}^{ + }\) 表示路径 \({vTf}\left( v\right)\) 上 \(v\) 的后继顶点， \({D}_{f}\) 表示顶点集为 \(V\) 且弧集为 \(\left\{  {\left( {v,{v}^{ + }}\right)  : v \in  V}\right\}\) 的有向图。
+\end{tcolorbox}
+
+a) Show that each component of \({D}_{f}\) contains a unique directed 2-cycle.
+
+\begin{tcolorbox}
+a) 证明 \({D}_{f}\) 的每个分量包含唯一的有向2-环。
+\end{tcolorbox}
+
+b) The centroid of \(T\) is the set of all vertices \(v\) for which the largest component of \(T - v\) has as few vertices as possible. For \(v \in  V\) , let \(f\left( v\right)\) be a vertex of a largest component of \(T - v\) , and let(x, y, x)be a directed 2-cycle of \({D}_{f}\) . Show that the centroid of \(T\) is contained in the set \(\{ x,y\}\) , and hence consists either of one vertex or of two adjacent vertices.
+
+\begin{tcolorbox}
+b) \(T\) 的质心是指使得 \(T - v\) 的最大分量顶点数最少的顶点集 \(v\) 。对于 \(v \in  V\) ，设 \(f\left( v\right)\) 是 \(T - v\) 最大分量的顶点，(x, y, x)是 \({D}_{f}\) 的有向2-环。证明 \(T\) 的质心包含在集合 \(\{ x,y\}\) 中，因此质心要么是单个顶点，要么是两个相邻顶点。
+\end{tcolorbox}
+
+c) An endomorphism of a simple graph \(G\) is a mapping \(f : V \rightarrow  V\) such that, for every \({xy} \in  E\) , either \(f\left( x\right)  = f\left( y\right)\) or \(f\left( x\right) f\left( y\right)  \in  E\) . Let \(f\) be an endomorphism of \(T\) , and let(x, y, x)be a directed 2-cycle of \({D}_{f}\) .
+
+\begin{tcolorbox}
+c) 简单图 \(G\) 的自同态是指满足以下条件的映射 \(f : V \rightarrow  V\) :对于每个 \({xy} \in  E\) ，要么 \(f\left( x\right)  = f\left( y\right)\) 要么 \(f\left( x\right) f\left( y\right)  \in  E\) 。设 \(f\) 是 \(T\) 的自同态，(x, y, x)是 \({D}_{f}\) 的有向2-环。
+\end{tcolorbox}
+
+i) Show that \(f\left( x\right)  = y\) and \(f\left( y\right)  = x\) .
+
+\begin{tcolorbox}
+i) 证明 \(f\left( x\right)  = y\) 且 \(f\left( y\right)  = x\) 。
+\end{tcolorbox}
+
+ii) Deduce that every endomorphism of a tree \(T\) fixes either a vertex or an edge of \(T\) . (L. Lovász)
+
+\begin{tcolorbox}
+ii) 推导出树的每个自同态要么固定某个顶点，要么固定某条边。(L. Lovász)
+\end{tcolorbox}
+
+d) Let \(T\) be a spanning tree of the \(n\) -cube \({Q}_{n}\) , let \(f\left( v\right)\) be the antipodal vertex of vertex \(v\) in \({Q}_{n}\) (that is, the unique vertex whose distance from \(v\) is \(n\) ), and let(x, y, x)be a directed 2-cycle of \({D}_{f}\) .
+
+\begin{tcolorbox}
+d) 设 \(T\) 是 \(n\) 维立方体 \({Q}_{n}\) 的生成树， \(f\left( v\right)\) 是顶点 \(v\) 在 \({Q}_{n}\) 中的对映顶点(即与 \(v\) 距离为 \(n\) 的唯一顶点)，(x, y, x)是 \({D}_{f}\) 的有向2-环。
+\end{tcolorbox}
+
+i) Show that \({d}_{T}\left( {f\left( x\right) ,f\left( y\right) }\right)  \geq  {2n} - 1\) .
+
+\begin{tcolorbox}
+i) 证明 \({d}_{T}\left( {f\left( x\right) ,f\left( y\right) }\right)  \geq  {2n} - 1\) 。
+\end{tcolorbox}
+
+ii) Deduce that every spanning tree of \({Q}_{n}\) has a fundamental cycle of length at least \({2n}\) . (R.L. GraнАм)
+
+\begin{tcolorbox}
+ii) 推导出 \({Q}_{n}\) 的每个生成树都至少有一条长度不小于 \({2n}\) 的基本回路。(R.L. 格拉汉姆)
+\end{tcolorbox}
+
+4.2.16 Let \(G\) be a connected simple graph and \(T\) a spanning tree of \(G\) . Consider the mapping \(\phi  : \left( \begin{array}{l} V \\  2 \end{array}\right)  \smallsetminus  T \rightarrow  \left( \begin{array}{l} T \\  2 \end{array}\right)\) (where \(T\) is regarded as a subset of \(E\) ) defined by \(\phi \left( {xy}\right)  \mathrel{\text{ := }} \{ e,f\}\) , where \(e\) and \(f\) are the first and last edges of the path \({xTy}\) .
+
+\begin{tcolorbox}
+4.2.16 设 \(G\) 为连通简单图， \(T\) 是 \(G\) 的生成树。考虑映射 \(\phi  : \left( \begin{array}{l} V \\  2 \end{array}\right)  \smallsetminus  T \rightarrow  \left( \begin{array}{l} T \\  2 \end{array}\right)\) (其中 \(T\) 被视为 \(E\) 的子集)，其定义为 \(\phi \left( {xy}\right)  \mathrel{\text{ := }} \{ e,f\}\) ，此处 \(e\) 和 \(f\) 分别表示路径 \({xTy}\) 的首条与末条边。
+\end{tcolorbox}
+
+a) Show that the mapping \(\phi\) is a bijection.
+
+\begin{tcolorbox}
+a) 证明映射 \(\phi\) 是双射。
+\end{tcolorbox}
+
+b) Deduce that \(\left( \begin{array}{l} n \\  2 \end{array}\right)  - \left| T\right|  = \left( \begin{matrix} \left| T\right| \\  2 \end{matrix}\right)\) .
+
+\begin{tcolorbox}
+b) 推导出 \(\left( \begin{array}{l} n \\  2 \end{array}\right)  - \left| T\right|  = \left( \begin{matrix} \left| T\right| \\  2 \end{matrix}\right)\) 。
+\end{tcolorbox}
+
+c) Deduce Theorem 4.3. (N. GRAHAM, R.C. EntRINGER, AND L. SzékeLY)
+
+\begin{tcolorbox}
+c) 推导定理4.3。(N. 格雷厄姆、R.C. 恩特林格与L. 塞凯利)
+\end{tcolorbox}
+\end{comment}
+\section{Fundamental Cycles and Bonds基本回路与键}
+
+
+The \textbf{spanning trees} of a \underline{connected graph}, its \textbf{even subgraphs}, and its \textbf{edge cuts} are intimately related. We describe these relationships here. Recall that, in the context of even subgraphs, when we speak of a cycle we typically mean its edge set. Likewise, by a spanning tree, we understand in this context the edge set of the tree. Throughout this section, \(G\) denotes a connected graph and \(T\) a spanning tree of \(G\) .
+
+\begin{tcolorbox}
+连通图的生成树、偶子图及边割集之间存在深刻联系。本节将阐述这些关系。需注意，在偶子图语境中提及回路时，通常指其边集；同理，生成树在此语境下亦理解为树的边集。本节中， \(G\) 始终表示连通图， \(T\) 表示其生成树。
+\end{tcolorbox}
+
+\subsection{Cotrees余树}
+
+
+\begin{definition}{cotree余树}
+The \underline{complement \(E \smallsetminus  T\) of a spanning tree }\(T\) is called a \textbf{cotree}, and is denoted \(\bar{T}\) . 
+\end{definition}
+
+Consider, for example, the wheel \({W}_{4}\) shown in Figure 4.4a, and the spanning tree \(T \mathrel{\text{ := }} \{ 1,2,4,5\}\) indicated by solid lines. The cotree \(\bar{T}\) is simply the set of light edges, namely \(\{ 3,6,7,8\}\) .
+
+\begin{tcolorbox}
+生成树 \(T\) 的补集称为余树，记作 \(\bar{T}\) 。以图4.4a所示轮图 \({W}_{4}\) 为例，实线标出的生成树为 \(T \mathrel{\text{ := }} \{ 1,2,4,5\}\) ，其对应余树 \(\bar{T}\) 即为虚线边集 \(\{ 3,6,7,8\}\) 。
+\end{tcolorbox}
+
+\begin{definition}{fundamental cycle}
+By Proposition 4.1, for every edge \(e \mathrel{\text{ := }} {xy}\) of a cotree \(\bar{T}\) of a graph \(G\) , there is a unique \({xy}\) -path in \(T\) connecting its ends, namely \(P \mathrel{\text{ := }} {xTy}\) . \underline{Thus \(T + e\) contains a unique cycle}. This cycle is called the \textbf{fundamental cycle} of \(G\) with respect to \(T\) and \(e\) . For brevity, we denote it by \({C}_{e}\) , the role of the tree \(T\) being implicit. 
+\end{definition}
+
+Figure 4.4b shows the fundamental cycles of \({W}_{4}\) with respect to the spanning tree \(\{ 1,2,4,5\}\) , namely \({C}_{3} = \{ 1,2,3,4\} ,{C}_{6} = \{ 1,5,6\} ,{C}_{7} = \{ 1,2,5,7\}\) , and \({C}_{8} = \{ 4,5,8\}\) .
+
+\begin{tcolorbox}
+根据命题4.1，对于图 \(G\) 的余树 \(\bar{T}\) 中每条边 \(e \mathrel{\text{ := }} {xy}\) ，存在唯一的 \({xy}\) 路径 \(P \mathrel{\text{ := }} {xTy}\) 在 \(T\) 中连接其端点，因此 \(T + e\) 包含唯一回路。该回路称为 \(G\) 关于 \(T\) 与 \(e\) 的基本回路，简记为 \({C}_{e}\) (其中树 \(T\) 的作用隐含)。图4.4b展示了 \({W}_{4}\) 关于生成树 \(\{ 1,2,4,5\}\) 的基本回路 \({C}_{3} = \{ 1,2,3,4\} ,{C}_{6} = \{ 1,5,6\} ,{C}_{7} = \{ 1,2,5,7\}\) 和 \({C}_{8} = \{ 4,5,8\}\) 。
+\end{tcolorbox}
+
+One can draw interesting conclusions about the structure of a graph from the properties of its fundamental cycles with respect to a spanning tree. For example, if all the fundamental cycles are even, then every cycle of the graph is even and hence, by Theorem 4.7, the graph is bipartite. (This is the idea behind the proof of Theorem 4.7.) The following theorem and its corollaries show why fundamental cycles are important.
+
+\begin{tcolorbox}
+通过分析生成树对应基本回路的性质，可揭示图结构的深层特征。例如，若所有基本回路均为偶回路，则该图所有回路皆为偶回路，根据定理4.7可推知该图为二分图(此即定理4.7证明的核心思路)。下述定理及其推论阐明了基本回路的重要性。
+\end{tcolorbox}
+
+\begin{theorem}
+Let \(T\) be a spanning tree of a connected graph \(G\) , and let \(S\) be a subset of its cotree \(\bar{T}\) . Then \underline{\(C \mathrel{\text{ := }} \bigtriangleup \left\{  {{C}_{e} : e \in  S}\right\}\) is an even subgraph of \(G\)} . Moreover, \(C \cap  \bar{T} = S\) , and \(C\) is the only even subgraph of \(G\) with this property.
+\end{theorem}
+
+
+\begin{tcolorbox}
+\textbf{定理4.10} 设 \(T\) 是连通图 \(G\) 的生成树， \(S\) 为其余树 \(\bar{T}\) 的子集。则 \(C \mathrel{\text{ := }} \bigtriangleup \left\{  {{C}_{e} : e \in  S}\right\}\) 是 \(G\) 的偶子图。此外， \(C \cap  \bar{T} = S\) ，且 \(C\) 是具有该性质的 \(G\) 的唯一偶子图。
+\end{tcolorbox}
+
+\begin{center}
+\includegraphics[width=1.0\textwidth]{images/bo_d31e24n7aajc738tfcjg_19_166_172_1207_366_0.jpg}
+\end{center}
+\hspace*{3em} 
+
+Fig. 4.4. (a) A spanning tree \(T\) of the wheel \({W}_{4}\) , and (b) the fundamental cycles with respect to \(T\)
+
+\begin{tcolorbox}
+图4.4 (a)轮形图 \({W}_{4}\) 的生成树 \(T\) ，(b)相对于 \(T\) 的基本环路
+\end{tcolorbox}
+
+\begin{proof}
+As each fundamental cycle \({C}_{e}\) is an even subgraph, it follows from Corollary 2.16 that \(C\) is an even subgraph, too. Furthermore, \(C \cap  \bar{T} = S\) , because each edge of \(S\) appears in exactly one member of the family \(\left\{  {{C}_{e} : e \in  S}\right\}\) .
+
+\begin{tcolorbox}
+证明 由于每个基本环路 \({C}_{e}\) 都是偶子图，根据推论2.16可知 \(C\) 也是偶子图。再者， \(C \cap  \bar{T} = S\) ，因为 \(S\) 的每条边恰好在族 \(\left\{  {{C}_{e} : e \in  S}\right\}\) 的一个成员中出现。
+\end{tcolorbox}
+
+Let \({C}^{\prime }\) be any even subgraph of \(G\) such that \({C}^{\prime } \cap  \bar{T} = S\) . Then
+
+\begin{tcolorbox}
+设 \({C}^{\prime }\) 是 \(G\) 的任意偶子图且满足 \({C}^{\prime } \cap  \bar{T} = S\) 。则有
+\end{tcolorbox}
+
+\[
+\left( {C\bigtriangleup {C}^{\prime }}\right)  \cap  \bar{T} = \left( {C \cap  \bar{T}}\right) \bigtriangleup \left( {{C}^{\prime } \cap  \bar{T}}\right)  = S\bigtriangleup S = \varnothing
+\]
+
+Therefore the even subgraph \(C\bigtriangleup {C}^{\prime }\) is contained in \(T\) . Because the only even subgraph contained in a tree is the empty even subgraph, we deduce that \({C}^{\prime } = C\) .
+
+\begin{tcolorbox}
+因此偶子图 \(C\bigtriangleup {C}^{\prime }\) 包含于 \(T\) 中。由于树中仅存的偶子图是空偶子图，可推得 \({C}^{\prime } = C\) 。
+\end{tcolorbox}
+\end{proof}
+\begin{corollary}
+Let \(T\) be a spanning tree of a connected graph \(G\) . Every even subgraph of \(G\) can be expressed uniquely as a symmetric difference of fundamental cycles with respect to \(T\) .
+\end{corollary}
+
+
+\begin{tcolorbox}
+\textbf{推论4.11} 设 \(T\) 是连通图 \(G\) 的生成树。则 \(G\) 的每个偶子图都能唯一表示为相对于 \(T\) 的基本环路的对称差。
+\end{tcolorbox}
+
+\begin{proof}
+Let \(C\) be an even subgraph of \(G\) and let \(S \mathrel{\text{ := }} C \cap  \bar{T}\) . It follows from Theorem 4.10 that \(C = \bigtriangleup \left\{  {{C}_{e} : e \in  S}\right\}\) and that this is the only way of expressing \(C\) as a symmetric difference of fundamental cycles with respect to \(T\) .
+
+\begin{tcolorbox}
+证明 设 \(C\) 是 \(G\) 的偶子图且令 \(S \mathrel{\text{ := }} C \cap  \bar{T}\) 。由定理4.10可知 \(C = \bigtriangleup \left\{  {{C}_{e} : e \in  S}\right\}\) ，且这是将 \(C\) 表示为相对于 \(T\) 的基本环路对称差的唯一方式。
+\end{tcolorbox}
+\end{proof}
+
+The next corollary, which follows from Theorem 4.10 by taking \(S \mathrel{\text{ := }} \bar{T}\) , has several interesting applications (see, for example, Exercises 4.3.9 and 4.3.10).
+
+\begin{tcolorbox}
+以下推论通过令 \(S \mathrel{\text{ := }} \bar{T}\) 从定理4.10得出，具有若干有趣应用(例如参见练习4.3.9和4.3.10)。
+\end{tcolorbox}
+
+\begin{corollary}
+Every cotree of a connected graph is contained in a unique even subgraph of the graph.
+\end{corollary}
+
+
+\begin{tcolorbox}
+\textbf{推论4.12} 连通图的每个余树都包含于该图的唯一偶子图中。
+\end{tcolorbox}
+
+We now discuss the relationship between spanning trees and edge cuts. We show that, for each of the above statements concerning even subgraphs, there is an analogous statement concerning edge cuts. As before, let \(G\) be a connected graph and let \(T\) be a spanning tree of \(G\) . Note that, because \(T\) is connected and spanning, every nonempty edge cut of \(G\) contains at least one edge of \(T\) . Thus the only edge cut contained in the cotree \(\bar{T}\) is the empty edge cut (just as the only even subgraph contained in \(T\) is the empty even subgraph).
+
+\begin{tcolorbox}
+现讨论生成树与边割的关系。对于上述每个关于偶子图的命题，都存在对应的关于边割的命题。如前所述，设 \(G\) 为连通图， \(T\) 是 \(G\) 的生成树。注意由于 \(T\) 连通且生成， \(G\) 的每个非空边割至少包含 \(T\) 的一条边。因此余树 \(\bar{T}\) 中仅存的边割是空边割(正如 \(T\) 中仅存的偶子图是空偶子图)。
+\end{tcolorbox}
+
+In order to be able to state the cut-analogue of Theorem 4.10, we need the notion of a fundamental bond.
+\begin{tcolorbox}
+    为了能阐述定理4.10的割类比，我们需要引入基本键的概念。
+\end{tcolorbox}
+\begin{definition}
+Let \(e \mathrel{\text{ := }} {xy}\) be an edge of \(T\) . Then \(T \setminus  e\) has exactly two components, one containing \(x\) and the other containing \(y\) . Let \(X\) denote the vertex set of the component containing \(x\) . The bond \underline{\({B}_{e} \mathrel{\text{ := }} \partial \left( X\right)\) is contained in \(\bar{T} \cup  \{ e\}\) and includes \(e\)} .  The bond \({B}_{e}\) is called the \textbf{fundamental bond} of \(G\) with respect to \(T\) and \(e\) .
+\end{definition}
+
+\begin{remark}
+    上述定义是良定义，因为这样的边割是唯一的 it is the only such bond. For, let \(B\) be any bond contained in \(\bar{T} \cup  \{ e\}\) and including \(e\) . By Corollary 2.12, \(B\bigtriangleup {B}_{e}\) is an edge cut. Moreover, this edge cut is contained in \(\bar{T}\) . But, as remarked above, the only such edge cut is the empty edge cut. This shows that \(B = {B}_{e}\) .
+\end{remark}
+For instance, the fundamental bonds of the wheel \({W}_{4}\) with respect to the spanning tree \(\{ 1,2,4,5\}\) (indicated in Figure 4.5a) are \({B}_{1} = \{ 1,3,6,7\} ,{B}_{2} = \{ 2,3,7\} ,{B}_{4} = \{ 3,4,8\}\) , and \({B}_{5} = \{ 5,6,7,8\}\) (see Figure \({4.5}\mathrm{\;b}\) ).
+
+\begin{tcolorbox}
+设 \(e \mathrel{\text{ := }} {xy}\) 是 \(T\) 的一条边，则 \(T \smallsetminus  e\) 恰好有两个连通分支，一个包含 \(x\) ，另一个包含 \(y\) 。令 \(X\) 表示含 \(x\) 的分支顶点集。键 \({B}_{e} \mathrel{\text{ := }} \partial \left( X\right)\) 包含于 \(\bar{T} \cup  \{ e\}\) 且包含 \(e\) ，且是唯一满足此性质的键。因为若设 \(B\) 为任意包含于 \(\bar{T} \cup  \{ e\}\) 且含 \(e\) 的键，根据推论2.12， \(B\bigtriangleup {B}_{e}\) 是边割且包含于 \(\bar{T}\) 。但如前所述，唯一满足此条件的边割是空边割，故 \(B = {B}_{e}\) 。我们称键 \({B}_{e}\) 为 \(G\) 关于 \(T\) 和 \(e\) 的基本键。例如，轮图 \({W}_{4}\) 关于生成树 \(\{ 1,2,4,5\}\) (如图4.5a所示)的基本键是 \({B}_{1} = \{ 1,3,6,7\} ,{B}_{2} = \{ 2,3,7\} ,{B}_{4} = \{ 3,4,8\}\) 和 \({B}_{5} = \{ 5,6,7,8\}\) (见图 \({4.5}\mathrm{\;b}\) )。
+\end{tcolorbox}
+
+\begin{center}
+\includegraphics[width=1.0\textwidth]{images/bo_d31e24n7aajc738tfcjg_20_165_678_1208_363_0.jpg}
+\end{center}
+\hspace*{3em} 
+
+Fig. 4.5. (a) A spanning tree \(T\) of the wheel \({W}_{4}\) , and (b) the fundamental bonds with respect to \(T\)
+
+\begin{tcolorbox}
+图4.5 (a)轮图 \({W}_{4}\) 的生成树 \(T\) ，(b)关于 \(T\) 的基本键
+\end{tcolorbox}
+
+The proofs of the following theorem and its corollaries are similar to those of Theorem 4.10 and its corollaries, and are left as an exercise (Exercise 4.3.5).
+
+\begin{tcolorbox}
+以下定理及其推论的证明与定理4.10及其推论类似，留作练习(习题4.3.5)。
+\end{tcolorbox}
+
+\begin{theorem}
+Let \(T\) be a spanning tree of a connected graph \(G\) , and let \(S\) be a subset of \(T\) . Set \(B \mathrel{\text{ := }} \bigtriangleup \left\{  {{B}_{e} : e \in  S}\right\}\) . Then \(B\) is an edge cut of \(G\) . Moreover \(B \cap  T = S\) , and \(B\) is the only edge cut of \(G\) with this property.
+\end{theorem}
+
+
+\begin{tcolorbox}
+\textbf{定理4.13} 设 \(T\) 是连通图 \(G\) 的生成树， \(S\) 是 \(T\) 的子集。令 \(B \mathrel{\text{ := }} \bigtriangleup \left\{  {{B}_{e} : e \in  S}\right\}\) ，则 \(B\) 是 \(G\) 的边割。此外 \(B \cap  T = S\) ，且 \(B\) 是 \(G\) 唯一具有此性质的边割。
+\end{tcolorbox}
+
+\begin{corollary}
+Let \(T\) be a spanning tree of a connected graph \(G\) . Every edge cut of \(G\) can be expressed uniquely as a symmetric difference of fundamental bonds with respect to \(T\) .
+\end{corollary}
+
+
+\begin{tcolorbox}
+\textbf{推论4.14} 设 \(T\) 是连通图 \(G\) 的生成树，则 \(G\) 的每个边割都能唯一表示为关于 \(T\) 的基本键的对称差。
+\end{tcolorbox}
+
+\begin{corollary}
+Every spanning tree of a connected graph is contained in a unique edge cut of the graph.
+\end{corollary}
+
+
+\begin{tcolorbox}
+\textbf{推论4.15} 连通图的每棵生成树都包含于该图唯一的边割中。
+\end{tcolorbox}
+
+Corollaries 4.11 and 4.14 imply that the fundamental cycles and fundamental bonds with respect to a spanning tree of a connected graph constitute bases of its cycle and bond spaces, respectively, as defined in Section 2.6 (Exercise 4.3.6). The dimension of the cycle space of a graph is referred to as its cyclomatic number.
+
+\begin{tcolorbox}
+推论4.11和4.14表明:连通图关于生成树的基本圈和基本键分别构成其圈空间与键空间的基(如2.6节定义，见习题4.3.6)。图的圈空间维数称为其圈数。
+\end{tcolorbox}
+
+In this section, we have defined and discussed the properties of fundamental cycles and bonds with respect to spanning trees in connected graphs. All the above theorems are valid for disconnected graphs too, with maximal forests playing the role of spanning trees.
+
+\begin{tcolorbox}
+本节我们定义并讨论了连通图中关于生成树的基本圈与基本键的性质。上述定理对非连通图同样成立，只需将生成树替换为极大森林。
+\end{tcolorbox}
+
+\section*{Exercises}
+\begin{comment}
+4.3.1 Determine the fundamental cycles and fundamental bonds of \({W}_{4}\) with respect to the spanning tree shown in Figure 4.3 (using the edge labelling of Figure 4.4).
+
+\begin{tcolorbox}
+4.3.1 根据图4.3所示生成树(使用图4.4的边标记)，确定 \({W}_{4}\) 的基本圈与基本键。
+\end{tcolorbox}
+
+4.3.2 TREE EXCHANGE PROPERTY
+
+\begin{tcolorbox}
+4.3.2 树交换性质
+\end{tcolorbox}
+
+Let \(G\) be a connected graph, let \({T}_{1}\) and \({T}_{2}\) be (the edge sets of) two spanning trees of \(G\) , and let \(e \in  {T}_{1} \smallsetminus  {T}_{2}\) . Show that:
+
+\begin{tcolorbox}
+设 \(G\) 为连通图， \({T}_{1}\) 和 \({T}_{2}\) 是 \(G\) 的两棵生成树的边集，且 \(e \in  {T}_{1} \smallsetminus  {T}_{2}\) 。证明:
+\end{tcolorbox}
+
+a) there exists \(f \in  {T}_{2} \smallsetminus  {T}_{1}\) such that \(\left( {{T}_{1}\smallsetminus \{ e\} }\right)  \cup  \{ f\}\) is a spanning tree of \(G\) ,
+
+\begin{tcolorbox}
+a) 存在 \(f \in  {T}_{2} \smallsetminus  {T}_{1}\) 使得 \(\left( {{T}_{1}\smallsetminus \{ e\} }\right)  \cup  \{ f\}\) 是 \(G\) 的生成树，
+\end{tcolorbox}
+
+b) there exists \(f \in  {T}_{2} \smallsetminus  {T}_{1}\) such that \(\left( {{T}_{2}\smallsetminus \{ f\} }\right)  \cup  \{ e\}\) is a spanning tree of \(G\) .
+
+\begin{tcolorbox}
+b) 存在 \(f \in  {T}_{2} \smallsetminus  {T}_{1}\) 使得 \(\left( {{T}_{2}\smallsetminus \{ f\} }\right)  \cup  \{ e\}\) 是 \(G\) 的生成树。
+\end{tcolorbox}
+
+(Each of these two facts is referred to as a Tree Exchange Property.)
+
+\begin{tcolorbox}
+(这两条性质均称为树交换性质。)
+\end{tcolorbox}
+
+4.3.3 Let \(G\) be a connected graph and let \(S\) be a set of edges of \(G\) . Show that the following statements are equivalent.
+
+\begin{tcolorbox}
+4.3.3 设 \(G\) 为连通图， \(S\) 是 \(G\) 的边集。证明下列命题等价:
+\end{tcolorbox}
+
+a) \(S\) is a spanning tree of \(G\) .
+
+\begin{tcolorbox}
+a) \(S\) 是 \(G\) 的生成树。
+\end{tcolorbox}
+
+b) \(S\) contains no cycle of \(G\) , and is maximal with respect to this property.
+
+\begin{tcolorbox}
+b) \(S\) 不包含 \(G\) 的环路，且在该性质下是极大的。
+\end{tcolorbox}
+
+c) \(S\) meets every bond of \(G\) , and is minimal with respect to this property.
+
+\begin{tcolorbox}
+c) \(S\) 与 \(G\) 的每个键都相交，且在该性质下是极小的。
+\end{tcolorbox}
+
+4.3.4 Let \(G\) be a connected graph and let \(S\) be a set of edges of \(G\) . Show that the following statements are equivalent.
+
+\begin{tcolorbox}
+4.3.4 设 \(G\) 为连通图， \(S\) 是 \(G\) 的边集。证明下列命题等价:
+\end{tcolorbox}
+
+a) \(S\) is a cotree of \(G\) .
+
+\begin{tcolorbox}
+a) \(S\) 是 \(G\) 的补树。
+\end{tcolorbox}
+
+b) \(S\) contains no bond of \(G\) , and is maximal with respect to this property.
+
+\begin{tcolorbox}
+b) \(S\) 不包含 \(G\) 的键，且在该性质下是极大的。
+\end{tcolorbox}
+
+c) \(S\) meets every cycle of \(G\) , and is minimal with respect to this property.
+
+\begin{tcolorbox}
+c) \(S\) 与 \(G\) 的每个环路都相交，且在该性质下是极小的。
+\end{tcolorbox}
+
+4.3.5
+
+a) Prove Theorem 4.13.
+
+\begin{tcolorbox}
+a) 证明定理4.13。
+\end{tcolorbox}
+
+b) Deduce Corollaries 4.14 and 4.15.
+
+\begin{tcolorbox}
+b) 推导推论4.14和4.15。
+\end{tcolorbox}
+
+4.3.6
+
+a) Let \(T\) be a spanning tree of a connected graph \(G\) . Show that:
+
+\begin{tcolorbox}
+a) 设 \(T\) 是连通图 \(G\) 的生成树。证明:
+\end{tcolorbox}
+
+i) the fundamental cycles of \(G\) with respect to \(T\) form a basis of its cycle space,
+
+\begin{tcolorbox}
+i) \(G\) 关于 \(T\) 的基本环路构成其环路空间的基，
+\end{tcolorbox}
+
+ii) the fundamental bonds of \(G\) with respect to \(T\) form a basis of its bond space.
+
+\begin{tcolorbox}
+ii) \(G\) 关于 \(T\) 的基本键构成其键空间的基。
+\end{tcolorbox}
+
+b) Determine the dimensions of these two spaces.
+
+\begin{tcolorbox}
+b) 确定这两个空间的维度。
+\end{tcolorbox}
+
+(The cycle and bond spaces were defined in Section 2.6.)
+
+\begin{tcolorbox}
+(环路空间与键空间的定义见第2.6节。)
+\end{tcolorbox}
+
+4.3.7 Let \(G\) be a connected graph, and let \(\mathbf{M}\) be its incidence matrix.
+
+\begin{tcolorbox}
+4.3.7 设 \(G\) 为连通图， \(\mathbf{M}\) 为其关联矩阵。
+\end{tcolorbox}
+
+a) Show that the columns of \(\mathbf{M}\) corresponding to a subset \(S\) of \(E\) are linearly independent over \({GF}\left( 2\right)\) if and only if \(G\left\lbrack  S\right\rbrack\) is acyclic.
+
+\begin{tcolorbox}
+a) 证明当且仅当 \(G\left\lbrack  S\right\rbrack\) 无环时， \(\mathbf{M}\) 中对应 \(E\) 子集 \(S\) 的列在 \({GF}\left( 2\right)\) 上线性无关。
+\end{tcolorbox}
+
+b) Deduce that there is a one-to-one correspondence between the bases of the column space of \(\mathbf{M}\) over \({GF}\left( 2\right)\) and the spanning trees of \(G\) .
+
+\begin{tcolorbox}
+b) 由此推导出 \(\mathbf{M}\) 的列空间在 \({GF}\left( 2\right)\) 上的基与 \(G\) 的生成树之间存在一一对应关系。
+\end{tcolorbox}
+
+(The above statements are special cases of more general results, to be discussed in Section 20.2.)
+
+\begin{tcolorbox}
+(上述结论是更普遍定理的特例，将在第20.2节讨论。)
+\end{tcolorbox}
+
+4.3.8 Algebraic Duals
+
+\begin{tcolorbox}
+4.3.8 代数对偶图
+\end{tcolorbox}
+
+An algebraic dual of a graph \(G\) is a graph \(H\) for which there is a bijection \(\theta\) : \(E\left( G\right)  \rightarrow  E\left( H\right)\) mapping each cycle of \(G\) to a bond of \(H\) and each bond of \(G\) to a cycle of \(H\) .
+
+\begin{tcolorbox}
+图 \(G\) 的代数对偶图是指存在双射 \(\theta\) : \(E\left( G\right)  \rightarrow  E\left( H\right)\) ，将 \(G\) 的每个环路映射为 \(H\) 的键，将 \(G\) 的每个键映射为 \(H\) 的环路。
+\end{tcolorbox}
+
+a) Show that:
+
+\begin{tcolorbox}
+a) 证明:
+\end{tcolorbox}
+
+i) the octahedron and the cube are algebraic duals,
+
+\begin{tcolorbox}
+i) 八面体与立方体互为代数对偶，
+\end{tcolorbox}
+
+ii) \({K}_{3,3}\) has no algebraic dual.
+
+\begin{tcolorbox}
+ii) \({K}_{3,3}\) 不存在代数对偶图。
+\end{tcolorbox}
+
+b) Let \(G\) be a connected graph and \(H\) an algebraic dual of \(G\) , with bijection \(\theta\) .
+
+\begin{tcolorbox}
+b) 设 \(G\) 为连通图， \(H\) 是 \(G\) 的代数对偶图，双射为 \(\theta\) 。
+\end{tcolorbox}
+
+i) Show that \(T\) is a spanning tree of \(G\) if and only if \(\theta \left( T\right)\) is a cotree of \(H\) .
+
+\begin{tcolorbox}
+i) 证明 \(T\) 是 \(G\) 的生成树当且仅当 \(\theta \left( T\right)\) 是 \(H\) 的补树。
+\end{tcolorbox}
+
+ii) Deduce that \(t\left( G\right)  = t\left( H\right)\) .
+
+\begin{tcolorbox}
+ii) 由此可得 \(t\left( G\right)  = t\left( H\right)\) 。
+\end{tcolorbox}
+
+4.3.9 Show that any graph which contains a Hamilton cycle has a covering by two even subgraphs.
+
+\begin{tcolorbox}
+4.3.9 证明任何包含哈密顿环的图都可由两个偶子图覆盖。
+\end{tcolorbox}
+
+\(\star  \mathbf{{4.3.10}}\) Show that any graph which contains two edge-disjoint spanning trees has:
+
+\begin{tcolorbox}
+\(\star  \mathbf{{4.3.10}}\) 证明任何包含两棵边不交生成树的图具有:
+\end{tcolorbox}
+
+a) an eulerian spanning subgraph,
+
+\begin{tcolorbox}
+a) 欧拉生成子图(Eulerian spanning subgraph),
+\end{tcolorbox}
+
+b) a covering by two even subgraphs.
+
+\begin{tcolorbox}
+b) 由两个偶子图构成的覆盖(covering by two even subgraphs).
+\end{tcolorbox}
+
+\end{comment}
+\section{Related Reading}
+
+\subsection{Matroids拟阵}
+
+One of the characteristic properties of spanning trees of a connected graph is the Tree Exchange Property noted in Exercise 4.3.2a. Because the spanning trees of \(G\) correspond to bases of the incidence matrix \(\mathbf{M}\) of \(G\) (Exercise 4.3.7), the Tree Exchange Property may be seen as a special case of the appropriate exchange property of bases of a vector space. Whitney (1935) observed that many essential properties of spanning trees, such as the ones described in Section 4.3, and more generally of bases of a vector space, may be deduced from that exchange property. Motivated by this observation, he introduced the notion of a matroid.
+
+\begin{tcolorbox}
+连通图生成树的一个特征性质是习题4.3.2a所述的树交换性质。由于 \(G\) 的生成树对应于 \(G\) 关联矩阵 \(\mathbf{M}\) 的基(习题4.3.7)，树交换性质可视为向量空间基交换性质的特例。Whitney(1935)注意到，生成树的许多本质性质(如第4.3节所述)以及更一般的向量空间基性质，均可从该交换性质推导得出。受此启发，他提出了拟阵概念。
+\end{tcolorbox}
+
+A matroid is an ordered pair(E, B), consisting of a finite set \(E\) of elements and a nonempty family \(\mathcal{B}\) of subsets of \(E\) , called bases, which satisfy the following Basis Exchange Property.
+
+\begin{tcolorbox}
+拟阵是有序对(E, B)，由元素有限集 \(E\) 和 \(E\) 的非空子集族 \(\mathcal{B}\) (称为基)构成，且满足以下基交换性质。
+\end{tcolorbox}
+
+If \({B}_{1},{B}_{2} \in  \mathcal{B}\) and \(e \in  {B}_{1} \smallsetminus  {B}_{2}\) then there exists \(f \in  {B}_{2} \smallsetminus  {B}_{1}\) such that
+
+\begin{tcolorbox}
+若 \({B}_{1},{B}_{2} \in  \mathcal{B}\) 且 \(e \in  {B}_{1} \smallsetminus  {B}_{2}\) ，则存在 \(f \in  {B}_{2} \smallsetminus  {B}_{1}\) 使得
+\end{tcolorbox}
+
+\[
+\left( {{B}_{1}\smallsetminus \{ e\} }\right)  \cup  \{ f\}  \in  \mathcal{B}
+\]
+
+Let \(\mathbf{M}\) be a matrix over a field \(\mathbb{F}\) , let \(E\) denote the set of columns of \(\mathbf{M}\) , and let \(\mathcal{B}\) be the family of subsets of \(E\) which are bases of the column space of \(\mathbf{M}\) . Then(E, B)is a matroid. Matroids which arise in this manner are called linear matroids. Various linear matroids may be associated with graphs, one example being the matroid on the edge set of a connected graph in which the bases are the edge sets of spanning trees. (In the matroidal context, statements concerning connected graphs extend easily to all graphs, the role of spanning trees being played by maximal forests when the graph is not connected.)
+
+\begin{tcolorbox}
+设 \(\mathbf{M}\) 是域 \(\mathbb{F}\) 上的矩阵， \(E\) 表示 \(\mathbf{M}\) 的列集合， \(\mathcal{B}\) 为 \(E\) 中构成 \(\mathbf{M}\) 列空间基的子集族。则(E, B)构成拟阵。此类拟阵称为线性拟阵。图论中可关联多种线性拟阵，例如连通图边集上以生成树边集为基的拟阵。(在拟阵理论中，关于连通图的结论可自然推广至所有图，当图不连通时，生成树的作用由极大森林承担。)
+\end{tcolorbox}
+
+Much of matroid-theoretic terminology is suggested by the two examples mentioned above. For instance, subsets of bases are called independent sets, and minimal dependent sets are called circuits. In the matroid whose bases are the spanning trees of a connected graph \(G\) , the independent sets of the matroid are the forests of \(G\) and its circuits are the cycles of \(G\) . For this reason, this matroid is called the cycle matroid of \(G\) , denoted \(M\left( G\right)\) .
+
+\begin{tcolorbox}
+拟阵术语多源自上述两类实例。例如，基的子集称为独立集，极小相关集称为圈。在以连通图 \(G\) 的生成树为基的拟阵中，其独立集对应 \(G\) 的森林，圈对应 \(G\) 的环路。因此该拟阵称为 \(G\) 的圈拟阵，记作 \(M\left( G\right)\) 。
+\end{tcolorbox}
+
+The dual of a matroid \(M = \left( {E,\mathcal{B}}\right)\) is the matroid \({M}^{ * } = \left( {E,{\mathcal{B}}^{ * }}\right)\) , where \({\mathcal{B}}^{ * } \mathrel{\text{ := }}\)  \(\{ E \smallsetminus  B : B \in  \mathcal{B}\}\) . When \(M\) is the linear matroid associated with a matrix \(\mathbf{M}\) , the bases of \({M}^{ * }\) are those subsets of \(E\) which are bases of the orthogonal complement of the column space of \(\mathbf{M}\) . When \(M\) is the cycle matroid of a connected graph \(G\) , the bases of \({M}^{ * }\) are the cotrees of \(G\) , and its circuits are the bonds of \(G\) . For this reason, the dual of the cycle matroid of a graph \(G\) is called the bond matroid of \(G\) , denoted \({M}^{ * }\left( G\right)\) . Many manifestations of this cycle-bond duality crop up throughout the book. The reader is referred to Oxley (1992) for a thorough account of the theory of matroids.
+
+\begin{tcolorbox}
+拟阵 \(M = \left( {E,\mathcal{B}}\right)\) 的对偶拟阵是 \({M}^{ * } = \left( {E,{\mathcal{B}}^{ * }}\right)\) ，其中 \({\mathcal{B}}^{ * } \mathrel{\text{ := }}\)  \(\{ E \smallsetminus  B : B \in  \mathcal{B}\}\) 。当 \(M\) 为矩阵 \(\mathbf{M}\) 对应的线性拟阵时， \({M}^{ * }\) 的基是 \(E\) 中构成 \(\mathbf{M}\) 列空间正交补基的子集。当 \(M\) 为连通图 \(G\) 的圈拟阵时， \({M}^{ * }\) 的基是 \(G\) 的余树，其圈为 \(G\) 的键。因此图 \(G\) 的圈拟阵对偶称为 \(G\) 的键拟阵，记作 \({M}^{ * }\left( G\right)\) 。本书中多次出现这种圈-键对偶的表现形式，读者可参阅Oxley(1992)获取完整的拟阵理论阐述。
+\end{tcolorbox}

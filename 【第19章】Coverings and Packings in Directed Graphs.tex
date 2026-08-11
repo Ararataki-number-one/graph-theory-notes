@@ -1,0 +1,1732 @@
+
+\section*{Coverings and Packings in Directed Graphs}
+
+\begin{tcolorbox}
+\section*{有向图的覆盖与填装}
+\end{tcolorbox}
+
+\section*{Contents}
+
+\begin{tcolorbox}
+\section*{目录}
+\end{tcolorbox}
+
+19.1 Coverings and Packings in Hypergraphs 503
+
+\begin{tcolorbox}
+19.1 超图的覆盖与填装 503
+\end{tcolorbox}
+
+COVERINGS AND DECOMPOSITIONS 504
+
+\begin{tcolorbox}
+覆盖与分解 504
+\end{tcolorbox}
+
+Packings and Transversals 504
+
+\begin{tcolorbox}
+填装与横截 504
+\end{tcolorbox}
+
+Min-Max Theorems 504
+
+\begin{tcolorbox}
+最小-最大定理 504
+\end{tcolorbox}
+
+The ERDôs-Pósa Property 505
+
+\begin{tcolorbox}
+埃尔德什-波萨性质 505
+\end{tcolorbox}
+
+19.2 Coverings by Directed Paths 507
+
+\begin{tcolorbox}
+19.2 有向路径覆盖 507
+\end{tcolorbox}
+
+The Gallai-Milgram Theorem 507
+
+\begin{tcolorbox}
+加莱-米尔格拉姆定理 507
+\end{tcolorbox}
+
+Berge's Path Partition Conjecture 510
+
+\begin{tcolorbox}
+贝尔热路径划分猜想 510
+\end{tcolorbox}
+
+The Path Partition Conjecture 510
+
+\begin{tcolorbox}
+路径划分猜想 510
+\end{tcolorbox}
+
+19.3 Coverings by Directed Cycles 512
+
+\begin{tcolorbox}
+19.3 有向圈覆盖 512
+\end{tcolorbox}
+
+COHERENT CYCLIC ORDERS 512
+
+\begin{tcolorbox}
+一致性循环序 512
+\end{tcolorbox}
+
+The Bessy-Thomassé Theorem 514
+
+\begin{tcolorbox}
+贝西-托马塞定理 514
+\end{tcolorbox}
+
+CYCLE COVERINGS AND EAR DECOMPOSITIONS 516
+
+\begin{tcolorbox}
+循环覆盖与耳分解 516
+\end{tcolorbox}
+
+19.4 Packings of Branchings 518
+
+\begin{tcolorbox}
+19.4 分支的填装 518
+\end{tcolorbox}
+
+Edmonds' Branching Theorem 518
+
+\begin{tcolorbox}
+埃德蒙兹分支定理 518
+\end{tcolorbox}
+
+19.5 Packings of Directed Cycles and Directed Bonds . 520
+
+\begin{tcolorbox}
+19.5 有向循环与有向键的填装 520
+\end{tcolorbox}
+
+Directed Bonds and Cuts . 521
+
+\begin{tcolorbox}
+有向键与割集 521
+\end{tcolorbox}
+
+The Lucchesi-Younger Theorem 521
+
+\begin{tcolorbox}
+卢凯西-杨格定理 521
+\end{tcolorbox}
+
+WOODALL'S CONJECTURE 524
+
+\begin{tcolorbox}
+伍德尔猜想 524
+\end{tcolorbox}
+
+19.6 Related Reading. 526
+
+\begin{tcolorbox}
+19.6 延伸阅读 526
+\end{tcolorbox}
+
+Packing T-CUTS 526
+
+\begin{tcolorbox}
+T-割填装 526
+\end{tcolorbox}
+
+\section*{19.1 Coverings and Packings in Hypergraphs}
+
+\begin{tcolorbox}
+\section*{19.1 超图中的覆盖与填装}
+\end{tcolorbox}
+
+In Chapter 3, we introduced the notion of a covering of the edge set of a graph by subgraphs. One may of course consider other notions of covering, for instance covering the vertex set by subgraphs (see, for example, the extension of Theorem 18.10 noted at the end of Section 18.3). And, naturally, the same ideas apply equally well to directed graphs. The language of hypergraphs provides a convenient general setting in which to discuss these and related notions.
+
+\begin{tcolorbox}
+在第三章中，我们介绍了通过子图覆盖图的边集的概念。当然也可以考虑其他覆盖概念，例如通过子图覆盖顶点集(参见第18.3节末尾提到的定理18.10的扩展)。自然，这些概念同样适用于有向图。超图语言为讨论这些及相关概念提供了便利的通用框架。
+\end{tcolorbox}
+
+\section*{COVERINGS AND DECOMPOSITIONS}
+
+\begin{tcolorbox}
+\section*{覆盖与分解}
+\end{tcolorbox}
+
+Let \(H \mathrel{\text{ := }} \left( {V,\mathcal{F}}\right)\) be a hypergraph, with vertex set \(V\) and edge set \(\mathcal{F}\) . A covering of \(H\) is a family of edges of \(H\) whose union is \(V\) . Let us look at some examples of coverings in this language. If \(E\) is the edge set of a graph \(G\) and \(\mathcal{C}\) is the family of edge sets of its cycles, a covering of the hypergraph(E, C)is a simply a cycle covering of \(G\) . Likewise, if \(V\) is the vertex set of a digraph \(D\) and \(\mathcal{P}\) is the family of vertex sets of its directed paths, a covering of the hypergraph(V, P)is a covering of the vertices of \(G\) by directed paths.
+
+\begin{tcolorbox}
+设 \(H \mathrel{\text{ := }} \left( {V,\mathcal{F}}\right)\) 为超图，其顶点集为 \(V\) ，边集为 \(\mathcal{F}\) 。 \(H\) 的覆盖是指 \(H\) 的一组边，其并集等于 \(V\) 。举例说明:若 \(E\) 是图 \(G\) 的边集， \(\mathcal{C}\) 是其循环边集的族，则超图(E, C)的覆盖就是 \(G\) 的循环覆盖。同理，若 \(V\) 是有向图 \(D\) 的顶点集， \(\mathcal{P}\) 是其有向路径顶点集的族，则超图(V, P)的覆盖就是用有向路径对 \(G\) 顶点的覆盖。
+\end{tcolorbox}
+
+Usually, the existence of a covering is evident, and the goal is to find a minimum covering, that is, one using as few edges as possible. For example, any 2-edge-connected graph \(G\) clearly has a covering of its edge set by cycles. The question of interest is how few cycles are needed to achieve such a covering? In terms of \(n\) , this number is \(\left\lfloor  {\frac{3}{4}\left( {n - 1}\right) }\right\rfloor\) , as was shown by Fan (2002).
+
+\begin{tcolorbox}
+通常覆盖的存在性显而易见，目标是找到最小覆盖，即使用尽可能少的边。例如，任何2-边连通图 \(G\) 显然存在用循环覆盖其边集的情况。关键问题在于实现这种覆盖需要的最少循环数是多少？就 \(n\) 而言，这个数字是 \(\left\lfloor  {\frac{3}{4}\left( {n - 1}\right) }\right\rfloor\) ，如范(2002)所示。
+\end{tcolorbox}
+
+Exact coverings are called decompositions. More precisely, a decomposition of a hypergraph is a covering by pairwise disjoint edges. In contrast to coverings, the existence of a decomposition often requires much stronger assumptions. For instance, although every graph without cut edges has a cycle covering, only even graphs admit cycle decompositions. Such questions can be very challenging. For instance, the problem of deciding whether a 3-uniform hypergraph admits a decomposition is \(\mathcal{{NP}}\) -hard (see Garey and Johnson (1979)).
+
+\begin{tcolorbox}
+精确覆盖称为分解。更准确地说，超图的分解是指用两两不相交的边进行的覆盖。与覆盖不同，分解的存在往往需要更强的假设。例如，虽然无割边的图都存在循环覆盖，但只有偶图才允许循环分解。这类问题可能极具挑战性。例如，判断一个3-均匀超图是否允许分解的问题是 \(\mathcal{{NP}}\) 难的(参见Garey和Johnson(1979))。
+\end{tcolorbox}
+
+\section*{Packings and Transversals}
+
+\begin{tcolorbox}
+\section*{填装与横截}
+\end{tcolorbox}
+
+Let us now turn to the related notion of packing. A packing of a hypergraph \(H \mathrel{\text{ := }} \left( {V,\mathcal{F}}\right)\) is a set of pairwise disjoint edges of \(H\) . (Note that decompositions are both packings and coverings.) Whereas every hypergraph clearly has a packing (by the empty set), the objects of interest here are maximum packings, that is, packings with as many edges as possible. The Maximum Matching Problem (16.1) is perhaps the most basic nontrivial instance of such a problem, the hypergraph \(H\) being just the graph \(G\) .
+
+\begin{tcolorbox}
+现在让我们转向相关的填装概念。超图 \(H \mathrel{\text{ := }} \left( {V,\mathcal{F}}\right)\) 的填装是指 \(H\) 中一组两两不相交的边。(注意分解既是填装也是覆盖。)虽然每个超图显然都存在填装(空集即可)，但这里关注的是最大填装，即包含尽可能多边的填装。最大匹配问题(16.1)或许是这类问题中最基础的非平凡实例，此时超图 \(H\) 就是普通图 \(G\) 。
+\end{tcolorbox}
+
+Hand in hand with the concept of a packing goes that of a transversal. A transversal of a hypergraph \(H \mathrel{\text{ := }} \left( {V,\mathcal{F}}\right)\) is a subset \(X\) of \(V\) which intersects each edge of \(H\) . For example, if the vertex set of \(H\) is the edge set of a graph \(G\) and its edges are the edge sets of the cycles of \(G\) , a transversal of \(H\) is a subset \(S\) of \(E\) such that \(G \smallsetminus  S\) is acyclic; in a digraph, such a subset is called a feedback arc set. (Transversals are sometimes referred to as vertex coverings - indeed, this is standard practice in matching theory - but we prefer to use the term 'transversal' here in order to avoid confusion with the notion of hypergraph covering.) Every hypergraph \(H \mathrel{\text{ := }} \left( {V,\mathcal{F}}\right)\) clearly has a transversal, namely \(V\) ; it is the minimum transversals that are of primary interest.
+
+\begin{tcolorbox}
+与填装概念相伴的是横截。超图 \(H \mathrel{\text{ := }} \left( {V,\mathcal{F}}\right)\) 的横截是指 \(V\) 的一个子集 \(X\) ，它与 \(H\) 的每条边都相交。例如，若 \(H\) 的顶点集是图 \(G\) 的边集，且其边是 \(G\) 中各圈的边集，则 \(H\) 的横截就是 \(E\) 的一个子集 \(S\) ，使得 \(G \smallsetminus  S\) 无圈；在有向图中，这样的子集称为反馈弧集。(横截有时被称为顶点覆盖——这确实是匹配理论中的标准用法——但为避免与超图覆盖概念混淆，我们更倾向于使用"横截"这一术语。)显然每个超图 \(H \mathrel{\text{ := }} \left( {V,\mathcal{F}}\right)\) 都有横截，即 \(V\) 本身；而主要研究的是最小横截。
+\end{tcolorbox}
+
+\section*{Min-Max Theorems}
+
+\begin{tcolorbox}
+\section*{极小-极大定理}
+\end{tcolorbox}
+
+We denote by \(\nu \left( H\right)\) the number of edges in a maximum packing of \(H\) , and by \(\tau \left( H\right)\) the number of vertices in a minimum transversal. These two parameters are
+
+\begin{tcolorbox}
+我们用 \(\nu \left( H\right)\) 表示 \(H\) 的最大填装边数， \(\tau \left( H\right)\) 表示最小横截的顶点数。这两个参数满足
+\end{tcolorbox}
+
+related by a simple inequality (Exercise 19.1.1):
+
+\begin{tcolorbox}
+简单不等式关系(习题19.1.1):
+\end{tcolorbox}
+
+\[
+\nu \left( H\right)  \leq  \tau \left( H\right)
+\]
+
+A family \(\mathcal{H}\) of hypergraphs is said to satisfy the Min-Max Property if equality holds in the above inequality for each member \(H\) of \(\mathcal{H}\) , and the assertion of such an equality is called a min-max theorem. Menger’s Theorems (7.16,9.1,9.7, and 9.8) are important examples of min-max theorems. Such theorems are particularly interesting from an algorithmic standpoint, because they provide succinct certificates of the optimality of the relevant packings and transversals.
+
+\begin{tcolorbox}
+若某超图族 \(\mathcal{H}\) 中每个成员 \(H\) 都使上述不等式取等，则称该族满足极小-极大性质，这类等式断言称为极小-极大定理。门格尔定理(7.16、9.1、9.7和9.8)就是极小-极大定理的重要范例。从算法视角看，这类定理特别有趣，因为它们为相关填装和横截的最优性提供了简明证明。
+\end{tcolorbox}
+
+\section*{The ERDôs-Pósa Property}
+
+\begin{tcolorbox}
+\section*{埃尔德什-波萨性质}
+\end{tcolorbox}
+
+Most families of hypergraphs do not satisfy the Min-Max Property. Nevertheless, it is still of interest in such cases to find an upper bound on \(\tau\) in terms of \(\nu\) , if there is one. A prototypical example is provided by the following theorem of Erdős and Pósa (1965).
+
+\begin{tcolorbox}
+大多数超图族并不满足极小-极大性质。但即使如此，若能找到 \(\nu\) 关于 \(\tau\) 的上界，仍具研究价值。埃尔德什和波萨(1965)的定理就提供了典型范例。
+\end{tcolorbox}
+
+\section*{Theorem 19.1 The ERDÖS-Pósa Theorem}
+
+\begin{tcolorbox}
+\section*{定理19.1 埃尔德什-波萨定理}
+\end{tcolorbox}
+
+For any positive integer \(k\) , a graph either contains \(k\) disjoint cycles or else has a set of at most \({4k}\log k\) vertices whose deletion destroys all cycles.
+
+\begin{tcolorbox}
+对任意正整数 \(k\) ，一个图要么包含 \(k\) 个不相交的圈，要么存在至多 \({4k}\log k\) 个顶点的集合，删除该集合将破坏所有圈。
+\end{tcolorbox}
+
+Here, the vertex set of the hypergraph \(H\) is the vertex set of the graph and its edges are the vertex sets of the cycles of the graph. (The case \(k = 2\) is the topic of Exercise 9.4.10). In terms of the parameters \(\nu\) and \(\tau\) , the Erdős-Pósa Theorem states that
+
+\begin{tcolorbox}
+这里，超图 \(H\) 的顶点集是图的顶点集，其边是图中各圈的顶点集。( \(k = 2\) 的情形见习题9.4.10)。用参数 \(\nu\) 和 \(\tau\) 表示时，埃尔德什-波萨定理表明
+\end{tcolorbox}
+
+\[
+\tau \left( H\right)  \leq  f\left( {\nu \left( H\right) }\right)  \tag{19.1}
+\]
+
+where \(f\left( k\right)  \mathrel{\text{ := }} {4k}\log k\) .
+
+\begin{tcolorbox}
+其中 \(f\left( k\right)  \mathrel{\text{ := }} {4k}\log k\) 。
+\end{tcolorbox}
+
+It was shown by Robertson and Seymour (1986) that, for fixed \(k\) , this theorem yields a linear-time algorithm for deciding whether an input graph \(G\) has a family of \(k\) disjoint cycles. For if \(G\) does not contain \(k\) disjoint cycles, there is a set of at most \({4k}\log k\) vertices whose deletion results in a forest. Now forests have tree-width at most two (according to the definition given in Section 9.8), and it follows easily that \(G\) has tree-width at most \({4k}\log k + 2\) , a constant. As noted in Section 9.8, many \(\mathcal{N}\mathcal{P}\) -hard problems become easy when restricted to graphs of bounded tree-width, and this is the case with the search for \(k\) disjoint cycles.
+
+\begin{tcolorbox}
+Robertson与Seymour(1986)的研究表明，对于固定参数 \(k\) ，该定理可产生线性时间算法，用于判定输入图 \(G\) 是否具有 \(k\) 个不相交环族。若 \(G\) 不包含 \(k\) 个不相交环，则存在至多 \({4k}\log k\) 个顶点的集合，其删除后得到森林。根据9.8节给出的定义，森林的树宽至多为2，由此易证 \(G\) 的树宽至多为 \({4k}\log k + 2\) (常数)。如9.8节所述，当限于有界树宽图时，许多 \(\mathcal{N}\mathcal{P}\) 困难问题会变得简单，寻找 \(k\) 个不相交环的情形即属此类。
+\end{tcolorbox}
+
+In general, a family \(\mathcal{H}\) of hypergraphs is said to satisfy the Erdős-Pósa Property if there is a function \(f\) satisfying (19.1) for all \(H \in  \mathcal{H}\) . Erdős and Pósa showed that the hypergraphs whose edges are the edge sets of cycles of graphs have this property also. An example of a simple family of hypergraphs which fails to satisfy the Erdós-Pósa Property is given in Exercise 19.1.3.
+
+\begin{tcolorbox}
+一般而言，若存在函数 \(f\) 对所有 \(H \in  \mathcal{H}\) 满足式(19.1)，则称超图族 \(\mathcal{H}\) 满足Erdős-Pósa性质。Erdős和Pósa证明了以图的环边集为边的超图也具有该性质。练习19.1.3给出了不满足Erdős-Pósa性质的简单超图族示例。
+\end{tcolorbox}
+
+Recall that a clutter is a hypergraph no edge of which is contained in another. Let \(H = \left( {V,\mathcal{F}}\right)\) be a clutter, and let \(\mathcal{T}\) denote the set of all minimal transversals of \(H\) . The hypergraph(V, T)is denoted by \({H}^{ \bot  }\) and called the blocker of \(H\) . (Blockers are also known as transversal hypergraphs or Menger duals.) It may be shown that \({\left( {H}^{ \bot  }\right) }^{ \bot  } = H\) for every clutter \(H\) (Exercise 19.1.4).
+
+\begin{tcolorbox}
+需知杂簇是指任一边不被其他边包含的超图。设 \(H = \left( {V,\mathcal{F}}\right)\) 为杂簇， \(\mathcal{T}\) 表示 \(H\) 所有极小横截的集合。超图(V, T)记作 \({H}^{ \bot  }\) ，称为 \(H\) 的阻塞簇(阻塞簇亦称横截超图或Menger对偶)。练习19.1.4表明，对任意杂簇 \(H\) 都有 \({\left( {H}^{ \bot  }\right) }^{ \bot  } = H\) 。
+\end{tcolorbox}
+
+The blocker of a hypergraph \(H\) satisfies the Min-Max Property if the size of a maximum packing of transversals of \(H\) is equal to the size of a smallest edge of \(H\) . If a hypergraph satisfies the Min-Max Property, it is not necessarily true that its blocker also satisfies this property (Exercise 19.1.5). However, there are many interesting hypergraphs associated with graphs for which this is so. Consider, for example, the hypergraph whose edges are the arc sets of the directed(x, y)-paths in a digraph \(D\left( {x,y}\right)\) . Not only does this hypergraph satisfy the Min-Max Property, as is shown by Menger's Theorem, but its blocker does too (Exercise 19.1.6). A number of other such examples are described by Woodall (1978).
+
+\begin{tcolorbox}
+若超图 \(H\) 的阻塞簇满足其横截最大包的大小等于 \(H\) 最小边的大小，则称该超图满足Min-Max性质。超图满足Min-Max性质时，其阻塞簇未必满足该性质(练习19.1.5)。但对于许多与图相关的有趣超图确实如此。例如考虑有向图 \(D\left( {x,y}\right)\) 中以有向(x, y)-路径弧集为边的超图，不仅该超图如Menger定理所示满足Min-Max性质，其阻塞簇亦然(练习19.1.6)。Woodall(1978)描述了其他多个此类实例。
+\end{tcolorbox}
+
+In this chapter, we discuss four theorems on coverings and packings in digraphs, three of which are min-max theorems. These theorems concern directed paths, directed cycles, branchings, and directed bonds.
+
+\begin{tcolorbox}
+本章讨论有向图中覆盖与包络的四个定理，其中三个为min-max定理。这些定理涉及有向路径、有向环、分支及有向键。
+\end{tcolorbox}
+
+\section*{Exercises}
+
+\begin{tcolorbox}
+\section*{练习题}
+\end{tcolorbox}
+
+\(\star  \mathbf{{19}.{1.1}}\) Show that \(\nu \left( H\right)  \leq  \tau \left( H\right)\) for any hypergraph \(H\) .
+
+\begin{tcolorbox}
+\(\star  \mathbf{{19}.{1.1}}\) 证明对任意超图 \(H\) 都有 \(\nu \left( H\right)  \leq  \tau \left( H\right)\) 。
+\end{tcolorbox}
+
+19.1.2 Show that the family of all graphs has the Erdős-Pósa Property.
+
+\begin{tcolorbox}
+19.1.2 证明所有图的族具有Erdős-Pósa性质。
+\end{tcolorbox}
+
+19.1.3 Let \(G\) be a graph which can be embedded on the projective plane so that each face is bounded by an even cycle. (One such graph is obtained from a planar grid by identifying antipodal points on its boundary.)
+
+\begin{tcolorbox}
+19.1.3 设 \(G\) 为可嵌入射影平面的图，且每个面由偶环围成(此类图可通过在平面网格边界上对映点重合得到)。
+\end{tcolorbox}
+
+a) Show that any two odd cycles of \(G\) intersect.
+
+\begin{tcolorbox}
+a) 证明 \(G\) 的任意两个奇环必相交。
+\end{tcolorbox}
+
+b) Construct a family of hypergraphs (based on graphs of the type defined above) which does not have the Erdős-Pósa Property.
+
+\begin{tcolorbox}
+b) 基于上述定义类型的图，构造不具有Erdős-Pósa性质的超图族。
+\end{tcolorbox}
+
+19.1.4 Let \(H = \left( {V,\mathcal{F}}\right)\) be a clutter. Show that \({\left( {H}^{ \bot  }\right) }^{ \bot  } = H\) .
+
+\begin{tcolorbox}
+19.1.4 设 \(H = \left( {V,\mathcal{F}}\right)\) 为杂簇。证明 \({\left( {H}^{ \bot  }\right) }^{ \bot  } = H\) 。
+\end{tcolorbox}
+
+19.1.5 Consider the graph \(G\) shown in Figure 19.1. Let \(H\) be the hypergraph whose vertex set is \(E\left( G\right)\) and whose edges are the edge sets of the \({x}_{1}{y}_{1}\) - and \({x}_{2}{y}_{2}\) -paths in \(G\) . Show that \(H\) has the Min-Max Property, but not its blocker. (More generally, it was shown by Rothschild and Whinston (1966) that if \(G\) is any eulerian graph with four distinguished vertices \({x}_{1},{y}_{1},{x}_{2}\) , and \({y}_{2}\) , then the hypergraph \(H\) defined above has the Min-Max Property.)
+
+\begin{tcolorbox}
+19.1.5 考虑图19.1所示的图 \(G\) 。设 \(H\) 为超图，其顶点集为 \(E\left( G\right)\) ，边集由 \(G\) 中 \({x}_{1}{y}_{1}\) -路径和 \({x}_{2}{y}_{2}\) -路径的边集构成。证明 \(H\) 具有最小-最大性质，但其阻塞子不具备该性质。(更一般地，Rothschild和Whinston(1966)证明:若 \(G\) 是任意具有四个指定顶点 \({x}_{1},{y}_{1},{x}_{2}\) 和 \({y}_{2}\) 的欧拉图，则上述定义的超图 \(H\) 具有最小-最大性质。)
+\end{tcolorbox}
+
+19.1.6 Let \(D \mathrel{\text{ := }} D\left( {x,y}\right)\) be a digraph. Show that the length of a shortest directed (x, y)-path in \(D\) is equal to the size of a maximum packing of outcuts separating \(y\) from \(x\) .
+
+\begin{tcolorbox}
+19.1.6 设 \(D \mathrel{\text{ := }} D\left( {x,y}\right)\) 为有向图。证明 \(D\) 中最短有向(x, y)-路径的长度等于将 \(y\) 与 \(x\) 分离的最大外割包大小。
+\end{tcolorbox}
+
+19.1.7 Let \(G\) be a bipartite graph, and let \(H\) be the hypergraph whose vertex set is the edge set of \(G\) and whose edges are the trivial edge cuts of \(G\) . By quoting appropriate results from Chapter 16, show that both \(H\) and \({H}^{ \bot  }\) have the Min-Max Property.
+
+\begin{tcolorbox}
+19.1.7 设 \(G\) 为二分图， \(H\) 为超图，其顶点集是 \(G\) 的边集，边集是 \(G\) 的平凡边割。通过引用第16章的适当结论，证明 \(H\) 和 \({H}^{ \bot  }\) 都具有最小-最大性质。
+\end{tcolorbox}
+
+\begin{center}
+\includegraphics[width=0.3\textwidth]{images/bo_d31e24n7aajc738tfcjg_409_602_175_356_350_0.jpg}
+\end{center}
+\hspace*{3em} 
+
+Fig. 19.1. The \({x}_{1}{y}_{1}\) - and \({x}_{2}{y}_{2}\) -paths define a hypergraph with the Min-Max Property (Exercise 19.1.5)
+
+\begin{tcolorbox}
+图19.1 \({x}_{1}{y}_{1}\) -路径与 \({x}_{2}{y}_{2}\) -路径定义的超图具有最小-最大性质(习题19.1.5)
+\end{tcolorbox}
+
+\section*{19.2 Coverings by Directed Paths}
+
+\begin{tcolorbox}
+\section*{19.2 有向路径覆盖}
+\end{tcolorbox}
+
+\section*{The Gallai-Milgram Theorem}
+
+\begin{tcolorbox}
+\section*{Gallai-Milgram定理}
+\end{tcolorbox}
+
+Rédei's Theorem (2.3) tells us that every tournament has a directed Hamilton path. In other words, the vertex set of a tournament can be covered by a single directed path. In general, one may ask how few disjoint directed paths are needed to cover the vertex set of a digraph. Gallai and Milgram (1960) showed that this number is always bounded above by the stability number of the digraph, that is, the number of vertices in a largest stable set. The stability number of a digraph \(D\) is denoted by \(\alpha \left( D\right)\) .
+
+\begin{tcolorbox}
+Rédei定理(2.3)指出每个竞赛图都包含一条有向哈密顿路径。换言之，竞赛图的顶点集可被单条有向路径覆盖。一般而言，我们可能需要用尽可能少的不相交有向路径来覆盖有向图的顶点集。Gallai和Milgram(1960)证明该数量总不超过有向图的稳定数，即最大稳定集中的顶点数。有向图 \(D\) 的稳定数记作 \(\alpha \left( D\right)\) 。
+\end{tcolorbox}
+
+We refer to a covering of the vertex set of a graph or digraph by disjoint paths or directed paths as a path partition, and one with the fewest paths as an optimal path partition. The number of paths in an optimal path partition of a digraph \(D\) is denoted by \(\pi \left( D\right)\) .
+
+\begin{tcolorbox}
+我们将图或有向图顶点集被不相交路径或有向路径覆盖的方式称为路径划分，其中路径最少的称为最优路径划分。有向图 \(D\) 的最优路径划分中的路径数记作 \(\pi \left( D\right)\) 。
+\end{tcolorbox}
+
+Theorem 19.2 The Gallai-Milgram Theorem
+
+\begin{tcolorbox}
+定理19.2 Gallai-Milgram定理
+\end{tcolorbox}
+
+For any digraph \(D,\pi  \leq  \alpha\) .
+
+\begin{tcolorbox}
+对于任意有向图 \(D,\pi  \leq  \alpha\) 。
+\end{tcolorbox}
+
+Gallai and Milgram (1960) actually proved a somewhat stronger theorem. A directed path \(P\) and a stable set \(S\) are said to be orthogonal if they have exactly one common vertex. By extension, a path partition \(\mathcal{P}\) and stable set \(S\) are orthogonal if each path in \(\mathcal{P}\) is orthogonal to \(S\) .
+
+\begin{tcolorbox}
+Gallai和Milgram(1960)实际证明了一个更强的定理。若有向路径 \(P\) 与稳定集 \(S\) 恰有一个公共顶点，则称二者正交。进而，若路径划分 \(\mathcal{P}\) 中每条路径都与稳定集 \(S\) 正交，则称该路径划分与稳定集正交。
+\end{tcolorbox}
+
+Theorem 19.3 Let \(\mathcal{P}\) be an optimal path partition of a digraph \(D\) . Then there is a stable set \(S\) in \(D\) which is orthogonal to \(\mathcal{P}\) .
+
+\begin{tcolorbox}
+定理19.3 设 \(\mathcal{P}\) 是有向图 \(D\) 的最优路径划分，则存在 \(D\) 中与 \(\mathcal{P}\) 正交的稳定集 \(S\) 。
+\end{tcolorbox}
+
+Note that the Gallai-Milgram Theorem is an immediate consequence of Theorem 19.3 because \(\pi  = \left| \mathcal{P}\right|  \leq  \left| S\right|  \leq  \alpha\) . Theorem 19.3 is established by means of an inductive argument involving the sets of initial and terminal vertices of the constituent paths of a path partition. For a path partition \(\mathcal{P}\) , we denote these sets by \(i\left( \mathcal{P}\right)\) and \(t\left( \mathcal{P}\right)\) , respectively.
+
+\begin{tcolorbox}
+注意Gallai-Milgram定理是定理19.3的直接推论，因为 \(\pi  = \left| \mathcal{P}\right|  \leq  \left| S\right|  \leq  \alpha\) 。定理19.3通过归纳论证建立，涉及路径划分中各组成路径的初始顶点集与终止顶点集。对于路径划分 \(\mathcal{P}\) ，我们分别用 \(i\left( \mathcal{P}\right)\) 和 \(t\left( \mathcal{P}\right)\) 表示这些集合。
+\end{tcolorbox}
+
+Lemma 19.4 Let \(\mathcal{P}\) be a path partition of a digraph \(D\) . Suppose that no stable set of \(D\) is orthogonal to \(\mathcal{P}\) . Then there is a path partition \(\mathcal{Q}\) of \(D\) such that \(\left| \mathcal{Q}\right|  = \left| \mathcal{P}\right|  - 1,i\left( \mathcal{Q}\right)  \subset  i\left( \mathcal{P}\right)\) , and \(t\left( \mathcal{Q}\right)  \subset  t\left( \mathcal{P}\right)\) .
+
+\begin{tcolorbox}
+引理19.4 设 \(\mathcal{P}\) 为有向图 \(D\) 的路径划分。若 \(D\) 中不存在与 \(\mathcal{P}\) 正交的稳定集，则存在 \(D\) 的路径划分 \(\mathcal{Q}\) 使得 \(\left| \mathcal{Q}\right|  = \left| \mathcal{P}\right|  - 1,i\left( \mathcal{Q}\right)  \subset  i\left( \mathcal{P}\right)\) 且 \(t\left( \mathcal{Q}\right)  \subset  t\left( \mathcal{P}\right)\) 。
+\end{tcolorbox}
+
+Proof The case \(n = 1\) holds vacuously, so we assume that \(n \geq  2\) and proceed by induction on \(n\) . By hypothesis, \(t\left( \mathcal{P}\right)\) is not a stable set, so there exist vertices \(y,z \in  t\left( \mathcal{P}\right)\) such that \(\left( {y,z}\right)  \in  A\) . If the vertex \(z\) constitutes, by itself, a (trivial) path of \(\mathcal{P}\) , then we define \(\mathcal{Q}\) to be the path partition of \(D\) obtained from \(\mathcal{P}\) by deleting this path and extending the path of \(\mathcal{P}\) that terminates in \(y\) by the arc (y, z)(Figure 19.2).
+
+\begin{tcolorbox}
+证明 当 \(n = 1\) 时命题显然成立，故设 \(n \geq  2\) 并对 \(n\) 进行归纳。由假设， \(t\left( \mathcal{P}\right)\) 非稳定集，故存在顶点 \(y,z \in  t\left( \mathcal{P}\right)\) 使得 \(\left( {y,z}\right)  \in  A\) 。若顶点 \(z\) 自身构成 \(\mathcal{P}\) 的(平凡)路径，则定义 \(\mathcal{Q}\) 为从 \(\mathcal{P}\) 删除该路径，并将 \(\mathcal{P}\) 中终止于 \(y\) 的路径通过弧(y, z)延伸后得到的 \(D\) 的路径划分(图19.2)。
+\end{tcolorbox}
+
+\begin{center}
+\includegraphics[width=0.8\textwidth]{images/bo_d31e24n7aajc738tfcjg_410_283_504_967_477_0.jpg}
+\end{center}
+\hspace*{3em} 
+
+Fig. 19.2. Proof of Lemma 19.4: extending a path
+
+\begin{tcolorbox}
+图19.2 引理19.4证明:路径延伸
+\end{tcolorbox}
+
+Thus we may assume that \(z\) is the terminal vertex of a nontrivial path \(P \in  \mathcal{P}\) . Let \(x\) be its predecessor on \(P\) , and set \({D}^{\prime } \mathrel{\text{ := }} D - z,{P}^{\prime } \mathrel{\text{ := }} P - z\) , and \({\mathcal{P}}^{\prime } \mathrel{\text{ := }}\)  \(\left( {\mathcal{P}\smallsetminus \{ P\} }\right)  \cup  {P}^{\prime }\) , the restriction of \(\mathcal{P}\) to \({D}^{\prime }\) (Figure 19.3). Then there is no stable set in \({D}^{\prime }\) orthogonal to \({\mathcal{P}}^{\prime }\) , because such a stable set would also be a stable set in \(D\) orthogonal to \(\mathcal{P}\) , contrary to the hypothesis. Note also that
+
+\begin{tcolorbox}
+因此可设 \(z\) 是非平凡路径 \(P \in  \mathcal{P}\) 的终止顶点。令 \(x\) 为其在 \(P\) 上的前驱，设 \({D}^{\prime } \mathrel{\text{ := }} D - z,{P}^{\prime } \mathrel{\text{ := }} P - z\) 且 \({\mathcal{P}}^{\prime } \mathrel{\text{ := }}\)  \(\left( {\mathcal{P}\smallsetminus \{ P\} }\right)  \cup  {P}^{\prime }\) 为 \(\mathcal{P}\) 在 \({D}^{\prime }\) 上的限制(图19.3)。此时 \({D}^{\prime }\) 中不存在与 \({\mathcal{P}}^{\prime }\) 正交的稳定集，因该稳定集也将成为 \(D\) 中与 \(\mathcal{P}\) 正交的稳定集，与假设矛盾。还需注意
+\end{tcolorbox}
+
+\[
+t\left( {\mathcal{P}}^{\prime }\right)  = \left( {t\left( \mathcal{P}\right) \smallsetminus \{ z\} }\right)  \cup  \{ x\} \;\text{ and }\;i\left( {\mathcal{P}}^{\prime }\right)  = i\left( \mathcal{P}\right)
+\]
+
+\begin{center}
+\includegraphics[width=0.8\textwidth]{images/bo_d31e24n7aajc738tfcjg_410_283_1510_967_423_0.jpg}
+\end{center}
+\hspace*{3em} 
+
+Fig. 19.3. Proof of Lemma 19.4: deleting a vertex
+
+\begin{tcolorbox}
+图19.3 引理19.4证明:顶点删除
+\end{tcolorbox}
+
+By the induction hypothesis, there is a path partition \({\mathcal{Q}}^{\prime }\) of \({D}^{\prime }\) such that \(\left| {\mathcal{Q}}^{\prime }\right|  = \left| {\mathcal{P}}^{\prime }\right|  - 1,i\left( {\mathcal{Q}}^{\prime }\right)  \subset  i\left( {\mathcal{P}}^{\prime }\right)\) and \(t\left( {\mathcal{Q}}^{\prime }\right)  \subset  t\left( {\mathcal{P}}^{\prime }\right)\) . If \(x \in  t\left( {\mathcal{Q}}^{\prime }\right)\) , we define \(\mathcal{Q}\) to be the path partition of \(D\) obtained from \({\mathcal{Q}}^{\prime }\) by extending the path of \({\mathcal{Q}}^{\prime }\) that terminates in \(x\) by the arc(x, z)(Figure 19.4). If \(x \notin  t\left( {\mathcal{Q}}^{\prime }\right)\) , then \(y \in  t\left( {\mathcal{Q}}^{\prime }\right)\) , and we define \(\mathcal{Q}\) to be the path partition of \(D\) obtained from \({\mathcal{Q}}^{\prime }\) by extending the path of \({\mathcal{Q}}^{\prime }\) that terminates in \(y\) by the arc(y, z). In both cases, \(\left| \mathcal{Q}\right|  = \left| \mathcal{P}\right|  - 1,i\left( \mathcal{Q}\right)  \subset  i\left( \mathcal{P}\right)\) , and \(t\left( \mathcal{Q}\right)  \subset  t\left( \mathcal{P}\right)\) .
+
+\begin{tcolorbox}
+根据归纳假设，存在 \({D}^{\prime }\) 的一个路径划分 \({\mathcal{Q}}^{\prime }\) ，使得 \(\left| {\mathcal{Q}}^{\prime }\right|  = \left| {\mathcal{P}}^{\prime }\right|  - 1,i\left( {\mathcal{Q}}^{\prime }\right)  \subset  i\left( {\mathcal{P}}^{\prime }\right)\) 且 \(t\left( {\mathcal{Q}}^{\prime }\right)  \subset  t\left( {\mathcal{P}}^{\prime }\right)\) 。若 \(x \in  t\left( {\mathcal{Q}}^{\prime }\right)\) ，我们定义 \(\mathcal{Q}\) 为通过弧(x, z)延伸 \({\mathcal{Q}}^{\prime }\) 中终止于 \(x\) 的路径所获得的 \(D\) 的路径划分(图19.4)。若 \(x \notin  t\left( {\mathcal{Q}}^{\prime }\right)\) ，则 \(y \in  t\left( {\mathcal{Q}}^{\prime }\right)\) ，此时我们定义 \(\mathcal{Q}\) 为通过弧(y, z)延伸 \({\mathcal{Q}}^{\prime }\) 中终止于 \(y\) 的路径所获得的 \(D\) 的路径划分。两种情况下均有 \(\left| \mathcal{Q}\right|  = \left| \mathcal{P}\right|  - 1,i\left( \mathcal{Q}\right)  \subset  i\left( \mathcal{P}\right)\) 且 \(t\left( \mathcal{Q}\right)  \subset  t\left( \mathcal{P}\right)\) 。
+\end{tcolorbox}
+
+\begin{center}
+\includegraphics[width=0.8\textwidth]{images/bo_d31e24n7aajc738tfcjg_411_284_564_968_496_0.jpg}
+\end{center}
+\hspace*{3em} 
+
+Fig. 19.4. Proof of Lemma 19.4: reinserting the deleted vertex
+
+\begin{tcolorbox}
+图19.4 引理19.4的证明:重新插入被删除顶点
+\end{tcolorbox}
+
+The inductive proof of Lemma 19.4 gives rise to a polynomial-time recursive algorithm for finding a path partition \(\mathcal{P}\) of a digraph \(D\) , and a stable set \(S\) in \(D\) orthogonal to \(\mathcal{P}\) , of the same cardinality (Exercise 19.2.1).
+
+\begin{tcolorbox}
+引理19.4的归纳证明衍生出一个多项式时间递归算法，用于寻找有向图 \(D\) 的路径划分 \(\mathcal{P}\) ，以及与之正交且基数相同的稳定集 \(S\) (习题19.2.1)。
+\end{tcolorbox}
+
+The Gallai-Milgram Theorem ( 19.2) can be viewed as a formula for the stability number of an undirected graph in terms of path partitions of its orientations (Exercise 19.2.2). Moreover, it implies the following celebrated theorem of Dilworth (1950) on partially ordered sets.
+
+\begin{tcolorbox}
+Gallai-Milgram定理(19.2)可视为通过有向图定向的路径划分来表达无向图稳定数的公式(习题19.2.2)。此外，它还蕴含了Dilworth(1950)关于偏序集的著名定理。
+\end{tcolorbox}
+
+\section*{Theorem 19.5 Dilworth's Theorem}
+
+\begin{tcolorbox}
+\section*{定理19.5 Dilworth定理}
+\end{tcolorbox}
+
+The minimum number of chains into which the elements of a partially ordered set \(P\) can be partitioned is equal to the maximum number of elements in an antichain of \(P\) .
+
+\begin{tcolorbox}
+偏序集 \(P\) 的元素可划分成的最小链数等于 \(P\) 中反链的最大元素数。
+\end{tcolorbox}
+
+Proof Let \(P \mathrel{\text{ := }} \left( {X, \prec  }\right)\) , and denote by \(D \mathrel{\text{ := }} D\left( P\right)\) the digraph whose vertex set is \(X\) and whose arcs are the ordered pairs(u, v)such that \(u \prec  v\) in \(P\) . Chains and antichains in \(P\) correspond in \(D\) to directed paths and stable sets, respectively. Because no two elements in an antichain of \(P\) can belong to a common chain, the minimum number of chains in a chain partition is at least as large as the maximum number of elements in an antichain; that is, \(\pi  \geq  \alpha\) . On the other hand, by the Gallai-Milgram Theorem, \(\pi  \leq  \alpha\) . Therefore \(\pi  = \alpha\) .
+
+\begin{tcolorbox}
+证明 设 \(P \mathrel{\text{ := }} \left( {X, \prec  }\right)\) ，令 \(D \mathrel{\text{ := }} D\left( P\right)\) 表示顶点集为 \(X\) 、弧为满足 \(P\) 中 \(u \prec  v\) 的有序对(u, v)的有向图。偏序集 \(P\) 中的链与反链在 \(D\) 中分别对应有向路径和稳定集。由于反链中的元素不能同属于一条链，链划分的最小链数至少等于反链的最大元素数，即 \(\pi  \geq  \alpha\) 。另一方面，根据Gallai-Milgram定理， \(\pi  \leq  \alpha\) 。因此 \(\pi  = \alpha\) 。
+\end{tcolorbox}
+
+\section*{BERGE'S PATH PARTITION CONJECTURE}
+
+\begin{tcolorbox}
+\section*{BERGE路径划分猜想}
+\end{tcolorbox}
+
+The Gallai-Roy and Gallai-Milgram Theorems (14.5 and 19.2) bear a striking formal resemblance. By interchanging the roles of stable sets and directed paths, one theorem is transformed into the other: directed paths become stable sets, and vertex colourings (which are partitions into stable sets) become path partitions. This correspondence does not, however, extend to the stronger versions of these theorems in terms of orthogonality. Although the proof of the Gallai-Roy Theorem shows that there exists in any digraph some colouring \(\mathcal{C}\) and some directed path \(P\) which are orthogonal (meaning that \(P\) is orthogonal to every colour class of \(\mathcal{C}\) ), it is not true that every minimum colouring is orthogonal to some directed path (Exercise 19.2.3). Nonetheless, a possible common generalization of the two theorems was proposed by Linial (1981) (see Exercise 19.2.4) and conjectured in a stronger form by Berge (1982).
+
+\begin{tcolorbox}
+Gallai-Roy定理与Gallai-Milgram定理(第14.5和19.2节)在形式上具有惊人的相似性。通过互换稳定集与有向路径的角色，一个定理就能转化为另一个:有向路径变为稳定集，顶点着色(即划分为稳定集的划分)则变为路径划分。然而这种对应关系并未延续到基于正交性的强化版本定理中。虽然Gallai-Roy定理的证明表明，任何有向图中都存在某个着色 \(\mathcal{C}\) 与某条有向路径 \(P\) 正交(即 \(P\) 与 \(\mathcal{C}\) 的每个色类正交)，但并非每个极小着色都与某条有向路径正交(习题19.2.3)。尽管如此，Linial(1981)提出了这两个定理可能的共同推广形式(见习题19.2.4)，Berge(1982)则给出了更强形式的猜想。
+\end{tcolorbox}
+
+Let \(k\) be a positive integer. A path partition \(\mathcal{P}\) is \(k\) -optimal if it minimizes the function \(\sum \{ \min \{ v\left( P\right) ,k\}  : P \in  \mathcal{P}\}\) , and a partial \(k\) -colouring of a graph or digraph is a family of \(k\) disjoint stable sets. In particular, a 1-optimal path partition is one that is optimal, and a partial 1-colouring is simply a stable set.
+
+\begin{tcolorbox}
+设 \(k\) 为正整数。若路径划分 \(\mathcal{P}\) 使函数 \(\sum \{ \min \{ v\left( P\right) ,k\}  : P \in  \mathcal{P}\}\) 取最小值，则称其为 \(k\) -最优的；而图或有向图的部分 \(k\) -着色是指 \(k\) 个互不相交的稳定集族。特别地，1-最优路径划分即最优划分，部分1-着色即为单个稳定集。
+\end{tcolorbox}
+
+The concept of orthogonality of paths and stable sets is extended as follows. A path partition \(\mathcal{P}\) and partial \(k\) -colouring \(\mathcal{C}\) are orthogonal if every directed path \(P \in  \mathcal{P}\) meets \(\min \{ v\left( P\right) ,k\}\) different colour classes of \(\mathcal{C}\) . We can now state the conjecture proposed by Berge.
+
+\begin{tcolorbox}
+路径与稳定集的正交性概念可扩展如下:若路径划分 \(\mathcal{P}\) 与部分 \(k\) -着色 \(\mathcal{C}\) 满足每条有向路径 \(P \in  \mathcal{P}\) 都穿过 \(\mathcal{C}\) 的 \(\min \{ v\left( P\right) ,k\}\) 个不同色类，则称二者正交。由此可表述Berge提出的猜想。
+\end{tcolorbox}
+
+\section*{The Path Partition Conjecture}
+
+\begin{tcolorbox}
+\section*{路径划分猜想}
+\end{tcolorbox}
+
+Conjecture 19.6 Let \(D\) be a digraph, \(k\) a positive integer, and \(\mathcal{P}\) a \(k\) -optimal path partition of \(D\) . Then there is a partial \(k\) -colouring of \(D\) which is orthogonal to \(\mathcal{P}\) .
+
+\begin{tcolorbox}
+猜想19.6 设 \(D\) 为有向图， \(k\) 为正整数， \(\mathcal{P}\) 是 \(D\) 的 \(k\) -最优路径划分。则存在 \(D\) 的部分 \(k\) -着色与 \(\mathcal{P}\) 正交。
+\end{tcolorbox}
+
+The Path Partition Conjecture has been proved for \(k = 1\) by Linial (1978) and for \(k = 2\) by Berger and Hartman (2007). It has also been established for acyclic digraphs, by Aharoni et al. (1985) and Cameron (1986), and for digraphs containing no directed path with more than \(k\) vertices, by Berge (1982) We refer the reader to the survey by Hartman (2006) for a full discussion of this conjecture and of related questions.
+
+\begin{tcolorbox}
+路径划分猜想在 \(k = 1\) 情形已被Linial(1978)证明， \(k = 2\) 情形由Berger和Hartman(2007)证实。该猜想在无环有向图中由Aharoni等(1985)和Cameron(1986)确立，在包含不超过 \(k\) 个顶点的有向路径的图中由Berge(1982)证明。关于该猜想及相关问题的完整讨论，建议参阅Hartman(2006)的综述。
+\end{tcolorbox}
+
+\section*{Exercises}
+
+\begin{tcolorbox}
+\section*{习题}
+\end{tcolorbox}
+
+19.2.1 Describe a polynomial-time recursive algorithm for finding in a digraph \(D\) a path partition \(\mathcal{P}\) and a stable set \(S\) , orthogonal to \(\mathcal{P}\) , such that \(\left| \mathcal{P}\right|  = \left| S\right|\) .
+
+\begin{tcolorbox}
+19.2.1 描述一个多项式时间递归算法，用于在有向图 \(D\) 中寻找与路径划分 \(\mathcal{P}\) 正交的稳定集 \(S\) ，使得 \(\left| \mathcal{P}\right|  = \left| S\right|\) 。
+\end{tcolorbox}
+
+19.2.2 Let \(G\) be an undirected graph. Show that
+
+\begin{tcolorbox}
+19.2.2 设 \(G\) 为无向图。证明:
+\end{tcolorbox}
+
+\[
+\alpha \left( G\right)  = \max \{ \pi \left( D\right)  : D\text{ an orientation of }G\}
+\]
+
+(Compare with Exercise 14.1.17.)
+
+\begin{tcolorbox}
+(与习题14.1.17比较)
+\end{tcolorbox}
+
+19.2.3
+
+a) A directed path \(P\) and colouring \(\mathcal{C}\) of a digraph are orthogonal if \(P\) is orthogonal to every colour class of \(\mathcal{C}\) . Show that, in any digraph, there exists a directed path \(P\) and a colouring \(\mathcal{C}\) which are orthogonal.
+
+\begin{tcolorbox}
+a) 若有向路径 \(P\) 与有向图着色 \(\mathcal{C}\) 满足 \(P\) 与 \(\mathcal{C}\) 的每个色类正交，则称二者正交。证明在任何有向图中，都存在正交的有向路径 \(P\) 与着色 \(\mathcal{C}\) 。
+\end{tcolorbox}
+
+b) By considering an appropriate orientation of a 5-cycle, show that there does not necessarily exist a directed path \(P\) which is orthogonal to every minimum colouring. (K. CAMERON)
+
+\begin{tcolorbox}
+b) 通过构造5-环的适当定向，证明不一定存在与所有极小着色都正交的有向路径 \(P\) 。(K. CAMERON)
+\end{tcolorbox}
+
+\section*{19.2.4 Linial's Conjecture}
+
+\begin{tcolorbox}
+\section*{19.2.4 Linial猜想}
+\end{tcolorbox}
+
+A partial \(k\) -colouring \(\mathcal{C}\) of a digraph \(D\) is optimal if the number of coloured vertices, \(\mathop{\sum }\limits_{{C \in  \mathcal{C}}}\left| C\right|\) , is as large as possible. Let \(\mathcal{P}\) be a \(k\) -optimal path partition and \(\mathcal{C}\) an optimal \(k\) -colouring of a digraph \(D\) . Define
+
+\begin{tcolorbox}
+若有向图 \(D\) 的部分 \(k\) -着色 \(\mathcal{C}\) 使得着色顶点数 \(\mathop{\sum }\limits_{{C \in  \mathcal{C}}}\left| C\right|\) 达到最大值，则该着色称为最优着色。设 \(\mathcal{P}\) 为 \(k\) -最优路径划分， \(\mathcal{C}\) 为有向图 \(D\) 的最优 \(k\) -着色。定义
+\end{tcolorbox}
+
+\[
+{\pi }_{k}\left( D\right)  \mathrel{\text{ := }} \mathop{\sum }\limits_{{P \in  \mathcal{P}}}\min \{ v\left( P\right) ,k\} \;\text{ and }\;{\alpha }_{k}\left( D\right)  \mathrel{\text{ := }} \mathop{\sum }\limits_{{C \in  \mathcal{C}}}\left| C\right|
+\]
+
+(In particular, \({\pi }_{1} = \pi\) , the number of paths in an optimal path partition of \(D\) , and \({\alpha }_{1} = \alpha\) .) Linial’s Conjecture asserts that \({\pi }_{k} \leq  {\alpha }_{k}\) for all digraphs \(D\) and all positive integers \(k\) . Deduce Linial’s Conjecture from Berge’s Path Partition Conjecture (19.6).
+
+\begin{tcolorbox}
+(特别地， \({\pi }_{1} = \pi\) 表示 \(D\) 的最优路径划分中的路径数，且 \({\alpha }_{1} = \alpha\) 。)Linial猜想断言:对于所有有向图 \(D\) 和所有正整数 \(k\) ，都有 \({\pi }_{k} \leq  {\alpha }_{k}\) 。请从Berge路径划分猜想(19.6)推导出Linial猜想。
+\end{tcolorbox}
+
+\[
+\text{ \_\_\_\_\_22\_\_\_\_\_ }
+\]
+
+19.2.5 Consider the Ramsey graph \(G \mathrel{\text{ := }} R\left( {5,3}\right)\) (the complement of the graph shown in Figure 12.8c).
+
+\begin{tcolorbox}
+19.2.5 考虑拉姆齐图 \(G \mathrel{\text{ := }} R\left( {5,3}\right)\) (即图12.8c所示图的补图)。
+\end{tcolorbox}
+
+a) Show that \(G\) has \(r\left( {5,2}\right)  = 5\) pairwise disjoint stable sets of cardinality two.
+
+\begin{tcolorbox}
+a) 证明 \(G\) 具有 \(r\left( {5,2}\right)  = 5\) 个互不相交的基数为二的稳定集。
+\end{tcolorbox}
+
+b) Deduce that \(G\) has a proper 8-colouring \(c : V \rightarrow  \{ 1,2,3,4,5,6,7,8\}\) .
+
+\begin{tcolorbox}
+b) 推导出 \(G\) 存在一个真8-着色 \(c : V \rightarrow  \{ 1,2,3,4,5,6,7,8\}\) 。
+\end{tcolorbox}
+
+c) Consider the digraph \(D\) formed by orienting edge \({uv}\) of \(G\) from \(u\) to \(v\) whenever \(c\left( u\right)  < c\left( v\right)\) . Show that:
+
+\begin{tcolorbox}
+c) 考虑通过以下方式构造的有向图 \(D\) :当 \(c\left( u\right)  < c\left( v\right)\) 时，将 \(G\) 的边 \({uv}\) 定向为从 \(u\) 指向 \(v\) 。证明:
+\end{tcolorbox}
+
+i) \(D\) has a partition into two directed paths,
+
+\begin{tcolorbox}
+i) \(D\) 可划分为两条有向路径，
+\end{tcolorbox}
+
+ii) \(\alpha \left( {D - P}\right)  = \alpha \left( D\right)\) , for every directed path \(P\) of \(D\) .
+
+\begin{tcolorbox}
+ii) 对于 \(D\) 的每条有向路径 \(P\) ，都有 \(\alpha \left( {D - P}\right)  = \alpha \left( D\right)\) 。
+\end{tcolorbox}
+
+(G. Hahn and B. Jackson)
+
+\begin{tcolorbox}
+(G. Hahn与B. Jackson)
+\end{tcolorbox}
+
+19.2.6 Show that every oriented graph \(D\) contains a family of disjoint directed paths, each of length at least one, which together include all vertices of \(D\) of maximum degree \(\Delta\) . (V.G. Vizing)
+
+\begin{tcolorbox}
+19.2.6 证明每个有向图 \(D\) 都包含一族互不相交的有向路径(每条长度至少为一)，这些路径共同覆盖了 \(D\) 中所有最大度 \(\Delta\) 的顶点。(V.G. Vizing)
+\end{tcolorbox}
+
+\section*{19.3 Coverings by Directed Cycles}
+
+\begin{tcolorbox}
+\section*{19.3 有向环覆盖}
+\end{tcolorbox}
+
+Just as the Gallai-Milgram Theorem extends Rédei's Theorem to all digraphs, there is a natural extension of Camion's Theorem to all strong digraphs. Let us first recall the statement of this theorem (see the inset on Induction in Section 2.2, and Exercise 3.4.12a).
+
+\begin{tcolorbox}
+正如Gallai-Milgram定理将Rédei定理推广到所有有向图，Camion定理也存在一个对所有强连通有向图的自然推广。首先我们回顾该定理的表述(参见第2.2节中关于归纳法的插文及习题3.4.12a)。
+\end{tcolorbox}
+
+Theorem 19.7 CAMION's THEOREM
+
+\begin{tcolorbox}
+定理19.7 CAMION定理
+\end{tcolorbox}
+
+Every nontrivial strong tournament has a directed Hamilton cycle.
+
+\begin{tcolorbox}
+每个非平凡强连通竞赛图都包含一条有向哈密顿环。
+\end{tcolorbox}
+
+A moment's reflection shows that one cannot hope to partition the vertices of every strong digraph into directed cycles. On the other hand, because each vertex of a strong digraph lies in some directed cycle, the entire vertex set can certainly be covered by directed cycles. Gallai (1964b) made a conjecture regarding the number of cycles needed for such a covering.
+
+\begin{tcolorbox}
+稍加思考可知，我们无法期望将每个强连通有向图的顶点都划分为若干有向环。然而，由于强连通有向图的每个顶点都位于某个有向环上，其全部顶点集必然能被有向环所覆盖。Gallai(1964b)就此类覆盖所需的环数量提出了猜想。
+\end{tcolorbox}
+
+\section*{Conjecture 19.8 GALLAI's CONJECTURE}
+
+\begin{tcolorbox}
+\section*{猜想19.8 GALLAI猜想}
+\end{tcolorbox}
+
+The vertex set of any nontrivial strong digraph \(D\) can be covered by \(\alpha\) directed cycles.
+
+\begin{tcolorbox}
+任何非平凡强有向图 \(D\) 的顶点集都能被 \(\alpha\) 个有向环覆盖。
+\end{tcolorbox}
+
+Gallai's Conjecture remained unresolved for several decades, but was eventually confirmed by Bessy and Thomassé (2004). A key idea in their proof is the concept of a coherent cyclic order of the vertices of a digraph.
+
+\begin{tcolorbox}
+Gallai猜想悬而未决数十年，最终被Bessy和Thomassé(2004年)证实。其证明中的关键思想是有向图顶点的一致性循环序概念。
+\end{tcolorbox}
+
+\section*{COHERENT CYCLIC ORDERS}
+
+\begin{tcolorbox}
+\section*{一致性循环序}
+\end{tcolorbox}
+
+Let \(D = \left( {V,A}\right)\) be a digraph. By a cyclic order of \(D\) we mean a cyclic order \(O \mathrel{\text{ := }} \left( {{v}_{1},{v}_{2},\ldots ,{v}_{n},{v}_{1}}\right)\) of its vertex set \(V\) . Given such an order \(O\) , each directed cycle of \(D\) can be thought of as winding around \(O\) a certain number of times. In order to make this notion precise, we define the length of an arc \(\left( {{v}_{i},{v}_{j}}\right)\) of \(D\) (with respect to \(O)\) to be \(j - i\) if \(i < j\) and \(n + j - i\) if \(i > j\) . Informally, the length of an arc is just the length of the segment of \(O\) ’jumped’ by the arc. If \(C\) is a directed cycle of \(D\) , the sum of the lengths of its arcs is a certain multiple of \(n\) . This multiple is called the index of \(C\) (with respect to \(O\) ), and denoted \(i\left( C\right)\) . By extension, the index of a family \(\mathcal{C}\) of directed cycles, denoted \(i\left( \mathcal{C}\right)\) , is the sum of the indices of its constituent cycles. Consider, for example, the orientation of the Petersen graph shown in Figure 19.5a. With respect to the cyclic order shown in Figure 19.5b, the directed cycle(1,2,3,4,5,6,7,8,9,1)is of index two.
+
+\begin{tcolorbox}
+设 \(D = \left( {V,A}\right)\) 为有向图。顶点集 \(D\) 的循环序指其顶点集 \(V\) 的循环排列 \(O \mathrel{\text{ := }} \left( {{v}_{1},{v}_{2},\ldots ,{v}_{n},{v}_{1}}\right)\) 。给定此序 \(O\) ，每个有向环可视为绕 \(O\) 旋转若干次。为精确定义，将有向图 \(D\) 的弧 \(\left( {{v}_{i},{v}_{j}}\right)\) 长度(相对于 \(O)\) )定义为 \(j - i\) (若 \(i < j\) )或 \(n + j - i\) (若 \(i > j\) )。直观而言，弧长即该弧"跨越"的 \(O\) 段长度。若 \(C\) 是有向环，其弧长总和为 \(n\) 的整数倍，该倍数称为 \(C\) 的指数(相对于 \(O\) )，记作 \(i\left( C\right)\) 。推广而言，有向环族 \(\mathcal{C}\) 的指数 \(i\left( \mathcal{C}\right)\) 为其各组成环指数之和。例如图19.5a所示Petersen图定向，相对于图19.5b循环序，有向环(1,2,3,4,5,6,7,8,9,1)的指数为二。
+\end{tcolorbox}
+
+A directed cycle of index one is called a simple cycle. If every arc lies in such a cycle, the cyclic order is coherent. The cyclic order shown in Figure 19.5b is not coherent because the arc(4,10)lies in no simple cycle; on the other hand, the cyclic order of Figure 19.6a is coherent.
+
+\begin{tcolorbox}
+指数为一的有向环称为简单环。若每条弧均属于此类环，则该循环序具有一致性。图19.5b循环序非一致性，因弧(4,10)不属于任何简单环；而图19.6a循环序具有一致性。
+\end{tcolorbox}
+
+Bessy and Thomassé (2004) showed that every strong digraph admits a coherent cyclic order. It follows that a digraph admits a coherent cyclic order if and only if each of its arcs lies in a directed cycle or, equivalently, if and only if each of its connected components is strong. We deduce this fact from a result of Knuth (1974), established in Chapter 5 - the two theorems are, in fact, equivalent. They have several significant implications.
+
+\begin{tcolorbox}
+Bessy和Thomassé(2004年)证明每个强有向图都存在一致性循环序。由此可得:有向图存在一致性循环序当且仅当其每条弧均属于某个有向环，等价于其每个连通分量均为强连通。我们根据Knuth(1974年)在第五章的结论推导此性质——这两个定理本质等价。它们具有若干重要推论。
+\end{tcolorbox}
+
+\begin{center}
+\includegraphics[width=1.0\textwidth]{images/bo_d31e24n7aajc738tfcjg_415_227_178_1090_500_0.jpg}
+\end{center}
+\hspace*{3em} 
+
+Fig. 19.5. (a) An orientation of the Petersen graph, and (b) a cyclic order of this digraph
+
+\begin{tcolorbox}
+图19.5. (a)Petersen图的定向 (b)该有向图的循环序
+\end{tcolorbox}
+
+\begin{center}
+\includegraphics[width=0.9\textwidth]{images/bo_d31e24n7aajc738tfcjg_415_227_787_1086_479_0.jpg}
+\end{center}
+\hspace*{3em} 
+
+Fig. 19.6. (a) A coherent cyclic order, and (b) an index-bounded weighting
+
+\begin{tcolorbox}
+图19.6. (a)一致性循环序 (b)指数有界加权
+\end{tcolorbox}
+
+Theorem 19.9 Every strong digraph admits a coherent cyclic order.
+
+\begin{tcolorbox}
+定理19.9 每个强有向图都存在一致性循环序。
+\end{tcolorbox}
+
+Proof Let \(D\) be a strong digraph. By Theorem 5.14, \(D\) has a coherent feedback arc set \(S\) . Since \(D \smallsetminus  S\) is acyclic, the vertices of \(D\) may be ordered as \({v}_{1},{v}_{2},\ldots ,{v}_{n}\) , so that every arc not in \(S\) joins some vertex \({v}_{i}\) to a vertex \({v}_{j}\) with \(j > i\) (Exercise 2.1.11). Every fundamental cycle of \(D\) with respect to \(S\) contains exactly one arc \(\left( {{v}_{i},{v}_{j}}\right)\) with \(i > j\) , namely its unique arc of \(S\) . With respect to the cyclic order \(\left( {{v}_{1},{v}_{2},\ldots ,{v}_{n},{v}_{1}}\right)\) , these fundamental cycles are therefore simple. Because \(S\) is coherent, we deduce that the cyclic order \(\left( {{v}_{1},{v}_{2},\ldots ,{v}_{n},{v}_{1}}\right)\) is coherent.
+
+\begin{tcolorbox}
+证明 设 \(D\) 为强有向图。根据定理5.14， \(D\) 存在一致性反馈弧集 \(S\) 。由于 \(D \smallsetminus  S\) 无环，可将顶点排序为 \({v}_{1},{v}_{2},\ldots ,{v}_{n}\) ，使得不在 \(S\) 中的弧均从顶点 \({v}_{i}\) 指向满足 \(j > i\) 的顶点 \({v}_{j}\) (习题2.1.11)。相对于 \(S\) ，每个基本环恰好包含一条满足 \(i > j\) 的弧 \(\left( {{v}_{i},{v}_{j}}\right)\) (即 \(S\) 中唯一弧)。因此在循环序 \(\left( {{v}_{1},{v}_{2},\ldots ,{v}_{n},{v}_{1}}\right)\) 下，这些基本环均为简单环。由 \(S\) 的一致性可推知，循环序 \(\left( {{v}_{1},{v}_{2},\ldots ,{v}_{n},{v}_{1}}\right)\) 具有一致性。
+\end{tcolorbox}
+
+Observe that in a coherent cyclic order of a strong tournament, each vertex is adjacent to its successor, and thus dominates it. The cyclic order therefore determines a directed Hamilton cycle, and we obtain Camion's Theorem as an immediate corollary of Theorem 19.9.
+
+\begin{tcolorbox}
+注意到在强竞赛图的连贯循环序中，每个顶点都与其后继顶点相邻，因而支配之。该循环序由此确定了一个有向哈密顿圈，我们立即从定理19.9得出卡米永定理作为直接推论。
+\end{tcolorbox}
+
+\section*{The Bessy-Thomassé Theorem}
+
+\begin{tcolorbox}
+\section*{贝西-托马塞定理}
+\end{tcolorbox}
+
+Bessy and Thomassé (2004) established Gallai's Conjecture by proving a stronger result, namely a min-max theorem relating a cyclic analogue of the stability number to the minimum index of a cycle covering. They did so by using Theorem 19.9 in conjunction with Dilworth's Theorem (19.5). Here, we present a closely related min-max theorem, establishing it by applying the linear programming proof technique described in Section 8.6.
+
+\begin{tcolorbox}
+贝西与托马塞(2004年)通过证明一个更强结果——将稳定性数的循环模拟与圈覆盖最小指标相关联的极小极大定理，确立了加莱猜想。他们运用定理19.9结合迪尔沃斯定理(19.5)达成此结论。本节我们将通过应用8.6节所述的线性规划证明技术，建立一个密切相关的极小极大定理。
+\end{tcolorbox}
+
+A weighting of the vertices of a digraph \(D\) is a function \(w : V \rightarrow  \mathbb{N}\) . We refer to \(w\left( v\right)\) as the weight of vertex \(v\) . By extension, the weight \(w\left( H\right)\) of a subgraph \(H\) of \(D\) is the sum of the weights of its vertices. If \(D\) is equipped with a cyclic order \(O\) , and if \(w\left( C\right)  \leq  i\left( C\right)\) for every directed cycle \(C\) of \(D\) , we say that the weighting \(w\) is index-bounded (with respect to \(O\) ). It can be checked that the(0,1)-weighting indicated in Figure 19.6b is index-bounded. Observe that for any cycle covering \(\mathcal{C}\) of \(D\) and any index-bounded weighting \(w\) ,
+
+\begin{tcolorbox}
+有向图 \(D\) 的顶点加权是指函数 \(w : V \rightarrow  \mathbb{N}\) 。称 \(w\left( v\right)\) 为顶点 \(v\) 的权重。推而广之， \(D\) 子图 \(H\) 的权重 \(w\left( H\right)\) 即其各顶点权重之和。若 \(D\) 配备循环序 \(O\) ，且对 \(D\) 的每个有向圈 \(C\) 都有 \(w\left( C\right)  \leq  i\left( C\right)\) ，则称该加权 \(w\) 是索引有界的(相对于 \(O\) )。可验证图19.6b所示的(0,1)-加权即为索引有界。注意到对于 \(D\) 的任何圈覆盖 \(\mathcal{C}\) 与任何索引有界加权 \(w\) ，
+\end{tcolorbox}
+
+\[
+i\left( \mathcal{C}\right)  \geq  \mathop{\sum }\limits_{{C \in  \mathcal{C}}}w\left( C\right)  \geq  w\left( D\right)  \tag{19.2}
+\]
+
+Bondy and Charbit (2004) (see, also, Charbit (2005)) showed that equality holds in (19.2) for some cycle covering \(\mathcal{C}\) and some index-bounded weighting \(w\) .
+
+\begin{tcolorbox}
+邦迪与沙尔比特(2004年)(另见沙尔比特2005年)证明了对于某个圈覆盖 \(\mathcal{C}\) 和某个索引有界加权 \(w\) ，(19.2)式成立等号。
+\end{tcolorbox}
+
+Theorem 19.10 Let \(D\) be a digraph each of whose vertices lies in a directed cycle, and let \(O\) be a cyclic order of \(D\) . Then:
+
+\begin{tcolorbox}
+定理19.10 设 \(D\) 为每个顶点均位于某个有向圈中的有向图， \(O\) 为 \(D\) 的循环序，则有:
+\end{tcolorbox}
+
+\[
+\min i\left( \mathcal{C}\right)  = \max w\left( D\right)  \tag{19.3}
+\]
+
+where the minimum is taken over all cycle coverings \(\mathcal{C}\) of \(D\) and the maximum over all index-bounded weightings \(w\) of \(D\) .
+
+\begin{tcolorbox}
+其中最小值取遍 \(D\) 的所有圈覆盖 \(\mathcal{C}\) ，最大值取遍 \(D\) 的所有索引有界加权 \(w\) 。
+\end{tcolorbox}
+
+In order to deduce Gallai's Conjecture from Theorem 19.10, it suffices to apply it to a coherent cyclic order \(O\) of \(D\) and observe that:
+
+\begin{tcolorbox}
+欲从定理19.10推导加莱猜想，只需将其应用于 \(D\) 的连贯循环序 \(O\) ，并观察到:
+\end{tcolorbox}
+
+for every family \(\mathcal{C}\) of directed cycles of \(D\) , we have \(\left| \mathcal{C}\right|  \leq  i\left( \mathcal{C}\right)\) ,
+
+\begin{tcolorbox}
+对于 \(D\) 的任意有向圈族 \(\mathcal{C}\) ，有 \(\left| \mathcal{C}\right|  \leq  i\left( \mathcal{C}\right)\) ，
+\end{tcolorbox}
+
+because each vertex lies in a directed cycle and \(O\) is coherent, each vertex lies in a simple cycle, so an index-bounded weighting of \(D\) is necessarily(0,1)-valued,
+
+\begin{tcolorbox}
+由于每个顶点位于某个有向圈且 \(O\) 是连贯的，各顶点必位于简单圈中，故 \(D\) 的索引有界加权必为(0,1)值，
+\end{tcolorbox}
+
+because each arc lies in a simple cycle, in an index-bounded weighting \(w\) no arc can join two vertices of weight one, so the support of \(w\) is a stable set, and \(w\left( D\right)  \leq  \alpha \left( D\right)\) .
+
+\begin{tcolorbox}
+因每条弧皆在简单圈中，在索引有界加权 \(w\) 下，权重为1的两顶点间不能有弧相连，故 \(w\) 的支集是稳定集，且 \(w\left( D\right)  \leq  \alpha \left( D\right)\) 。
+\end{tcolorbox}
+
+These observations yield the theorem of Bessy and Thomassé (2004).
+
+\begin{tcolorbox}
+这些观察导出了贝西与托马塞(2004年)的定理。
+\end{tcolorbox}
+
+Theorem 19.11 The vertex set of any nontrivial strong digraph \(D\) can be covered by \(\alpha\) directed cycles.
+
+\begin{tcolorbox}
+定理19.11 任何非平凡强有向图 \(D\) 的顶点集均可被 \(\alpha\) 个有向圈覆盖。
+\end{tcolorbox}
+
+Proof of Theorem 19.10 Let \(D\) be a strict digraph, with vertex set \(V =\)  \(\left\{  {{v}_{1},\ldots ,{v}_{n}}\right\}\) and arc set \(A = \left\{  {{a}_{1},\ldots ,{a}_{m}}\right\}\) . It suffices to show that equality holds in (19.2) for some cycle covering \(\mathcal{C}\) and some index-bounded weighting \(w\) .
+
+\begin{tcolorbox}
+定理19.10的证明 设 \(D\) 为严格有向图，其顶点集 \(V =\)  \(\left\{  {{v}_{1},\ldots ,{v}_{n}}\right\}\) ，弧集 \(A = \left\{  {{a}_{1},\ldots ,{a}_{m}}\right\}\) 。只需证明存在某个圈覆盖 \(\mathcal{C}\) 和某个索引有界加权 \(w\) 使(19.2)式等号成立。
+\end{tcolorbox}
+
+An arc \(\left( {{v}_{i},{v}_{j}}\right)\) is called a forward arc of \(D\) if \(i < j\) , and a reverse arc if \(j < i\) .
+
+\begin{tcolorbox}
+若 \(i < j\) 则称弧 \(\left( {{v}_{i},{v}_{j}}\right)\) 为 \(D\) 的正向弧，若 \(j < i\) 则称反向弧。
+\end{tcolorbox}
+
+Consider the matrix
+
+\begin{tcolorbox}
+考虑矩阵
+\end{tcolorbox}
+
+\[
+\mathbf{Q} \mathrel{\text{ := }} \left\lbrack  \begin{matrix} \mathbf{M} \\  \mathbf{N} \end{matrix}\right\rbrack
+\]
+
+where \(\mathbf{M} = \left( {m}_{ij}\right)\) is the incidence matrix of \(D\) and \(\mathbf{N} = \left( {n}_{ij}\right)\) is the \(n \times  m\) matrix
+
+\begin{tcolorbox}
+其中 \(\mathbf{M} = \left( {m}_{ij}\right)\) 是 \(D\) 的关联矩阵， \(\mathbf{N} = \left( {n}_{ij}\right)\) 是 \(n \times  m\) 矩阵
+\end{tcolorbox}
+
+defined by:
+
+\begin{tcolorbox}
+定义为:
+\end{tcolorbox}
+
+\[
+{n}_{ij} = \left\{  \begin{array}{ll} 1 & \text{ if }{v}_{i}\text{ is the tail of }{a}_{j} \\  0 & \text{ otherwise } \end{array}\right.
+\]
+
+We know that \(\mathbf{M}\) is totally unimodular (Exercise 1.5.7). Let us show that \(\mathbf{Q}\) is totally unimodular also. Consider the matrix \(\widetilde{\mathbf{Q}}\) obtained from \(\mathbf{Q}\) by subtracting each row of \(\mathbf{N}\) from the corresponding row of \(\mathbf{M}\) . Each column of \(\mathbf{Q}\) contains one 1 and one -1, the remaining entries being 0 . It follows easily by induction on \(k\) that every \(k \times  k\) submatrix of \(\widetilde{\mathbf{Q}}\) has determinant 1,-1 or 0 (Exercise 19.3.2). Thus \(\widetilde{\mathbf{Q}}\) is totally unimodular. Because \(\widetilde{\mathbf{Q}}\) was derived from \(\mathbf{Q}\) by elementary row operations, the matrix \(\mathbf{Q}\) is totally unimodular too.
+
+\begin{tcolorbox}
+已知 \(\mathbf{M}\) 是完全幺模矩阵(习题1.5.7)。现证明 \(\mathbf{Q}\) 也是完全幺模矩阵。考虑通过 \(\mathbf{Q}\) 减去 \(\mathbf{N}\) 对应行得到的矩阵 \(\widetilde{\mathbf{Q}}\) ，其每列含一个1和一个-1，其余元素为0。通过 \(k\) 归纳易证， \(\widetilde{\mathbf{Q}}\) 的每个 \(k \times  k\) 子矩阵行列式为1、-1或0(习题19.3.2)。因此 \(\widetilde{\mathbf{Q}}\) 是完全幺模矩阵。由于 \(\widetilde{\mathbf{Q}}\) 通过初等行变换从 \(\mathbf{Q}\) 导出，故 \(\mathbf{Q}\) 也是完全幺模矩阵。
+\end{tcolorbox}
+
+We now define vectors \(\mathbf{b} = \left( {{b}_{1},\ldots ,{b}_{2n}}\right)\) and \(\mathbf{c} = \left( {{c}_{1},\ldots ,{c}_{m}}\right)\) as follows.
+
+\begin{tcolorbox}
+现如下定义向量 \(\mathbf{b} = \left( {{b}_{1},\ldots ,{b}_{2n}}\right)\) 和 \(\mathbf{c} = \left( {{c}_{1},\ldots ,{c}_{m}}\right)\) :
+\end{tcolorbox}
+
+\[
+{b}_{i} \mathrel{\text{ := }} \left\{  \begin{array}{ll} 0 & \text{ if }1 \leq  i \leq  n \\  1 & \text{ otherwise } \end{array}\right.
+\]
+
+\[
+{c}_{j} \mathrel{\text{ := }} \left\{  \begin{array}{ll} 1 & \text{ if }{a}_{j}\text{ is a reverse arc } \\  0 & \text{ otherwise } \end{array}\right.
+\]
+
+Before proceeding with the proof, let us make two observations:
+
+\begin{tcolorbox}
+在继续证明前，先作两点观察:
+\end{tcolorbox}
+
+\begin{itemize}
+\item If \(\mathbf{x} \mathrel{\text{ := }} {f}_{C}\) is the circulation associated with a directed cycle \(C\) , then \(\mathbf{{cx}} = i\left( C\right)\) , the index of \(C\) .
+\end{itemize}
+
+\begin{tcolorbox}
+\begin{itemize}
+\item 若 \(\mathbf{x} \mathrel{\text{ := }} {f}_{C}\) 是有向环 \(C\) 对应的循环流，则 \(\mathbf{{cx}} = i\left( C\right)\) 为 \(C\) 的指标
+\end{itemize}
+\end{tcolorbox}
+
+\begin{itemize}
+\item If \(\mathbf{{Nx}} \geq  \mathbf{1}\) , where \(\mathbf{x} \mathrel{\text{ := }} \sum \left\{  {{\gamma }_{C}{f}_{C} : C \in  \mathcal{C}}\right\}\) is a linear combination of circulations associated with a family \(\mathcal{C}\) of directed cycles of \(D\) , then \(\mathcal{C}\) is a covering of \(D\) .
+\end{itemize}
+
+\begin{tcolorbox}
+\begin{itemize}
+\item 若 \(\mathbf{{Nx}} \geq  \mathbf{1}\) (其中 \(\mathbf{x} \mathrel{\text{ := }} \sum \left\{  {{\gamma }_{C}{f}_{C} : C \in  \mathcal{C}}\right\}\) 是 \(D\) 有向环族 \(\mathcal{C}\) 对应循环流的线性组合)，则 \(\mathcal{C}\) 构成 \(D\) 的覆盖
+\end{itemize}
+\end{tcolorbox}
+
+Consider the LP:
+
+\begin{tcolorbox}
+考虑线性规划:
+\end{tcolorbox}
+
+\[
+\text{ minimize ex }
+\]
+
+\[
+\text{ subject to }\mathbf{{Qx}} \geq  \mathbf{b} \tag{19.4}
+\]
+
+\[
+\mathrm{x} \geq  0
+\]
+
+The system of constraints \(\mathbf{{Qx}} \geq  \mathbf{b}\) is equivalent to the two systems \(\mathbf{{Mx}} \geq  \mathbf{0}\) and \(\mathbf{{Nx}} \geq  \mathbf{1}\) , where0and1are vectors of 0 s and 1 s, respectively. Because the rows of \(\mathbf{M}\) sum to0, the rows of \(\mathbf{{Mx}}\) sum to 0, which implies that \(\mathbf{{Mx}} = \mathbf{0}\) . Thus every feasible solution to (19.4) is a nonnegative circulation in \(D\) , hence, by Proposition 7.14, a nonnegative linear combination \(\sum {\gamma }_{C}{f}_{C}\) of circulations associated with directed cycles of \(D\) . Moreover, because \(\mathbf{{Nx}} \geq  \mathbf{1}\) , the cycles of positive weight in this sum form a covering of \(D\) . Conversely, every cycle covering of \(D\) yields a feasible solution to (19.4). The LP (19.4) is feasible because, by assumption, \(D\) has at least one cycle covering, and it is bounded because \(\mathbf{c}\) is nonnegative. Thus (19.4) has an optimal solution. Indeed, by Theorem 8.28, (19.4) has an integral optimal solution, because \(\mathbf{Q}\) is totally unimodular and the constraints are integral. This solution corresponds to a cycle covering \(\mathcal{C}\) of minimum index, the optimal value being its index \(i\left( \mathcal{C}\right)\) .
+
+\begin{tcolorbox}
+约束系统 \(\mathbf{{Qx}} \geq  \mathbf{b}\) 等价于两个系统 \(\mathbf{{Mx}} \geq  \mathbf{0}\) 和 \(\mathbf{{Nx}} \geq  \mathbf{1}\) ，其中0与1分别是全零和全一向量。由于 \(\mathbf{M}\) 各行和为0， \(\mathbf{{Mx}}\) 各行和也为0，故 \(\mathbf{{Mx}} = \mathbf{0}\) 。因此(19.4)的每个可行解都是 \(D\) 中的非负循环流，根据命题7.14，可表示为 \(D\) 有向环对应循环流的非负线性组合 \(\sum {\gamma }_{C}{f}_{C}\) 。又因 \(\mathbf{{Nx}} \geq  \mathbf{1}\) ，该和中正权环构成 \(D\) 的覆盖。反之， \(D\) 的每个环覆盖都对应(19.4)的可行解。由于 \(D\) 至少存在一个环覆盖，该线性规划可行；又因 \(\mathbf{c}\) 非负，故有界。因此(19.4)存在最优解。根据定理8.28，由于 \(\mathbf{Q}\) 完全幺模且约束为整，存在整数最优解，对应最小指标环覆盖 \(\mathcal{C}\) ，最优值即其指标 \(i\left( \mathcal{C}\right)\) 。
+\end{tcolorbox}
+
+We now study the dual of (19.4):
+
+\begin{tcolorbox}
+现研究(19.4)的对偶问题:
+\end{tcolorbox}
+
+\[
+\text{ maximize yb }
+\]
+
+\[
+\text{ subject to }\mathbf{{yQ}} \leq  \mathbf{c} \tag{19.5}
+\]
+
+\[
+\mathbf{y} \geq  \mathbf{0}
+\]
+
+Let us write \(\mathbf{y} \mathrel{\text{ := }} \left( {{z}_{1},\ldots ,{z}_{n},{w}_{1},\ldots ,{w}_{n}}\right)\) . Then (19.5) is the problem of maximizing \(\mathop{\sum }\limits_{{i = 1}}^{n}{w}_{i}\) subject to the constraints:
+
+\begin{tcolorbox}
+设我们记 \(\mathbf{y} \mathrel{\text{ := }} \left( {{z}_{1},\ldots ,{z}_{n},{w}_{1},\ldots ,{w}_{n}}\right)\) ，则(19.5)式是在满足以下约束条件下最大化 \(\mathop{\sum }\limits_{{i = 1}}^{n}{w}_{i}\) 的问题:
+\end{tcolorbox}
+
+\[
+{z}_{i} - {z}_{k} + {w}_{i} \leq  \left\{  \begin{array}{ll} 1 & \text{ if }{a}_{j} \mathrel{\text{ := }} \left( {{v}_{i},{v}_{k}}\right) \text{ is a reverse are } \\  0 & \text{ if }{a}_{j}\text{ is a forward arc } \end{array}\right.
+\]
+
+Consider an integral optimal solution to (19.5). If we sum the above constraints over the arc set of a directed cycle \(C\) of \(D\) , we obtain the inequality
+
+\begin{tcolorbox}
+考虑(19.5)式的整数最优解。若对 \(D\) 的有向环 \(C\) 的弧集求和上述约束，可得到不等式
+\end{tcolorbox}
+
+\[
+\mathop{\sum }\limits_{{{v}_{i} \in  V\left( C\right) }}{w}_{i} \leq  i\left( C\right)
+\]
+
+In other words, the function \(w\) defined by \(w\left( {v}_{i}\right)  \mathrel{\text{ := }} {w}_{i},1 \leq  i \leq  n\) , is an index-bounded weighting, and the optimal value is the weight \(w\left( D\right)\) of \(D\) . By linear programming duality (Theorem 8.27), we have \(i\left( \mathcal{C}\right)  = w\left( D\right)\) .
+
+\begin{tcolorbox}
+换言之，由 \(w\left( {v}_{i}\right)  \mathrel{\text{ := }} {w}_{i},1 \leq  i \leq  n\) 定义的函数 \(w\) 是一个指数有界加权，最优值即 \(D\) 的权重 \(w\left( D\right)\) 。根据线性规划对偶性(定理8.27)，我们有 \(i\left( \mathcal{C}\right)  = w\left( D\right)\) 。
+\end{tcolorbox}
+
+An alternative proof of Theorem 19.11 based on network flows, as well as a variety of extensions and generalizations, are described in Sebö (2007). A fast algorithm for finding coherent cyclic orders can be found in Iwata and Matsuda (2007).
+
+\begin{tcolorbox}
+基于网络流的定理19.11替代证明，以及多种扩展与推广形式，详见Sebö(2007)的论述。寻找一致循环顺序的快速算法可参考岩田和松田(2007)的研究。
+\end{tcolorbox}
+
+\section*{CYCLE COVERINGS AND EAR DECOMPOSITIONS}
+
+\begin{tcolorbox}
+\section*{环覆盖与耳分解}
+\end{tcolorbox}
+
+The Bessy-Thomassé Theorem shows that any nontrivial strong digraph \(D\) has a spanning subdigraph which is the union of \(\alpha\) directed cycles. However, the structure of this subdigraph might be rather complicated. This leads one to ask whether there always exists a spanning subdigraph whose structure is relatively simple, one which is easily seen to be the union of \(\alpha\) directed cycles. A natural candidate would be a spanning subdigraph built from a directed cycle by adding \(\alpha  - 1\) directed ears. Such a digraph is readily seen to be the union of \(\alpha\) directed cycles (Exercise 19.3.3). Unfortunately, not every strong digraph has such a spanning subdigraph, as is illustrated by the example shown in Figure 19.7. This digraph has stability number two but has no strong ear decomposition with fewer than two directed ears. It can be extended in a straightforward manner to an example with stability number \(\alpha\) requiring at least \({2\alpha } - 2\) directed ears, for any \(\alpha  \geq  2\) (Exercise 19.3.4).
+
+\begin{tcolorbox}
+Bessy-Thomassé定理表明，任何非平凡强有向图 \(D\) 都存在一个由 \(\alpha\) 个有向环构成的支撑子有向图。然而该子图结构可能极为复杂。这引发我们思考:是否总存在结构相对简单、能直观看出由 \(\alpha\) 个有向环组成的支撑子图？一个自然的候选结构是通过在基础有向环上添加 \(\alpha  - 1\) 个有向耳构建的支撑子图。这类有向图显然可分解为 \(\alpha\) 个有向环(习题19.3.3)。但如图19.7所示，并非所有强有向图都具有此类支撑子图——该图稳定数为2，却不存在仅含1个有向耳的强耳分解。对于任意 \(\alpha  \geq  2\) ，可通过简单推广构造稳定数为 \(\alpha\) 且至少需要 \({2\alpha } - 2\) 个有向耳的实例(习题19.3.4)。
+\end{tcolorbox}
+
+A possible way around this problem is to allow spanning subdigraphs which are disconnected but whose components are strong. Each component then has a strong ear decomposition, and the number of directed cycles needed to cover the subdigraph is simply the sum of the numbers required for its components. We call such a spanning subdigraph cyclic, because each arc lies on a directed cycle. The following conjecture was formulated by Bondy (1995b), based on a remark of Chen and Manalastas (1983).
+
+\begin{tcolorbox}
+解决此问题的一种可能方案是允许支撑子图不连通但其各分量均为强连通。每个分量都具有强耳分解，覆盖该子图所需有向环数即各分量需求之和。我们称此类支撑子图为循环子图，因其每条弧均位于某个有向环上。基于Chen和Manalastas(1983)的论述，Bondy(1995b)提出以下猜想。
+\end{tcolorbox}
+
+\begin{center}
+\includegraphics[width=0.5\textwidth]{images/bo_d31e24n7aajc738tfcjg_419_447_177_640_284_0.jpg}
+\end{center}
+\hspace*{3em} 
+
+Fig. 19.7. A digraph with stability number two, but which has no strong ear decomposition with just one ear
+
+\begin{tcolorbox}
+图19.7. 稳定数为2却不存在单耳强耳分解的有向图
+\end{tcolorbox}
+
+Conjecture 19.12 Let \(D\) be a digraph all of whose strong components are nontrivial. Then \(D\) contains a cyclic spanning subdigraph with cyclomatic number at most \(\alpha\) .
+
+\begin{tcolorbox}
+猜想19.12 设 \(D\) 为所有强连通分量皆非平凡的有向图，则 \(D\) 必存在圈数不超过 \(\alpha\) 的循环支撑子图。
+\end{tcolorbox}
+
+Conjecture 19.12 holds for \(\alpha  = 1\) by Camion’s Theorem (19.7) and also for \(\alpha  = 2\) and \(\alpha  = 3\) by theorems of Chen and Manalastas (1983) and S. Thomassé (unpublished), respectively. In addition, it implies not only the Bessy-Thomassé Theorem, but also a result of Thomassé (2001), that the vertex set of any strong digraph \(D\) with \(\alpha  \geq  2\) can be partitioned into \(\alpha  - 1\) directed paths, as well as another theorem of Bessy and Thomassé (2003), that every strong digraph \(D\) has a strong spanning subdigraph with at most \(n + {2\alpha } - 2\) arcs (Exercise 19.3.5).
+
+\begin{tcolorbox}
+猜想19.12对 \(\alpha  = 1\) 的情形可由Camion定理(19.7)得证；对 \(\alpha  = 2\) 和 \(\alpha  = 3\) 的情形则分别由Chen-Manalastas(1983)定理和S. Thomassé(未发表)定理验证。该猜想不仅蕴含Bessy-Thomassé定理，还推导出Thomassé(2001)的结果——任何稳定数为 \(\alpha  \geq  2\) 的强有向图 \(D\) 的顶点集可划分为 \(\alpha  - 1\) 条有向路径，以及Bessy-Thomassé(2003)的另一结论——每个强有向图 \(D\) 都存在弧数不超过 \(n + {2\alpha } - 2\) 的强支撑子图(习题19.3.5)。
+\end{tcolorbox}
+
+\section*{Exercises}
+
+\begin{tcolorbox}
+\section*{习题}
+\end{tcolorbox}
+
+19.3.1 Describe a polynomial-time algorithm for finding a coherent cyclic order of a strong digraph.
+
+\begin{tcolorbox}
+19.3.1 设计一个多项式时间算法来寻找强有向图的一致循环顺序。
+\end{tcolorbox}
+
+\(\star  \mathbf{{19.3}.2}\) Prove that the matrix \(\mathbf{Q}\) defined in the proof of Theorem 19.10 is totally unimodular.
+
+\begin{tcolorbox}
+\(\star  \mathbf{{19.3}.2}\) 证明定理19.10证明中定义的矩阵 \(\mathbf{Q}\) 是完全幺模的。
+\end{tcolorbox}
+
+19.3.3 Let \(D\) be a digraph obtained from a directed cycle by adding \(k - 1\) directed ears. Show that \(D\) is a union of \(k\) directed cycles.
+
+\begin{tcolorbox}
+19.3.3 设 \(D\) 是通过向有向环添加 \(k - 1\) 条有向耳得到的图。证明 \(D\) 是 \(k\) 个有向环的并集。
+\end{tcolorbox}
+
+\begin{center}
+\includegraphics[width=0.3\textwidth]{images/bo_d31e24n7aajc738tfcjg_419_572_1858_392_50_0.jpg}
+\end{center}
+\hspace*{3em} 
+
+19.3.4 Consider the digraph of Figure 19.7.
+
+\begin{tcolorbox}
+19.3.4 考虑图19.7所示的有向图。
+\end{tcolorbox}
+
+a) Show that this digraph has no strong spanning subdigraph of cyclomatic number less than three.
+
+\begin{tcolorbox}
+a) 证明该有向图不存在圈数小于3的强连通支撑子图。
+\end{tcolorbox}
+
+b) For all \(\alpha  \geq  2\) , extend this example to a strong digraph \(D\) having no strong spanning subdigraph of cyclomatic number less than \({2\alpha } - 1\) . (O. FAVARON)
+
+\begin{tcolorbox}
+b) 对于所有 \(\alpha  \geq  2\) ，将此例推广为强连通有向图 \(D\) ，使其不存在圈数小于 \({2\alpha } - 1\) 的强连通支撑子图。(O. FAVARON)
+\end{tcolorbox}
+
+19.3.5 Let \(D\) be a strong digraph which has a cyclic spanning subdigraph of cyclomatic number \(\alpha\) . Show that:
+
+\begin{tcolorbox}
+19.3.5 设 \(D\) 是具有圈数为 \(\alpha\) 的循环支撑子图的强连通有向图。证明:
+\end{tcolorbox}
+
+a) if \(\alpha  \geq  2\) , the vertex set of \(D\) can be partitioned into \(\alpha  - 1\) directed paths,
+
+\begin{tcolorbox}
+a) 若 \(\alpha  \geq  2\) ，则 \(D\) 的顶点集可划分为 \(\alpha  - 1\) 条有向路径
+\end{tcolorbox}
+
+b) \(D\) has a strong spanning subdigraph with at most \(n + {2\alpha } - 2\) arcs.
+
+\begin{tcolorbox}
+b) \(D\) 存在至多含 \(n + {2\alpha } - 2\) 条弧的强连通支撑子图
+\end{tcolorbox}
+
+(S. Bessy and S. Thomassé)
+
+\begin{tcolorbox}
+(S. Bessy 和 S. Thomassé)
+\end{tcolorbox}
+
+\section*{19.4 Packings of Branchings}
+
+\begin{tcolorbox}
+\section*{19.4 分支的打包}
+\end{tcolorbox}
+
+Edmonds' Branching Theorem
+
+\begin{tcolorbox}
+埃德蒙兹分支定理
+\end{tcolorbox}
+
+Recall that an \(x\) -branching is an oriented tree in which each vertex has indegree one, apart from the root \(x\) , which is a source. We consider here the problem of packing \(x\) -branchings in a digraph \(D \mathrel{\text{ := }} D\left( x\right)\) . A necessary condition for the existence of \(k\) arc-disjoint spanning \(x\) -branchings in \(D\) is that \({d}^{ + }\left( X\right)  \geq  k\) for every proper subset \(X\) of \(V\) that includes \(x\) , because each of the \(k\) branchings must include a separate arc of \({\partial }^{ + }\left( X\right)\) . This condition is sufficient when \(k = 1\) (Exercise 4.2.9). Indeed, as Edmonds (1973) showed, it is sufficient for all \(k\) . The proof of Edmonds’ theorem given below is due to Lovász (1976). It leads to a polynomial-time algorithm for finding such a family of branchings.
+
+\begin{tcolorbox}
+回顾 \(x\) -分支是指除根节点 \(x\) (作为源点)外，每个顶点入度均为1的有向树。这里我们研究有向图 \(D \mathrel{\text{ := }} D\left( x\right)\) 中 \(x\) -分支的打包问题。在 \(D\) 中存在 \(k\) 个弧不交的支撑 \(x\) -分支的必要条件是:对于包含 \(x\) 的 \(V\) 的每个真子集 \(X\) ，都有 \({d}^{ + }\left( X\right)  \geq  k\) ，因为每个分支必须包含 \({\partial }^{ + }\left( X\right)\) 的一条独立弧。当 \(k = 1\) 时该条件充分(习题4.2.9)。事实上，如埃德蒙兹(1973)所示，对所有 \(k\) 都成立。下述埃德蒙兹定理证明由Lovász(1976)给出，并导出了寻找此类分支族的多项式时间算法。
+\end{tcolorbox}
+
+\section*{Theorem 19.13 EDMONDS' BRANCHING THEOREM}
+
+\begin{tcolorbox}
+\section*{定理19.13 埃德蒙兹分支定理}
+\end{tcolorbox}
+
+A digraph \(D \mathrel{\text{ := }} D\left( x\right)\) has \(k\) arc-disjoint spanning \(x\) -branchings if and only if
+
+\begin{tcolorbox}
+有向图 \(D \mathrel{\text{ := }} D\left( x\right)\) 存在 \(k\) 个弧不交的支撑 \(x\) -分支，当且仅当
+\end{tcolorbox}
+
+\[
+{d}^{ + }\left( X\right)  \geq  k,\;\text{ for all }X \subset  V\text{ with }x \in  X \tag{19.6}
+\]
+
+Proof As remarked above, the necessity of condition (19.6) is clear. We establish its sufficiency by induction on \(k\) . Having already noted its validity for \(k = 1\) , we may suppose that \(k \geq  2\) . Let us call an \(x\) -branching with arc set \(S\) removable if
+
+\begin{tcolorbox}
+证明 如前所述，条件(19.6)的必要性显然。我们通过归纳法证明其充分性。已知 \(k = 1\) 时成立，故假设 \(k \geq  2\) 。若 \(x\) -分支的弧集 \(S\) 满足
+\end{tcolorbox}
+
+\[
+{d}_{D \smallsetminus  S}^{ + }\left( X\right)  \geq  k - 1,\;\text{ for all }X \subset  V\text{ with }x \in  X \tag{19.7}
+\]
+
+Our aim is to show that \(D\) has a removable spanning \(x\) -branching. The theorem will then follow by induction. We construct such a branching by means of a tree-search algorithm, ensuring that at each stage the current \(x\) -branching is removable. Observe that the trivial \(x\) -branching, consisting only of the root \(x\) , is clearly removable.
+
+\begin{tcolorbox}
+我们的目标是证明 \(D\) 存在可移除的支撑 \(x\) -分支。通过归纳法即可得证定理。我们通过树搜索算法构造此类分支，确保每阶段的当前 \(x\) -分支均可移除。注意到仅含根节点 \(x\) 的平凡分支显然可移除。
+\end{tcolorbox}
+
+Assume that we have already constructed a removable \(x\) -branching \(B\) , with vertex set \(Z\) and arc set \(S\) . If \(B\) is spanning, there is nothing more to prove. If not, consider an arc \(a \mathrel{\text{ := }} \left( {u,v}\right)\) in the outcut \({\partial }^{ + }\left( Z\right)\) . Suppose that the branching obtained by adjoining the vertex \(v\) and arc \(a\) to \(B\) is not removable, in other words that \({d}_{D \smallsetminus  \left( {S\cup \{ a\} }\right) }^{ + }\left( X\right)  < k - 1\) for some proper subset \(X\) of \(V\) that contains \(x\) . Because \(B\) is removable, \({d}_{D \smallsetminus  S}^{ + }\left( X\right)  \geq  k - 1\) . We deduce that \(a \in  {\partial }^{ + }\left( X\right)\) and \({d}_{D \smallsetminus  S}^{ + }\left( X\right)  = k - 1\) (see Figure \({19.8}\mathrm{a}\) ).
+
+\begin{tcolorbox}
+假设我们已经构建了一个可移除的 \(x\) -分支 \(B\) ，其顶点集为 \(Z\) ，弧集为 \(S\) 。若 \(B\) 是生成性的，则无需进一步证明。否则，考虑外割集 \({\partial }^{ + }\left( Z\right)\) 中的一条弧 \(a \mathrel{\text{ := }} \left( {u,v}\right)\) 。假设通过将顶点 \(v\) 和弧 \(a\) 附加到 \(B\) 所获得的分支不可移除，换言之，对于包含 \(x\) 的 \(V\) 的某个真子集 \(X\) ，有 \({d}_{D \smallsetminus  \left( {S\cup \{ a\} }\right) }^{ + }\left( X\right)  < k - 1\) 。由于 \(B\) 是可移除的，故 \({d}_{D \smallsetminus  S}^{ + }\left( X\right)  \geq  k - 1\) 。由此可推导出 \(a \in  {\partial }^{ + }\left( X\right)\) 且 \({d}_{D \smallsetminus  S}^{ + }\left( X\right)  = k - 1\) (见图 \({19.8}\mathrm{a}\) )。
+\end{tcolorbox}
+
+\begin{center}
+\includegraphics[width=1.0\textwidth]{images/bo_d31e24n7aajc738tfcjg_421_196_176_1147_588_0.jpg}
+\end{center}
+\hspace*{3em} 
+
+Fig. 19.8.
+
+\begin{tcolorbox}
+图19.8。
+\end{tcolorbox}
+
+Noting that \(v \notin  X \cup  Z\) , we see that the set \(X\) has the following properties.
+
+\begin{tcolorbox}
+注意到 \(v \notin  X \cup  Z\) ，可见集合 \(X\) 具有以下性质。
+\end{tcolorbox}
+
+\[
+x \in  X,\;X \cup  Z \subset  V,\;{d}_{D \smallsetminus  S}^{ + }\left( X\right)  = k - 1
+\]
+
+Let us call such a set \(X\) a critical set, and its outcut \({\partial }^{ + }\left( X\right)\) a critical cut. In order to grow \(B\) , it suffices to find an arc in \({\partial }^{ + }\left( Z\right)\) which lies in no critical cut.
+
+\begin{tcolorbox}
+我们称这样的集合 \(X\) 为关键集，其外割 \({\partial }^{ + }\left( X\right)\) 为关键割。要扩展 \(B\) ，只需在 \({\partial }^{ + }\left( Z\right)\) 中找到不属于任何关键割的弧。
+\end{tcolorbox}
+
+Consider a maximal critical set \(X\) . Because \(X\) is critical, \({d}_{D \smallsetminus  S}^{ + }\left( X\right)  = k - 1\) . On the other hand, by (19.6), \({d}^{ + }\left( {X \cup  Z}\right)  \geq  k\) . Because no arc of \(B\) lies in the outcut \({\partial }^{ + }\left( {X \cup  Z}\right)\) , we have \({d}_{D \smallsetminus  S}^{ + }\left( {X \cup  Z}\right)  \geq  k\) , so the outcut \({\partial }^{ + }\left( {Z \smallsetminus  X}\right)\) contains an arc \(b \mathrel{\text{ := }} \left( {z,w}\right)\) (see Figure 19.8b). We claim that this arc \(b\) belongs to no critical cut.
+
+\begin{tcolorbox}
+考虑一个极大关键集 \(X\) 。由于 \(X\) 是关键集， \({d}_{D \smallsetminus  S}^{ + }\left( X\right)  = k - 1\) 。另一方面，根据(19.6)， \({d}^{ + }\left( {X \cup  Z}\right)  \geq  k\) 。由于 \(B\) 的弧都不在外割 \({\partial }^{ + }\left( {X \cup  Z}\right)\) 中，我们有 \({d}_{D \smallsetminus  S}^{ + }\left( {X \cup  Z}\right)  \geq  k\) ，因此外割 \({\partial }^{ + }\left( {Z \smallsetminus  X}\right)\) 包含一条弧 \(b \mathrel{\text{ := }} \left( {z,w}\right)\) (见图19.8b)。我们断言该弧 \(b\) 不属于任何关键割。
+\end{tcolorbox}
+
+Suppose, to the contrary, that \(b\) lies in a critical cut \({\partial }^{ + }\left( Y\right)\) . By Exercise 2.5.4c,
+
+\begin{tcolorbox}
+假设相反， \(b\) 位于关键割 \({\partial }^{ + }\left( Y\right)\) 中。根据习题2.5.4c，
+\end{tcolorbox}
+
+\[
+\left( {k - 1}\right)  + \left( {k - 1}\right)  = {d}_{D \smallsetminus  S}^{ + }\left( X\right)  + {d}_{D \smallsetminus  S}^{ + }\left( Y\right)
+\]
+
+\[
+\geq  {d}_{D \smallsetminus  S}^{ + }\left( {X \cup  Y}\right)  + {d}_{D \smallsetminus  S}^{ + }\left( {X \cap  Y}\right)  \geq  \left( {k - 1}\right)  + \left( {k - 1}\right)
+\]
+
+implying, in particular, that \({d}_{D \smallsetminus  S}^{ + }\left( {X \cup  Y}\right)  = k - 1\) . Noting now that \(w \notin  X \cup  Y \cup  Z\) , we see that the set \(X \cup  Y\) is critical. But this contradicts the maximality of the critical set \(X\) . We conclude that the removable \(x\) -branching \(B\) can be grown by adjoining the vertex \(w\) and the arc \(b\) , as claimed.
+
+\begin{tcolorbox}
+特别地，这意味着 \({d}_{D \smallsetminus  S}^{ + }\left( {X \cup  Y}\right)  = k - 1\) 。注意到 \(w \notin  X \cup  Y \cup  Z\) ，可见集合 \(X \cup  Y\) 是关键集。但这与关键集 \(X\) 的极大性矛盾。由此可证，可移除的 \(x\) -分支 \(B\) 可通过添加顶点 \(w\) 和弧 \(b\) 来扩展。
+\end{tcolorbox}
+
+An arc by which a removable \(x\) -branching \(B\) can be grown may be found in polynomial time by means of the Max-Flow Min-Cut Algorithm. This observation leads to a polynomial-time algorithm for finding a maximum family of arc-disjoint \(x\) -branchings in a digraph \(D\left( x\right)\) (Exercise 19.4.2). An undirected analogue of Theorem 19.13 is discussed in Section 21.4.
+
+\begin{tcolorbox}
+通过最大流最小割算法，可在多项式时间内找到用于扩展可移除 \(x\) -分支 \(B\) 的弧。这一发现引出了在有向图 \(D\left( x\right)\) 中寻找最大弧不相交 \(x\) -分支族的多项式时间算法(习题19.4.2)。定理19.13的无向图类比将在21.4节讨论。
+\end{tcolorbox}
+
+\section*{Exercises}
+
+\begin{tcolorbox}
+\section*{习题}
+\end{tcolorbox}
+
+19.4.1
+
+a) Let \(D \mathrel{\text{ := }} D\left( {x,y}\right)\) be a digraph. Construct a new digraph \({D}^{\prime }\) from \(D\) by adding \(t\) arcs from \(y\) to each \(v \in  V \smallsetminus  \{ x,y\}\) . Show that \({D}^{\prime }\) has \(k\) arc-disjoint spanning \(x\) -branchings if and only if \(D\) has \(k\) arc-disjoint directed(x, y)-paths, provided that \(t\) is sufficiently large.
+
+\begin{tcolorbox}
+a) 设 \(D \mathrel{\text{ := }} D\left( {x,y}\right)\) 为有向图。通过从 \(D\) 向每个 \(v \in  V \smallsetminus  \{ x,y\}\) 添加 \(t\) 条弧构造新有向图 \({D}^{\prime }\) 。证明当 \(t\) 足够大时， \({D}^{\prime }\) 具有 \(k\) 条弧不相交的生成 \(x\) -分支当且仅当 \(D\) 具有 \(k\) 条弧不相交的定向(x, y)-路径。
+\end{tcolorbox}
+
+b) Deduce the arc version of Menger's Theorem (Theorem 7.16) from Edmonds' Branching Theorem.
+
+\begin{tcolorbox}
+b) 从Edmonds分支定理推导Menger定理的弧形式(定理7.16)。
+\end{tcolorbox}
+
+19.4.2 Describe a polynomial-time algorithm for finding a maximum collection of arc-disjoint spanning \(x\) -branchings in a digraph \(D\left( x\right)\) .
+
+\begin{tcolorbox}
+19.4.2 描述一个多项式时间算法，用于在有向图 \(D\left( x\right)\) 中寻找最大数量的弧不相交生成 \(x\) -分支。
+\end{tcolorbox}
+
+19.4.3 Suppose that we have \(k\) roots, \({x}_{1},{x}_{2},\ldots ,{x}_{k}\) , and we wish to find \(k\) pairwise arc-disjoint spanning branchings \({B}_{1},{B}_{2},\ldots ,{B}_{k}\) , such that \({B}_{i}\) is rooted at \({x}_{i},1 \leq\)  \(i \leq  k\) . Solve this problem by reducing it to the arc-disjoint spanning branching problem (with a single root).
+
+\begin{tcolorbox}
+19.4.3 假设有 \(k\) 个根 \({x}_{1},{x}_{2},\ldots ,{x}_{k}\) ，需要找到 \(k\) 个两两弧不相交的生成分支 \({B}_{1},{B}_{2},\ldots ,{B}_{k}\) ，使得 \({B}_{i}\) 以 \({x}_{i},1 \leq\)  \(i \leq  k\) 为根。通过将其归约为单根情形的弧不相交生成分支问题来解决该问题。
+\end{tcolorbox}
+
+\[
+\text{ \_\_\_\_\_22\_\_\_\_\_ }
+\]
+
+\(\star  \mathbf{{19.4}.4}\) A branching forest in a digraph \(D\) is a subdigraph of \(D\) each component of which is a branching. Show that the arc set of a digraph \(D\) can be decomposed into \(k\) branching forests if and only if:
+
+\begin{tcolorbox}
+\(\star  \mathbf{{19.4}.4}\) 有向图 \(D\) 中的分支森林是指 \(D\) 的每个连通分量都是分支的子图。证明有向图 \(D\) 的弧集可分解为 \(k\) 个分支森林当且仅当满足:
+\end{tcolorbox}
+
+i) \({d}^{ - }\left( v\right)  \leq  k\) for all \(v \in  V\) ,
+
+\begin{tcolorbox}
+i) \({d}^{ - }\left( v\right)  \leq  k\) 对所有 \(v \in  V\) 成立，
+\end{tcolorbox}
+
+ii) \(a\left( X\right)  \leq  k\left( {\left| X\right|  - 1}\right)\) for all nonempty subsets \(X\) of \(V\) .
+
+\begin{tcolorbox}
+ii) \(a\left( X\right)  \leq  k\left( {\left| X\right|  - 1}\right)\) 对 \(V\) 的所有非空子集 \(X\) 成立。
+\end{tcolorbox}
+
+(A. FRANK)
+
+\section*{19.5 Packings of Directed Cycles and Directed Bonds}
+
+\begin{tcolorbox}
+\section*{19.5 有向环与有向键的填装}
+\end{tcolorbox}
+
+We noted in Section 19.1 that whereas packings of cycles in undirected graphs do not satisfy the Min-Max Property, they do satisfy the weaker Erdős-Pósa Property (both for vertex packings and for edge packings). A similar situation pertains to digraphs. It was conjectured by Gallai (1968c) and Younger (1973), and proved by Reed et al. (1996), that directed cycles in digraphs enjoy the Erdős-Pósa Property (again with regard to both vertices and arcs). But again, as noted below, they do not satisfy the Min-Max Property. Even when one restricts attention to planar digraphs, the Min-Max Property fails to hold for vertex packings of cycles (Exercise 19.5.9a). On the other hand, as we now prove, there does exist a min-max theorem for arc packings of directed cycles in planar digraphs.
+
+\begin{tcolorbox}
+我们在19.1节中指出，虽然无向图中的环填装不满足最小-最大性质，但它们确实满足较弱的Erdős-Pósa性质(无论是顶点填装还是边填装)。类似的情况也适用于有向图。Gallai(1968c)和Younger(1973)曾猜想，并由Reed等人(1996)证明，有向图中的有向环具有Erdős-Pósa性质(同样针对顶点和弧)。但正如下文所述，它们不满足最小-最大性质。即使将注意力限制在平面有向图上，最小-最大性质对于环的顶点填装也不成立(习题19.5.9a)。另一方面，正如我们现在所证明的，对于平面有向图中有向环的弧填装，确实存在一个最小-最大定理。
+\end{tcolorbox}
+
+Theorem 19.14 In any planar digraph, the maximum number of arc-disjoint directed cycles is equal to the minimum number of arcs which meet all directed cycles.
+
+\begin{tcolorbox}
+定理19.14 在任何平面有向图中，弧不相交的有向环的最大数量等于覆盖所有有向环所需的最少弧数。
+\end{tcolorbox}
+
+Planarity is crucial here: Theorem 19.14 does not extend to all digraphs. Consider, for example, the orientation of \({K}_{3,3}\) shown in Figure 19.9. In this digraph, any two directed cycles have an arc in common, but no single arc lies in every directed cycle.
+
+\begin{tcolorbox}
+平面性在此至关重要:定理19.14并不适用于所有有向图。例如，考虑图19.9中所示的 \({K}_{3,3}\) 的定向。在这个有向图中，任何两个有向环都有一个共同的弧，但没有一个弧存在于每一个有向环中。
+\end{tcolorbox}
+
+\begin{center}
+\includegraphics[width=0.4\textwidth]{images/bo_d31e24n7aajc738tfcjg_423_538_177_459_275_0.jpg}
+\end{center}
+\hspace*{3em} 
+
+Fig. 19.9. A digraph with \(\nu  = 1\) and \(\tau  = 2\)
+
+\begin{tcolorbox}
+图19.9. 一个具有 \(\nu  = 1\) 和 \(\tau  = 2\) 的有向图
+\end{tcolorbox}
+
+\section*{Directed Bonds and Cuts}
+
+\begin{tcolorbox}
+\section*{有向键与割}
+\end{tcolorbox}
+
+Recall that a directed bond is a bond \(\partial \left( X\right)\) such that \({\partial }^{ - }\left( X\right)  = \varnothing\) (so that \(\partial \left( X\right)\) is an outcut \({\partial }^{ + }\left( X\right)\) ) and that a connected digraph has no directed bond if and only if it is strong (Exercise 2.5.7b). The more general notion of a directed cut is defined similarly. Note that every directed cut can be decomposed into directed bonds.
+
+\begin{tcolorbox}
+回想一下，有向键是指一个键 \(\partial \left( X\right)\) ，使得 \({\partial }^{ - }\left( X\right)  = \varnothing\) (因此 \(\partial \left( X\right)\) 是一个外割 \({\partial }^{ + }\left( X\right)\) )，并且一个连通的有向图没有有向键当且仅当它是强连通的(习题2.5.7b)。更一般的有向割的定义类似。注意，每个有向割可以分解为有向键。
+\end{tcolorbox}
+
+Corresponding to any statement concerning directed cycles in a plane digraph there is one concerning directed bonds in its dual (see Section 10.2). Thus Theorem 19.14 can be restated as follows.
+
+\begin{tcolorbox}
+对应于任何关于平面有向图中有向环的陈述，都有一个关于其对偶图中有向键的陈述(见第10.2节)。因此，定理19.14可以重新表述如下。
+\end{tcolorbox}
+
+Theorem 19.15 In any planar directed graph, the maximum number of arc-disjoint directed bonds is equal to the minimum number of arcs which meet all directed bonds.
+
+\begin{tcolorbox}
+定理19.15 在任何平面有向图中，弧不相交的有向键的最大数量等于覆盖所有有向键所需的最少弧数。
+\end{tcolorbox}
+
+We have seen that the hypothesis of planarity in Theorem 19.14 cannot be dropped. Remarkably, its dual, Theorem 19.15, does extend to all directed graphs, as was conjectured by N. Robertson (unpublished) and Younger (1965), and proved by Lucchesi and Younger (1978). The proof that we give here is due to Lovász (1976).
+
+\begin{tcolorbox}
+我们已经看到，定理19.14中的平面性假设不能被省略。值得注意的是，其对偶定理19.15确实适用于所有有向图，这是由N. Robertson(未发表)和Younger(1965)猜想，并由Lucchesi和Younger(1978)证明的。我们这里给出的证明归功于Lovász(1976)。
+\end{tcolorbox}
+
+\section*{The Lucchesi-Younger Theorem}
+
+\begin{tcolorbox}
+\section*{Lucchesi-Younger定理}
+\end{tcolorbox}
+
+The notion of a 2-packing of directed bonds plays a key role in Lovász's proof. A family \(\mathcal{C}\) of directed bonds in a digraph \(D\) is a 2-packing if no arc appears in more than two of its members. One way of obtaining a 2-packing is simply to take two copies of each member of a packing. This observation shows that the size of a maximum 2-packing of directed bonds is at least twice the size of a maximum packing. Rather surprisingly, one cannot do better.
+
+\begin{tcolorbox}
+有向键的2-填装概念在Lovász的证明中起着关键作用。有向图 \(D\) 中的有向键族 \(\mathcal{C}\) 是一个2-填装，如果没有弧出现在其超过两个成员中。获得2-填装的一种简单方法是取填装中每个成员的两个副本。这一观察表明，有向键的最大2-填装的大小至少是最大填装大小的两倍。相当令人惊讶的是，人们无法做得更好。
+\end{tcolorbox}
+
+Proposition 19.16 In any digraph, the size of a maximum 2-packing of directed bonds is equal to twice the size of a maximum packing of directed bonds.
+
+\begin{tcolorbox}
+命题19.16 在任何有向图中，有向键的最大2-填装的大小等于有向键最大填装大小的两倍。
+\end{tcolorbox}
+
+Proof To establish the required equality, it is enough to show that any 2-packing \(\mathcal{B}\) of directed bonds contains a packing consisting of at least half its members.
+
+\begin{tcolorbox}
+证明 为了建立所需的等式，只需证明任何有向键的2-填装 \(\mathcal{B}\) 包含一个填装，其成员数量至少为其一半。
+\end{tcolorbox}
+
+Recall that subsets \(X\) and \(Y\) of \(V\) cross if \(X \cap  Y,X \smallsetminus  Y,Y \smallsetminus  X\) , and \(V \smallsetminus  \left( {X \cup  Y}\right)\) are all nonempty. As with edge cuts (see Section 9.3), we say that two directed cuts \({\partial }^{ + }\left( X\right)\) and \({\partial }^{ + }\left( Y\right)\) cross if the sets \(X\) and \(Y\) cross. The first step is to show that the members of \(\mathcal{B}\) may be assumed to be pairwise noncrossing.
+
+\begin{tcolorbox}
+回顾一下，当子集 \(X\) 和 \(Y\) 在 \(V\) 中交叉时，若 \(X \cap  Y,X \smallsetminus  Y,Y \smallsetminus  X\) 和 \(V \smallsetminus  \left( {X \cup  Y}\right)\) 均非空。类似于边割(参见第9.3节)，若集合 \(X\) 与 \(Y\) 交叉，则称两个有向割 \({\partial }^{ + }\left( X\right)\) 和 \({\partial }^{ + }\left( Y\right)\) 交叉。第一步需证明 \(\mathcal{B}\) 中的成员可假定为两两不交叉。
+\end{tcolorbox}
+
+Suppose that \(\mathcal{B}\) contains two directed bonds, \({\partial }^{ + }\left( X\right)\) and \({\partial }^{ + }\left( Y\right)\) , which cross. Then (see Figure 19.10):
+
+\begin{tcolorbox}
+假设 \(\mathcal{B}\) 包含两个交叉的有向键 \({\partial }^{ + }\left( X\right)\) 和 \({\partial }^{ + }\left( Y\right)\) ，则(见图19.10):
+\end{tcolorbox}
+
+both \({\partial }^{ + }\left( {X \cap  Y}\right)\) and \({\partial }^{ + }\left( {X \cup  Y}\right)\) are directed cuts,
+
+\begin{tcolorbox}
+\({\partial }^{ + }\left( {X \cap  Y}\right)\) 和 \({\partial }^{ + }\left( {X \cup  Y}\right)\) 均为有向割，
+\end{tcolorbox}
+
+every arc of the digraph is covered exactly the same number of times (once, twice, or not at all) by these two directed cuts as it is by the two directed bonds \({\partial }^{ + }\left( X\right)\) and \({\partial }^{ + }\left( Y\right)\) .
+
+\begin{tcolorbox}
+有向图的每条弧被这两个有向割覆盖的次数(一次、两次或零次)与原先被两个有向键 \({\partial }^{ + }\left( X\right)\) 和 \({\partial }^{ + }\left( Y\right)\) 覆盖的次数完全相同。
+\end{tcolorbox}
+
+The family obtained from \(\mathcal{B}\) by replacing the two directed bonds \({\partial }^{ + }\left( X\right)\) and \({\partial }^{ + }\left( Y\right)\) by two new directed bonds, one contained in \({\partial }^{ + }\left( {X \cap  Y}\right)\) and one contained in \({\partial }^{ + }\left( {X \cup  Y}\right)\) , is therefore also a 2-packing, and moreover one of the same size as \(\mathcal{B}\) . By repeatedly uncrossing in this fashion, one obtains a pairwise noncrossing 2-packing of the same size as \(\mathcal{B}\) (see Exercise 19.5.5). We may thus assume that the 2-packing \(\mathcal{B}\) already has this property.
+
+\begin{tcolorbox}
+因此，通过用两个新有向键(一个包含于 \({\partial }^{ + }\left( {X \cap  Y}\right)\) ，另一个包含于 \({\partial }^{ + }\left( {X \cup  Y}\right)\) )替换 \(\mathcal{B}\) 中的两个交叉有向键 \({\partial }^{ + }\left( X\right)\) 和 \({\partial }^{ + }\left( Y\right)\) ，所得族仍为2-包装，且规模与 \(\mathcal{B}\) 相同。通过反复如此解交叉操作，最终可获得与 \(\mathcal{B}\) 规模相同的两两不交叉2-包装(见习题19.5.5)。故可假定2-包装 \(\mathcal{B}\) 已具备此性质。
+\end{tcolorbox}
+
+\begin{center}
+\includegraphics[width=1.0\textwidth]{images/bo_d31e24n7aajc738tfcjg_424_165_846_1207_359_0.jpg}
+\end{center}
+\hspace*{3em} 
+
+Fig. 19.10. Uncrossing two crossing directed cuts
+
+\begin{tcolorbox}
+图19.10 解交叉两个交叉有向割
+\end{tcolorbox}
+
+Some directed bonds might occur twice in the family \(\mathcal{B}\) . Define a graph \(G\) in which each vertex represents a directed bond that appears just once in \(\mathcal{B}\) , joining two such bonds \({\partial }^{ + }\left( X\right)\) and \({\partial }^{ + }\left( Y\right)\) by an edge if they have an arc in common. Because \({\partial }^{ + }\left( X\right)\) and \({\partial }^{ + }\left( Y\right)\) do not cross, they can be adjacent in \(G\) only if either \(X \subset  Y\) or \(Y \subset  X\) . It follows that the graph \(G\) is bipartite (Exercise 19.5.6). The subfamily of \(\mathcal{B}\) consisting of the larger of the two parts of \(G\) , together with one copy of each directed bond that appears twice in \(\mathcal{B}\) , is a packing of directed bonds whose size is at least half that of \(\mathcal{B}\) .
+
+\begin{tcolorbox}
+某些有向键可能在族 \(\mathcal{B}\) 中出现两次。定义一个图 \(G\) ，其中每个顶点代表 \(\mathcal{B}\) 中仅出现一次的有向键，若两个有向键 \({\partial }^{ + }\left( X\right)\) 和 \({\partial }^{ + }\left( Y\right)\) 有公共弧，则用边连接。由于 \({\partial }^{ + }\left( X\right)\) 与 \({\partial }^{ + }\left( Y\right)\) 不交叉，它们在 \(G\) 中相邻仅当 \(X \subset  Y\) 或 \(Y \subset  X\) 成立。由此可知图 \(G\) 是二部图(习题19.5.6)。从 \(\mathcal{B}\) 中选取 \(G\) 的较大部集对应的有向键子族，并包含 \(\mathcal{B}\) 中所有重复出现的有向键各一份，所得有向键包装的规模至少为 \(\mathcal{B}\) 的一半。
+\end{tcolorbox}
+
+For convenience, we denote by \(\nu \left( D\right)\) the size of a maximum packing of directed bonds in a digraph \(D\) and by \(\tau \left( D\right)\) the size of a minimum transversal of the directed bonds of \(D\) . In this notation, the Lucchesi-Younger Theorem states that \(\nu \left( D\right)  = \tau \left( D\right)\) for every digraph \(D\) . Before proceeding with its proof, let us note two simple facts about directed bonds (Exercise 19.5.4).
+
+\begin{tcolorbox}
+为方便起见，用 \(\nu \left( D\right)\) 表示有向图 \(D\) 中有向键的最大包装规模， \(\tau \left( D\right)\) 表示 \(D\) 中有向键的最小横截规模。按此记号，Lucchesi-Younger定理表明:对所有有向图 \(D\) ， \(\nu \left( D\right)  = \tau \left( D\right)\) 成立。在证明之前，先注意关于有向键的两个简单事实(习题19.5.4)。
+\end{tcolorbox}
+
+\section*{Proposition 19.17 Let \(D\) be a digraph. Then:}
+
+\begin{tcolorbox}
+\section*{命题19.17 设 \(D\) 为有向图，则:}
+\end{tcolorbox}
+
+i) the digraph \(\widetilde{D}\) obtained by subdividing each arc of \(D\) satisfies the identity \(\nu \left( \widetilde{D}\right)  = {2\nu }\left( D\right) ,\)
+
+\begin{tcolorbox}
+i) 通过对 \(D\) 的每条弧细分得到的有向图 \(\widetilde{D}\) 满足恒等式 \(\nu \left( \widetilde{D}\right)  = {2\nu }\left( D\right) ,\)
+\end{tcolorbox}
+
+ii) the digraph \({D}^{\prime }\) obtained by subdividing a single arc of \(D\) satisfies the inequalities \(\nu \left( D\right)  \leq  \nu \left( {D}^{\prime }\right)  \leq  \nu \left( D\right)  + 1,\)
+
+\begin{tcolorbox}
+ii) 通过细分 \(D\) 的某条弧得到的图 \({D}^{\prime }\) 满足不等式 \(\nu \left( D\right)  \leq  \nu \left( {D}^{\prime }\right)  \leq  \nu \left( D\right)  + 1,\)
+\end{tcolorbox}
+
+iii) for any arc \(a\) , the directed bonds of \(D/a\) are precisely the directed bonds of \(D\) which do not include the arc a.
+
+\begin{tcolorbox}
+iii) 对于任意弧 \(a\) ， \(D/a\) 的有向键恰为不包含弧a的 \(D\) 的有向键
+\end{tcolorbox}
+
+Theorem 19.18 THE LUCCHESI-YOUNGER THEOREM
+
+\begin{tcolorbox}
+定理19.18 卢卡西-杨格定理
+\end{tcolorbox}
+
+In any digraph, the maximum number of arc-disjoint directed bonds is equal to the minimum number of arcs which meet all directed bonds.
+
+\begin{tcolorbox}
+在任何有向图中，弧不交有向键的最大数量等于覆盖所有有向键所需的最小弧数
+\end{tcolorbox}
+
+Proof When \(\nu \left( D\right)  = 0\) , the digraph \(D\) has no directed bonds, and equality clearly holds. Suppose that the theorem is false. Then there is a smallest positive integer \(k\) , and a digraph \(D\) , such that:
+
+\begin{tcolorbox}
+证明 当 \(\nu \left( D\right)  = 0\) 时，图 \(D\) 不存在有向键，等式显然成立。假设定理不成立，则存在最小正整数 \(k\) 及图 \(D\) 使得:
+\end{tcolorbox}
+
+\[
+\nu \left( D\right)  = k\text{ and }\tau \left( D\right)  > k \tag{19.8}
+\]
+
+Denote by \(\mathcal{D}\) the set of all digraphs \(D\) for which (19.8) holds, and let \({D}_{0}\) be any member of \(\mathcal{D}\) . We subdivide the arcs of \({D}_{0}\) one by one, thereby obtaining a sequence of digraphs \({D}_{0},{D}_{1},{D}_{2},\ldots ,{D}_{m}\) . By Proposition 19.17(i), \(\nu \left( {D}_{m}\right)  =\)  \({2\nu }\left( {D}_{0}\right)  > \nu \left( {D}_{0}\right)\) . Hence, by Proposition 19.17(ii), there is an index \(i\) such that \(\nu \left( {D}_{i}\right)  = \nu \left( {D}_{0}\right)  = k\) and \(\nu \left( {D}_{i + 1}\right)  = k + 1\) . Because \({D}_{0} \in  \mathcal{D}\) and \(\nu \left( {D}_{i}\right)  = \nu \left( {D}_{0}\right)\) , we have \({D}_{i} \in  \mathcal{D}\) (Exercise 19.5.7). Now set \(D \mathrel{\text{ := }} {D}_{i}\) , and let \(a\) be the arc of \({D}_{i}\) that was subdivided to obtain \({D}_{i + 1}\) .
+
+\begin{tcolorbox}
+用 \(\mathcal{D}\) 表示所有满足(19.8)式的图 \(D\) 的集合，任取 \(\mathcal{D}\) 中的元素 \({D}_{0}\) 。我们逐条细分 \({D}_{0}\) 的弧，从而得到图序列 \({D}_{0},{D}_{1},{D}_{2},\ldots ,{D}_{m}\) 。根据命题19.17(i)， \(\nu \left( {D}_{m}\right)  =\)  \({2\nu }\left( {D}_{0}\right)  > \nu \left( {D}_{0}\right)\) 。故由命题19.17(ii)，存在索引 \(i\) 使得 \(\nu \left( {D}_{i}\right)  = \nu \left( {D}_{0}\right)  = k\) 且 \(\nu \left( {D}_{i + 1}\right)  = k + 1\) 。由于 \({D}_{0} \in  \mathcal{D}\) 和 \(\nu \left( {D}_{i}\right)  = \nu \left( {D}_{0}\right)\) ，可得 \({D}_{i} \in  \mathcal{D}\) (习题19.5.7)。现设 \(D \mathrel{\text{ := }} {D}_{i}\) ，令 \(a\) 为 \({D}_{i}\) 中被细分以获得 \({D}_{i + 1}\) 的弧
+\end{tcolorbox}
+
+Because \(\nu \left( {D}_{i + 1}\right)  = k + 1\) and \(\nu \left( D\right)  = k\) , in any packing of \({D}_{i + 1}\) by \(k + 1\) directed bonds, the two arcs resulting from the subdivision of \(a\) both belong to members of the packing. These \(k + 1\) directed bonds therefore correspond to a family \({\mathcal{B}}^{\prime }\) of \(k + 1\) directed bonds of \(D\) which together cover \(a\) twice and each other arc of \(D\) at most once.
+
+\begin{tcolorbox}
+因为 \(\nu \left( {D}_{i + 1}\right)  = k + 1\) 和 \(\nu \left( D\right)  = k\) ，在 \(k + 1\) 个有向键对 \({D}_{i + 1}\) 的任一包装中，细分 \(a\) 产生的两条弧均属于该包装的成员。因此这 \(k + 1\) 个有向键对应于 \(D\) 的 \(k + 1\) 个有向键族 \({\mathcal{B}}^{\prime }\) ，它们共同覆盖 \(a\) 两次，而 \(D\) 的其他弧至多被覆盖一次
+\end{tcolorbox}
+
+Let us show, now, that \(D\) has a packing \({\mathcal{B}}^{\prime \prime }\) of \(k\) directed bonds, none of which includes the arc \(a\) . By Proposition 19.17(iii), this amounts to showing that \(\nu \left( {D/a}\right)  = k\) . Suppose, to the contrary, that \(\nu \left( {D/a}\right)  = k - 1\) . Then \(\tau \left( {D/a}\right)  = k - 1\) also, by the minimality of \(k\) . Let \(T\) be a minimum transversal of the directed bonds of \(D/a\) . Then \(T \cup  \{ a\}\) is a transversal of the directed bonds of \(D\) , implying that \(\tau \left( D\right)  = k = \nu \left( D\right)\) and contradicting (19.8). Therefore \(\nu \left( {D/a}\right)  = k\) , and \(D\) indeed has such a packing \({\mathcal{B}}^{\prime \prime }\) .
+
+\begin{tcolorbox}
+现在让我们证明 \(D\) 存在一个由 \(k\) 条有向键构成的打包 \({\mathcal{B}}^{\prime \prime }\) ，且这些有向键均不包含弧 \(a\) 。根据命题19.17(iii)，这等价于证明 \(\nu \left( {D/a}\right)  = k\) 。假设相反情况成立，即 \(\nu \left( {D/a}\right)  = k - 1\) 。那么根据 \(k\) 的极小性， \(\tau \left( {D/a}\right)  = k - 1\) 也成立。设 \(T\) 为 \(D/a\) 有向键的最小横截集，则 \(T \cup  \{ a\}\) 构成 \(D\) 有向键的横截集，这意味着 \(\tau \left( D\right)  = k = \nu \left( D\right)\) ，与(19.8)式矛盾。因此 \(\nu \left( {D/a}\right)  = k\) 成立， \(D\) 确实存在这样的打包 \({\mathcal{B}}^{\prime \prime }\) 。
+\end{tcolorbox}
+
+The family \(\mathcal{B} \mathrel{\text{ := }} {\mathcal{B}}^{\prime } \cup  {\mathcal{B}}^{\prime \prime }\) is thus a 2-packing of \(D\) by \({2k} + 1 = {2\nu }\left( D\right)  + 1\) directed bonds. But this contradicts Proposition 19.16. We conclude that \(\mathcal{D} = \varnothing\) .
+
+\begin{tcolorbox}
+因此族 \(\mathcal{B} \mathrel{\text{ := }} {\mathcal{B}}^{\prime } \cup  {\mathcal{B}}^{\prime \prime }\) 构成 \(D\) 的2-打包，由 \({2k} + 1 = {2\nu }\left( D\right)  + 1\) 条有向键组成。但这与命题19.16矛盾。我们得出结论: \(\mathcal{D} = \varnothing\) 。
+\end{tcolorbox}
+
+Lucchesi (1976) gave a polynomial-time algorithm for finding a maximum packing of directed cuts in a digraph. We refer the reader to Schrijver (2003) for a comprehensive survey of results related to the Lucchesi-Younger Theorem, including its algorithmic aspects.
+
+\begin{tcolorbox}
+Lucchesi(1976年)提出了在有向图中寻找最大有向割打包的多项式时间算法。关于Lucchesi-Younger定理的相关成果(包括算法层面)，建议读者参阅Schrijver(2003年)的综述。
+\end{tcolorbox}
+
+The Lucchesi-Younger Theorem shows that the hypergraph defined by the arc sets of directed bonds of any digraph satisfies the Min-Max Property. Woodall (1978) conjectured that the blocker of this hypergraph also satisfies the Min-Max Property.
+
+\begin{tcolorbox}
+Lucchesi-Younger定理表明，由任意有向图的有向键弧集定义的超图满足最小-最大性质。Woodall(1978年)猜想该超图的阻塞器也满足最小-最大性质。
+\end{tcolorbox}
+
+WOODALL'S CONJECTURE
+
+\begin{tcolorbox}
+伍德尔猜想
+\end{tcolorbox}
+
+Conjecture 19.19 In any digraph, the maximum number of arc-disjoint transversals of directed bonds is equal to the minimum number of arcs in a directed bond.
+
+\begin{tcolorbox}
+猜想19.19 在任意有向图中，有向键的弧不交横截集的最大数量等于有向键中的最小弧数。
+\end{tcolorbox}
+
+It can be shown that any digraph which does not contain a directed bond of size one has two disjoint transversals of directed bonds (Exercise 19.5.3). Schrijver (1982) and Feofiloff and Younger (1987) verified Woodall's Conjecture for all digraphs in which each source is connected to each sink by a directed path. Little else is known about this conjecture. For planar digraphs, by duality, Woodall's Conjecture has the following equivalent formulation.
+
+\begin{tcolorbox}
+可以证明，任何不包含大小为1的有向键的有向图都存在两个不相交的有向键横截集(习题19.5.3)。Schrijver(1982年)与Feofiloff和Younger(1987年)验证了伍德尔猜想在所有源点与汇点间存在有向路径的有向图中成立。关于该猜想的其他认知甚少。对于平面有向图，通过对偶性，伍德尔猜想有如下等价表述。
+\end{tcolorbox}
+
+Conjecture 19.20 In any planar digraph, the maximum number of arc-disjoint transversals of directed cycles is equal to the length of a shortest directed cycle.
+
+\begin{tcolorbox}
+猜想19.20 在任意平面有向图中，有向圈的弧不交横截集的最大数量等于最短有向圈的长度。
+\end{tcolorbox}
+
+Even in this special case, it is not even known if there is some constant \(k\) such that every planar digraph of directed girth \(k\) or more has three disjoint transversals of directed cycles.
+
+\begin{tcolorbox}
+即便在此特殊情形下，仍未知是否存在常数 \(k\) 使得所有有向围长不小于 \(k\) 的平面有向图都具有三个不相交的有向圈横截集。
+\end{tcolorbox}
+
+\section*{Exercises}
+
+\begin{tcolorbox}
+\section*{习题}
+\end{tcolorbox}
+
+19.5.1 Show that any two directed cycles in the digraph of Figure 19.11 have a vertex in common, but that at least three vertices must be deleted in order to destroy all directed cycles.
+
+\begin{tcolorbox}
+19.5.1 证明图19.11所示有向图中任意两个有向圈存在公共顶点，但需要删除至少三个顶点才能消除所有有向圈。
+\end{tcolorbox}
+
+\begin{center}
+\includegraphics[width=0.3\textwidth]{images/bo_d31e24n7aajc738tfcjg_426_570_1384_394_394_0.jpg}
+\end{center}
+\hspace*{3em} 
+
+Fig. 19.11. A digraph with \(\nu  = 1\) and \(\tau  = 3\)
+
+\begin{tcolorbox}
+图19.11. 满足 \(\nu  = 1\) 和 \(\tau  = 3\) 的有向图
+\end{tcolorbox}
+
+19.5.2 By splitting vertices of the digraph in Figure 19.11, construct a digraph in which any two directed cycles have an arc in common, but from which at least three arcs must be deleted in order to destroy all directed cycles.
+
+\begin{tcolorbox}
+19.5.2 通过对图19.11中有向图的顶点进行分裂操作，构造一个其中任意两个有向圈都有公共弧，但需要删除至少三条弧才能消除所有有向圈的有向图。
+\end{tcolorbox}
+
+19.5.3 Let \(D\) be a 2-edge-connected digraph. Show that \(D\) has two disjoint transversals of directed bonds.
+
+\begin{tcolorbox}
+19.5.3 设 \(D\) 为2-边连通有向图。证明 \(D\) 存在两个不相交的有向键横截集。
+\end{tcolorbox}
+
+\(\star  \mathbf{{19.5.4}}\) Prove Proposition 19.17.
+
+\begin{tcolorbox}
+\(\star  \mathbf{{19.5.4}}\) 证明命题19.17。
+\end{tcolorbox}
+
+\(\star  {19.5.5}\)
+
+a) Let \(D\) be a digraph, and let \(\mathcal{B} = \left\{  {{\partial }^{ + }\left( X\right)  : X \in  \mathcal{F}}\right\}\) be a 2-packing of directed bonds of \(D\) for which \(\sum \{ \left| {X \smallsetminus  Y}\right| \left| {Y \smallsetminus  X}\right|  : X,Y \in  \mathcal{F}\}\) is minimized. Show that \(\mathcal{B}\) is a pairwise noncrossing family of directed bonds.
+
+\begin{tcolorbox}
+a) 设 \(D\) 为有向图，令 \(\mathcal{B} = \left\{  {{\partial }^{ + }\left( X\right)  : X \in  \mathcal{F}}\right\}\) 是 \(D\) 的一个有向键2-包装(2-packing)，且满足 \(\sum \{ \left| {X \smallsetminus  Y}\right| \left| {Y \smallsetminus  X}\right|  : X,Y \in  \mathcal{F}\}\) 最小化。证明 \(\mathcal{B}\) 构成一组两两不交叉的有向键族。
+\end{tcolorbox}
+
+b) Deduce that, given any 2-packing of directed bonds, one can obtain a pairwise noncrossing 2-packing by repeatedly uncrossing pairs of crossing directed bonds, as described in the proof of Proposition 19.16.
+
+\begin{tcolorbox}
+b) 推论:对于任意给定的有向键2-包装，可以通过如命题19.16证明中所述的方法，反复解除交叉有向键对，最终获得一个两两不交叉的2-包装。
+\end{tcolorbox}
+
+\(\star  \mathbf{{19.5.6}}\) Show that the graph \(G\) defined in the proof of Proposition 19.16 is bipartite.
+
+\begin{tcolorbox}
+\(\star  \mathbf{{19.5.6}}\) 证明命题19.16中定义的有向图 \(G\) 是二分图。
+\end{tcolorbox}
+
+\(\star  \mathbf{{19.5}.7}\) Consider the family \(\mathcal{D}\) of digraphs \(D\) satisfying (19.8).
+
+\begin{tcolorbox}
+\(\star  \mathbf{{19.5}.7}\) 考虑满足条件(19.8)的有向图族 \(\mathcal{D}\) 。
+\end{tcolorbox}
+
+a) Let \(D \in  \mathcal{D}\) , and let \({D}^{\prime }\) be any digraph obtained from \(D\) by subdividing one arc of \(D\) . Show that if \(\nu \left( {D}^{\prime }\right)  = \nu \left( D\right)\) , then \({D}^{\prime } \in  \mathcal{D}\) .
+
+\begin{tcolorbox}
+a) 设 \(D \in  \mathcal{D}\) ，令 \({D}^{\prime }\) 是通过细分 \(D\) 的一条弧得到的有向图。证明若 \(\nu \left( {D}^{\prime }\right)  = \nu \left( D\right)\) ，则 \({D}^{\prime } \in  \mathcal{D}\) 。
+\end{tcolorbox}
+
+b) Deduce that \({D}_{i} \in  \mathcal{D}\) , where \({D}_{i}\) is the digraph defined in the proof of Theorem 19.18.
+
+\begin{tcolorbox}
+b) 由此推导 \({D}_{i} \in  \mathcal{D}\) ，其中 \({D}_{i}\) 是定理19.18证明中定义的有向图。
+\end{tcolorbox}
+
+\[
+\text{ \_\_\_\_\_22\_\_\_\_\_ }
+\]
+
+19.5.8 Let \(D\) be a strong plane digraph. Show that:
+
+\begin{tcolorbox}
+19.5.8 设 \(D\) 为强连通平面有向图。证明:
+\end{tcolorbox}
+
+a) \(D\) has a facial directed cycle,
+
+\begin{tcolorbox}
+a) \(D\) 存在面有向环，
+\end{tcolorbox}
+
+b) if \(D\) has two vertex-disjoint directed cycles, then it has two such cycles which are facial.
+
+\begin{tcolorbox}
+b) 若 \(D\) 存在两个顶点不交的有向环，则必存在两个面有向环满足此性质。
+\end{tcolorbox}
+
+19.5.9 Consider vertex-disjoint packings of directed cycles in digraphs.
+
+\begin{tcolorbox}
+19.5.9 研究有向图中顶点不交的有向环包装问题。
+\end{tcolorbox}
+
+a) Find a 2-regular orientation of the octahedron for which \(\nu  = 1\) and \(\tau  = 2\) .
+
+\begin{tcolorbox}
+a) 找出八面体图的2-正则定向，使得 \(\nu  = 1\) 且 \(\tau  = 2\) 。
+\end{tcolorbox}
+
+b) Let \(D\) be a planar digraph with \(\nu  = 1\) . Show that:
+
+\begin{tcolorbox}
+b) 设 \(D\) 是满足 \(\nu  = 1\) 的平面有向图。证明:
+\end{tcolorbox}
+
+i) \(\tau  \leq  2\) ,
+
+ii) if \(\tau  = 2\) and \(D\) is simple, with \({\delta }^{ - } \geq  2\) and \({\delta }^{ + } \geq  2\) , then the underlying graph of \(D\) is either the octahedron or a graph obtained from a wheel \({W}_{n}\) , \(n \geq  2\) , by replacing each of its spokes by two parallel edges.
+
+\begin{tcolorbox}
+ii) 若 \(\tau  = 2\) 且 \(D\) 是简单图，满足 \({\delta }^{ - } \geq  2\) 和 \({\delta }^{ + } \geq  2\) ，则 \(D\) 的基础图要么是八面体图，要么是通过将轮图 \({W}_{n}\) ( \(n \geq  2\) )的每根辐条替换为两条平行边得到的图。
+\end{tcolorbox}
+
+(A. Metzlar and U.S.R. Murry)
+
+\begin{tcolorbox}
+(A. 梅茨勒与U.S.R. 默里)
+\end{tcolorbox}
+
+19.5.10 Let \(D\) be a plane digraph. Two directed cycles \({C}_{1}\) and \({C}_{2}\) of \(D\) cross if they have a common vertex \(v\) and their arcs that are incident with \(v\) alternate around \(v\) . A family \(\mathcal{C}\) of directed cycles in \(D\) is laminar if no two members of \(\mathcal{C}\) cross. Show that, given any family \(\mathcal{C}\) of arc-disjoint directed cycles in \(D\) , there exists a laminar family \({\mathcal{C}}^{\prime }\) of arc-disjoint directed cycles in \(D\) with \(\left| {\mathcal{C}}^{\prime }\right|  = \left| \mathcal{C}\right|\) .
+
+\begin{tcolorbox}
+19.5.10 设 \(D\) 为平面有向图。若两个有向环 \({C}_{1}\) 与 \({C}_{2}\) 存在公共顶点 \(v\) ，且它们在 \(v\) 处关联的弧交替环绕，则称这两个环交叉。若 \(D\) 中有向环族 \(\mathcal{C}\) 中任意两个成员均不交叉，则称该族为层叠族。证明:对于 \(D\) 中任意弧不交有向环族 \(\mathcal{C}\) ，必存在弧不交的层叠有向环族 \({\mathcal{C}}^{\prime }\) 满足 \(\left| {\mathcal{C}}^{\prime }\right|  = \left| \mathcal{C}\right|\) 。
+\end{tcolorbox}
+
+19.5.11 Let \(D\) be a 2-diregular planar digraph in which a maximum packing of vertex-disjoint directed cycles has size \(k\) . Show that \(D\) contains a set of at most \({4k}\) vertices whose deletion destroys all directed cycles.
+
+\begin{tcolorbox}
+19.5.11 设 \(D\) 是2-正则平面有向图，其顶点不交有向环的最大包装规模为 \(k\) 。证明 \(D\) 存在一个至多 \({4k}\) 个顶点的集合，删除该集合将破坏所有有向环。
+\end{tcolorbox}
+
+(A. Metzlar and U.S.R. Murry)
+
+\begin{tcolorbox}
+(A. 梅茨拉尔与U.S.R. 默里)
+\end{tcolorbox}
+
+\section*{19.6 Related Reading}
+
+\begin{tcolorbox}
+\section*{19.6 延伸阅读}
+\end{tcolorbox}
+
+\section*{Packing T-CUTS}
+
+\begin{tcolorbox}
+\section*{装箱T-割集}
+\end{tcolorbox}
+
+The analogue for undirected graphs of the Lucchesi-Younger Theorem (19.18) fails already for a triangle. However, it does hold when restricted to \(T\) -cuts in bipartite graphs.
+
+\begin{tcolorbox}
+卢凯西-杨格定理(19.18)在无向图中的类比，即便对于三角形图也不成立。然而，当限制在二分图的 \(T\) -割集时，该定理确实成立。
+\end{tcolorbox}
+
+Let \(G\) be a graph and let \(T\) be an even subset of \(V\) . Recall that an edge cut of the form \(\partial \left( X\right)\) , where \(\left| {X \cap  T}\right|\) is odd, is called a \(T\) -cut of \(G\) . (In the special case where \(T\) is the set of vertices of odd degree in \(G\) , the \(T\) -cuts are the odd cuts of \(G\) .) Recall also that a subset \(F\) of \(E\) is called a \(T\) -join if the vertices of odd degree in the subgraph \(G\left\lbrack  F\right\rbrack\) are precisely the vertices in \(T\) . It can be seen that the minimal \(T\) -joins (with respect to inclusion) are precisely the minimal transversals of \(T\) -cuts. Seymour (1981c) showed that for any bipartite graph \(G\) and any even subset \(T\) of \(V\) , the minimum number of edges in a \(T\) -join is equal to the maximum number of \(T\) -cuts in a packing. He used his theorem to solve an interesting special case of the multicommodity flow problem for planar graphs. (This problem was discussed in Section 7.4.)
+
+\begin{tcolorbox}
+设 \(G\) 为一个图， \(T\) 是 \(V\) 的一个偶子集。形如 \(\partial \left( X\right)\) 的边割(其中 \(\left| {X \cap  T}\right|\) 为奇数)称为 \(G\) 的 \(T\) -割集。(当 \(T\) 是 \(G\) 中奇数度顶点的集合时， \(T\) -割集即为 \(G\) 的奇割集。)同时，若子图 \(G\left\lbrack  F\right\rbrack\) 中奇数度顶点恰好是 \(T\) 中的顶点，则称 \(E\) 的子集 \(F\) 为 \(T\) -连接。可以看出，最小 \(T\) -连接(关于包含关系)恰是最小 \(T\) -割集的横截。西摩(1981c)证明:对于任何二分图 \(G\) 和 \(V\) 的任意偶子集 \(T\) ， \(T\) -连接的最小边数等于 \(T\) -割集装箱的最大数量。他运用该定理解决了平面图多商品流问题中一个有趣的特例(该问题在7.4节讨论过)。
+\end{tcolorbox}
+
+One may obtain a bipartite graph from an arbitrary graph by the simple device of subdividing each edge exactly once. This transformation, together with the above theorem of Seymour, yields a result on 2-packings due to Lovász (1975a): for any graph \(G\) and any even subset \(T\) of \(V\) , the minimum number of edges in a \(T\) -join is equal to one-half the maximum number of \(T\) -cuts in a 2-packing.
+
+\begin{tcolorbox}
+通过对每条边精确细分一次，可从任意图得到二分图。此变换结合西摩上述定理，推导出洛瓦兹(1975a)关于2-装箱的结果:对于任何图 \(G\) 和 \(V\) 的任意偶子集 \(T\) ， \(T\) -连接的最小边数等于2-装箱中 \(T\) -割集最大数量的一半。
+\end{tcolorbox}

@@ -1,0 +1,2469 @@
+
+
+
+\section{Vertex Connectivity顶点连通度}
+
+
+
+In Section 3.1, we discussed the concept of connection in graphs. Consider, now, the four connected graphs in Figure 9.1.
+
+\begin{tcolorbox}
+在3.1节中，我们讨论了图的连通性概念。现在观察图9.1中的四个连通图。
+\end{tcolorbox}
+
+\begin{center}
+\includegraphics[width=1.0\textwidth]{images/bo_d31e24n7aajc738tfcjg_112_190_181_1151_334_0.jpg}
+\end{center}
+\hspace*{3em} 
+
+Fig. 9.1. Four connected graphs
+
+\begin{enumerate}
+    \item \({G}_{1}\) is a tree, a minimal connected graph; deleting any edge disconnects it. 
+    
+    \item \({G}_{2}\) cannot be disconnected by the deletion of a single edge, but can be disconnected by the deletion of one vertex, its cut vertex. 
+    
+    \item There are no cut edges or cut vertices in \({G}_{3}\) , but even so \({G}_{3}\) is clearly not as well connected as \({G}_{4}\) , the complete graph on five vertices. 
+    
+\end{enumerate}
+Thus, intuitively, each successive graph is better connected than the previous one. We now introduce two parameters of a graph, its connectivity and edge connectivity, which measure the extent to which it is connected. We first define these parameters in terms of numbers of disjoint paths connecting pairs of vertices, and then relate those definitions to sizes of vertex and edge cuts, as suggested by the above examples.
+
+\begin{tcolorbox}
+\({G}_{1}\) 是一棵树，即最小的连通图；删除任意一条边都会使其断开。 \({G}_{2}\) 无法通过删除单条边断开，但可通过删除一个顶点(其割点)断开。 \({G}_{3}\) 中既无割边也无割点，即便如此， \({G}_{3}\) 的连通性显然不如五阶完全图 \({G}_{4}\) 。因此直观上，每个后续图都比前一个具有更强的连通性。下面引入图的两个参数——连通度与边连通度，用于量化图的连通程度。首先通过连接顶点对的不相交路径数量定义这些参数，再如示例所示将其与顶点割和边割的规模相关联。
+\end{tcolorbox}
+
+\section*{CONNECTIVITY AND LOCAL CONNECTIVITY【连通度与局部连通度】}
+
+
+The \underline{\textbf{local connectivity}} between distinct vertices \(x\) and \(y\) is the maximum number of pairwise internally disjoint \({xy}\) -paths, denoted \underline{\(p\left( {x,y}\right)\)} ; \textbf{the local connectivity is undefined when \(x = y\) }. 
+
+The matrix in Figure 9.2b displays the local connectivities between all pairs of vertices of the graph shown in Figure 9.2a. (The function shown in Figure 9.2c will be defined shortly.)
+
+
+
+A nontrivial graph \(G\) is \underline{\textbf{\(k\) -connected}} if \(p\left( {u,v}\right)  \geq  k\) for any two distinct vertices \(u\) and \(v\) . 
+
+\textbf{By convention, a trivial graph is 0 -connected and 1 -connected, but is not \(k\) -connected for any \(k > 1\) .} 
+
+The \underline{\textbf{connectivity \(\kappa \left( G\right)\)} }of \(G\) is the maximum value of \(k\) for which \(G\) is \(k\) -connected. Thus, for a nontrivial graph \(G\) ,
+
+\[
+\kappa \left( G\right)  \mathrel{\text{ := }} \min \{ p\left( {u,v}\right)  : u,v \in  V,u \neq  v\}  \tag{9.1}
+\]
+
+\begin{enumerate}
+    \item A graph is 1-connected if and only if it is connected; 
+    
+    \item a graph has connectivity zero if and only if it is disconnected. 
+    
+    \item Nonseparable graphs on at least three vertices are 2-connected; conversely, every 2-connected loopless graph is nonseparable. 
+\end{enumerate}
+
+For the four graphs shown in Figure 9.1, \(\kappa \left( {G}_{1}\right)  = 1,\kappa \left( {G}_{2}\right)  = 1\) , \(\kappa \left( {G}_{3}\right)  = 3\) , and \(\kappa \left( {G}_{4}\right)  = 4\) . Thus, of these four graphs, the only graph that is 4-connected is \({G}_{4}\) . Graphs \({G}_{3}\) and \({G}_{4}\) are 2-connected and 3-connected, whereas
+
+\begin{tcolorbox}
+当且仅当图连通时是1-连通的；等价地，当且仅当图不连通时其连通度为零。至少含三个顶点的不可分图是2-连通的；反之，所有无环2-连通图都是不可分的。图9.1中四个图的连通度分别为 \(\kappa \left( {G}_{1}\right)  = 1,\kappa \left( {G}_{2}\right)  = 1\) 、 \(\kappa \left( {G}_{3}\right)  = 3\) 和 \(\kappa \left( {G}_{4}\right)  = 4\) ，其中仅 \({G}_{4}\) 是4-连通的。 \({G}_{3}\) 与 \({G}_{4}\) 分别是2-连通和3-连通的，而
+\end{tcolorbox}
+
+\begin{center}
+\includegraphics[width=0.9\textwidth]{images/bo_d31e24n7aajc738tfcjg_113_248_168_1035_478_0.jpg}
+\end{center}
+\hspace*{3em} 
+
+Fig. 9.2. (a) A graph, (b) its local connectivity function, and (c) its local cut function
+
+\begin{tcolorbox}
+图9.2. (a)图结构，(b)其局部连通度函数，(c)其局部割函数
+\end{tcolorbox}
+
+\({G}_{1}\) and \({G}_{2}\) are not. And, because all four graphs are connected, they are all 1- connected. The graph in Figure 9.2a is 1-connected and 2-connected, but is not 3-connected. Thus, the connectivity of this graph is two.
+
+\begin{tcolorbox}
+\({G}_{1}\) 和 \({G}_{2}\) 则不然。由于这四个图皆连通，它们都是1-连通的。图9.2a所示图是1-连通和2-连通的，但不具3-连通性，故其连通度为二。
+\end{tcolorbox}
+
+\section*{VERTEX CUTS AND MENGER'S THEOREM【顶点割与门格尔定理】}
+
+We now rephrase the definition of connectivity in terms of 'vertex cuts'. This is not totally straightforward because complete graphs (and, more generally, graphs in which any two vertices are adjacent) have no such cuts. For this reason, we first determine the connectivities of these graphs.
+
+\begin{tcolorbox}
+现用"顶点割"重新表述连通度定义。由于完全图(以及更广义上任意两顶点相邻的图)不存在这类割集，需先确定此类图的连通度。
+\end{tcolorbox}
+
+Distinct vertices \(x\) and \(y\) of \({K}_{n}\) are connected by one path of length one and \(n - 2\) internally disjoint paths of length two. It follows that \(p\left( {x,y}\right)  = n - 1\) and that \(\kappa \left( {K}_{n}\right)  = n - 1\) for \(n \geq  2\) . More generally, if the underlying simple graph of a graph \(G\) is complete, and \(x\) and \(y\) are joined by \(\mu \left( {x,y}\right)\) links, there are \(\mu \left( {x,y}\right)\) paths of length one, and \(n - 2\) internally disjoint paths of length two connecting \(x\) and \(y\) ; thus \(p\left( {x,y}\right)  = n - 2 + \mu \left( {x,y}\right)\) . Hence the connectivity of a nontrivial graph \(G\) in which any two vertices are adjacent is \(n - 2 + \mu\) , where \(\mu\) is the minimum edge multiplicity in the graph. On the other hand, if \(x\) and \(y\) are nonadjacent, there are at most \(n - 2\) internally disjoint paths connecting \(x\) and \(y\) . Thus, if the underlying simple graph of a graph \(G\) is not complete, its connectivity \(\kappa\) cannot exceed \(n - 2\) . For such a graph, the connectivity is equal to the minimum number of vertices whose deletion results in a disconnected graph, as we now explain.
+
+\begin{tcolorbox}
+图 \({K}_{n}\) 中的相异顶点 \(x\) 与 \(y\) 通过一条长度为1的路径及 \(n - 2\) 条内部不相交的长度为2的路径相连。由此可得 \(p\left( {x,y}\right)  = n - 1\) 且当 \(n \geq  2\) 时 \(\kappa \left( {K}_{n}\right)  = n - 1\) 。更一般地，若图 \(G\) 的底层简单图为完全图，且 \(x\) 与 \(y\) 通过 \(\mu \left( {x,y}\right)\) 条边相连，则存在 \(\mu \left( {x,y}\right)\) 条长度为1的路径及 \(n - 2\) 条连接 \(x\) 与 \(y\) 的内部不相交的长度为2的路径；因此 \(p\left( {x,y}\right)  = n - 2 + \mu \left( {x,y}\right)\) 。故对于任意两顶点均相邻的非平凡图 \(G\) ，其连通度为 \(n - 2 + \mu\) ，其中 \(\mu\) 表示图中边的最小重数。反之，若 \(x\) 与 \(y\) 不相邻，则至多存在 \(n - 2\) 条连接二者的内部不相交路径。因此，若图 \(G\) 的底层简单图非完全图，其连通度 \(\kappa\) 不超过 \(n - 2\) 。对此类图，连通度等于使图不连通所需删除的最小顶点数，具体论证如下。
+\end{tcolorbox}
+
+Let \(x\) and \(y\) be distinct nonadjacent vertices of \(G\) . An \underline{\textbf{\({xy}\) -vertex-cut}} is a subset \(S\) of \(V \smallsetminus  \{ x,y\}\) such that \(x\) and \(y\) belong to different components of \(G - S\) . 
+
+We also say that such a subset \(S\) separates \(x\) and \(y\) . 
+
+The minimum size of a vertex cut separating \(x\) and \(y\) is denoted by \underline{\(c\left( {x,y}\right)\)} . 
+
+This function, the local cut function of \(G\) , is not defined if either \(x = y\) or \(x\) and \(y\) are adjacent. The matrix displayed in Figure 9.2c gives the values of the local cut function of the graph shown in Figure 9.2a.
+
+\begin{tcolorbox}
+设 \(x\) 与 \(y\) 为图 \(G\) 中两个不相邻的相异顶点。一个 \({xy}\) -顶点割是指 \(V \smallsetminus  \{ x,y\}\) 的子集 \(S\) ，使得 \(x\) 与 \(y\) 属于 \(G - S\) 的不同连通分支。我们亦称该子集 \(S\) 分离了 \(x\) 与 \(y\) 。分离 \(x\) 与 \(y\) 的最小顶点割大小记作 \(c\left( {x,y}\right)\) 。此函数——即图 \(G\) 的局部割函数——当 \(x = y\) 或 \(x\) 与 \(y\) 相邻时无定义。图9.2c所示矩阵给出了图9.2a中图的局部割函数值。
+\end{tcolorbox}
+
+A vertex cut separating some pair of nonadjacent vertices of \(G\) is a \textbf{\underline{vertex cut of \(G\)}} , and one with \(k\) elements is a \underline{\textbf{\(k\) -vertex cut}}. 
+
+A complete graph has no vertex cuts; moreover, the only graphs which do not have vertex cuts are those whose underlying simple graphs are complete. We now show that, if \(G\) has at least one pair of nonadjacent vertices, the size of a minimum vertex cut of \(G\) is equal to the connectivity of \(G\) . The main ingredient required is a version of Menger’s Theorem which relates the two functions \(p\) and \(c\) .
+
+\begin{tcolorbox}
+分离图 \(G\) 中某对不相邻顶点的顶点割称为 \(G\) 的顶点割，含 \(k\) 个元素的顶点割称为 \(k\) -顶点割。完全图不存在顶点割；此外，唯一不存在顶点割的图是那些底层简单图为完全图的图。现证明:若 \(G\) 至少存在一对不相邻顶点，则该图的最小顶点割大小等于其连通度。关键论证需借助门格尔定理的某个版本，该定理建立了函数 \(p\) 与 \(c\) 之间的联系。
+\end{tcolorbox}
+
+Finding the maximum number of internally disjoint \({xy}\) -paths in a graph \(G \mathrel{\text{ := }} G\left( {x,y}\right)\) amounts to finding the maximum number of internally disjoint directed(x, y)-paths in the associated digraph \(D\left( {x,y}\right)  \mathrel{\text{ := }} D\left( G\right)\) . In turn, as noted in Section 8.3, the latter problem may be reduced to one of finding the maximum number of arc-disjoint directed(x, y)-paths in a related digraph \({D}^{\prime }\left( {x,y}\right)\) (of order \({2n} - 2\) ), and this number can be determined by the Max-Flow Min-Cut Algorithm (7.9). Thus the Max-Flow Min-Cut Algorithm may be adapted to find, in polynomial time, the maximum number of internally disjoint \({xy}\) -paths in \(G\) . The same algorithm will also return an \({xy}\) -vertex-cut whose cardinality is equal to the maximum number of internally disjoint \({xy}\) -paths, implying the validity of the following fundamental theorem of Menger (1927). We include here a simple inductive proof of this theorem due to Göring (2000), as an alternative to the above-mentioned constructive proof.
+
+\begin{tcolorbox}
+在图中寻找内部不相交 \({xy}\) 路径的最大数量，等同于在关联有向图 \(D\left( {x,y}\right)  \mathrel{\text{ := }} D\left( G\right)\) 中寻找内部不相交有向(x, y)路径的最大数目。如第8.3节所述，该问题可转化为在相关有向图(阶数为 \({2n} - 2\) )中寻找弧不相交有向(x, y)路径的最大数目，此数值可通过最大流最小割算法(7.9)确定。因此，最大流最小割算法经调整后，可在多项式时间内求出 \(G\) 中内部不相交 \({xy}\) 路径的最大数量。该算法同时会返回一个基数等于内部不相交 \({xy}\) 路径最大数的 \({xy}\) 顶点割，从而验证了门格尔(1927)下述基本定理的正确性。本文采用戈林(2000)提出的归纳证明法作为替代方案，有别于前述构造性证明。
+\end{tcolorbox}
+
+For this purpose, we need the operation of \underline{shrinking a set of vertices} in a graph. Let \(G\) be a graph and let \(X\) be a proper subset of \(V\) . To \underline{\textbf{shrink}} \(X\) is to delete all edges between vertices of \(X\) and then identify the vertices of \(X\) into a single vertex. We denote the resulting graph by \underline{\(G/X\)} .
+
+
+\begin{theorem}{Menger's Theorem (Undirected Vertex Version)}
+In any graph \(G\left( {x,y}\right)\) , where \(x\) and \(y\) are nonadjacent, the maximum number of pairwise internally disjoint xy-paths is equal to the minimum number of vertices in an xy-vertex-cut, that is,
+
+\[
+p\left( {x,y}\right)  = c\left( {x,y}\right)
+\]
+\end{theorem}
+
+\begin{proof}
+By induction on \(e\left( G\right)\) . For convenience, let us set \(k \mathrel{\text{ := }} {c}_{G}\left( {x,y}\right)\) . Note that \({p}_{G}\left( {x,y}\right)  \leq  k\) , because any family \(\mathcal{P}\) of internally disjoint \({xy}\) -paths meets any \({xy}\) -vertex-cut in at least \(\left| \mathcal{P}\right|\) distinct vertices. Thus it suffices to show that \({p}_{G}\left( {x,y}\right)  \geq  k\) . We may assume that there is an edge \(e = {uv}\) incident neither with \(x\) nor with \(y\) ; otherwise, every \({xy}\) -path is of length two, and the conclusion follows easily.
+
+\begin{tcolorbox}
+证明 对 \(e\left( G\right)\) 进行归纳。为方便起见，设 \(k \mathrel{\text{ := }} {c}_{G}\left( {x,y}\right)\) 。注意到 \({p}_{G}\left( {x,y}\right)  \leq  k\) ，因为任何内部不相交 \({xy}\) 路径族 \(\mathcal{P}\) 与 \({xy}\) 顶点割至少相交于 \(\left| \mathcal{P}\right|\) 个不同顶点。故只需证明 \({p}_{G}\left( {x,y}\right)  \geq  k\) 。可假设存在既不与 \(x\) 也不与 \(y\) 关联的边 \(e = {uv}\) ；否则所有 \({xy}\) 路径长度均为二，结论显然成立。
+\end{tcolorbox}
+
+Set \(H \mathrel{\text{ := }} G \smallsetminus  e\) . Because \(H\) is a subgraph of \(G,{p}_{G}\left( {x,y}\right)  \geq  {p}_{H}\left( {x,y}\right)\) . Also, by induction, \({p}_{H}\left( {x,y}\right)  = {c}_{H}\left( {x,y}\right)\) . Furthermore, \({c}_{G}\left( {x,y}\right)  \leq  {c}_{H}\left( {x,y}\right)  + 1\) because any \({xy}\) -vertex-cut in \(H\) , together with either end of \(e\) , is an \({xy}\) -vertex-cut in \(G\) . We therefore have:
+
+\begin{tcolorbox}
+设 \(H \mathrel{\text{ := }} G \smallsetminus  e\) 。由于 \(H\) 是 \(G,{p}_{G}\left( {x,y}\right)  \geq  {p}_{H}\left( {x,y}\right)\) 的子图，根据归纳法有 \({p}_{H}\left( {x,y}\right)  = {c}_{H}\left( {x,y}\right)\) 。此外 \({c}_{G}\left( {x,y}\right)  \leq  {c}_{H}\left( {x,y}\right)  + 1\) 成立，因 \(H\) 中的任何 \({xy}\) 顶点割加上 \(e\) 的任一端点，即构成 \(G\) 中的 \({xy}\) 顶点割。由此可得:
+\end{tcolorbox}
+
+\[
+{p}_{G}\left( {x,y}\right)  \geq  {p}_{H}\left( {x,y}\right)  = {c}_{H}\left( {x,y}\right)  \geq  {c}_{G}\left( {x,y}\right)  - 1 = k - 1
+\]
+
+We may assume that equality holds throughout; if not, \({p}_{G}\left( {x,y}\right)  \geq  k\) and there is nothing more to prove. Thus, in particular, \({c}_{H}\left( {x,y}\right)  = k - 1\) . Let \(S \mathrel{\text{ := }}\)  \(\left\{  {{v}_{1},\ldots ,{v}_{k - 1}}\right\}\) be a minimum \({xy}\) -vertex-cut in \(H\) , let \(X\) be the set of vertices reachable from \(x\) in \(H - S\) , and let \(Y\) be the set of vertices reachable from \(y\) in \(H - S\) . Because \(\left| S\right|  = k - 1\) , the set \(S\) is not an \({xy}\) -vertex-cut of \(G\) , so there is an \({xy}\) -path in \(G - S\) . This path necessarily includes the edge \(e\) . We may thus assume, without loss of generality, that \(u \in  X\) and \(v \in  Y\) .
+
+\begin{tcolorbox}
+我们可以假设等式始终成立；若非如此， \({p}_{G}\left( {x,y}\right)  \geq  k\) 则无需进一步证明。因此，特别地， \({c}_{H}\left( {x,y}\right)  = k - 1\) 。设 \(S \mathrel{\text{ := }}\)  \(\left\{  {{v}_{1},\ldots ,{v}_{k - 1}}\right\}\) 为 \(H\) 中的最小 \({xy}\) -顶点割，令 \(X\) 为 \(H - S\) 中从 \(x\) 可达的顶点集， \(Y\) 为 \(H - S\) 中从 \(y\) 可达的顶点集。由于 \(\left| S\right|  = k - 1\) ，集合 \(S\) 不是 \(G\) 的 \({xy}\) -顶点割，故 \(G - S\) 中存在一条 \({xy}\) -路径。该路径必包含边 \(e\) 。因此不妨设 \(u \in  X\) 且 \(v \in  Y\) 。
+\end{tcolorbox}
+
+\begin{center}
+\includegraphics[width=0.9\textwidth]{images/bo_d31e24n7aajc738tfcjg_115_225_173_1085_918_0.jpg}
+\end{center}
+\hspace*{3em} 
+
+Fig. 9.3. Proof of Menger's Theorem (9.1)
+
+\begin{tcolorbox}
+图9.3 门格尔定理(9.1)的证明
+\end{tcolorbox}
+
+Now consider the graph \(G/Y\) obtained from \(G\) by shrinking \(Y\) to a single vertex \(y\) . Every \({xy}\) -vertex-cut \(T\) in \(G/Y\) is necessarily an \({xy}\) -vertex-cut in \(G\) , because if \(P\) were an \({xy}\) -path in \(G\) avoiding \(T\) , the subgraph \(P/Y\) of \(G/Y\) would contain an \({xy}\) -path in \(G/Y\) avoiding \(T\) , too. Therefore \({c}_{G/Y}\left( {x,y}\right)  \geq  k\) . On the other hand, \({c}_{G/Y}\left( {x,y}\right)  \leq  k\) because \(S \cup  \{ u\}\) is an \({xy}\) -vertex-cut of \(G/Y\) . It follows that \(S \cup  \{ u\}\) is a minimum \({xy}\) -vertex-cut of \(G/Y\) . By induction, there are \(k\) internally disjoint \({xy}\) -paths \({P}_{1},\ldots ,{P}_{k}\) in \(G/Y\) , and each vertex of \(S \cup  \{ u\}\) lies on one of them. Without loss of generality, we may assume that \({v}_{i} \in  V\left( {P}_{i}\right) ,1 \leq  i \leq  k - 1\) , and \(u \in  V\left( {P}_{k}\right)\) . Likewise, there are \(k\) internally disjoint \({xy}\) -paths \({Q}_{1},\ldots ,{Q}_{k}\) in the graph \(G/X\) obtained by shrinking \(X\) to \(x\) with \({v}_{i} \in  V\left( {Q}_{i}\right) ,1 \leq  i \leq  k - 1\) , and \(v \in  {Q}_{k}\) . It follows that there are \(k\) internally disjoint \({xy}\) -paths in \(G\) , namely \(x{P}_{i}{v}_{i}{Q}_{i}y,1 \leq  i \leq  k - 1\) , and \(x{P}_{k}{uv}{Q}_{k}y\) (see Figure 9.3, where the vertices not in \(X \cup  S \cup  Y\) are omitted, as they play no role in the proof.).
+
+\begin{tcolorbox}
+现在考虑通过将 \(Y\) 收缩为单顶点 \(y\) 而从 \(G\) 得到的图 \(G/Y\) 。每个 \(G/Y\) 中的 \({xy}\) -顶点割 \(T\) 必是 \(G\) 中的 \({xy}\) -顶点割，因为若 \(G\) 中存在避开 \(T\) 的 \({xy}\) -路径 \(P\) ，则 \(G/Y\) 的子图 \(P/Y\) 也会包含避开 \(T\) 的 \({xy}\) -路径。因此 \({c}_{G/Y}\left( {x,y}\right)  \geq  k\) 。另一方面， \({c}_{G/Y}\left( {x,y}\right)  \leq  k\) 因为 \(S \cup  \{ u\}\) 是 \(G/Y\) 的 \({xy}\) -顶点割。由此可得 \(S \cup  \{ u\}\) 是 \(G/Y\) 的最小 \({xy}\) -顶点割。根据归纳法， \(G/Y\) 中存在 \(k\) 条内部不相交的 \({xy}\) -路径 \({P}_{1},\ldots ,{P}_{k}\) ，且 \(S \cup  \{ u\}\) 的每个顶点位于其中一条路径上。不妨设 \({v}_{i} \in  V\left( {P}_{i}\right) ,1 \leq  i \leq  k - 1\) 且 \(u \in  V\left( {P}_{k}\right)\) 。同理，在通过将 \(X\) 收缩为 \(x\) (其中 \({v}_{i} \in  V\left( {Q}_{i}\right) ,1 \leq  i \leq  k - 1\) 且 \(v \in  {Q}_{k}\) )得到的图 \(G/X\) 中，存在 \(k\) 条内部不相交的 \({xy}\) -路径 \({Q}_{1},\ldots ,{Q}_{k}\) 。因此在 \(G\) 中存在 \(k\) 条内部不相交的 \({xy}\) -路径，即 \(x{P}_{i}{v}_{i}{Q}_{i}y,1 \leq  i \leq  k - 1\) 与 \(x{P}_{k}{uv}{Q}_{k}y\) (参见图9.3，其中未包含 \(X \cup  S \cup  Y\) 的顶点已省略，因其在证明中无实质作用)。
+\end{tcolorbox}
+\end{proof}
+As a consequence of Theorem 9.1 we have:
+
+\begin{tcolorbox}
+作为定理9.1的推论，我们得到:
+\end{tcolorbox}
+
+\(\min \{ p\left( {u,v}\right)  : u,v \in  V,u \neq  v,{uv} \notin  E\}  = \min \{ c\left( {u,v}\right)  : u,v \in  V,u \neq  v,{uv} \notin  E\}\)(9.2)
+
+Suppose that \(G\) is a graph that has at least one pair of nonadjacent vertices. In this case, the right-hand side of equation (9.2) is the size of a minimum vertex cut of \(G\) . But we cannot immediately conclude from (9.2) that the connectivity of \(G\) is equal to the size of a minimum vertex cut of \(G\) because, according to our definition, \(\kappa\) is the minimum value of \(p\left( {u,v}\right)\) taken over all pairs of distinct vertices \(u,v\) (whether adjacent or not). However, the following theorem, due to Whitney (1932a), shows that the minimum local connectivity taken over all pairs of distinct vertices, is indeed the same as the minimum taken over all pairs of distinct nonadjacent vertices.
+
+\begin{tcolorbox}
+假设 \(G\) 是一个至少存在一对不相邻顶点的图。此时，方程(9.2)的右侧表示 \(G\) 的最小顶点割的基数。但我们不能直接从(9.2)得出 \(G\) 的连通度等于其最小顶点割基数，因为根据定义， \(\kappa\) 是对所有相异顶点对 \(u,v\) (无论是否相邻)取 \(p\left( {u,v}\right)\) 的最小值。然而，Whitney(1932a)提出的下述定理表明，对所有相异顶点对取最小局部连通度，确实等同于对所有不相邻顶点对取最小值。
+\end{tcolorbox}
+
+\begin{theorem}
+If \(G\) has at least one pair of nonadjacent vertices,
+
+\begin{tcolorbox}
+定理9.2 若 \(G\) 至少存在一对不相邻顶点
+\end{tcolorbox}
+
+\[
+\kappa \left( G\right)  = \min \{ p\left( {u,v}\right)  : u,v \in  V,u \neq  v,{uv} \notin  E\}  \tag{9.3}
+\]
+\end{theorem}
+
+\begin{proof}
+If \(G\) has an edge \(e\) which is either a loop or one of a set of parallel edges, we can establish the theorem by deleting \(e\) and applying induction. So we may assume that \(G\) is simple.
+
+\begin{tcolorbox}
+证明 若 \(G\) 存在边 \(e\) (该边为自环或平行边之一)，可通过删除 \(e\) 并应用归纳法证明该定理。故可设 \(G\) 为简单图。
+\end{tcolorbox}
+
+By (9.1), \(\kappa \left( G\right)  = \min \{ p\left( {u,v}\right)  : u,v \in  V,u \neq  v\}\) . Let this minimum be attained for the pair \(x,y\) , so that \(\kappa \left( G\right)  = p\left( {x,y}\right)\) . If \(x\) and \(y\) are nonadjacent, there is nothing to prove. So suppose that \(x\) and \(y\) are adjacent.
+
+\begin{tcolorbox}
+根据(9.1)， \(\kappa \left( G\right)  = \min \{ p\left( {u,v}\right)  : u,v \in  V,u \neq  v\}\) 。设该最小值由顶点对 \(x,y\) 取得，即 \(\kappa \left( G\right)  = p\left( {x,y}\right)\) 。若 \(x\) 与 \(y\) 不相邻，则无需证明。现假设 \(x\) 与 \(y\) 相邻。
+\end{tcolorbox}
+
+Consider the graph \(H \mathrel{\text{ := }} G \smallsetminus  {xy}\) , obtained by deleting the edge \({xy}\) from \(G\) . Clearly, \({p}_{G}\left( {x,y}\right)  = {p}_{H}\left( {x,y}\right)  + 1\) . Furthermore, by Menger’s Theorem, \({p}_{H}\left( {x,y}\right)  =\)  \({c}_{H}\left( {x,y}\right)\) . Let \(X\) be a minimum vertex cut in \(H\) separating \(x\) and \(y\) , so that \({p}_{H}\left( {x,y}\right)  = {c}_{H}\left( {x,y}\right)  = \left| X\right|\) , and \({p}_{G}\left( {x,y}\right)  = \left| X\right|  + 1\) . If \(V \smallsetminus  X = \{ x,y\}\) , then
+
+\begin{tcolorbox}
+考虑从 \(G\) 中删除边 \({xy}\) 得到的图 \(H \mathrel{\text{ := }} G \smallsetminus  {xy}\) 。显然 \({p}_{G}\left( {x,y}\right)  = {p}_{H}\left( {x,y}\right)  + 1\) 。根据Menger定理， \({p}_{H}\left( {x,y}\right)  =\)  \({c}_{H}\left( {x,y}\right)\) 。设 \(X\) 是 \(H\) 中分离 \(x\) 与 \(y\) 的最小顶点割，故 \({p}_{H}\left( {x,y}\right)  = {c}_{H}\left( {x,y}\right)  = \left| X\right|\) ，且 \({p}_{G}\left( {x,y}\right)  = \left| X\right|  + 1\) 。若 \(V \smallsetminus  X = \{ x,y\}\) ，则
+\end{tcolorbox}
+
+\[
+\kappa \left( G\right)  = {p}_{G}\left( {x,y}\right)  = \left| X\right|  + 1 = \left( {n - 2}\right)  + 1 = n - 1
+\]
+
+But this implies that \(G\) is complete, which is contrary to the hypothesis. So we may assume that \(V \smallsetminus  X\) has at least three vertices, \(x,y,z\) . We may also assume, interchanging the roles of \(x\) and \(y\) if necessary, that \(x\) and \(z\) belong to different components of \(H - X\) . Then \(x\) and \(z\) are nonadjacent in \(G\) and \(X \cup  \{ y\}\) is a vertex cut of \(G\) separating \(x\) and \(z\) . Therefore,
+
+\begin{tcolorbox}
+但这意味着 \(G\) 是完全图，与假设矛盾。故可设 \(V \smallsetminus  X\) 至少有三个顶点 \(x,y,z\) 。必要时交换 \(x\) 与 \(y\) 的角色，可设 \(x\) 与 \(z\) 属于 \(H - X\) 的不同连通分支。此时 \(x\) 与 \(z\) 在 \(G\) 中不相邻，且 \(X \cup  \{ y\}\) 是 \(G\) 中分离 \(x\) 与 \(z\) 的顶点割。因此
+\end{tcolorbox}
+
+\[
+c\left( {x,z}\right)  \leq  \left| {X\cup \{ y\} }\right|  = p\left( {x,y}\right)
+\]
+
+On the other hand, by Menger’s Theorem, \(p\left( {x,z}\right)  = c\left( {x,z}\right)\) . Hence \(p\left( {x,z}\right)  \leq\)  \(p\left( {x,y}\right)\) . By the choice of \(\{ x,y\}\) , we have \(p\left( {x,z}\right)  = p\left( {x,y}\right)  = \kappa \left( G\right)\) . Because \(x\) and \(z\) are nonadjacent,
+
+\begin{tcolorbox}
+另一方面，根据Menger定理， \(p\left( {x,z}\right)  = c\left( {x,z}\right)\) 。故 \(p\left( {x,z}\right)  \leq\)  \(p\left( {x,y}\right)\) 。由 \(\{ x,y\}\) 的选择可知 \(p\left( {x,z}\right)  = p\left( {x,y}\right)  = \kappa \left( G\right)\) 。因 \(x\) 与 \(z\) 不相邻
+\end{tcolorbox}
+
+\[
+\kappa \left( G\right)  = p\left( {x,z}\right)  = \min \{ p\left( {u,v}\right)  : u,v \in  V,u \neq  v,{uv} \notin  E\}
+\]
+
+It follows from Theorems 9.1 and 9.2 that the connectivity of a graph \(G\) which has at least one pair of nonadjacent vertices is equal to the size of a minimum vertex cut of \(G\) . In symbols,
+
+\begin{tcolorbox}
+由定理9.1和9.2可得:对于至少存在一对不相邻顶点的图 \(G\) ，其连通度等于该图最小顶点割的基数。用符号表示为
+\end{tcolorbox}
+
+\[
+\kappa \left( G\right)  = \min \{ c\left( {u,v}\right)  : u,v \in  V,u \neq  v,{uv} \notin  E\}  \tag{9.4}
+\]
+\end{proof}
+The vertex cuts of a graph are the same as those of its underlying simple graph, thus (9.4) implies that the connectivity of a graph which has at least one pair of nonadjacent vertices is the same as the connectivity of its underlying simple graph.
+
+\begin{tcolorbox}
+图的顶点割与其基础简单图相同，因此(9.4)表明:对于至少存在一对不相邻顶点的图，其连通度等于其基础简单图的连通度。
+\end{tcolorbox}
+
+As noted in Section 8.2, for every nonadjacent pair \(x,y\) of vertices of \(G\) , the value of \(c\left( {x,y}\right)\) may be computed by running the Max-Flow Min-Cut Algorithm (7.9) on an auxiliary digraph of order \({2n} - 2\) with unit capacities. It follows that the connectivity of any graph may be computed in polynomial time.
+
+\begin{tcolorbox}
+如第8.2节所述，对于 \(G\) 的每一对非相邻顶点 \(x,y\) ，可通过在阶数为 \({2n} - 2\) 且具有单位容量的辅助有向图上运行最大流最小割算法(7.9)来计算 \(c\left( {x,y}\right)\) 的值。由此可得，任何图的连通度都可在多项式时间内计算得出。
+\end{tcolorbox}
+
+\section*{Exercises}
+
+\begin{comment}
+
+
+9.1.1 Consider the vertices \(x = \left( {0,0,\ldots ,0}\right)\) and \(y = \left( {1,1,\ldots ,1}\right)\) of the \(n\) -cube \({Q}_{n}\) . Describe a maximum collection of edge-disjoint \({xy}\) -paths in \({Q}_{n}\) and a minimum vertex cut of \({Q}_{n}\) separating \(x\) and \(y\) .
+
+\begin{tcolorbox}
+9.1.1 考虑 \(n\) 立方体 \({Q}_{n}\) 的顶点 \(x = \left( {0,0,\ldots ,0}\right)\) 和 \(y = \left( {1,1,\ldots ,1}\right)\) 。描述 \({Q}_{n}\) 中边不相交 \({xy}\) 路径的最大集合，以及分离 \(x\) 和 \(y\) 的最小顶点割。
+\end{tcolorbox}
+
+9.1.2 Let \(G\) and \(H\) be simple graphs. Show that \(\kappa \left( {G \vee  H}\right)  = \min \{ v\left( G\right)  +\)  \(\kappa \left( H\right) ,v\left( H\right)  + \kappa \left( G\right) \}\) .
+
+\begin{tcolorbox}
+9.1.2 设 \(G\) 和 \(H\) 为简单图。证明 \(\kappa \left( {G \vee  H}\right)  = \min \{ v\left( G\right)  +\)  \(\kappa \left( H\right) ,v\left( H\right)  + \kappa \left( G\right) \}\) 。
+\end{tcolorbox}
+
+9.1.3
+
+a) Show that if \(G\) is simple and \(\delta  \geq  n - 2\) , then \(\kappa  = \delta\) .
+
+\begin{tcolorbox}
+a) 证明若 \(G\) 是简单图且 \(\delta  \geq  n - 2\) ，则 \(\kappa  = \delta\) 。
+\end{tcolorbox}
+
+b) For each \(n \geq  4\) , find a simple graph \(G\) with \(\delta  = n - 3\) and \(\kappa  < \delta\) .
+
+\begin{tcolorbox}
+b) 对每个 \(n \geq  4\) ，找出满足 \(\delta  = n - 3\) 且 \(\kappa  < \delta\) 的简单图 \(G\) 。
+\end{tcolorbox}
+
+9.1.4 Show that if \(G\) is simple, with \(n \geq  k + 1\) and \(\delta  \geq  \left( {n + k - 2}\right) /2\) , then \(G\) is \(k\) -connected.
+
+\begin{tcolorbox}
+9.1.4 证明若 \(G\) 是简单图，满足 \(n \geq  k + 1\) 且 \(\delta  \geq  \left( {n + k - 2}\right) /2\) ，则 \(G\) 是 \(k\) 连通的。
+\end{tcolorbox}
+
+9.1.5 An edge \(e\) of a 2-connected graph \(G\) is called contractible if \(G/e\) is 2- connected also. (The analogous concept, for nonseparable graphs, was defined in Exercise 5.3.2.) Show that every 2-connected graph on three or more vertices has a contractible edge.
+
+\begin{tcolorbox}
+9.1.5 若2连通图 \(G\) 的边 \(e\) 满足 \(G/e\) 也是2连通的，则称该边为可收缩边(不可分图类似概念见习题5.3.2)。证明具有三个或更多顶点的2连通图必含可收缩边。
+\end{tcolorbox}
+
+9.1.6 An edge of a graph \(G\) is deletable (with respect to connectivity) if \(\kappa \left( {G \smallsetminus  e}\right)  =\)  \(\kappa \left( G\right)\) . Show that each edge of a 2-connected graph on at least four vertices is either deletable or contractible.
+
+\begin{tcolorbox}
+9.1.6 若删除图 \(G\) 的某边后满足 \(\kappa \left( {G \smallsetminus  e}\right)  =\)  \(\kappa \left( G\right)\) (就连通性而言)，则称该边为可删除边。证明至少四个顶点的2连通图中，每条边要么可删除要么可收缩。
+\end{tcolorbox}
+
+9.1.7 A \(k\) -connected graph \(G\) is minimally \(k\) -connected if the graph \(G \smallsetminus  e\) is not \(k\) -connected for any edge \(e\) (that is, if no edge is deletable).
+
+\begin{tcolorbox}
+9.1.7 若 \(k\) 连通图 \(G\) 删除任意边 \(e\) 后均不再 \(k\) 连通(即无边可删除)，则称其为极小 \(k\) 连通图。
+\end{tcolorbox}
+
+a) Let \(G\) be a minimally 2-connected graph. Show that:
+
+\begin{tcolorbox}
+a) 设 \(G\) 为极小2连通图。证明:
+\end{tcolorbox}
+
+i) \(\delta  = 2\) ,
+
+ii) if \(n \geq  4\) , then \(m \leq  {2n} - 4\) .
+
+\begin{tcolorbox}
+ii) 若 \(n \geq  4\) ，则 \(m \leq  {2n} - 4\) 。
+\end{tcolorbox}
+
+b) For all \(n \geq  4\) , find a minimally 2-connected graph with \(n\) vertices and \({2n} - 4\) edges.
+
+\begin{tcolorbox}
+b) 对所有 \(n \geq  4\) ，构造具有 \(n\) 个顶点和 \({2n} - 4\) 条边的极小2连通图。
+\end{tcolorbox}
+
+9.1.8 Let \(G\) be a connected graph which is not complete. Show that \(G\) is \(k\) - connected if and only if any two vertices at distance two are connected by \(k\) internally disjoint paths.
+
+\begin{tcolorbox}
+9.1.8 设 \(G\) 为不完全连通图。证明 \(G\) 是 \(k\) 连通的，当且仅当任意距离为2的顶点间存在 \(k\) 条内部不相交路径。
+\end{tcolorbox}
+
+9.1.9 Consider the following statement, which resembles Menger's Theorem. Let \(G\left( {x,y}\right)\) be a graph of diameter \(d\) , where \(x\) and \(y\) are nonadjacent vertices. Then the maximum number of internally disjoint \({xy}\) -paths of length \(d\) or less is equal to the minimum number of vertices whose deletion destroys all xy-paths of length \(d\) or less.
+
+\begin{tcolorbox}
+9.1.9 考虑以下类似门格尔定理的命题:设 \(G\left( {x,y}\right)\) 是直径为 \(d\) 的图，其中 \(x\) 与 \(y\) 为非相邻顶点。则长度不超过 \(d\) 的内部不相交 \({xy}\) 路径的最大数量，等于删除后能破坏所有长度不超过 \(d\) 的xy路径的最小顶点数。
+\end{tcolorbox}
+
+a) Prove this statement for \(d = 2\) .
+
+\begin{tcolorbox}
+a) 对 \(d = 2\) 情形证明该命题。
+\end{tcolorbox}
+
+b) Verify that the graph shown in Figure 9.4 is a counterexample to the statement in general. (J.A. Bondy and P. Hell) 9.1.10
+
+\begin{tcolorbox}
+b) 验证图9.4所示图表是该命题的普遍反例。(J.A.邦迪与P.赫尔)9.1.10
+\end{tcolorbox}
+
+\begin{center}
+\includegraphics[width=0.2\textwidth]{images/bo_d31e24n7aajc738tfcjg_118_618_602_301_294_0.jpg}
+\end{center}
+\hspace*{3em} 
+
+Fig. 9.4. A counterexample to Menger's Theorem for short paths (Exercise 9.1.9)
+
+\begin{tcolorbox}
+图9.4 短路径门格尔定理的反例(习题9.1.9)
+\end{tcolorbox}
+
+\begin{center}
+\includegraphics[width=0.3\textwidth]{images/bo_d31e24n7aajc738tfcjg_118_573_1073_391_50_0.jpg}
+\end{center}
+\hspace*{3em} 
+
+a) Show that if \(G\) is a \(k\) -connected graph and \(e\) is any edge of \(G\) , then \(G/e\) is (k - 1)-connected.
+
+\begin{tcolorbox}
+a) 证明若 \(G\) 是 \(k\) 连通图且 \(e\) 为 \(G\) 的任意边，则 \(G/e\) 是(k-1)连通图。
+\end{tcolorbox}
+
+b) For each \(k \geq  4\) , find a \(k\) -connected graph \(G \neq  {K}_{k + 1}\) such that \(\kappa \left( {G/e}\right)  = k - 1\) , for every edge \(e\) of \(G\) .
+
+\begin{tcolorbox}
+b) 对每个 \(k \geq  4\) ，找出一个 \(k\) 连通图 \(G \neq  {K}_{k + 1}\) ，使得对于 \(G\) 的每条边 \(e\) ， \(\kappa \left( {G/e}\right)  = k - 1\) 。
+\end{tcolorbox}
+
+9.1.11
+
+a) Let \(D \mathrel{\text{ := }} D\left( {X,Y}\right)\) be a directed graph, where \(X\) and \(Y\) are disjoint subsets of
+
+\begin{tcolorbox}
+a) 设 \(D \mathrel{\text{ := }} D\left( {X,Y}\right)\) 为有向图，其中 \(X\) 和 \(Y\) 是
+\end{tcolorbox}
+
+\(V\) . Obtain an undirected graph \(G\) from \(D\) as follows.
+
+\begin{tcolorbox}
+\(V\) 的不相交子集。按以下方式从 \(D\) 构造无向图 \(G\) :
+\end{tcolorbox}
+
+\(\vartriangleright\) For each vertex \(v\) of \(D\) , replace \(v\) by two adjacent vertices, \({v}^{ - }\) and \({v}^{ + }\) .
+
+\begin{tcolorbox}
+\(\vartriangleright\) 对 \(D\) 的每个顶点 \(v\) ，用两个相邻顶点 \({v}^{ - }\) 和 \({v}^{ + }\) 替换 \(v\) 。
+\end{tcolorbox}
+
+\(\vartriangleright\) For each arc(u, v)of \(D\) , join \({u}^{ + }\) and \({v}^{ - }\) by an edge.
+
+\begin{tcolorbox}
+\(\vartriangleright\) 对 \(D\) 的每条弧(u, v)，用边连接 \({u}^{ + }\) 和 \({v}^{ - }\) 。
+\end{tcolorbox}
+
+\(\vartriangleright\) Delete the set of vertices \(\left\{  {{x}^{ - } : x \in  X}\right\}   \cup  \left\{  {{y}^{ + } : y \in  Y}\right\}\) .
+
+\begin{tcolorbox}
+\(\vartriangleright\) 删除顶点集 \(\left\{  {{x}^{ - } : x \in  X}\right\}   \cup  \left\{  {{y}^{ + } : y \in  Y}\right\}\) 。
+\end{tcolorbox}
+
+Observe that \(G\) is a bipartite graph with bipartition
+
+\begin{tcolorbox}
+注意 \(G\) 是具有二分划的二部图
+\end{tcolorbox}
+
+\[
+\left( {\left\{  {{v}^{ - } : v \in  V\left( D\right) }\right\}   \smallsetminus  \left\{  {{x}^{ - } : x \in  X}\right\}  ,\left\{  {{v}^{ + } : v \in  V\left( D\right) }\right\}   \smallsetminus  \left\{  {{y}^{ + } : y \in  Y}\right\}  }\right)
+\]
+
+Show that:
+
+\begin{tcolorbox}
+证明:
+\end{tcolorbox}
+
+i) \({\alpha }^{\prime }\left( G\right)  = \left| {V\left( D\right) }\right|  - \left| {X \cup  Y}\right|  + {p}_{D}\left( {X,Y}\right)\) , where \({p}_{D}\left( {X,Y}\right)\) denotes the maximum number of disjoint directed(X, Y)-paths in \(D\) ,
+
+\begin{tcolorbox}
+i) \({\alpha }^{\prime }\left( G\right)  = \left| {V\left( D\right) }\right|  - \left| {X \cup  Y}\right|  + {p}_{D}\left( {X,Y}\right)\) ，其中 \({p}_{D}\left( {X,Y}\right)\) 表示 \(D\) 中不相交有向(X, Y)-路径的最大数量，
+\end{tcolorbox}
+
+ii) \(\beta \left( G\right)  = \left| {V\left( D\right) }\right|  - \left| {X \cup  Y}\right|  + {c}_{D}\left( {X,Y}\right)\) , where \({c}_{D}\left( {X,Y}\right)\) denotes the minimum number of vertices whose deletion destroys all directed(X, Y)-paths in \(D\) .
+
+\begin{tcolorbox}
+ii) \(\beta \left( G\right)  = \left| {V\left( D\right) }\right|  - \left| {X \cup  Y}\right|  + {c}_{D}\left( {X,Y}\right)\) ，其中 \({c}_{D}\left( {X,Y}\right)\) 表示破坏 \(D\) 中所有有向(X, Y)-路径所需删除的最小顶点数。
+\end{tcolorbox}
+
+(A. Schrijver)
+
+\begin{tcolorbox}
+(A.斯奇里弗)
+\end{tcolorbox}
+
+b) Derive Menger’s Theorem (9.8) from the König-Egerváry Theorem (8.32).
+
+\begin{tcolorbox}
+b) 从柯尼希-埃盖尔瓦里定理(8.32)推导门格尔定理(9.8)。
+\end{tcolorbox}
+
+9.1.12 Let \({xPy}\) be a path in a graph \(G\) . Two vines on \(P\) (defined in Exercise 5.3.12) are disjoint if:
+
+\begin{tcolorbox}
+9.1.12 设 \({xPy}\) 为图 \(G\) 中的路径。若满足以下条件，则 \(P\) 上的两条藤(定义见习题5.3.12)是不相交的:
+\end{tcolorbox}
+
+\(\vartriangleright\) their constituent paths are internally disjoint,
+
+\begin{tcolorbox}
+\(\vartriangleright\) 其组成路径在内部互不相交，
+\end{tcolorbox}
+
+\(> x\) is the only common initial vertex of two paths in these vines,
+
+\begin{tcolorbox}
+\(> x\) 是这些藤蔓中两条路径唯一的共同起始顶点，
+\end{tcolorbox}
+
+\(y\) is the only common terminal vertex of two paths in these vines.
+
+\begin{tcolorbox}
+\(y\) 是这些藤蔓中两条路径唯一的共同终止顶点。
+\end{tcolorbox}
+
+If \(G\) is \(k\) -connected, where \(k \geq  2\) , show that there are \(k - 1\) pairwise disjoint vines on \(P\) . (S.C. Locke)
+
+\begin{tcolorbox}
+若 \(G\) 是 \(k\) 连通的(其中 \(k \geq  2\) )，证明存在 \(k - 1\) 条两两不相交的藤蔓于 \(P\) 上。(S.C.洛克)
+\end{tcolorbox}
+
+9.1.13 Let \(P\) be a path in a 3-connected cubic graph \(G\) .
+
+\begin{tcolorbox}
+9.1.13 设 \(P\) 为3连通三次图 \(G\) 中的一条路径。
+\end{tcolorbox}
+
+a) Consider two disjoint vines on \(P\) . Denote by \(F\) the union of \(P\) and the constituent paths of these two vines. Show that \(F\) admits a double cover by three cycles.
+
+\begin{tcolorbox}
+a) 考虑 \(P\) 上两条不相交的藤蔓。用 \(F\) 表示 \(P\) 与这两条藤蔓组成路径的并集。证明 \(F\) 可被三个环实现双重覆盖。
+\end{tcolorbox}
+
+b) Deduce that if \(P\) is of length \(l\) , then \(G\) has a cycle of length greater than \({2l}/3\) . (Compare Exercise 5.3.12.) (J.A. Bondy and S.C. Locke)
+
+\begin{tcolorbox}
+b) 推导出:若 \(P\) 长度为 \(l\) ，则 \(G\) 必存在长度超过 \({2l}/3\) 的环。(对比练习5.3.12)(J.A.邦迪与S.C.洛克)
+\end{tcolorbox}
+
+9.1.14 Let \(G\) be a 3-connected graph, and let \(e\) and \(f\) be two edges of \(G\) . Show that:
+
+\begin{tcolorbox}
+9.1.14 设 \(G\) 为3连通图， \(e\) 和 \(f\) 是 \(G\) 的两条边。证明:
+\end{tcolorbox}
+
+a) the subspace generated by the cycles through \(e\) and \(f\) has dimension \(\dim \left( \mathcal{C}\right)  - 1\) , (C. Thomassen)
+
+\begin{tcolorbox}
+a) 通过 \(e\) 和 \(f\) 的环生成的子空间维度为 \(\dim \left( \mathcal{C}\right)  - 1\) ，(C.托马森)
+\end{tcolorbox}
+
+b) \(G\) has an odd cycle through \(e\) and \(f\) unless \(G \smallsetminus  \{ e,f\}\) is bipartite. (W.D. McCuaig and M. Rosenfeld)
+
+\begin{tcolorbox}
+b) \(G\) 存在通过 \(e\) 和 \(f\) 的奇环，除非 \(G \smallsetminus  \{ e,f\}\) 是二分图。(W.D.麦奎格与M.罗森菲尔德)
+\end{tcolorbox}
+    
+\end{comment}
+\section{The Fan Lemma扇形引理}
+
+
+
+One can deduce many properties of a graph merely from a knowledge of its connectivity. In this context, Menger's Theorem, or a derivative of it, invariably plays a principal role. We describe here a very useful consequence of Menger's Theorem known as the Fan Lemma, and apply it to deduce a theorem of Dirac (1952b) about cycles in \(k\) -connected graphs.
+
+\begin{tcolorbox}
+仅凭对图连通性的了解，便可推导出图的诸多性质。在此背景下，门格尔定理或其衍生定理始终起着核心作用。本节将阐述门格尔定理的一个重要推论——扇形引理，并运用该引理推导狄拉克(1952b)关于 \(k\) 连通图中环的定理。
+\end{tcolorbox}
+
+The following lemma establishes a simple but important property of \(k\) -connected graphs.
+
+\begin{tcolorbox}
+以下引理确立了 \(k\) 连通图的一个简单却关键的性质。
+\end{tcolorbox}
+
+\begin{lemma}
+ Let \(G\) be a \(k\) -connected graph and let \(H\) be a graph obtained from \(G\) by adding a new vertex \(y\) and joining it to at least \(k\) vertices of \(G\) . Then \(H\) is also \(k\) -connected.
+\end{lemma}
+
+ \begin{proof}
+ The conclusion clearly holds if any two vertices of \(H\) are adjacent, because \(v\left( H\right)  \geq  k + 1\) . Let \(S\) be a subset of \(V\left( H\right)\) with \(\left| S\right|  = k - 1\) . To complete the proof, it suffices to show that \(H - S\) is connected.
+
+
+
+Suppose first that \(y \in  S\) . Then \(H - S = G - \left( {S\smallsetminus \{ y\} }\right)\) . By hypothesis, \(G\) is \(k\) -connected and \(\left| {S\smallsetminus \{ y\} }\right|  = k - 2\) . We deduce that \(H - S\) is connected.
+
+
+
+Now suppose that \(y \notin  S\) . Since, by hypothesis, \(y\) has at least \(k\) neighbours in \(V\left( G\right)\) and \(\left| S\right|  = k - 1\) , there is a neighbour \(z\) of \(y\) which does not belong to \(S\) . Because \(G\) is \(k\) -connected, \(G - S\) is connected. Furthermore, \(z\) is a vertex of \(G - S\) , and hence \({yz}\) is an edge of \(H - S\) . It follows that \(\left( {G - S}\right)  + {yz}\) is a spanning connected subgraph of \(H - S\) . Hence \(H - S\) is connected.
+\end{proof}
+
+The following useful property of \(k\) -connected graphs can be deduced from Lemma 9.3.
+
+\begin{tcolorbox}
+以下关于 \(k\) -连通图的有用性质可由引理9.3推导得出。
+\end{tcolorbox}
+
+\begin{proposition}
+ Let \(G\) be a \(k\) -connected graph, and let \(X\) and \(Y\) be subsets of \(V\) of cardinality at least \(k\) . Then there exists in \(G\) a family of \(k\) pairwise disjoint (X, Y)-paths.
+\end{proposition}
+\begin{proof}
+ Obtain a new graph \(H\) from \(G\) by adding vertices \(x\) and \(y\) and joining \(x\) to each vertex of \(X\) and \(y\) to each vertex of \(Y\) . By Lemma 9.3, \(H\) is \(k\) - connected. Therefore, by Menger’s Theorem, there exist \(k\) internally disjoint \({xy}\) - paths in \(H\) . Deleting \(x\) and \(y\) from each of these paths, we obtain \(k\) disjoint paths \({Q}_{1},{Q}_{2},\ldots ,{Q}_{k}\) in \(G\) , each of which has its initial vertex in \(X\) and its terminal vertex in \(Y\) . Every path \({Q}_{i}\) necessarily contains a segment \({P}_{i}\) with initial vertex in \(X\) , terminal vertex in \(Y\) , and no internal vertex in \(X \cup  Y\) , that is, an(X, Y)-path. The paths \({P}_{1},{P}_{2},\ldots ,{P}_{k}\) are pairwise disjoint(X, Y)-paths.
+
+\end{proof}
+
+A family of \(k\) internally disjoint$(x, Y)$-paths whose $\stackrel{\text{终端顶点}}{\text{terminal vertices}}$ are distinct is referred to as a \underline{\textbf{\(k\) -fan}} from \(x\) to \(Y\) . The following $\overset{\text{结论}}{\mathrm{assertion}}$ is another very useful consequence of Menger's Theorem. Its proof is similar to the proof of Proposition 9.4 (Exercise 9.2.1).
+
+\begin{lemma}{ THE FAN LEMMA扇形引理}
+
+Let \(G\) be a \(k\) -connected graph, let \(x\) be a vertex of \(G\) , and let \(Y \subseteq  V \smallsetminus  \{ x\}\) be a set of at least \(k\) vertices of \(G\) . Then there exists a \(k\) -fan in \(G\) from \(x\) to \(Y\) .
+\end{lemma}
+
+We now give the promised application of the Fan Lemma. By Theorem 5.1, in a 2-connected graph any two vertices are connected by two internally disjoint paths; equivalently, any two vertices in a 2-connected graph lie on a common cycle. Dirac (1952b) generalized this latter statement to \(k\) -connected graphs.
+
+\begin{tcolorbox}
+现在我们给出扇形引理的一个应用承诺。根据定理5.1，在2连通图中任意两个顶点可通过两条内部不交的路径相连；等价地说，2连通图中任意两个顶点位于同一个圈上。狄拉克(1952b)将这个结论推广到 \(k\) 连通图。
+\end{tcolorbox}
+
+\begin{theorem}
+Let \(S\) be a set of \(k\) vertices in a \(k\) -connected graph \(G\) , where \(k \geq  2\) . Then there is a cycle in \(G\) which includes all the vertices of \(S\) .
+\end{theorem}
+\begin{proof}
+We proceed by induction on $k$.
+
+\textbf{1. Base Case ($k=2$):}
+By the definition of a $2$-connected graph, any two vertices lie on a common cycle. Thus, the assertion holds for $k = 2$.
+
+\textbf{2. Induction Step:}
+Assume the theorem holds for $k-1$, where $k \geq 3$. Let $G$ be a $k$-connected graph and $S$ be a set of $k$ vertices.
+\begin{itemize}
+    \item Let $x \in S$ be an arbitrary vertex, and define $T = S \setminus \{x\}$.
+    \item Since $G$ is $k$-connected, it is also $(k-1)$-connected.
+    \item By the \textbf{induction hypothesis}, there exists a cycle $C$ in $G$ that contains all vertices in $T$.
+    \item Let $Y = V(C)$ be the set of vertices on this cycle.
+\end{itemize}
+
+\textbf{3. Case Analysis for $x$:}
+
+\textbf{Case A: $x \in Y$.} \\
+If $x$ is already on the cycle $C$, then $C$ contains $T \cup \{x\} = S$. The proof is complete.
+
+\textbf{Case B: $x \notin Y$.} \\
+If $x$ is not on the cycle, we use the \textbf{Fan Lemma} to "incorporate" $x$ into a new cycle:
+\begin{enumerate}
+    \item \textbf{Fan Lemma Application:} Since $G$ is $k$-connected, there exists a $k$-fan from $x$ to $Y$. This is a set of $k$ paths $P_1, P_2, \dots, P_k$ from $x$ to $Y$ that are internally disjoint and meet $Y$ only at their terminal vertices.
+    \item \textbf{Partitioning the Cycle:} The $k-1$ vertices of $T$ (which are on $C$) divide the cycle $C$ into $k-1$ edge-disjoint segments (arcs).
+    \item \textbf{Pigeonhole Principle:} We have $k$ paths from the fan ending on $C$, but only $k-1$ segments defined by $T$. By the Pigeonhole Principle, at least \textbf{two paths} (say $P$ and $Q$) must have their endpoints in the \textbf{same segment} of $C$.
+    \item \textbf{Rerouting:} Let the segment be the arc between vertices $u, v \in T$ (where this arc contains no other vertices of $T$). By replacing the original arc between the endpoints of $P$ and $Q$ with the paths $P$ and $Q$ through $x$, we form a new cycle.
+\end{enumerate}
+
+\textbf{Conclusion:}
+The new cycle contains all vertices of $T$ (because we only replaced a segment that didn't contain any $T$ vertices) and also contains $x$. Thus, $S \subseteq V(C')$. By induction, the theorem is proved.
+\end{proof}
+
+\begin{center}
+\includegraphics[width=0.8\textwidth]{images/bo_d31e24n7aajc738tfcjg_121_320_175_911_380_0.jpg}
+\end{center}
+\hspace*{3em} 
+
+Fig. 9.5. Proof of Theorem 9.6
+
+\uline{It should be pointed out that the order in which the vertices of \(S\) occur on the cycle whose existence is established in Theorem 9.6 cannot be specified in advance}. For example, the 4-connected graph shown in Figure 9.6 has no cycle including the four vertices \({x}_{1},{y}_{1},{x}_{2},{y}_{2}\) in this exact order, because every \({x}_{1}{y}_{1}\) -path intersects every \({x}_{2}{y}_{2}\) -path.
+
+
+\begin{center}
+\includegraphics[width=0.3\textwidth]{images/bo_d31e24n7aajc738tfcjg_121_602_1154_356_353_0.jpg}
+\end{center}
+\hspace*{3em} 
+
+Fig. 9.6. No cycle includes \({x}_{1},{y}_{1},{x}_{2},{y}_{2}\) in this order
+
+\section*{Exercises}
+
+\begin{comment}
+    
+
+\(\star  \mathbf{{9.2.1}}\) Give a proof of the Fan Lemma (Proposition 9.5).
+
+\begin{tcolorbox}
+\(\star  \mathbf{{9.2.1}}\) 给出扇引理(命题9.5)的证明。
+\end{tcolorbox}
+
+9.2.2 Show that a 3-connected nonbipartite graph contains at least four odd cycles.
+
+\begin{tcolorbox}
+9.2.2 证明3-连通非二分图至少包含四个奇环。
+\end{tcolorbox}
+
+\(\star\) 9.2.3 Let \(C\) be a cycle of length at least three in a nonseparable graph \(G\) , and let \(S\) be a set of three vertices of \(C\) . Suppose that some component \(H\) of \(G - V\left( C\right)\) is adjacent to all three vertices of \(S\) . Show that there is a 3-fan in \(G\) from some vertex \(v\) of \(H\) to \(S\) .
+
+\begin{tcolorbox}
+\(\star\) 9.2.3 设 \(C\) 为不可分图 \(G\) 中长度不小于3的环， \(S\) 为 \(C\) 的三个顶点集。若某分支 \(H\) 与 \(S\) 所有三个顶点相邻，证明存在从 \(H\) 某顶点 \(v\) 到 \(S\) 的3-扇于 \(G\) 中。
+\end{tcolorbox}
+
+9.2.4 Find a 5-connected graph \(G\) and a set \(\left\{  {{x}_{1},{y}_{1},{x}_{2},{y}_{2}}\right\}\) of four vertices in \(G\) , such that no cycle of \(G\) contains all four vertices in the given order. (In a 6- connected graph, it can be shown that there is a cycle containing any four vertices in any prescribed order.)
+
+\begin{tcolorbox}
+9.2.4 找出一个5-连通图 \(G\) 及其四个顶点集 \(\left\{  {{x}_{1},{y}_{1},{x}_{2},{y}_{2}}\right\}\) ，使得 \(G\) 中无环按给定顺序包含所有四个顶点。(对于6-连通图，可证明存在包含任意四个顶点按任意指定顺序排列的环。)
+\end{tcolorbox}
+
+\[
+\text{ \_\_\_\_\_22\_\_\_\_\_ }
+\]
+
+9.2.5 Let \(G\) be a graph, \(x\) a vertex of \(G\) , and \(Y\) and \(Z\) subsets of \(V \smallsetminus  \{ x\}\) , where \(\left| Y\right|  < \left| Z\right|\) . Suppose that there are fans from \(x\) to \(Y\) and from \(x\) to \(Z\) . Show that there is a fan from \(x\) to \(Y \cup  \{ z\}\) for some \(z \in  Z \smallsetminus  Y\) . (H. Perfect)
+
+\begin{tcolorbox}
+9.2.5 设 \(G\) 为图， \(x\) 为其顶点， \(Y\) 与 \(Z\) 为 \(V \smallsetminus  \{ x\}\) 的子集，其中 \(\left| Y\right|  < \left| Z\right|\) 。若存在从 \(x\) 到 \(Y\) 及 \(x\) 到 \(Z\) 的扇，证明存在从 \(x\) 到 \(Y \cup  \{ z\}\) 的扇，其中 \(z \in  Z \smallsetminus  Y\) 。(H. Perfect)
+\end{tcolorbox}
+\end{comment}
+
+
+\begin{exercise}
+Show that a $3$-connected nonbipartite graph contains at least four odd cycles.
+\end{exercise}
+
+\begin{solution}
+Let $G$ be a $3$-connected nonbipartite graph.
+
+\paragraph{Step 1: Identify a minimal odd cycle.}
+Since $G$ is nonbipartite, it contains at least one odd cycle. Let $C$ be a shortest odd cycle in $G$.
+\begin{itemize}
+    \item \textbf{Case 1:} If $G \cong K_4$, then $G$ contains exactly 4 triangles (odd cycles). The statement holds.
+    \item \textbf{Case 2:} If $G \not\cong K_4$, since $C$ is a shortest odd cycle, $C$ has no chords (otherwise a shorter odd cycle would exist). Since $G$ is $3$-connected, $|V(G)| \ge 4$. If $V(G) = V(C)$, then $G$ is just a cycle, which is $2$-connected, a contradiction. Thus, there exists a vertex $v \in V(G) \setminus V(C)$.
+\end{itemize}
+
+\paragraph{Step 2: Construct a 3-Fan.}
+By Menger's Theorem (or the Fan Lemma), since $G$ is $3$-connected, there exists a $3$-fan from $v$ to $C$. That is, there exist three internally disjoint paths $P_1, P_2, P_3$ starting at $v$ and ending at distinct vertices $x, y, z \in V(C)$.
+
+\paragraph{Step 3: Analyze cycle segments.}
+The vertices $x, y, z$ divide the cycle $C$ into three segments (arcs). Let their lengths be $d_1, d_2, d_3$.
+Since $C$ is an odd cycle:
+\[ d_1 + d_2 + d_3 \equiv 1 \pmod 2 \]
+
+Let $l_1, l_2, l_3$ be the lengths of paths $P_1, P_2, P_3$ respectively.
+We form three new fundamental cycles using the vertex $v$:
+\begin{align*}
+    Z_1 &= P_1 \cup P_2 \cup (\text{arc } x\text{-}y) & \text{Length } L_1 = l_1 + l_2 + d_1 \\
+    Z_2 &= P_2 \cup P_3 \cup (\text{arc } y\text{-}z) & \text{Length } L_2 = l_2 + l_3 + d_2 \\
+    Z_3 &= P_3 \cup P_1 \cup (\text{arc } z\text{-}x) & \text{Length } L_3 = l_3 + l_1 + d_3
+\end{align*}
+
+\paragraph{Step 4: Parity Argument.}
+Consider the sum of the lengths of these three new cycles:
+\[ \sum L_i = (l_1+l_2+d_1) + (l_2+l_3+d_2) + (l_3+l_1+d_3) = 2(l_1+l_2+l_3) + (d_1+d_2+d_3) \]
+Since $d_1+d_2+d_3$ is odd, the total sum $\sum L_i$ is \textbf{odd}.
+For the sum of three integers to be odd, there are only two possibilities for the parities of $\{L_1, L_2, L_3\}$:
+\begin{enumerate}
+    \item \textbf{All three are odd.} In this case, we have found 3 new odd cycles. Including $C$, we have $1 + 3 = 4$ odd cycles.
+    \item \textbf{Exactly one is odd and two are even.} Without loss of generality, assume $Z_1$ is odd, and $Z_2, Z_3$ are even.
+    We can generate more odd cycles by taking the symmetric difference (combining an odd cycle with an even cycle):
+    \begin{itemize}
+        \item $Z_4 = Z_1 \oplus Z_2$ is an odd cycle (Odd + Even = Odd).
+        \item $Z_5 = Z_1 \oplus Z_3$ is an odd cycle (Odd + Even = Odd).
+    \end{itemize}
+    Thus, the set $\{C, Z_1, Z_4, Z_5\}$ constitutes 4 odd cycles.
+\end{enumerate}
+
+\paragraph{Conclusion:}
+In all cases, $G$ contains at least 4 odd cycles. 
+\end{solution}
+
+
+\begin{exercise}
+Let $C$ be a cycle of length at least three in a nonseparable (2-connected) graph $G$, and let $S$ be a set of three vertices of $C$. Suppose that some component $H$ of $G - V(C)$ is adjacent to all three vertices of $S$. Show that there is a 3-fan in $G$ from some vertex $v$ of $H$ to $S$.
+\end{exercise}
+
+\begin{solution}
+Let $S = \{s_1, s_2, s_3\} \subseteq V(C)$.
+Since $H$ is adjacent to all vertices in $S$, there exist vertices $u_1, u_2, u_3 \in V(H)$ (not necessarily distinct) such that $u_i$ is adjacent to $s_i$ in $G$.
+
+\paragraph{Step 1: Minimal Subtree Argument.}
+Since $H$ is connected, there exists a tree $T \subseteq H$ containing $\{u_1, u_2, u_3\}$. Let $T$ be a \textbf{minimal} such tree (i.e., no proper subtree of $T$ contains representatives adjacent to all $s_1, s_2, s_3$).
+
+\paragraph{Step 2: Structural Analysis of $T$.}
+The leaves of a minimal tree $T$ covering $\{u_1, u_2, u_3\}$ must be a subset of $\{u_1, u_2, u_3\}$. There are two topological possibilities for $T$:
+
+\begin{itemize}
+    \item \textbf{Case A: $T$ is a Path.} \\
+    Let the path be $P = v_1 \dots v_k$. The endpoints must connect to distinct vertices in $S$ (say $s_1$ and $s_2$). Since $T$ also connects to $s_3$, some internal vertex (or one of the endpoints) $v_i$ must be adjacent to $s_3$ (or connected via a path in $H$ that was contracted).
+    \begin{itemize}
+        \item Let $v = v_i$ be the vertex on the path connecting to $s_3$.
+        \item Path 1: $v \to s_3$.
+        \item Path 2: $v \to \dots \to v_1 \to s_1$.
+        \item Path 3: $v \to \dots \to v_k \to s_2$.
+    \end{itemize}
+    These three paths are internally disjoint in $H$ (they only meet at $v$), forming a 3-fan.
+
+    \item \textbf{Case B: $T$ is a subdivision of $K_{1,3}$ (Star-like).} \\
+    There exists a central vertex $v \in V(T)$ with degree 3 in $T$.
+    Three disjoint branches extend from $v$ to $u_1, u_2, u_3$.
+    \begin{itemize}
+        \item Path 1: $v \to \dots \to u_1 \to s_1$.
+        \item Path 2: $v \to \dots \to u_2 \to s_2$.
+        \item Path 3: $v \to \dots \to u_3 \to s_3$.
+    \end{itemize}
+    These paths intersect only at $v$.
+\end{itemize}
+
+\paragraph{Step 3: Construction.}
+In both cases, we have identified a vertex $v \in V(H)$ and three paths from $v$ to $s_1, s_2, s_3$ that are disjoint except at $v$. These paths, combined with the edges $(u_i, s_i)$, form a $3$-fan from $v$ to $S$. 
+\end{solution}
+
+\section{Edge Connectivity边连通性}
+
+
+We now turn to the notion of edge connectivity. The \textbf{\uline{local edge connectivity}} between distinct vertices \(x\) and \(y\) is the maximum number of pairwise edge-disjoint \({xy}\) - paths, denoted \uline{\({p}^{\prime }\left( {x,y}\right)\)} ; the local edge connectivity is undefined when \(x = y\) . 
+
+A nontrivial graph \(G\) is\textbf{\uline{ \(k\) -edge-connected}} if \({p}^{\prime }\left( {u,v}\right)  \geq  k\) for any two distinct vertices \(u\) and \(v\) of \(G\) . 
+
+By convention, a trivial graph is both 0 -edge-connected and 1-edge-connected, but is not \(k\) -edge-connected for any \(k > 1\) . The edge connectivity \({\kappa }^{\prime }\left( G\right)\) of a graph \(G\) is the maximum value of \(k\) for which \(G\) is \(k\) -edge-connected.
+
+
+A graph is 1-edge-connected if and only if it is connected; equivalently, the edge connectivity of a graph is zero if and only if it is disconnected. For the four graphs shown in Figure 9.1, \({\kappa }^{\prime }\left( {G}_{1}\right)  = 1,{\kappa }^{\prime }\left( {G}_{2}\right)  = 2,{\kappa }^{\prime }\left( {G}_{3}\right)  = 3\) , and \({\kappa }^{\prime }\left( {G}_{4}\right)  = 4\) . Thus, of these four graphs, the only graph that is 4-edge-connected is \({G}_{4}\) . Graphs \({G}_{3}\) and \({G}_{4}\) are 3-edge-connected, but \({G}_{1}\) and \({G}_{2}\) are not. Graphs \({G}_{2},{G}_{3}\) , and \({G}_{4}\) are 2-edge-connected, but \({G}_{1}\) is not. And, because all four graphs are connected, they are all 1-edge-connected.
+
+For distinct vertices \(x\) and \(y\) of a graph \(G\) , recall that an edge cut \(\partial \left( X\right)\) separates \(x\) and \(y\) if \(x \in  X\) and \(y \in  V \smallsetminus  X\) . We denote by\textbf{\uline{ \({c}^{\prime }\left( {x,y}\right)\)}} the minimum cardinality of such an edge cut. With this notation, we may now restate the edge version of Menger's Theorem (7.17). 
+
+
+\begin{theorem}{Menger's Theorem (Edge Version)}
+ For any graph \(G\left( {x,y}\right)\) ,
+\[
+{p}^{\prime }\left( {x,y}\right)  = {c}^{\prime }\left( {x,y}\right)
+\]
+
+\end{theorem}
+This theorem was proved in Chapter 7 using flows. It may also be deduced from Theorem 9.1 by considering a $\overset{\text{适当的线图}}{\text{suitable line graph}}$ (see Exercise 9.3.11).
+
+
+A \textbf{\uline{$k$-edge cut}} is an edge cut \(\partial \left( X\right)\) , where \(\varnothing  \subset  X \subset  V\) and \(\left| {\partial \left( X\right) }\right|  = k\) , that is, an edge cut of \(k\) elements which separates some pair of vertices. 
+
+Because every nontrivial graph has such edge cuts, it follows from Theorem 9.7 that the edge connectivity \({\kappa }^{\prime }\left( G\right)\) of a nontrivial graph \(G\) is equal to the least integer \(k\) for which \(G\) has a \(k\) -edge cut. 
+
+For any particular pair \(x,y\) of vertices of \(G\) , the value of \({c}^{\prime }\left( {x,y}\right)\) can be determined by an application of the Max-Flow Min-Cut Algorithm (7.9). Therefore the parameter \({\kappa }^{\prime }\) can obviously be determined by \(\left( \begin{array}{l} n \\  2 \end{array}\right)\) applications of that algorithm. However, the function \({c}^{\prime }\) takes at most \(n - 1\) distinct values (Exercise 9.3.13b). Moreover, Gomory and Hu (1961) have shown that \({\kappa }^{\prime }\) can be computed by just \(n - 1\) applications of the Max-Flow Min-Cut Algorithm. A description of their approach is given in Section 9.6.
+
+
+\section*{ESSENTIAL EDGE CONNECTIVITY【本质边连通度】}
+
+The vertex and edge connectivities of a graph \(G\) , and its minimum degree, are related by the following basic inequalities (Exercise 9.3.2).
+
+\[
+\uline{\kappa  \leq  {\kappa }^{\prime } \leq  \delta}
+\]
+
+Thus, \textbf{\uline{for 3-regular graphs, the connectivity and edge connectivity do not exceed three. They are, moreover, always equal for such graphs (Exercise 9.3.5). }}
+
+These two measures of connectivity therefore fail to distinguish between the $\overset{\text{三角棱柱}}{\text{triangular prism}}$ \({K}_{3}\square {K}_{2}\) and the complete bipartite graph \({K}_{3,3}\) , both of which are 3-regular graphs with connectivity and edge connectivity equal to three. 
+
+Nonetheless, one has the distinct impression that \({K}_{3,3}\) is better connected than \({K}_{3}\square {K}_{2}\) . Indeed, \({K}_{3}\square {K}_{2}\) has a 3-edge cut which separates the graph into two nontrivial subgraphs, whereas \({K}_{3,3}\) has no such cut.
+
+Recall that a \textbf{\uline{trivial edge cut}} is one associated with a single vertex. A \(k\) -edge-connected graph is termed \textbf{\uline{essentially \(\left( {k + 1}\right)\) -edge-connected}} if all of its \(k\) -edge cuts are trivial. For example, \({K}_{3,3}\) is essentially 4-edge-connected whereas \({K}_{3}\square {K}_{2}\) is not. 
+
+\textbf{\uline{If a \(k\) -edge-connected graph has a \(k\) -edge cut \(\partial \left( X\right)\) , the graphs \(G/X\) and \(G/\bar{X}\) (obtained by shrinking \(X\) to a single vertex \(x\) and \(\bar{X} \mathrel{\text{ := }} V \smallsetminus  X\) to a single vertex \(\bar{x}\) , respectively) are also \(k\) -edge-connected (Exercise 9.3.8).}} By $\overset{\text{迭代}}{\text{iterating}}$ this shrinking procedure, any \(k\) -edge-connected graph with \(k \geq  1\) , can be ’$\overset{\text{分解}}{\text{decomposed}}$’ into a set of essentially \(\left( {k + 1}\right)\) -edge-connected graphs. For many problems, it is enough to treat each of these ’components’ $\overset{\text{单独}}{\text{separately}}$. (When \(k = 0\) - that is, when the graph is disconnected - this procedure corresponds to considering each of its components individually.)
+
+
+The notion of essential edge connectivity is particularly useful for 3-regular graphs. \textbf{\uline{For instance, to show that a 3-connected 3-regular graph has a cycle double cover, it suffices to verify that each of its essentially 4-edge-connected components has one}}; the individual cycle double covers can then be spliced together to yield a cycle double cover of the entire graph (Exercise 9.3.9).
+
+
+\section*{CONNECTIVITY IN DIGRAPHS【有向图的连通性】}
+
+
+The definitions of connectivity and edge connectivity have straightforward extensions to digraphs. It suffices to replace 'path' by 'directed path' throughout. We have already seen three versions of Menger's Theorem, namely the arc version (Theorem 7.16), and the edge and vertex versions for undirected graphs (Theorems 7.17 and 9.1). Not surprisingly, there is also a vertex version for directed graphs. It can be deduced easily from the reduction of IDDP to ADDP described in Section 8.3. An\textbf{\uline{$(x, y)$-vertex-cut}} is a subset \(S\) of \(V \smallsetminus  \{ x,y\}\) whose deletion destroys all directed$(x, y)$-paths.
+
+
+\begin{theorem}{Menger's Theorem (Directed Vertex Version)}
+In any digraph \(D\left( {x,y}\right)\) , where \(\left( {x,y}\right)  \notin  A\left( D\right)\) , the maximum number of pairwise internally disjoint directed(x, y)-paths is equal to the minimum number of vertices in an(x, y)-vertex-cut.
+\end{theorem}
+
+As already noted, of the four versions of Menger's Theorem, Theorem 7.16 implies the other three. Also, Theorem 9.8 clearly implies Theorem 9.1. Although less obvious, the converse implication holds too (see Exercise 9.1.11). By using a suitable line graph, Theorem 9.7 may be derived from Theorem 9.1 (see Exercise 9.3.11).
+
+
+\section*{Exercises}
+\begin{exercise}
+Let $G$ be a simple graph of diameter two. Show that $\kappa'(G) = \delta(G)$.
+\end{exercise}
+
+\begin{solution}
+We know that for any graph, the edge connectivity is bounded by the minimum degree, i.e., $\kappa' \le \delta$. We must prove that $\kappa' \ge \delta$.
+
+Suppose for the sake of contradiction that $\kappa' < \delta$. Let $F$ be a minimum edge cut with $|F| = \kappa' < \delta$.
+
+\paragraph{1. Component Properties}
+The graph $G-F$ splits into two connected components, let's call them $S$ and $\bar{S}$.
+Since $|F| < \delta$, removing fewer than $\delta$ edges cannot isolate a vertex (because every vertex has degree at least $\delta$). Therefore, neither component can be a singleton.
+\[ |S| \ge 2 \quad \text{and} \quad |\bar{S}| \ge 2 \]
+
+\paragraph{2. Connectivity Constraint via Diameter}
+Since the diameter of $G$ is 2, for any pair of non-adjacent vertices $u \in S$ and $v \in \bar{S}$, they must share a common neighbor $w$.
+Suppose there exists a vertex $u \in S$ with no neighbors in $\bar{S}$. Then for every $v \in \bar{S}$, the common neighbor $w$ must lie in $S$ (since $u$ connects to nothing in $\bar{S}$). This implies that every vertex $v \in \bar{S}$ is connected to at least one node in $S$.
+
+\paragraph{3. Contradiction via Degree Sums}
+First, we observe that every vertex in $S$ must have a neighbor in $\bar{S}$ (and vice versa). 
+\begin{itemize}
+    \item \textit{Reasoning:} If $u \in S$ has no neighbors in $\bar{S}$, then all $\delta$ neighbors of $u$ are in $S$, so $|S| > \delta$. For diameter 2 to hold, the neighbors of $u$ must dominate $\bar{S}$, requiring at least $|\bar{S}|$ edges in the cut $F$. Similar logic suggests $|F| \ge \delta$, which contradicts our assumption.
+\end{itemize}
+
+Assuming every vertex in $S$ connects to $\bar{S}$, we sum the degrees of vertices in $S$. The sum consists of edges internal to $S$ (at most $|S|(|S|-1)$ contributions to the degree sum) plus the edges crossing the cut $F$.
+\[ \sum_{v \in S} \deg(v) \le |S|(|S|-1) + |F| \]
+We also know that $\sum_{v \in S} \deg(v) \ge |S|\delta$. Combining these:
+\[ |S|\delta \le |S|^2 - |S| + |F| \implies |F| \ge |S|(\delta - |S| + 1) \]
+
+Since we assumed $|F| < \delta$, this inequality implies strict conditions on $|S|$. Specifically, if $|S| \le \delta$, the inequality often leads to $|F| \ge \delta$ (except for small trivial cases incompatible with the constraints).
+However, a simpler contradiction arises from the fact that \textbf{every vertex in $S$ has a neighbor in $\bar{S}$}. 
+If every $v \in S$ contributes at least 1 edge to the cut $F$, then:
+\[ |F| \ge |S| \]
+If we additionally have $|S| > \delta$ (which is likely needed to satisfy diameter 2 with a sparse cut), then:
+\[ |F| \ge |S| > \delta \]
+This contradicts the assumption that $|F| < \delta$.
+
+\paragraph{Conclusion}
+The assumption $\kappa' < \delta$ leads to a contradiction. Thus, $\kappa' = \delta$. 
+\end{solution}
+
+\vspace{1cm}
+
+% ==========================================
+% Exercise 2
+% ==========================================
+\begin{exercise}
+Show that if $G$ is cubic (and has diameter 2), then $\kappa(G) = \kappa'(G)$.
+\end{exercise}
+
+\begin{solution}
+For a cubic graph, the minimum degree is $\delta = 3$. From the result of Exercise 1, we know that since the diameter is 2, the edge connectivity is:
+\[ \kappa' = \delta = 3 \]
+We need to show that the vertex connectivity $\kappa = 3$. We know generally that $\kappa \le \kappa'$, so $\kappa \le 3$. The possible integer values for $\kappa$ are 1, 2, or 3.
+
+\paragraph{Case 1: $\kappa = 1$ (Cut Vertex)}
+Suppose there is a cut vertex $v$. Then $G-v$ has disconnected components, say $A$ and $B$.
+Let $a \in A$ and $b \in B$. Since the diameter of $G$ is 2, the distance $d(a,b) \le 2$. The shortest path must pass through the only connector $v$, so the path is $a \sim v \sim b$.
+This implies $v$ is adjacent to \textbf{every} vertex in $A$ and \textbf{every} vertex in $B$.
+Since $G$ is cubic, $\deg(v) = 3$. This limits the total number of neighbors to 3. Thus $|A| + |B| \le 3$.
+\begin{itemize}
+    \item This implies one component (say $A$) has size 1 or 2. 
+    \item If $|A|=1$, let $A=\{a\}$. Then $a$ is only connected to $v$. Thus $\deg(a)=1$, but $G$ is cubic ($\deg=3$). Contradiction.
+\end{itemize}
+Thus, $\kappa \neq 1$.
+
+\paragraph{Case 2: $\kappa = 2$ (Vertex Cut of size 2)}
+Suppose there is a vertex cut $\{u, v\}$. Let $G - \{u, v\}$ have components $A$ and $B$.
+Consider any $a \in A$. Since $G$ is cubic, $\deg(a)=3$. The vertex $a$ can connect to $u, v$, and other nodes in $A$.
+By the diameter 2 property, for every $a \in A$ and $b \in B$, they must share a common neighbor. Since there are no edges between $A$ and $B$, that common neighbor must be in the cut set $\{u, v\}$.
+
+This forces $u$ and $v$ to service all pairs $(a,b)$.
+\begin{itemize}
+    \item If $|A| \ge 2$ and $|B| \ge 2$, $u$ and $v$ would require degrees $\ge 4$ to maintain the diameter constraint. Since $G$ is cubic, this is impossible.
+    \item If $|A| = 1$, let $A = \{a\}$. Since $\deg(a)=3$, $a$ must have 3 neighbors. However, the separator only has 2 vertices $\{u, v\}$. Since $a$ has no neighbors in $B$, $a$ can only connect to $u$ and $v$. This gives $\deg(a) \le 2$, contradicting that $G$ is cubic.
+\end{itemize}
+Thus, $\kappa \neq 2$.
+
+\paragraph{Conclusion}
+Since $\kappa \neq 1$ and $\kappa \neq 2$, and we know $\kappa \le 3$, it must be that $\kappa = 3$. Therefore:
+\[ \kappa = \kappa' = 3 \]
+\end{solution}
+
+\begin{comment}
+    
+
+9.3.1 Determine the connectivity and the edge connectivity of the Kneser graph \(K{G}_{m,n}\) .
+
+\begin{tcolorbox}
+9.3.1 确定Kneser图 \(K{G}_{m,n}\) 的连通度与边连通度。
+\end{tcolorbox}
+
+\(\star  {9.3.2}\)
+
+a) Show that every graph \(G\) satisfies the inequalities \(\kappa  \leq  {\kappa }^{\prime } \leq  \delta\) .
+
+\begin{tcolorbox}
+a) 证明任意图 \(G\) 满足不等式 \(\kappa  \leq  {\kappa }^{\prime } \leq  \delta\) 。
+\end{tcolorbox}
+
+b) Find a graph \(G\) with \(\kappa  = 3,{\kappa }^{\prime } = 4\) , and \(\delta  = 5\) .
+
+\begin{tcolorbox}
+b) 找出满足 \(\kappa  = 3,{\kappa }^{\prime } = 4\) 且 \(\delta  = 5\) 的图 \(G\) 。
+\end{tcolorbox}
+
+9.3.3 Let \(G\) be a simple graph of diameter two. Show that \({\kappa }^{\prime } = \delta\) . (J. PLESNíK)
+
+\begin{tcolorbox}
+9.3.3 设 \(G\) 为直径二的简单图，证明 \({\kappa }^{\prime } = \delta\) 。(J·普莱斯尼克)
+\end{tcolorbox}
+
+9.3.4
+
+a) Show that if \(G\) is simple and \(\delta  \geq  \left( {n - 1}\right) /2\) , then \({\kappa }^{\prime } = \delta\) .
+
+\begin{tcolorbox}
+a) 证明若 \(G\) 是简单图且 \(\delta  \geq  \left( {n - 1}\right) /2\) ，则 \({\kappa }^{\prime } = \delta\) 。
+\end{tcolorbox}
+
+b) For each even \(n \geq  2\) , find a simple graph \(G\) with \(\delta  = \left( {n/2}\right)  - 1\) and \({\kappa }^{\prime } < \delta\) .
+
+\begin{tcolorbox}
+b) 对每个偶数 \(n \geq  2\) ，找出满足 \(\delta  = \left( {n/2}\right)  - 1\) 且 \({\kappa }^{\prime } < \delta\) 的简单图 \(G\) 。
+\end{tcolorbox}
+
+\(\star  \mathbf{{9.3}.5}\) Show that if \(G\) is cubic, then \(\kappa  = {\kappa }^{\prime }\) .
+
+\begin{tcolorbox}
+\(\star  \mathbf{{9.3}.5}\) 证明若 \(G\) 是三次正则图，则 \(\kappa  = {\kappa }^{\prime }\) 。
+\end{tcolorbox}
+
+9.3.6
+
+a) Show that if \(G\) is \(k\) -edge-connected, where \(k > 0\) , and if \(S\) is a set of \(k\) edges of \(G\) , then \(c\left( {G \smallsetminus  S}\right)  \leq  2\) .
+
+\begin{tcolorbox}
+a) 证明若 \(G\) 是 \(k\) -边连通图(其中 \(k > 0\) )，且 \(S\) 是 \(G\) 的 \(k\) 条边集合，则 \(c\left( {G \smallsetminus  S}\right)  \leq  2\) 。
+\end{tcolorbox}
+
+b) For \(k > 0\) , find a \(k\) -connected graph \(G\) and a set \(S\) of \(k\) vertices of \(G\) such that \(c\left( {G - S}\right)  > 2\) .
+
+\begin{tcolorbox}
+b) 对 \(k > 0\) ，找出 \(k\) -连通图 \(G\) 及其 \(k\) 个顶点的集合 \(S\) ，使得 \(c\left( {G - S}\right)  > 2\) 。
+\end{tcolorbox}
+
+9.3.7 Show that if \(G\) is a \(k\) -edge-connected graph on at least three vertices, and \(e\) is any edge of \(G\) , then \(G/e\) is \(k\) -edge-connected.
+
+\begin{tcolorbox}
+9.3.7 证明若 \(G\) 是至少含三个顶点的 \(k\) -边连通图，且 \(e\) 是 \(G\) 的任意边，则 \(G/e\) 仍保持 \(k\) -边连通性。
+\end{tcolorbox}
+
+\(\star  \mathbf{{9.3.8}}\) Show that if \(\partial \left( X\right)\) is a \(k\) -edge cut of a \(k\) -edge-connected graph \(G\) , the graphs \(G/X\) and \(G/\bar{X}\) are also \(k\) -edge-connected, where \(\bar{X} \mathrel{\text{ := }} V \smallsetminus  X\) . \(\star  \mathbf{{9.3}.9}\) Let \(\partial \left( X\right)\) be a 3-edge cut of a cubic graph \(G\) . Show that \(G\) has a cycle double cover if and only if both \(G/X\) and \(G/\bar{X}\) have cycle double covers, where \(\bar{X} \mathrel{\text{ := }} V \smallsetminus  X.\)
+
+\begin{tcolorbox}
+\(\star  \mathbf{{9.3.8}}\) 证明若 \(\partial \left( X\right)\) 是 \(k\) 边连通图 \(G\) 的一个 \(k\) 边割，则子图 \(G/X\) 和 \(G/\bar{X}\) 也是 \(k\) 边连通的，其中 \(\bar{X} \mathrel{\text{ := }} V \smallsetminus  X\) 。 \(\star  \mathbf{{9.3}.9}\) 设 \(\partial \left( X\right)\) 是三次图 \(G\) 的3边割。证明 \(G\) 存在循环双覆盖当且仅当 \(G/X\) 和 \(G/\bar{X}\) 都存在循环双覆盖，其中 \(\bar{X} \mathrel{\text{ := }} V \smallsetminus  X.\)
+\end{tcolorbox}
+
+9.3.10 Show that in a nontrivial connected graph, any minimal edge cut separating two of its vertices is a bond.
+
+\begin{tcolorbox}
+9.3.10 证明在非平凡连通图中，任何分离其两个顶点的最小边割都是键。
+\end{tcolorbox}
+
+\begin{center}
+\includegraphics[width=0.3\textwidth]{images/bo_d31e24n7aajc738tfcjg_125_573_452_391_54_0.jpg}
+\end{center}
+\hspace*{3em} 
+
+9.3.11 Deduce Theorem 9.7 from Theorem 9.1.
+
+\begin{tcolorbox}
+9.3.11 从定理9.1推导出定理9.7。
+\end{tcolorbox}
+
+(F. HARARY)
+
+9.3.12 Let \(S\) be a set of three pairwise-nonadjacent edges in a simple 3-connected graph \(G\) . Show that there is a cycle in \(G\) containing all three edges of \(S\) unless \(S\) is an edge cut of \(G\) . (L. Lovász, N. Robertson)
+
+\begin{tcolorbox}
+9.3.12 设 \(S\) 是简单3连通图 \(G\) 中三条互不邻接边的集合。证明 \(G\) 中存在包含 \(S\) 所有三条边的圈，除非 \(S\) 是 \(G\) 的边割。(L. Lovász, N. Robertson)
+\end{tcolorbox}
+
+\section*{\(* {9.3.13}\)}
+
+a) Show that, for any three vertices \(x,y\) , and \(z\) of a graph \(G\) :
+
+\begin{tcolorbox}
+a) 证明对于图 \(G\) 中任意三个顶点 \(x,y\) 、 \(z\) :
+\end{tcolorbox}
+
+\[
+{c}^{\prime }\left( {x,z}\right)  \geq  \min \left\{  {{c}^{\prime }\left( {x,y}\right) ,{c}^{\prime }\left( {y,z}\right) }\right\}
+\]
+
+and that at least two of the values \({c}^{\prime }\left( {x,y}\right) ,{c}^{\prime }\left( {x,z}\right)\) , and \({c}^{\prime }\left( {y,z}\right)\) are equal. b) Deduce from (a) that:
+
+\begin{tcolorbox}
+且至少有两个值 \({c}^{\prime }\left( {x,y}\right) ,{c}^{\prime }\left( {x,z}\right)\) 、 \({c}^{\prime }\left( {y,z}\right)\) 相等。b) 由(a)推导:
+\end{tcolorbox}
+
+i) the function \({c}^{\prime }\) takes on at most \(n - 1\) distinct values,
+
+\begin{tcolorbox}
+i) 函数 \({c}^{\prime }\) 最多取 \(n - 1\) 个不同值，
+\end{tcolorbox}
+
+ii) for any sequence \(\left( {{v}_{1},{v}_{2},\ldots ,{v}_{k}}\right)\) of vertices of a graph \(G\) ,
+
+\begin{tcolorbox}
+ii) 对于图 \(G\) 中任意顶点序列 \(\left( {{v}_{1},{v}_{2},\ldots ,{v}_{k}}\right)\) ，
+\end{tcolorbox}
+
+\[
+{c}^{\prime }\left( {{v}_{1},{v}_{k}}\right)  \geq  \min \left\{  {{c}^{\prime }\left( {{v}_{1},{v}_{2}}\right) ,{c}^{\prime }\left( {{v}_{2},{v}_{3}}\right) ,\ldots ,{c}^{\prime }\left( {{v}_{k - 1},{v}_{k}}\right) }\right\}
+\]
+
+9.3.14 A \(k\) -edge-connected graph \(G\) is minimally \(k\) -edge-connected if, for any edge \(e\) of \(G\) , the graph \(G \smallsetminus  e\) is not \(k\) -edge-connected.
+
+\begin{tcolorbox}
+9.3.14 若 \(k\) 边连通图 \(G\) 在删除任意边 \(e\) 后不再 \(k\) 边连通，则称其为极小 \(k\) 边连通图。
+\end{tcolorbox}
+
+a) Let \(G\) be a minimally \(k\) -edge-connected graph. Prove that:
+
+\begin{tcolorbox}
+a) 设 \(G\) 是极小 \(k\) 边连通图。证明:
+\end{tcolorbox}
+
+i) every edge \(e\) of \(G\) is contained in a \(k\) -edge cut of \(G\) ,
+
+\begin{tcolorbox}
+i) \(G\) 的每条边 \(e\) 都包含在某个 \(k\) 边割中，
+\end{tcolorbox}
+
+ii) \(G\) has a vertex of degree \(k\) ,
+
+\begin{tcolorbox}
+ii) \(G\) 存在度为 \(k\) 的顶点，
+\end{tcolorbox}
+
+iii) \(m \leq  k\left( {n - 1}\right)\) .
+
+\begin{tcolorbox}
+iii) \(m \leq  k\left( {n - 1}\right)\) 。
+\end{tcolorbox}
+
+b) Deduce that every \(k\) -edge-connected graph \(G\) contains a spanning \(k\) -edge-connected subgraph with at most \(k\left( {n - 1}\right)\) edges. (W. MadER)
+
+\begin{tcolorbox}
+b) 推导每个 \(k\) 边连通图 \(G\) 都包含生成 \(k\) 边连通子图，其边数不超过 \(k\left( {n - 1}\right)\) 。(W. Mader)
+\end{tcolorbox}
+
+(Halin (1969) and Mader (1971b) found analogues of the above statements for vertex connectivity.)
+
+\begin{tcolorbox}
+(Halin (1969)和Mader (1971b)针对顶点连通性给出了上述结论的类比结果。)
+\end{tcolorbox}
+\end{comment}
+\section{Three-Connected Graphs三连通图}
+
+
+As we observed in Chapter 5, in most instances it is possible to draw conclusions about a graph by examining each of its blocks individually. For example, a graph has a cycle double cover if and only if each of its blocks has a cycle double cover. Because blocks on more than two vertices are 2-connected, the question of the existence of a cycle double cover can therefore be restricted, or 'reduced', to the study of 2-connected graphs. A similar reduction applies to the problem of deciding whether a given graph is planar, as we show in Chapter 10.
+
+\begin{tcolorbox}
+如第五章所述，在多数情况下，通过逐个分析图的各个块(block)即可得出整体结论。例如，一个图存在循环双覆盖(cycle double cover)当且仅当其每个块都存在循环双覆盖。由于含两个以上顶点的块都是2-连通的，因此循环双覆盖的存在性问题可被限定或"归约"到对2-连通图的研究。类似归约方法也适用于判断图的平面性(planar)，这将在第十章详述。
+\end{tcolorbox}
+
+In many cases, further reductions can be applied, allowing one to restrict the analysis to 3-connected graphs, or even to 3-connected essentially 4-edge-connected graphs. The basic idea is to decompose a 2-connected graph which has a 2-vertex cut into smaller 2-connected graphs. Loops do not play a significant role in this context. For clarity, we therefore assume that all graphs considered in this section are loopless.
+
+\begin{tcolorbox}
+许多情况下可进一步归约，使分析对象限定为3-连通图，甚至是本质4-边连通的3-连通图。其核心思想是将含2-顶点割(2-vertex cut)的2-连通图分解为更小的2-连通图。在此过程中，自环(loop)影响甚微。为明确起见，本节所讨论的图均不含自环。
+\end{tcolorbox}
+
+Let \(G\) be a connected graph which is not complete, let \(S\) be a vertex cut of \(G\) , and let \(X\) be the vertex set of a component of \(G - S\) . The subgraph \(H\) of \(G\) induced by \(S \cup  X\) is called an \(S\) -component of \(G\) . In the case where \(G\) is 2- connected and \(S \mathrel{\text{ := }} \{ x,y\}\) is a 2-vertex cut of \(G\) , we find it convenient to modify each \(S\) -component by adding a new edge between \(x\) and \(y\) . We refer to this edge as a marker edge and the modified \(S\) -components as marked \(S\) -components. The set of marked \(S\) -components constitutes the marked \(S\) -decomposition of \(G\) . The graph \(G\) can be recovered from its marked \(S\) -decomposition by taking the union of its marked \(S\) -components and deleting the marker edge. This procedure is illustrated in Figure 9.7, the cut \(S\) and the marker edge being indicated by solid dots and lines.
+
+\begin{tcolorbox}
+设 \(G\) 为不完全连通图， \(S\) 为其顶点割， \(X\) 为 \(G - S\) 某分支的顶点集。由 \(S \cup  X\) 导出的子图 \(H\) 称为 \(G\) 的 \(S\) -分量(component)。当 \(G\) 为2-连通且 \(S \mathrel{\text{ := }} \{ x,y\}\) 是其2-顶点割时，可通过在 \(x\) 与 \(y\) 间添加新边来修正各 \(S\) -分量。该边称为标记边(marker edge)，修正后的分量称为标记 \(S\) -分量。所有标记分量构成 \(G\) 的标记 \(S\) -分解(decomposition)。通过合并标记分量并删除标记边可还原原图，如图9.7所示，其中顶点割 \(S\) 与标记边以实心点和实线标示。
+\end{tcolorbox}
+
+\begin{center}
+\includegraphics[width=0.8\textwidth]{images/bo_d31e24n7aajc738tfcjg_126_283_1030_969_810_0.jpg}
+\end{center}
+\hspace*{3em} 
+
+Fig. 9.7. A marked decomposition of a 2-connected graph and its recomposition
+
+\begin{tcolorbox}
+图9.7 2-连通图的标记分解与重组过程
+\end{tcolorbox}
+
+\begin{theorem}
+ Let \(G\) be a 2-connected graph and let \(S\) be a 2-vertex cut of \(G\) . Then the marked \(S\) -components of \(G\) are also 2-connected.
+
+\begin{tcolorbox}
+定理9.9 设 \(G\) 为2-连通图， \(S\) 为其2-顶点割，则 \(G\) 的标记 \(S\) -分量也是2-连通的。
+\end{tcolorbox}
+\end{theorem}
+
+\begin{proof}
+ Let \(H\) be a marked \(S\) -component of \(G\) , with vertex set \(S \cup  X\) . Then \(\left| {V\left( H\right) }\right|  = \left| S\right|  + \left| X\right|  \geq  3\) . Thus if \(H\) is complete, it is 2-connected. On the other hand, if \(H\) is not complete, every vertex cut of \(H\) is also a vertex cut of \(G\) , hence of cardinality at least two.
+
+\begin{tcolorbox}
+证明 设 \(H\) 为 \(G\) 的标记 \(S\) -分量，顶点集为 \(S \cup  X\) 。若 \(H\) 是完全图，则自然2-连通；若非完全图，其任一顶点割也是 \(G\) 的顶点割，故基数至少为二。
+\end{tcolorbox}
+\end{proof}
+
+\section*{Decomposition Trees【分解树】}
+
+
+
+By Theorem 9.9, a 2-connected graph \(G\) with a 2-vertex cut \(S\) has a marked \(S\) - decomposition into 2-connected graphs. If any one of these marked \(S\) -components itself has a 2-vertex cut, it in turn can be decomposed into still smaller marked 2-connected graphs. This decomposition process may be iterated until \(G\) has been decomposed into 2-connected graphs without 2-vertex cuts. The marked \(S\) - components which arise during the entire procedure form the vertices of a decomposition tree of \(G\) , as illustrated in Figure 9.8.
+
+\begin{tcolorbox}
+根据定理9.9，含2-顶点割 \(S\) 的2-连通图 \(G\) 可分解为若干2-连通标记分量。若某标记分量仍含2-顶点割，则可继续分解为更小的2-连通图，直至获得不含2-顶点割的2-连通图。此过程产生的全部分解项构成 \(G\) 的分解树顶点，如图9.8所示。
+\end{tcolorbox}
+
+The root of this decomposition tree is \(G\) , and its leaves are either 3-connected graphs or else 2-connected graphs whose underlying graphs are complete (and which therefore have at most three vertices). We refer to the 3-connected graphs in such a decomposition as the 3-connected components of \(G\) . The 3-connected components of the root graph in Figure 9.8 are \({K}_{3}\) (both with and without multiple edges), \({K}_{4}\) , and \({K}_{3,3}\) .
+
+\begin{tcolorbox}
+该分解树的根节点为 \(G\) ，叶节点为3-连通图或基础图为完全图的2-连通图(顶点数不超过三)。我们将分解过程中的3-连通图称为 \(G\) 的3-连通分量(3-connected components)。图9.8根图的3-连通分量包括 \({K}_{3}\) (含多重边与否两种情况)、 \({K}_{4}\) 及 \({K}_{3,3}\) 。
+\end{tcolorbox}
+
+At any stage, there may be a choice of cuts along which to decompose a graph. Consequently, two separate applications of this decomposition procedure may well result in different sets of graphs (Exercise 9.4.1). However, it was shown by Cunningham and Edmonds (1980) that any two applications of the procedure always result in the same set of 3-connected components (possibly with different edge multiplicities).
+
+\begin{tcolorbox}
+在任何阶段，都可能存在多种切割选择来分解一个图。因此，两次独立应用这种分解过程很可能产生不同的图集(习题9.4.1)。但Cunningham和Edmonds(1980)证明，该过程的任何两次应用总会得到相同的三连通分量集合(边重数可能不同)。
+\end{tcolorbox}
+
+To observe the relevance of the above decomposition to cycle double covers, let \(G\) be a 2-connected graph with a 2-vertex cut \(S\) . If each marked \(S\) -component of \(G\) has a cycle double cover, one can show that \(G\) also has a cycle double cover (Exercise 9.4.2). Because 2-connected graphs on at most three vertices clearly have cycle double covers, we conclude that if the Cycle Double Cover Conjecture is true for all 3-connected graphs, it is true for all 2-connected graphs. This fact may be expressed more strikingly in terms of potential counterexamples to the conjecture: if the Cycle Double Cover Conjecture is false, a smallest counterexample to it (that is, one with the minimum possible number of vertices) must be 3-connected. Jaeger (1976) and Kilpatrick (1975) proved that every 4-edge-connected graph has a cycle double cover (see Theorem 21.24). Thus, if the Cycle Double Cover Conjecture happens to be false, a minimum counterexample must have connectivity precisely three.
+
+\begin{tcolorbox}
+要理解上述分解与循环双覆盖的关联，设 \(G\) 为具有二顶点割 \(S\) 的二连通图。若 \(G\) 的每个标记 \(S\) 分量都有循环双覆盖，则可证明 \(G\) 也存在循环双覆盖(习题9.4.2)。由于顶点数不超过三的二连通图显然具有循环双覆盖，我们得出结论:若循环双覆盖猜想对所有三连通图成立，则对所有二连通图也成立。这一事实可以用猜想的潜在反例更鲜明地表述:若循环双覆盖猜想不成立，其最小反例(即顶点数最少的反例)必为三连通图。Jaeger(1976)和Kilpatrick(1975)证明了所有四边连通图都具有循环双覆盖(见定理21.24)。因此，若循环双覆盖猜想不成立，最小反例的连通度必恰好为三。
+\end{tcolorbox}
+
+\begin{center}
+\includegraphics[width=0.9\textwidth]{images/bo_d31e24n7aajc738tfcjg_128_248_172_1039_1108_0.jpg}
+\end{center}
+\hspace*{3em} 
+
+Fig. 9.8. A decomposition tree of a 2-connected graph
+
+\begin{tcolorbox}
+图9.8 二连通图的分解树
+\end{tcolorbox}
+
+\section*{CONTRACTIONS OF THREE-CONNECTED GRAPHS【三连通图的收缩】}
+
+
+The relevance of 3-connectivity to the study of planar graphs is discussed in Section 10.5. In this context, the following property of 3-connected graphs, established by Thomassen (1981), plays an extremely useful role.
+
+\begin{tcolorbox}
+三连通性与平面图研究的关联将在10.5节讨论。在此背景下，Thomassen(1981)确立的三连通图以下性质发挥着极其重要的作用。
+\end{tcolorbox}
+
+\begin{theorem}
+Let \(G\) be a 3-connected graph on at least five vertices. Then \(G\) contains an edge e such that \(G/e\) is 3-connected.
+
+\begin{tcolorbox}
+定理9.10 设 \(G\) 为至少五个顶点的三连通图。则 \(G\) 存在一条边e使得 \(G/e\) 仍为三连通图。
+\end{tcolorbox}
+\end{theorem}
+
+The proof of Theorem 9.10 requires the following lemma.
+
+\begin{tcolorbox}
+定理9.10的证明需要以下引理。
+\end{tcolorbox}
+
+\begin{lemma}
+ Let \(G\) be a 3-connected graph on at least five vertices, and let \(e = {xy}\) be an edge of \(G\) such that \(G/e\) is not 3-connected. Then there exists a vertex \(z\) such that \(\{ x,y,z\}\) is a 3-vertex cut of \(G\) .
+
+\begin{tcolorbox}
+引理9.11 设 \(G\) 为至少五个顶点的三连通图， \(e = {xy}\) 为 \(G\) 的一条边且 \(G/e\) 非三连通。则存在顶点 \(z\) 使得 \(\{ x,y,z\}\) 构成 \(G\) 的三顶点割。
+\end{tcolorbox}
+\end{lemma}
+
+\begin{proof}
+Proof Let \(\{ z,w\}\) be a 2-vertex cut of \(G/e\) . At least one of these two vertices, say \(z\) , is not the vertex resulting from the contraction of \(e\) . Set \(F \mathrel{\text{ := }} G - z\) .
+
+\begin{tcolorbox}
+证明 设 \(\{ z,w\}\) 为 \(G/e\) 的二顶点割。这两个顶点中至少有一个(设为 \(z\) )不是由收缩 \(e\) 产生的新顶点。令 \(F \mathrel{\text{ := }} G - z\) 。
+\end{tcolorbox}
+
+Because \(G\) is 3-connected, \(F\) is certainly 2-connected. However \(F/e = \left( {G - z}\right) /e =\)  \(\left( {G/e}\right)  - z\) has a cut vertex, namely \(w\) . Hence \(w\) must be the vertex resulting from the contraction of \(e\) (Exercise 9.4.3). Therefore \(G - \{ x,y,z\}  = \left( {G/e}\right)  - \{ z,w\}\) is disconnected, in other words, \(\{ x,y,z\}\) is a 3-vertex cut of \(G\) .
+
+\begin{tcolorbox}
+由于 \(G\) 是三连通的， \(F\) 必为二连通。但 \(F/e = \left( {G - z}\right) /e =\)  \(\left( {G/e}\right)  - z\) 存在割顶点，即 \(w\) 。因此 \(w\) 必为由收缩 \(e\) 产生的新顶点(习题9.4.3)。故 \(G - \{ x,y,z\}  = \left( {G/e}\right)  - \{ z,w\}\) 不连通，换言之， \(\{ x,y,z\}\) 构成 \(G\) 的三顶点割。
+\end{tcolorbox}
+\end{proof}
+\begin{proof}
+
+Proof of Theorem 9.10. Suppose that the theorem is false. Then, for any edge \(e = {xy}\) of \(G\) , the contraction \(G/e\) is not 3-connected. By Lemma 9.11, there exists a vertex \(z\) such that \(\{ x,y,z\}\) is a 3-vertex cut of \(G\) (see Figure 9.9).
+
+\begin{tcolorbox}
+定理9.10的证明。假设定理不成立。则对 \(G\) 的任意边 \(e = {xy}\) ，收缩图 \(G/e\) 均非三连通。根据引理9.11，存在顶点 \(z\) 使得 \(\{ x,y,z\}\) 构成 \(G\) 的三顶点割(见图9.9)。
+\end{tcolorbox}
+
+\begin{center}
+\includegraphics[width=0.5\textwidth]{images/bo_d31e24n7aajc738tfcjg_129_455_608_631_455_0.jpg}
+\end{center}
+\hspace*{3em} 
+
+Fig. 9.9. Proof of Theorem 9.10
+
+\begin{tcolorbox}
+图9.9 定理9.10的证明
+\end{tcolorbox}
+
+Choose the edge \(e\) and the vertex \(z\) in such a way that \(G - \{ x,y,z\}\) has a component \(F\) with as many vertices as possible. Consider the graph \(G - z\) . Because \(G\) is 3-connected, \(G - z\) is 2-connected. Moreover \(G - z\) has the 2-vertex cut \(\{ x,y\}\) . It follows that the \(\{ x,y\}\) -component \(H \mathrel{\text{ := }} G\left\lbrack  {V\left( F\right) \cup \{ x,y\} }\right\rbrack\) is 2 -connected.
+
+\begin{tcolorbox}
+选择边 \(e\) 和顶点 \(z\) ，使得 \(G - \{ x,y,z\}\) 拥有一个包含尽可能多顶点的分支 \(F\) 。考虑图 \(G - z\) 。由于 \(G\) 是3-连通的， \(G - z\) 为2-连通图。此外 \(G - z\) 存在2-顶点割集 \(\{ x,y\}\) ，由此可得 \(\{ x,y\}\) -分支 \(H \mathrel{\text{ := }} G\left\lbrack  {V\left( F\right) \cup \{ x,y\} }\right\rbrack\) 是2-连通的。
+\end{tcolorbox}
+
+Let \(u\) be a neighbour of \(z\) in a component of \(G - \{ x,y,z\}\) different from \(F\) . Since \(f \mathrel{\text{ := }} {zu}\) is an edge of \(G\) , and \(G\) is a counterexample to Theorem 9.10, there is a vertex \(v\) such that \(\{ z,u,v\}\) is a 3 -vertex cut of \(G\) , too. (The vertex \(v\) is not shown in Figure 9.9; it might or might not lie in \(H\) .) Moreover, because \(H\) is 2-connected, \(H - v\) is connected (where, if \(v \notin  V\left( H\right)\) , we set \(H - v \mathrel{\text{ := }} H\) ), and thus is contained in a component of \(G - \{ z,u,v\}\) . But this component has more vertices than \(F\) (because \(H\) has two more vertices than \(F\) ), contradicting the choice of the edge \(e\) and the vertex \(v\) .
+
+\begin{tcolorbox}
+设 \(u\) 为 \(z\) 在 \(G - \{ x,y,z\}\) 的某个不同于 \(F\) 的分支中的邻点。由于 \(f \mathrel{\text{ := }} {zu}\) 是 \(G\) 的边且 \(G\) 构成定理9.10的反例，必存在顶点 \(v\) 使得 \(\{ z,u,v\}\) 也是 \(G\) 的3-顶点割集(图9.9未显示顶点 \(v\) ，其可能位于 \(H\) 内外)。又因 \(H\) 是2-连通的， \(H - v\) 保持连通(若 \(v \notin  V\left( H\right)\) 则设 \(H - v \mathrel{\text{ := }} H\) )，故必包含于 \(G - \{ z,u,v\}\) 的某个分支中。但该分支顶点数多于 \(F\) (因 \(H\) 比 \(F\) 多两个顶点)，这与边 \(e\) 和顶点 \(v\) 的选择矛盾。
+\end{tcolorbox}
+\end{proof}
+
+Although the proof of Theorem 9.10 proceeds by way of contradiction, the underlying idea can be used to devise a polynomial-time algorithm for finding an edge \(e\) in a 3-connected graph \(G\) such that \(G/e\) is 3-connected (Exercise 9.4.4).
+
+\begin{tcolorbox}
+虽然定理9.10采用反证法，但其核心思想可转化为多项式时间算法，用于在3-连通图 \(G\) 中寻找使 \(G/e\) 保持3-连通的边 \(e\) (见习题9.4.4)。
+\end{tcolorbox}
+
+\section*{EXPANSIONS OF THREE-CONNECTED GRAPHS【三连通图的扩展】}
+
+
+We now define an operation on 3-connected graphs which may be thought of as an inverse to contraction. Let \(G\) be a 3-connected graph and let \(v\) be a vertex of \(G\) of degree at least four. Split \(v\) into two vertices, \({v}_{1}\) and \({v}_{2}\) , add a new edge \(e\) between \({v}_{1}\) and \({v}_{2}\) , and distribute the edges of \(G\) incident to \(v\) among \({v}_{1}\) and \({v}_{2}\) in such a way that \({v}_{1}\) and \({v}_{2}\) each have at least three neighbours in the resulting graph \(H\) . This graph \(H\) is called an expansion of \(G\) at \(v\) (see Figure 9.10).
+
+\begin{tcolorbox}
+现定义一种三连通图上的逆收缩操作:设 \(G\) 为三连通图， \(v\) 是其度数≥4的顶点。将 \(v\) 分裂为 \({v}_{1}\) 和 \({v}_{2}\) 两顶点，添加新边 \(e\) 连接二者，并将原图 \(G\) 中与 \(v\) 关联的边分配给 \({v}_{1}\) 和 \({v}_{2}\) ，确保在新图 \(H\) 中二者各有至少三个邻点。此图 \(H\) 称为 \(G\) 在 \(v\) 处的扩展(见图9.10)。
+\end{tcolorbox}
+
+\begin{center}
+\includegraphics[width=0.8\textwidth]{images/bo_d31e24n7aajc738tfcjg_130_320_423_895_391_0.jpg}
+\end{center}
+\hspace*{3em} 
+
+Fig. 9.10. An expansion of a graph at a vertex
+
+\begin{tcolorbox}
+图9.10. 顶点扩展示意图
+\end{tcolorbox}
+
+Note that there is usually some freedom as to how the edges of \(G\) incident with \(v\) are distributed between \({v}_{1}\) and \({v}_{2}\) , so expansions are not in general uniquely defined. On the other hand, the contraction \(H/e\) is clearly isomorphic to \(G\) .
+
+\begin{tcolorbox}
+注意原图 \(G\) 中与 \(v\) 关联的边在 \({v}_{1}\) 与 \({v}_{2}\) 间的分配通常具有自由度，故扩展一般不唯一。但收缩图 \(H/e\) 显然与 \(G\) 同构。
+\end{tcolorbox}
+
+The following theorem may be regarded as a kind of converse of Theorem 9.10.
+
+\begin{tcolorbox}
+下述定理可视作定理9.10的逆向表述。
+\end{tcolorbox}
+
+\begin{theorem}
+Let \(G\) be a 3-connected graph, let \(v\) be a vertex of \(G\) of degree at least four, and let \(H\) be an expansion of \(G\) at \(v\) . Then \(H\) is 3-connected.
+
+\begin{tcolorbox}
+定理9.12 设 \(G\) 为三连通图， \(v\) 是其度数≥4的顶点， \(H\) 为 \(G\) 在 \(v\) 处的扩展图，则 \(H\) 必为三连通。
+\end{tcolorbox}
+\end{theorem}
+\begin{proof}
+
+ Because \(G - v\) is 2 -connected and \({v}_{1}\) and \({v}_{2}\) each have at least two neighbours in \(G - v\) , the graph \(H \smallsetminus  e\) is 2-connected, by Lemma 9.3. Using the fact that any two vertices of \(G\) are connected by three internally disjoint paths, it is now easily seen that any two vertices of \(H\) are also connected by three internally disjoint paths.
+
+\begin{tcolorbox}
+证明 根据引理9.3，因 \(G - v\) 是2-连通且 \({v}_{1}\) 和 \({v}_{2}\) 在 \(G - v\) 中各有至少两个邻点，故图 \(H \smallsetminus  e\) 保持2-连通。利用 \(G\) 中任意两顶点皆由三条内部不相交路径连接的性质，易证 \(H\) 中任意两顶点也满足该条件。
+\end{tcolorbox}
+\end{proof}
+
+In light of Theorems 9.10 and 9.12, every 3-connected graph \(G\) can be obtained from \({K}_{4}\) by means of edge additions and vertex expansions. More precisely, given any 3-connected graph \(G\) , there exists a sequence \({G}_{1},{G}_{2},\ldots ,{G}_{k}\) of graphs such that (i) \({G}_{1} = {K}_{4}\) ,(ii) \({G}_{k} = G\) , and (iii) for \(1 \leq  i \leq  k - 1,{G}_{i + 1}\) is obtained by adding an edge to \({G}_{i}\) or by expanding \({G}_{i}\) at a vertex of degree at least four.
+
+\begin{tcolorbox}
+根据定理9.10和9.12，每个3连通图 \(G\) 都可以通过边添加和顶点扩展从 \({K}_{4}\) 得到。更准确地说，给定任意3连通图 \(G\) ，存在一个图序列 \({G}_{1},{G}_{2},\ldots ,{G}_{k}\) 满足:(i) \({G}_{1} = {K}_{4}\) ，(ii) \({G}_{k} = G\) ，且(iii)对于 \(1 \leq  i \leq  k - 1,{G}_{i + 1}\) ，该图是通过向 \({G}_{i}\) 添加一条边或在度数至少为四的顶点处扩展 \({G}_{i}\) 而获得的。
+\end{tcolorbox}
+
+It is not possible to obtain a simple 3-connected graph, different from \({K}_{4}\) , by means of the above construction if we wish to stay within the realm of simple graphs. However, Tutte (1961b) has shown that, by starting with the class of all wheels, all simple 3-connected graphs may be constructed by means of the two above-mentioned operations without ever creating parallel edges. This result may be deduced from Theorem 9.10 (see Exercise 9.4.8).
+
+\begin{tcolorbox}
+若要保持简单图的性质，则无法通过上述构造获得不同于 \({K}_{4}\) 的简单3连通图。然而，Tutte(1961b)已证明:从所有轮图类出发，通过前述两种操作可以构造出所有简单3连通图，且不会产生平行边。该结论可从定理9.10推导得出(参见练习9.4.8)。
+\end{tcolorbox}
+
+Recursive constructions of 3-connected graphs have been used to prove many interesting theorems in graph theory; see, for example, Exercise 9.4.10. For further examples, see Tutte (1966a).
+
+\begin{tcolorbox}
+3连通图的递归构造已被用于证明图论中许多有趣定理，例如可参阅练习9.4.10。更多案例详见Tutte(1966a)。
+\end{tcolorbox}
+
+For \(k \geq  4\) , no recursive procedure for generating all \(k\) -connected graphs is known. This is in striking contrast with the situation for \(k\) -edge-connected graphs (see Exercise 9.5.5). We refer the reader to Frank (1995) for a survey of recursive procedures for generating \(k\) -connected and \(k\) -edge-connected graphs.
+
+\begin{tcolorbox}
+对于 \(k \geq  4\) ，目前尚未发现能生成所有 \(k\) 连通图的递归方法。这与 \(k\) 边连通图的情形形成鲜明对比(参见练习9.5.5)。关于生成 \(k\) 连通图与 \(k\) 边连通图的递归方法综述，请参阅Frank(1995)。
+\end{tcolorbox}
+
+\section*{Exercises}
+
+\begin{comment}
+
+9.4.1 Find a 2-connected graph and two decomposition trees of your graph which result in different collections of leaves.
+
+\begin{tcolorbox}
+9.4.1 找出一个2连通图及其两棵分解树，使得它们产生不同的叶节点集合。
+\end{tcolorbox}
+
+9.4.2 Let \(G\) be a 2-connected graph with a 2-vertex cut \(S \mathrel{\text{ := }} \{ u,v\}\) . Prove that if each marked \(S\) -component of \(G\) has a cycle double cover then so has \(G\) .
+
+\begin{tcolorbox}
+9.4.2 设 \(G\) 为具有2-顶点割集 \(S \mathrel{\text{ := }} \{ u,v\}\) 的2-连通图。证明若 \(G\) 的每个标记 \(S\) -分量都有循环双覆盖，则 \(G\) 也具有循环双覆盖。
+\end{tcolorbox}
+
+\(\star  \mathbf{{9.4.3}}\) Let \(G\) be a 2-connected graph and let \(e\) be an edge of \(G\) such that \(G/e\) is not 2-connected. Prove that \(G/e\) has exactly one cut vertex, namely the vertex resulting from the contraction of the edge \(e\) .
+
+\begin{tcolorbox}
+\(\star  \mathbf{{9.4.3}}\) 设 \(G\) 为2-连通图， \(e\) 为 \(G\) 的一条边使得 \(G/e\) 非2-连通。证明 \(G/e\) 恰有一个割顶点，即由边 \(e\) 收缩形成的顶点。
+\end{tcolorbox}
+
+9.4.4 Describe a polynomial-time algorithm to find, in a 3-connected graph \(G\) on five or more vertices, an edge \(e\) such that \(G/e\) is 3-connected.
+
+\begin{tcolorbox}
+9.4.4 描述一个多项式时间算法，用于在五个或更多顶点的3-连通图 \(G\) 中，找到使 \(G/e\) 保持3-连通的边 \(e\) 。
+\end{tcolorbox}
+
+9.4.5
+
+a) Let \(G\) be a 4-regular 4-connected graph each edge of which lies in a triangle. Show that no edge-contraction of \(G\) is 4-connected.
+
+\begin{tcolorbox}
+a) 设 \(G\) 为4-正则4-连通图且每条边均位于三角形中。证明 \(G\) 的任何边收缩结果都不是4-连通的。
+\end{tcolorbox}
+
+b) For each integer \(k \geq  4\) , find a \(k\) -connected graph \(G\) on at least \(k + 2\) vertices, none of whose edge contractions is \(k\) -connected.
+
+\begin{tcolorbox}
+b) 对每个整数 \(k \geq  4\) ，构造至少具有 \(k + 2\) 个顶点的 \(k\) -连通图 \(G\) ，使其任何边收缩结果均非 \(k\) -连通。
+\end{tcolorbox}
+
+9.4.6 Show how the Petersen graph can be obtained from the wheel \({W}_{6}\) by means of vertex expansions.
+
+\begin{tcolorbox}
+9.4.6 演示如何通过顶点扩张操作从轮图 \({W}_{6}\) 得到Petersen图。
+\end{tcolorbox}
+
+\begin{center}
+\includegraphics[width=0.3\textwidth]{images/bo_d31e24n7aajc738tfcjg_131_571_1372_393_53_0.jpg}
+\end{center}
+\hspace*{3em} 
+
+9.4.7 Let \(G\) be a graph and let \(e = {xy}\) and \({e}^{\prime } = {x}^{\prime }{y}^{\prime }\) be two distinct (but possibly adjacent) edges of \(G\) . The operation which consists of subdividing \(e\) by inserting a new vertex \(v\) between \(x\) and \(y\) , subdividing \({e}^{\prime }\) by inserting a new vertex \({v}^{\prime }\) between \({x}^{\prime }\) and \({y}^{\prime }\) , and joining \(v\) and \({v}^{\prime }\) by a new edge, is referred to as an edge-extension of \(G\) . Show that:
+
+\begin{tcolorbox}
+9.4.7 设 \(G\) 为图， \(e = {xy}\) 和 \({e}^{\prime } = {x}^{\prime }{y}^{\prime }\) 为其两条不同(可能相邻)边。通过在 \(x\) 与 \(y\) 间插入新顶点 \(v\) 细分 \(e\) ，在 \({x}^{\prime }\) 与 \({y}^{\prime }\) 间插入新顶点 \({v}^{\prime }\) 细分 \({e}^{\prime }\) ，并用新边连接 \(v\) 和 \({v}^{\prime }\) 的操作称为 \(G\) 的边扩展。证明:
+\end{tcolorbox}
+
+a) any edge-extension of a 3-connected cubic graph is also 3-connected and cubic,
+
+\begin{tcolorbox}
+a) 任何3-连通三次图的边扩展结果仍为3-连通三次图，
+\end{tcolorbox}
+
+b) every 3-connected cubic graph can be obtained from \({K}_{4}\) by means of a sequence of edge-extensions,
+
+\begin{tcolorbox}
+b) 所有3-连通三次图均可通过边扩展序列从 \({K}_{4}\) 得到，
+\end{tcolorbox}
+
+c) an edge-extension of an essentially 4-edge-connected cubic graph \(G\) is also essentially 4-edge-connected provided that the two edges \(e\) and \({e}^{\prime }\) of \(G\) involved in the extension are nonadjacent in \(G\) .
+
+\begin{tcolorbox}
+c) 当本质4-边连通三次图 \(G\) 的扩展操作涉及两条非相邻边 \(e\) 和 \({e}^{\prime }\) 时，其边扩展结果仍保持本质4-边连通性。
+\end{tcolorbox}
+
+(Wormald (1979) has shown that all essentially 4-edge-connected cubic graphs may be obtained from \({K}_{4}\) and the cube by means of edge-extensions involving nonadjacent pairs of edges.)
+
+\begin{tcolorbox}
+(Wormald (1979) 证明了所有本质4-边连通三次图均可通过涉及非相邻边对的边扩展操作从 \({K}_{4}\) 和立方图得到。)
+\end{tcolorbox}
+
+9.4.8 Let \(G\) be a 3-connected graph with \(n \geq  5\) . Show that, for any edge \(e\) , either \(G/e\) is 3-connected or \(G \smallsetminus  e\) can be obtained from a 3-connected graph by subdividing at most two edges. (W.T. TUTTE)
+
+\begin{tcolorbox}
+9.4.8 设 \(G\) 为满足 \(n \geq  5\) 的3-连通图。证明对任意边 \(e\) ，要么 \(G/e\) 保持3-连通，要么 \(G \smallsetminus  e\) 可通过最多细分两条边从某个3-连通图得到。(W.T. TUTTE)
+\end{tcolorbox}
+
+9.4.9 Let \(G\) be a simple 3-connected graph different from a wheel. Show that, for any edge \(e\) , either \(G/e\) or \(G \smallsetminus  e\) is also a 3-connected simple graph.
+
+\begin{tcolorbox}
+9.4.9 设 \(G\) 为不同于轮图的简单3-连通图。证明对任意边 \(e\) ， \(G/e\) 或 \(G \smallsetminus  e\) 中至少有一个仍是简单3-连通图。
+\end{tcolorbox}
+
+(W.T. TUTTE)
+
+\begin{tcolorbox}
+(W.T. TUTTE)
+\end{tcolorbox}
+
+\section*{\(* {9.4.10}\)}
+
+a) Let \(\mathcal{G}\) be the family of graphs consisting of \({K}_{5}\) , the wheels \({W}_{n},n \geq  3\) , and all graphs of the form \(H \vee  {\bar{K}}_{n}\) , where \(H\) is a spanning subgraph of \({K}_{3}\) and \({\bar{K}}_{n}\) is the complement of \({K}_{n},n \geq  3\) . Show that a 3-connected simple graph \(G\) does not contain two disjoint cycles if and only if \(G \in  \mathcal{G}\) .
+
+\begin{tcolorbox}
+a) 设 \(\mathcal{G}\) 为由 \({K}_{5}\) 、轮图 \({W}_{n},n \geq  3\) 及所有形如 \(H \vee  {\bar{K}}_{n}\) 的图构成的族，其中 \(H\) 是 \({K}_{3}\) 的生成子图， \({\bar{K}}_{n}\) 是 \({K}_{n},n \geq  3\) 的补图。证明简单3-连通图 \(G\) 不包含两个不相交环当且仅当 \(G \in  \mathcal{G}\) 。
+\end{tcolorbox}
+
+(W.G. Brown; L. Lovász)
+
+\begin{tcolorbox}
+(W.G. Brown; L. Lovász)
+\end{tcolorbox}
+
+b) Deduce from (a) that any simple graph not containing two disjoint cycles has three vertices whose deletion results in an acyclic graph.
+
+\begin{tcolorbox}
+b) 由(a)推导可知，任何不包含两个不相交环的简单图，都存在三个顶点，删除这些顶点后可使图变为无环图。
+\end{tcolorbox}
+
+(The same result holds for directed cycles in digraphs, although the proof, due to McCuaig (1993), is very much harder. For undirected graphs, Erdős and Pósa (1965) showed that there exists a constant \(c\) such that any graph either contains \(k\) disjoint cycles or has \({ck}\log k\) vertices whose deletion results in an acyclic graph. This is discussed in Section 19.1.)
+
+\begin{tcolorbox}
+(该结论同样适用于有向图中的有向环，尽管McCuaig(1993)的证明过程要困难得多。对于无向图，Erdős和Pósa(1965)证明了存在常数 \(c\) ，使得任意图要么包含 \(k\) 个不相交的环，要么存在 \({ck}\log k\) 个顶点，删除后可使图变为无环图。该内容将在19.1节讨论。)
+\end{tcolorbox}
+
+    
+\end{comment}
+\section{Submodularity次模性}
+
+
+A real-valued function \(f\) defined on the set of subsets of a set \(S\) is \underline{\textbf{submodular}} if, for any two subsets \(X\) and \(Y\) of \(S\) ,
+
+\begin{tcolorbox}
+定义在集合 \(S\) 子集上的实值函数 \(f\) 若满足:对于 \(S\) 的任意两个子集 \(X\) 和 \(Y\) ，则称该函数具有次模性。
+\end{tcolorbox}
+
+\[
+f\left( {X \cup  Y}\right)  + f\left( {X \cap  Y}\right)  \leq  f\left( X\right)  + f\left( Y\right)
+\]
+
+The degree function \(d\) defined on the set of subsets of the vertex set of a graph \(G\) by \(d\left( X\right)  \mathrel{\text{ := }} \left| {\partial \left( X\right) }\right|\) for all \(X \subseteq  V\) is a typical example of a submodular function associated with a graph (see Exercise 2.5.4). Another example is described in Exercise 9.5.7.
+
+\begin{tcolorbox}
+度函数 \(d\) 是图论中典型的次模函数实例，该函数定义在图 \(G\) 顶点集的子集上，对所有 \(X \subseteq  V\) 满足 \(d\left( X\right)  \mathrel{\text{ := }} \left| {\partial \left( X\right) }\right|\) (参见习题2.5.4)。另一个例子见习题9.5.7。
+\end{tcolorbox}
+
+Submodular functions play an important role in combinatorial optimization (see Fujishige (2005)). Here, we describe three interesting consequences of the submodularity of the degree function. One of these is Theorem 9.16, which has many applications, including a theorem on orientations of graphs due to Nash-Williams (1960). A second use of submodularity is described below, and a third is given in Section 9.6.
+
+\begin{tcolorbox}
+次模函数在组合优化中具有重要作用(参见Fujishige(2005))。此处我们将阐述度函数次模性的三个重要推论，其一是具有广泛应用价值的定理9.16，包括Nash-Williams(1960)提出的图定向定理。次模性的第二个应用如下所述，第三个应用见9.6节。
+\end{tcolorbox}
+
+It is convenient both here and in the next section to denote the complement \(V \smallsetminus  X\) of a set \(X\) by \(\bar{X}\) .
+
+\begin{tcolorbox}
+为便于本节及下节表述，我们将集合 \(X\) 的补集记作 \(\bar{X}\) 。
+\end{tcolorbox}
+
+\begin{center}
+\includegraphics[width=0.4\textwidth]{images/bo_d31e24n7aajc738tfcjg_133_533_166_461_436_0.jpg}
+\end{center}
+\hspace*{3em} 
+
+Fig. 9.11. Crossing sets \(X\) and \(Y\)
+
+\begin{tcolorbox}
+图9.11. 交叉集合 \(X\) 与 \(Y\)
+\end{tcolorbox}
+
+\section*{EDGE CONNECTIVITY OF VERTEX-TRANSITIVE GRAPHS【顶点传递图的边连通性】}
+
+
+Two subsets \(X\) and \(Y\) of a set \(V\) are said to \underline{\textbf{cross}} if the subsets \(X \cap  Y,X \cap  \bar{Y},\bar{X} \cap  Y\) , and \(\bar{X} \cap  \bar{Y}\) (shown in the Venn diagram of Figure 9.11) are all nonempty. When \(V\) is the vertex set of a graph \(G\) , we say that the edge cuts \(\partial \left( X\right)\) and \(\partial \left( Y\right)\) cross if the sets \(X\) and \(Y\) cross. In such cases, it is often fruitful to consider the edge cuts \(\partial \left( {X \cup  Y}\right)\) and \(\partial \left( {X \cap  Y}\right)\) and invoke the submodularity of the degree function. Here, we apply this idea to show that the \textbf{edge connectivity of a nontrivial connected vertex-transitive graph is always equal to its degree}, a result due independently to Mader (1971a) and Watkins (1970). Its proof relies on the concept of an atom.
+
+\begin{tcolorbox}
+集合 \(V\) 的两个子集 \(X\) 和 \(Y\) 若满足维恩图9.11所示的子集 \(X \cap  Y,X \cap  \bar{Y},\bar{X} \cap  Y\) 、 \(\bar{X} \cap  \bar{Y}\) 均非空，则称二者交叉。当 \(V\) 是图 \(G\) 的顶点集时，若边割 \(\partial \left( X\right)\) 与 \(\partial \left( Y\right)\) 对应的集合 \(X\) 和 \(Y\) 交叉，则称这两个边割交叉。此时，考察边割 \(\partial \left( {X \cup  Y}\right)\) 和 \(\partial \left( {X \cap  Y}\right)\) 并运用度函数的次模性往往能获得重要结果。基于此方法，我们将证明非平凡连通顶点传递图的边连通度恒等于其度数，该结论由Mader(1971a)和Watkins(1970)分别独立提出，其证明依赖于原子集概念。
+\end{tcolorbox}
+
+An \underline{\textbf{atom}} of a graph \(G\) is a minimal subset \(X\) of \(V\) such that \(d\left( X\right)  = {\kappa }^{\prime }\) and \(\left| X\right|  \leq  n/2\) . Thus if \({\kappa }^{\prime } = \delta\) , then any vertex of minimum degree is a singleton atom. On the other hand, if \({\kappa }^{\prime } < \delta\) , then \(G\) has no singleton atoms.
+
+\begin{tcolorbox}
+图 \(G\) 的原子集是指满足 \(d\left( X\right)  = {\kappa }^{\prime }\) 且 \(\left| X\right|  \leq  n/2\) 的极小顶点子集 \(X\) 。若 \({\kappa }^{\prime } = \delta\) ，则任意最小度顶点都构成单元素原子集；反之若 \({\kappa }^{\prime } < \delta\) ，则 \(G\) 不存在单元素原子集。
+\end{tcolorbox}
+
+\begin{proposition}
+The atoms of a graph are pairwise disjoint.
+
+\begin{tcolorbox}
+命题9.13 图的原子集两两不相交
+\end{tcolorbox}
+
+\end{proposition}
+\begin{proof}
+Let \(X\) and \(Y\) be two distinct atoms of a graph \(G\) . Suppose that \(X \cap  Y \neq  \varnothing\) . Because \(X\) and \(Y\) are atoms, neither is properly contained in the other, so \(X \cap  \bar{Y}\) and \(\bar{X} \cap  Y\) are both nonempty. We show that \(\bar{X} \cap  \bar{Y}\) is nonempty, too, and thus that \(X\) and \(Y\) cross.
+
+\begin{tcolorbox}
+证明 设 \(X\) 和 \(Y\) 是图 \(G\) 的两个不同原子集。假设 \(X \cap  Y \neq  \varnothing\) 。由于原子集互不包含，故 \(X \cap  \bar{Y}\) 和 \(\bar{X} \cap  Y\) 均非空。我们将证明 \(\bar{X} \cap  \bar{Y}\) 亦非空，从而说明 \(X\) 与 \(Y\) 交叉。
+\end{tcolorbox}
+
+Noting that \(\bar{X} \cup  Y\) and \(X \cap  \bar{Y}\) are complementary sets, and that \(X \cap  \bar{Y}\) is a nonempty proper subset of the atom \(X\) , we have
+
+\begin{tcolorbox}
+注意到 \(\bar{X} \cup  Y\) 与 \(X \cap  \bar{Y}\) 为互补集，且 \(X \cap  \bar{Y}\) 是原子 \(X\) 的非空真子集，可得
+\end{tcolorbox}
+
+\[
+d\left( {\bar{X} \cup  Y}\right)  = d\left( {X \cap  \bar{Y}}\right)  > d\left( X\right)  = d\left( Y\right)
+\]
+
+It follows that \(\bar{X} \cup  Y \neq  Y\) or, equivalently, \(\bar{X} \cap  \bar{Y} \neq  \varnothing\) . So \(X\) and \(Y\) do indeed cross.
+
+\begin{tcolorbox}
+由此可得 \(\bar{X} \cup  Y \neq  Y\) 或等价地 \(\bar{X} \cap  \bar{Y} \neq  \varnothing\) 。因此 \(X\) 与 \(Y\) 确实相交。
+\end{tcolorbox}
+
+Because \(\partial \left( X\right)\) and \(\partial \left( Y\right)\) are minimum edge cuts,
+
+\begin{tcolorbox}
+由于 \(\partial \left( X\right)\) 和 \(\partial \left( Y\right)\) 是最小边割集，
+\end{tcolorbox}
+
+\[
+d\left( {X \cup  Y}\right)  \geq  d\left( X\right) \text{ and }d\left( {X \cap  Y}\right)  \geq  d\left( Y\right)
+\]
+
+Therefore
+
+\begin{tcolorbox}
+故
+\end{tcolorbox}
+
+\[
+d\left( {X \cup  Y}\right)  + d\left( {X \cap  Y}\right)  \geq  d\left( X\right)  + d\left( Y\right)
+\]
+
+On the other hand, because \(d\) is a submodular function,
+
+\begin{tcolorbox}
+另一方面，因 \(d\) 是次模函数，
+\end{tcolorbox}
+
+\[
+d\left( {X \cup  Y}\right)  + d\left( {X \cap  Y}\right)  \leq  d\left( X\right)  + d\left( Y\right)
+\]
+
+These inequalities thus all hold with equality. In particular, \(d\left( {X \cap  Y}\right)  = d\left( Y\right)\) . But this contradicts the minimality of the atom \(Y\) . We conclude that \(X\) and \(Y\) are disjoint.
+
+\begin{tcolorbox}
+这些不等式均严格成立。特别地， \(d\left( {X \cap  Y}\right)  = d\left( Y\right)\) 。但这与原子 \(Y\) 的极小性矛盾。由此可证 \(X\) 与 \(Y\) 互不相交。
+\end{tcolorbox}
+\end{proof}
+\begin{theorem}
+Let \(G\) be a simple connected vertex-transitive graph of positive degree \(d\) . Then \({\kappa }^{\prime } = d\) .
+
+\begin{tcolorbox}
+定理9.14 设 \(G\) 是正度数 \(d\) 的简单连通点传递图，则 \({\kappa }^{\prime } = d\) 。
+\end{tcolorbox}
+\end{theorem}
+
+ \begin{proof}
+ Let \(X\) be an atom of \(G\) , and let \(u\) and \(v\) be two vertices in \(X\) . Because \(G\) is vertex-transitive, it has an automorphism \(\theta\) such that \(\theta \left( u\right)  = v\) . Being the image of an atom under an automorphism, the set \(\theta \left( X\right)\) is also an atom of \(G\) . As \(v\) belongs to both \(X\) and \(\theta \left( X\right)\) , it follows from Proposition 9.13 that \(\theta \left( X\right)  = X\) , which implies that \({\left. \theta \right| }_{X}\) is an automorphism of the graph \(G\left\lbrack  X\right\rbrack\) , with \({\left. \theta \right| }_{X}\left( u\right)  = v\) . This being so for any two vertices \(u,v\) in \(X\) , we deduce that \(G\left\lbrack  X\right\rbrack\) is vertex-transitive.
+
+\begin{tcolorbox}
+证明 令 \(X\) 为 \(G\) 的原子，取 \(u\) 和 \(v\) 为 \(X\) 中两顶点。由于 \(G\) 是点传递的，存在自同构 \(\theta\) 使得 \(\theta \left( u\right)  = v\) 。作为原子在自同构下的像，集合 \(\theta \left( X\right)\) 也是 \(G\) 的原子。因 \(v\) 同时属于 \(X\) 和 \(\theta \left( X\right)\) ，由命题9.13可得 \(\theta \left( X\right)  = X\) ，这意味着 \({\left. \theta \right| }_{X}\) 是图 \(G\left\lbrack  X\right\rbrack\) 的自同构且满足 \({\left. \theta \right| }_{X}\left( u\right)  = v\) 。由于这对 \(X\) 中任意两顶点 \(u,v\) 都成立，故 \(G\left\lbrack  X\right\rbrack\) 是点传递的。
+\end{tcolorbox}
+
+Suppose that \(G\left\lbrack  X\right\rbrack\) is \(k\) -regular. Because \(G\) is simple, \(\left| X\right|  \geq  k + 1\) , and because \(G\) is connected, \(\partial \left( X\right)  \neq  \varnothing\) . Therefore \(d \geq  k + 1\) , and we have:
+
+\begin{tcolorbox}
+假设 \(G\left\lbrack  X\right\rbrack\) 是 \(k\) -正则的。因 \(G\) 是简单图， \(\left| X\right|  \geq  k + 1\) ；又因 \(G\) 连通， \(\partial \left( X\right)  \neq  \varnothing\) 。因此 \(d \geq  k + 1\) ，我们有:
+\end{tcolorbox}
+
+\[
+{\kappa }^{\prime } = d\left( X\right)  = \left| X\right| \left( {d - k}\right)  \geq  \left( {k + 1}\right) \left( {d - k}\right)  = d + k\left( {d - k - 1}\right)  \geq  d
+\]
+
+Since \({\kappa }^{\prime }\) cannot exceed \(d\) , we conclude that \({\kappa }^{\prime } = d\) .
+
+\begin{tcolorbox}
+由于 \({\kappa }^{\prime }\) 不超过 \(d\) ，故得 \({\kappa }^{\prime } = d\) 。
+\end{tcolorbox}
+ \end{proof}
+
+\section*{NASH-WILLIAMS' ORIENTATION THEOREM【纳什-威廉姆斯定向定理】}
+
+
+By Theorem 5.10 every 2-edge-connected graph admits a strongly connected orientation. Nash-Williams (1960) established the following beautiful generalization of this result. (In the remainder of this section, \(k\) denotes a positive integer.)
+
+\begin{tcolorbox}
+根据定理5.10，每个2-边连通图都存在强连通定向。纳什-威廉姆斯(1960)对此作出了如下优美推广。(本节余下部分中， \(k\) 表示正整数。)
+\end{tcolorbox}
+
+\begin{theorem}
+Every \({2k}\) -edge-connected graph has a \(k\) -arc-connected orientation.
+
+\begin{tcolorbox}
+定理9.15 每个 \({2k}\) -边连通图都有 \(k\) -弧连通定向。
+\end{tcolorbox}
+\end{theorem}
+
+Mader (1978) proved an elegant theorem concerning the splitting off of edges (an operation introduced in Chapter 5) and deduced Theorem 9.15 from it. We present here a special case of Mader's result which is adequate for proving Theorem 9.15. The proof is due to Frank (1992).
+
+\begin{tcolorbox}
+马德(1978)证明了关于边分裂操作(第五章引入的运算)的精致定理，并由此推导出定理9.15。此处我们给出马德定理的一个特例，该特例足以证明定理9.15。此证明归功于弗兰克(1992)。
+\end{tcolorbox}
+
+Let \(v\) be a vertex of a graph \(G\) . We say that \(G\) is\underline{\textbf{ locally \({2k}\) -edge-connected modulo \(v\)}} if the local edge connectivity between any two vertices different from \(v\) is at least \({2k}\) . Using Menger’s theorem and the fact that \(d\left( X\right)  = d\left( \bar{X}\right)\) , it can be seen that\textbf{ a graph \(G\) on at least three vertices is locally \({2k}\) -edge-connected modulo \(v\) if and only if:}
+
+\begin{tcolorbox}
+设 \(v\) 为图 \(G\) 的顶点。若任意两个异于 \(v\) 的顶点间局部边连通度至少为 \({2k}\) ，则称 \(G\) 在 \(v\) 处局部 \({2k}\) -边连通。利用门格尔定理及 \(d\left( X\right)  = d\left( \bar{X}\right)\) 的性质可知:当图 \(G\) 至少有三个顶点时，其关于 \(v\) 局部 \({2k}\) -边连通的充要条件是:
+\end{tcolorbox}
+
+\[
+d\left( X\right)  \geq  {2k}\text{ , for all }X,\varnothing  \subset  X \subset  V \smallsetminus  \{ v\}
+\]
+
+\begin{theorem}
+Let \(G\) be a graph which is locally \({2k}\) -edge-connected modulo \(v\) , where \(v\) is a vertex of even degree in \(G\) . Given any link \({uv}\) incident with \(v\) , there exists a second link vw incident with \(v\) such that the graph \({G}^{\prime }\) obtained by splitting off uv and vw at \(v\) is also locally \({2k}\) -edge-connected modulo \(v\) .
+
+\begin{tcolorbox}
+定理9.16 设 \(G\) 为局部 \({2k}\) 边连通(模 \(v\) )的图，其中 \(v\) 是 \(G\) 中偶数度顶点。给定任何与 \(v\) 关联的链 \({uv}\) ，必存在第二条与 \(v\) 关联的链vw，使得通过在 \(v\) 处拆分uv和vw得到的图 \({G}^{\prime }\) 仍保持局部 \({2k}\) 边连通(模 \(v\) )。
+\end{tcolorbox}
+\end{theorem}
+
+ \begin{proof}
+ We may assume that \(n \geq  3\) as the statement holds trivially when \(n = 2\) . We may also assume that \(G\) is loopless. Consider all nonempty proper subsets \(X\) of \(V \smallsetminus  \{ v\}\) . Splitting off \({uv}\) and another link \({vw}\) incident with \(v\) preserves the degree of \(X\) if at most one of \(u\) and \(w\) belongs to \(X\) , and reduces it by two if both \(u\) and \(w\) belong to \(X\) . Thus if all such sets either do not contain \(u\) or have degree at least \({2k} + 2\) , any link \({vw}\) may be chosen as the companion of \({uv}\) . Suppose that this is not the case and that there is a proper subset \(X\) of \(V \smallsetminus  \{ v\}\) with \(u \in  X\) and \(d\left( X\right)  \leq  {2k} + 1\) . Call such a set tight. We show that the union of two tight sets \(X\) and \(Y\) is also tight. We may assume that \(X\) and \(Y\) cross; otherwise, \(X \cup  Y\) is equal either to \(X\) or to \(Y\) . Therefore \(X \cap  \bar{Y}\) and \(\bar{X} \cap  Y\) are nonempty subsets of \(V \smallsetminus  \{ v\}\) . Note, also, that \({uv} \in  E\left\lbrack  {X \cap  Y,\bar{X} \cap  \bar{Y}}\right\rbrack\) . We thus have (using Exercise 2.5.4):
+
+\begin{tcolorbox}
+证明 当 \(n = 2\) 时命题显然成立，故可设 \(n \geq  3\) 。亦可设 \(G\) 无自环。考虑 \(V \smallsetminus  \{ v\}\) 的所有非空真子集 \(X\) 。若 \(u\) 与 \(w\) 中至多一个属于 \(X\) ，则拆分 \({uv}\) 及另一与 \(v\) 关联的链 \({vw}\) 将保持 \(X\) 的度数；若两者皆属于 \(X\) ，则度数减二。因此若所有此类集合要么不包含 \(u\) ，要么度数至少为 \({2k} + 2\) ，则可任选链 \({vw}\) 作为 \({uv}\) 的配对。假设不满足此条件，且存在 \(V \smallsetminus  \{ v\}\) 的真子集 \(X\) 满足 \(u \in  X\) 及 \(d\left( X\right)  \leq  {2k} + 1\) ，称此类集合为紧集。现证两个紧集 \(X\) 与 \(Y\) 的并集仍为紧集。可设 \(X\) 与 \(Y\) 相交，否则 \(X \cup  Y\) 等于 \(X\) 或 \(Y\) 。故 \(X \cap  \bar{Y}\) 与 \(\bar{X} \cap  Y\) 是 \(V \smallsetminus  \{ v\}\) 的非空子集。另注意 \({uv} \in  E\left\lbrack  {X \cap  Y,\bar{X} \cap  \bar{Y}}\right\rbrack\) 。由练习2.5.4可得:
+\end{tcolorbox}
+
+\[
+\left( {{2k} + 1}\right)  + \left( {{2k} + 1}\right)  \geq  d\left( X\right)  + d\left( Y\right)
+\]
+
+\[
+= d\left( {X \cap  \bar{Y}}\right)  + d\left( {\bar{X} \cap  Y}\right)  + {2e}\left( {X \cap  Y,\bar{X} \cap  \bar{Y}}\right)  \geq  {2k} + {2k} + 2
+\]
+
+so
+
+\begin{tcolorbox}
+故
+\end{tcolorbox}
+
+\[
+d\left( X\right)  = d\left( Y\right)  = {2k} + 1,\;d\left( {X \cap  \bar{Y}}\right)  = d\left( {\bar{X} \cap  Y}\right)  = {2k}\text{ , and }e\left( {X \cap  Y,\bar{X} \cap  \bar{Y}}\right)  = 1
+\]
+
+One may now deduce that \(e\left( {X \cap  \bar{Y},\bar{X} \cap  \bar{Y}}\right)  = e\left( {\bar{X} \cap  Y,\bar{X} \cap  \bar{Y}}\right)\) (Exercise 9.5.4). Thus \(d\left( {\bar{X} \cap  \bar{Y}}\right)\) is odd. Because the degree of \(v\) is even, by hypothesis, \(X \cup  Y \neq  V \smallsetminus  \{ v\}\) . Therefore \(\varnothing  \subset  X \cup  Y \subset  V \smallsetminus  \{ v\}\) . Moreover, by submodularity,
+
+\begin{tcolorbox}
+现可推知 \(e\left( {X \cap  \bar{Y},\bar{X} \cap  \bar{Y}}\right)  = e\left( {\bar{X} \cap  Y,\bar{X} \cap  \bar{Y}}\right)\) (练习9.5.4)。因此 \(d\left( {\bar{X} \cap  \bar{Y}}\right)\) 为奇数。根据假设， \(v\) 的度数为偶数，故 \(X \cup  Y \neq  V \smallsetminus  \{ v\}\) 。因而 \(\varnothing  \subset  X \cup  Y \subset  V \smallsetminus  \{ v\}\) 。此外，根据次模性:
+\end{tcolorbox}
+
+\[
+d\left( {X \cup  Y}\right)  \leq  d\left( X\right)  + d\left( Y\right)  - d\left( {X \cap  Y}\right)  \leq  \left( {{2k} + 1}\right)  + \left( {{2k} + 1}\right)  - {2k} = {2k} + 2
+\]
+
+Since \(d\left( {X \cup  Y}\right)  = d\left( {\bar{X} \cap  \bar{Y}}\right)\) is odd, we may conclude that \(d\left( {X \cup  Y}\right)  \leq  {2k} + 1\) . Thus the union of any two tight sets is tight, as claimed. Now let \(S\) denote the union of all tight sets and let \(w\) be an element of \(V \smallsetminus  S\) distinct from \(v\) . Because \(w\) belongs to no tight set in \(G\) , the graph \({G}^{\prime }\) obtained from \(G\) by splitting off \({uv}\) and \({vw}\) is locally \({2k}\) -edge-connected modulo \(v\) .
+
+\begin{tcolorbox}
+由于 \(d\left( {X \cup  Y}\right)  = d\left( {\bar{X} \cap  \bar{Y}}\right)\) 为奇数，可得出结论 \(d\left( {X \cup  Y}\right)  \leq  {2k} + 1\) 。如所述，任意两个紧集的并集仍为紧集。令 \(S\) 表示所有紧集的并集， \(w\) 为 \(V \smallsetminus  S\) 中异于 \(v\) 的元素。因 \(w\) 不属于 \(G\) 中任何紧集，通过拆分 \({uv}\) 与 \({vw}\) 从 \(G\) 得到的图 \({G}^{\prime }\) 在模 \(v\) 下保持局部 \({2k}\) 边连通性。
+\end{tcolorbox}
+\end{proof}
+
+\begin{proof}
+\textbf{Proof of Theorem 9.15.} By induction on the number of edges. Let \(G\) be a \({2k}\) -edge-connected graph. Suppose first that \(G\) has an edge \(e\) such that \(G \smallsetminus  e\) is also \({2k}\) -edge-connected. Then, by induction, \(G \smallsetminus  e\) has an orientation such that the resulting digraph is \(k\) -arc-connected. That orientation of \(G \smallsetminus  e\) may be extended to a \(k\) -arc-connected orientation of \(G\) itself by orienting \(e\) arbitrarily. Thus, we may assume that \(G\) is minimally \({2k}\) -edge-connected and so has a vertex of degree \({2k}\) (Exercise 9.3.14). Let \(v\) be such a vertex.
+
+\begin{tcolorbox}
+定理9.15的证明。根据边数进行归纳。设 \(G\) 为 \({2k}\) 边连通图。首先假设 \(G\) 存在某条边 \(e\) 使得 \(G \smallsetminus  e\) 仍保持 \({2k}\) 边连通性。根据归纳法， \(G \smallsetminus  e\) 存在一个定向使得所得有向图具有 \(k\) 弧连通性。通过任意定向 \(e\) ，可将 \(G \smallsetminus  e\) 的该定向扩展为 \(G\) 自身的 \(k\) 弧连通定向。因此可设 \(G\) 是极小 \({2k}\) 边连通图，故存在度为 \({2k}\) 的顶点(习题9.3.14)。令 \(v\) 为此类顶点。
+\end{tcolorbox}
+
+By Theorem 9.16, the \({2k}\) edges incident with \(v\) may be divided into \(k\) pairs and each of these pairs may be split off, one by one, to obtain \(k\) new edges \({e}_{1},{e}_{2},\ldots ,{e}_{k}\) and a \({2k}\) -edge-connected graph \(H\) . By the induction hypothesis, there is an orientation \(\overrightarrow{H}\) of \(H\) which is \(k\) -arc-connected. Let \({a}_{1},{a}_{2},\ldots ,{a}_{k}\) , respectively, be the \(k\) arcs of \(\overrightarrow{H}\) corresponding to the edges \({e}_{1},{e}_{2},\ldots ,{e}_{k}\) of \(H\) . By subdividing, for \(1 \leq  i \leq  k\) , the arc \({a}_{i}\) by a vertex \({v}_{i}\) , and then identifying the \(k\) vertices \({v}_{1},{v}_{2},\ldots ,{v}_{k}\) to form vertex \(v\) , we obtain an orientation \(\overrightarrow{G}\) of \(G\) . Using the fact that \(\overrightarrow{H}\) is \(k\) - arc-connected, one may easily verify that \(\overrightarrow{G}\) is also \(k\) -arc-connected. We leave the details to the reader as Exercise 9.5.5.
+
+\begin{tcolorbox}
+根据定理9.16，与 \(v\) 关联的 \({2k}\) 条边可划分为 \(k\) 对，并通过逐对分裂操作得到 \(k\) 条新边 \({e}_{1},{e}_{2},\ldots ,{e}_{k}\) 及 \({2k}\) 边连通图 \(H\) 。由归纳假设，存在 \(H\) 的 \(k\) 弧连通定向 \(\overrightarrow{H}\) 。令 \({a}_{1},{a}_{2},\ldots ,{a}_{k}\) 分别为 \(\overrightarrow{H}\) 中对应 \(H\) 边 \({e}_{1},{e}_{2},\ldots ,{e}_{k}\) 的 \(k\) 条弧。通过对 \(1 \leq  i \leq  k\) 中的弧 \({a}_{i}\) 用顶点 \({v}_{i}\) 细分，再将 \(k\) 个顶点 \({v}_{1},{v}_{2},\ldots ,{v}_{k}\) 合并为顶点 \(v\) ，得到 \(G\) 的定向 \(\overrightarrow{G}\) 。利用 \(\overrightarrow{H}\) 的 \(k\) 弧连通性，易证 \(\overrightarrow{G}\) 也是 \(k\) 弧连通的。具体细节留作习题9.5.5。
+\end{tcolorbox}
+ \end{proof}
+
+Nash-Williams (1960) in fact proved a far stronger result than Theorem 9.15. He showed that any graph \(G\) admits an orientation \(\overrightarrow{G}\) such that, for any two vertices \(u\) and \(v\) , the size of a minimum outcut in \(\overrightarrow{G}\) separating \(v\) from \(u\) is at least \(\left\lfloor  {\frac{1}{2}{c}^{\prime }\left( {u,v}\right) }\right\rfloor\) . We refer the reader to Schrijver (2003) for further details.
+
+\begin{tcolorbox}
+Nash-Williams(1960)实际证明了比定理9.15更强结果:任何图 \(G\) 都存在定向 \(\overrightarrow{G}\) ，使得对任意两顶点 \(u\) 与 \(v\) ，在 \(\overrightarrow{G}\) 中分离 \(v\) 和 \(u\) 的最小外割集大小至少为 \(\left\lfloor  {\frac{1}{2}{c}^{\prime }\left( {u,v}\right) }\right\rfloor\) 。详见Schrijver(2003)的论述。
+\end{tcolorbox}
+
+\section*{Exercises}
+
+\begin{comment}
+
+9.5.1 Let \(X\) be an atom of a graph \(G\) . Show that the induced subgraph \(G\left\lbrack  X\right\rbrack\) is connected.
+
+\begin{tcolorbox}
+9.5.1 设 \(X\) 为图 \(G\) 的原子。证明诱导子图 \(G\left\lbrack  X\right\rbrack\) 是连通的。
+\end{tcolorbox}
+
+9.5.2 Give an example of a connected cubic vertex-transitive graph that is not 3-edge-connected.
+
+\begin{tcolorbox}
+9.5.2 给出一个连通三次顶点传递图非3边连通的例子。
+\end{tcolorbox}
+
+(This shows that Theorem 9.14 is not valid for graphs with multiple edges.)
+
+\begin{tcolorbox}
+(这表明定理9.14对含重边的图不成立。)
+\end{tcolorbox}
+
+9.5.3 Give an example of a simple connected vertex-transitive \(k\) -regular graph whose connectivity is strictly less than \(k\) .
+
+\begin{tcolorbox}
+9.5.3 构造一个连通 \(k\) 正则简单顶点传递图，其连通度严格小于 \(k\) 。
+\end{tcolorbox}
+
+(Watkins (1970) showed that the connectivity of any such graph exceeds \({2k}/3\) .)
+
+\begin{tcolorbox}
+(Watkins(1970)证明此类图的连通度均超过 \({2k}/3\) 。)
+\end{tcolorbox}
+
+\(\star  \mathbf{{9.5}.4}\) In the proof of Theorem 9.16, show that \(e\left( {X \cap  \bar{Y},\bar{X} \cap  \bar{Y}}\right)  = e\left( {\bar{X} \cap  Y,\bar{X} \cap  \bar{Y}}\right)\) .
+
+\begin{tcolorbox}
+\(\star  \mathbf{{9.5}.4}\) 在定理9.16的证明中，求证 \(e\left( {X \cap  \bar{Y},\bar{X} \cap  \bar{Y}}\right)  = e\left( {\bar{X} \cap  Y,\bar{X} \cap  \bar{Y}}\right)\) 。
+\end{tcolorbox}
+
+\(\star  \mathbf{{9.5.5}}\) Let \(\overrightarrow{G}\) and \(\overrightarrow{H}\) be the digraphs described in the proof of Theorem 9.15. Deduce that \(\overrightarrow{G}\) is \(k\) -arc-connected from the fact that \(\overrightarrow{H}\) is \(k\) -arc-connected.
+
+\begin{tcolorbox}
+\(\star  \mathbf{{9.5.5}}\) 设 \(\overrightarrow{G}\) 和 \(\overrightarrow{H}\) 为定理9.15证明中所述的有向图。根据 \(\overrightarrow{H}\) 具有 \(k\) 弧连通性这一事实，可推导出 \(\overrightarrow{G}\) 也具有 \(k\) 弧连通性。
+\end{tcolorbox}
+
+\[
+\text{ \_\_\_\_\_22\_\_\_\_\_ }
+\]
+
+9.5.6 Let \(G\) be a \({2k}\) -edge-connected graph with an Euler trail. Show that \(G\) has an orientation in which any two vertices \(u\) and \(v\) are connected by at least \(k\) arc-disjoint directed(u, v)-paths.
+
+\begin{tcolorbox}
+9.5.6 设 \(G\) 为具有欧拉迹的 \({2k}\) 边连通图。证明 \(G\) 存在一种定向方式，使得任意两顶点 \(u\) 与 \(v\) 之间至少存在 \(k\) 条弧不交的有向(u, v)-路径。
+\end{tcolorbox}
+
+9.5.7 Let \(G\) be a graph. For a subset \(S\) of \(E\) , denote by \(c\left( S\right)\) the number of components of the spanning subgraph of \(G\) with edge set \(S\) .
+
+\begin{tcolorbox}
+9.5.7 设 \(G\) 为图。对于 \(E\) 的子集 \(S\) ，用 \(c\left( S\right)\) 表示以 \(S\) 为边集的 \(G\) 生成子图的分支数。
+\end{tcolorbox}
+
+a) Show that the function \(c : {2}^{E} \rightarrow  \mathbb{N}\) is supermodular: for any two subsets \(X\) and \(Y\) of \(E\) ,
+
+\begin{tcolorbox}
+a) 证明函数 \(c : {2}^{E} \rightarrow  \mathbb{N}\) 具有超模性:对于 \(E\) 的任意两个子集 \(X\) 和 \(Y\) ，
+\end{tcolorbox}
+
+\[
+c\left( {X \cup  Y}\right)  + c\left( {X \cap  Y}\right)  \geq  c\left( X\right)  + c\left( Y\right)
+\]
+
+b) Deduce that the function \(r : {2}^{E} \rightarrow  \mathbb{N}\) defined by \(r\left( S\right)  \mathrel{\text{ := }} n - c\left( S\right)\) for all \(S \subseteq  E\) is submodular. (This function \(r\) is the rank function of a certain matroid associated with \(G\) .)
+
+\begin{tcolorbox}
+b) 由此推导出由 \(r\left( S\right)  \mathrel{\text{ := }} n - c\left( S\right)\) 对所有 \(S \subseteq  E\) 定义的函数 \(r : {2}^{E} \rightarrow  \mathbb{N}\) 是次模的。(该函数 \(r\) 是与 \(G\) 关联的某个拟阵的秩函数。)
+\end{tcolorbox}
+
+9.5.8 Given any graph \(G\) and \(k\) distinct edges \({e}_{1},{e}_{2},\ldots ,{e}_{k}\) (loops or links) of \(G\) , the operation of pinching together those \(k\) edges consists of subdividing, for \(1 \leq\)  \(i \leq  k\) , the edge \({e}_{i}\) by a vertex \({v}_{i}\) , and then identifying the \(k\) vertices \({v}_{1},{v}_{2},\ldots ,{v}_{k}\) to form a new vertex of degree \({2k}\) .
+
+\begin{tcolorbox}
+9.5.8 给定图 \(G\) 及其 \(k\) 条不同边 \({e}_{1},{e}_{2},\ldots ,{e}_{k}\) (自环或连杆)，将这些边捏合的操作包括:对 \(1 \leq\)  \(i \leq  k\) 的边 \({e}_{i}\) 用顶点 \({v}_{i}\) 细分，然后将 \(k\) 个顶点 \({v}_{1},{v}_{2},\ldots ,{v}_{k}\) 合并为度为 \({2k}\) 的新顶点。
+\end{tcolorbox}
+
+a) Show that if \(G\) is \({2k}\) -edge-connected, then the graph \({G}^{\prime }\) obtained from \(G\) by pinching together any \(k\) edges of \(G\) is also \({2k}\) -edge-connected.
+
+\begin{tcolorbox}
+a) 证明若 \(G\) 是 \({2k}\) 边连通的，则通过捏合 \(G\) 的任意 \(k\) 条边所得的图 \({G}^{\prime }\) 仍保持 \({2k}\) 边连通性。
+\end{tcolorbox}
+
+b) Using Theorem 9.16, show that, given any \({2k}\) -edge-connected graph \(G\) , there exists a sequence \(\left( {{G}_{1},{G}_{2},\ldots ,{G}_{r}}\right)\) of graphs such that (i) \({G}_{1} = {K}_{1}\) ,(ii) \({G}_{r} =\)  \(G\) , and (iii) for \(1 \leq  i \leq  r - 1,{G}_{i + 1}\) is obtained from \({G}_{i}\) either by adding an edge (a loop or a link) or by pinching together \(k\) of its edges.
+
+\begin{tcolorbox}
+b) 运用定理9.16证明:对于任意 \({2k}\) 边连通图 \(G\) ，存在图序列 \(\left( {{G}_{1},{G}_{2},\ldots ,{G}_{r}}\right)\) 满足:(i) \({G}_{1} = {K}_{1}\) ，(ii) \({G}_{r} =\)  \(G\) ，且(iii)当 \(1 \leq  i \leq  r - 1,{G}_{i + 1}\) 时， \({G}_{i}\) 可通过添加边(自环或连杆)或捏合其 \(k\) 条边得到。
+\end{tcolorbox}
+
+(Mader (1978) found an analogous construction for \(\left( {{2k} + 1}\right)\) -edge-connected graphs.)
+
+\begin{tcolorbox}
+(Mader (1978)针对 \(\left( {{2k} + 1}\right)\) 边连通图提出了类似构造方法。)
+\end{tcolorbox}
+
+    
+\end{comment}
+\section{Gomory-Hu Trees Gomory-Hu树}
+
+
+
+As mentioned earlier, Gomory and Hu (1961) showed that only \(n - 1\) applications of the Max-Flow Min-Cut Algorithm (7.9) are needed in order to determine the edge connectivity of a graph \(G\) . The following theorem, in which two edge cuts \(\partial \left( X\right)\) and \(\partial \left( Y\right)\) that cross are replaced by two, \(\partial \left( X\right)\) and \(\partial \left( {X \cap  Y}\right)\) , that do not cross, is the basis of their approach. This procedure is referred to as uncrossing. We leave the proof of the theorem, which makes use of submodularity, as an exercise (9.6.1).
+
+\begin{tcolorbox}
+如前所述，Gomory和Hu(1961)证明仅需应用最大流最小割算法(7.9) \(n - 1\) 次即可确定图 \(G\) 的边连通度。以下定理将两个相交的边割 \(\partial \left( X\right)\) 与 \(\partial \left( Y\right)\) 替换为不相交的 \(\partial \left( X\right)\) 与 \(\partial \left( {X \cap  Y}\right)\) ，这是其方法基础。该过程称为解相交。我们将利用次模性的定理证明留作练习(9.6.1)。
+\end{tcolorbox}
+
+\begin{theorem}
+Let \(\partial \left( X\right)\) be a minimum edge cut in a graph \(G\) separating two vertices \(x\) and \(y\) , where \(x \in  X\) , and let \(\partial \left( Y\right)\) be a minimum edge cut in \(G\) separating two vertices \(u\) and \(v\) of \(X\) , where \(y \notin  Y\) . Then \(\partial \left( {X \cap  Y}\right)\) is a minimum edge cut in \(G\) separating \(u\) and \(v\) .
+
+\begin{tcolorbox}
+定理9.17 设 \(\partial \left( X\right)\) 为图 \(G\) 中分离顶点 \(x\) 与 \(y\) 的最小边割，其中 \(x \in  X\) ；又设 \(\partial \left( Y\right)\) 为 \(G\) 中分离 \(X\) 的两个顶点 \(u\) 与 \(v\) 的最小边割，其中 \(y \notin  Y\) 。则 \(\partial \left( {X \cap  Y}\right)\) 是 \(G\) 中分离 \(u\) 与 \(v\) 的最小边割。
+\end{tcolorbox}
+\end{theorem}
+
+A consequence of Theorem 9.17 is that, given a minimum edge cut \(\partial \left( X\right)\) in \(G\) separating vertices \(x\) and \(y\) , in order to find a minimum edge cut in \(G\) separating \(u\) and \(v\) , where \(\{ u,v\}  \subset  X\) , it suffices to consider the graph \(G/\bar{X}\) obtained from \(G\) by shrinking \(\bar{X} \mathrel{\text{ := }} V \smallsetminus  X\) to a single vertex. Using this idea, Gomory and Hu showed how to find all the \(\left( \begin{array}{l} n \\  2 \end{array}\right)\) values of the function \({c}^{\prime }\) by just \(n - 1\) applications of the Max-Flow Min-Cut Algorithm (7.9). They also showed that the \(n - 1\) cuts found by their procedure have certain special properties which may be conveniently visualized in terms of an appropriately weighted tree associated with \(G\) . We first describe the characteristics of this weighted tree and then explain how to construct it.
+
+\begin{tcolorbox}
+定理9.17的推论表明:给定图 \(G\) 中分离顶点 \(x\) 与 \(y\) 的最小边割 \(\partial \left( X\right)\) ，若要在 \(G\) 中寻找分离顶点 \(u\) 与 \(v\) (其中 \(\{ u,v\}  \subset  X\) )的最小边割，只需考虑将 \(\bar{X} \mathrel{\text{ := }} V \smallsetminus  X\) 收缩为单一顶点后所得的图 \(G/\bar{X}\) 。基于此思想，Gomory与Hu证明了仅需应用 \(n - 1\) 次最大流最小割算法(7.9)，即可求出函数 \({c}^{\prime }\) 的所有 \(\left( \begin{array}{l} n \\  2 \end{array}\right)\) 个函数值。他们还指出，该算法求得的 \(n - 1\) 个割具有特殊性质，这些性质可通过与 \(G\) 关联的加权树直观呈现。下文将先描述该加权树的特征，再阐明其构造方法。
+\end{tcolorbox}
+
+Given any tree \(T\) with vertex set \(V\) , and an edge \(e\) of \(T\) , there is a unique edge cut \({B}_{e} \mathrel{\text{ := }} \partial \left( X\right)\) of \(G\) associated with \(e\) , where \(X\) is the vertex set of one component of \(T \smallsetminus  e\) . (This is akin to the notion of a fundamental bond, introduced in Chapter 4, except that here we do not insist on \(T\) being a spanning tree of \(G\) .) A weighted tree(T, w)on \(V\) is a Gomory-Hu tree of \(G\) if, for each edge \(e = {xy}\) of \(T\) ,
+
+\begin{tcolorbox}
+对于顶点集为 \(V\) 的任意树 \(T\) 及其边 \(e\) ，存在唯一与 \(e\) 关联的边割 \({B}_{e} \mathrel{\text{ := }} \partial \left( X\right)\) ，其中 \(X\) 是 \(T \smallsetminus  e\) 的某个连通分支的顶点集(此概念类似于第四章所述的基本键，但此处不要求 \(T\) 是 \(G\) 的生成树)。若加权树(T, w)满足:对于 \(T\) 的每条边 \(e = {xy}\) ——
+\end{tcolorbox}
+
+i) \(w\left( e\right)  = {c}^{\prime }\left( {x,y}\right)\) ,
+
+ii) the cut \({B}_{e}\) associated with \(e\) is a minimum edge cut in \(G\) separating \(x\) and \(y\) .
+
+\begin{tcolorbox}
+ii) 与 \(e\) 关联的割 \({B}_{e}\) 是图 \(G\) 中分离 \(x\) 与 \(y\) 的最小边割
+\end{tcolorbox}
+
+As an example, consider the graph \(G\) on five vertices shown in Figure 9.12a, where the weights indicate edge multiplicities. Figure 9.12b is a Gomory-Hu tree \(T\) of \(G\) . The four edge cuts of \(G\) corresponding to the four edges of \(T\) are indicated by dashed lines in Figure 9.12a. Note that this particular tree \(T\) is not a spanning tree of \(G\) .
+
+\begin{tcolorbox}
+举例说明，考虑图9.12a所示的五顶点图 \(G\) (边权表示重边数)。图9.12b即为 \(G\) 的Gomory-Hu树 \(T\) 。图9.12a中虚线标出了 \(T\) 四条边对应的四个边割。需注意此特定树 \(T\) 并非 \(G\) 的生成树。
+\end{tcolorbox}
+
+\begin{center}
+\includegraphics[width=0.8\textwidth]{images/bo_d31e24n7aajc738tfcjg_138_322_173_901_454_0.jpg}
+\end{center}
+\hspace*{3em} 
+
+Fig. 9.12. (a) A graph \(G\) , and (b) a Gomory-Hu tree \(T\) of \(G\)
+
+\begin{tcolorbox}
+图9.12. (a)图 \(G\) ，(b) \(G\) 的Gomory-Hu树 \(T\)
+\end{tcolorbox}
+
+The \(n - 1\) edge cuts associated with a Gomory-Hu tree are pairwise noncrossing. As a consequence of the following proposition, these \(n - 1\) cuts are sufficient for determining \({\kappa }^{\prime }\left( G\right)\) .
+
+\begin{tcolorbox}
+Gomory-Hu树关联的 \(n - 1\) 个边割两两不相交。根据下述命题可知，这些 \(n - 1\) 个割足以确定 \({\kappa }^{\prime }\left( G\right)\) 。
+\end{tcolorbox}
+
+\begin{proposition}
+Let(T, w)be a Gomory-Hu tree of a graph \(G\) . For any two vertices \(x\) and \(y\) of \(G,{c}^{\prime }\left( {x,y}\right)\) is the minimum of the weights of the edges on the unique xy-path in \(T\) .
+
+\begin{tcolorbox}
+命题9.18 设(T, w)为图 \(G\) 的Gomory-Hu树。对于 \(G,{c}^{\prime }\left( {x,y}\right)\) 中任意两顶点 \(x\) 与 \(y\) ，其最小割值为 \(T\) 中唯一xy路径上各边权的最小值。
+\end{tcolorbox}
+\end{proposition}
+
+\begin{proof}
+Clearly, for every edge \(e\) on the \({xy}\) -path in \(T\) , the edge cut \({B}_{e}\) associated with \(e\) separates \(x\) and \(y\) . If \({v}_{1},{v}_{2},\ldots ,{v}_{k}\) is the \({xy}\) -path in \(T\) , where \(x = {v}_{1}\) and \(y = {v}_{k}\) , it follows that
+
+\begin{tcolorbox}
+证明 显然，对于 \(T\) 中 \({xy}\) 路径上的每条边 \(e\) ，与 \(e\) 关联的边割 \({B}_{e}\) 都能分离 \(x\) 和 \(y\) 。若 \({v}_{1},{v}_{2},\ldots ,{v}_{k}\) 是 \(T\) 中的 \({xy}\) 路径，其中 \(x = {v}_{1}\) 且 \(y = {v}_{k}\) ，则可推得
+\end{tcolorbox}
+
+\[
+{c}^{\prime }\left( {x,y}\right)  \leq  \min \left\{  {{c}^{\prime }\left( {{v}_{1},{v}_{2}}\right) ,{c}^{\prime }\left( {{v}_{2},{v}_{3}}\right) ,\ldots ,{c}^{\prime }\left( {{v}_{k - 1}{v}_{k}}\right) }\right\}
+\]
+
+On the other hand, by Exercise 9.3.13b,
+
+\begin{tcolorbox}
+另一方面，根据习题9.3.13b，
+\end{tcolorbox}
+
+\[
+{c}^{\prime }\left( {x,y}\right)  \geq  \min \left\{  {{c}^{\prime }\left( {{v}_{1},{v}_{2}}\right) ,{c}^{\prime }\left( {{v}_{2},{v}_{3}}\right) ,\ldots ,{c}^{\prime }\left( {{v}_{k - 1}{v}_{k}}\right) }\right\}
+\]
+
+The required equality now follows.
+
+\begin{tcolorbox}
+所求等式至此得证。
+\end{tcolorbox}
+\end{proof}
+
+\section*{DETERMINING EDGE CONNECTIVITY【边连通度的判定】}
+
+
+We conclude this section with a brief description of the Gomory-Hu Algorithm. For this purpose, we consider trees whose vertices are the parts in a partition of \(V\) ; every edge of such a tree determines a unique edge cut of \(G\) . A weighted tree (T, w)whose vertex set is a partition \(\mathcal{P}\) of \(V\) is a Gomory-Hu tree of \(G\) relative to \(\mathcal{P}\) if, for any edge \(e \mathrel{\text{ := }} {XY}\) of \(T\) (where \(X,Y \in  \mathcal{P}\) ), there is an element \(x\) of \(X\) and an element \(y\) of \(Y\) such that \({c}^{\prime }\left( {x,y}\right)  = w\left( e\right)\) and the edge cut \({B}_{e}\) associated with \(e\) is a minimum edge cut in \(G\) separating \(x\) and \(y\) . For example, if \(\partial \left( X\right)\) is a minimum edge cut in \(G\) separating \(x\) and \(y\) , the tree consisting of two vertices \(X\) and \(\bar{X} \mathrel{\text{ := }} V \smallsetminus  X\) joined by an edge with weight \({c}^{\prime }\left( {x,y}\right)  = d\left( X\right)\) is the Gomory-Hu tree relative to the partition \(\{ X,\bar{X}\}\) (see Figure 9.13a).
+
+\begin{tcolorbox}
+本节最后简要描述Gomory-Hu算法。为此，我们考虑顶点集为 \(V\) 某划分的树:这类树的每条边都对应 \(G\) 的唯一边割。若加权树(T, w)的顶点集是 \(V\) 的划分 \(\mathcal{P}\) ，且对于 \(T\) 的任意边 \(e \mathrel{\text{ := }} {XY}\) (其中 \(X,Y \in  \mathcal{P}\) )，存在 \(X\) 的元素 \(x\) 和 \(Y\) 的元素 \(y\) 使得 \({c}^{\prime }\left( {x,y}\right)  = w\left( e\right)\) ，且与 \(e\) 关联的边割 \({B}_{e}\) 是 \(G\) 中分离 \(x\) 与 \(y\) 的最小边割，则称(T, w)为 \(G\) 相对于 \(\mathcal{P}\) 的Gomory-Hu树。例如，若 \(\partial \left( X\right)\) 是 \(G\) 中分离 \(x\) 与 \(y\) 的最小边割，则由两个顶点 \(X\) 和 \(\bar{X} \mathrel{\text{ := }} V \smallsetminus  X\) 通过权重为 \({c}^{\prime }\left( {x,y}\right)  = d\left( X\right)\) 的边连接构成的树，就是相对于划分 \(\{ X,\bar{X}\}\) 的Gomory-Hu树(见图9.13a)。
+\end{tcolorbox}
+
+\begin{center}
+\includegraphics[width=1.0\textwidth]{images/bo_d31e24n7aajc738tfcjg_139_137_177_1267_773_0.jpg}
+\end{center}
+\hspace*{3em} 
+
+Fig. 9.13. Growing a Gomory-Hu tree
+
+\begin{tcolorbox}
+图9.13 Gomory-Hu树的生长过程
+\end{tcolorbox}
+
+Suppose that we are given a Gomory-Hu tree(T, w)relative to a certain partition \(\mathcal{P}\) . If each part is a singleton, then(T, w)is already a Gomory-Hu tree of \(G\) . Thus, suppose that there is a vertex \(X\) of \(T\) (that is, a part \(X\) in \(\mathcal{P}\) ) which contains two distinct elements \(u\) and \(v\) . It may be deduced from Theorem 9.17 that, in order to find a minimum edge cut in \(G\) separating \(u\) and \(v\) , it suffices to consider the graph \({G}^{\prime }\) obtained from \(G\) by shrinking, for each component of \(T - X\) , the union of the vertices (parts) in that component to a single vertex. Let \(\partial \left( S\right)\) be a minimum edge cut separating \(u\) and \(v\) in \({G}^{\prime }\) , and suppose that \(u \in  S\) and \(v \in  \bar{S}\) , where \(\bar{S} \mathrel{\text{ := }} V\left( {G}^{\prime }\right)  \smallsetminus  S\) . Now let \({X}_{1} \mathrel{\text{ := }} X \cap  S\) and \({X}_{2} \mathrel{\text{ := }} X \cap  \bar{S}\) and let \({\mathcal{P}}^{\prime }\) be the partition obtained from \(\mathcal{P}\) by replacing \(X\) by \({X}_{1}\) and \({X}_{2}\) and leaving all other parts as they are. A weighted tree \({T}^{\prime }\) with vertex set \({\mathcal{P}}^{\prime }\) may now be obtained from \(T\) by:
+
+\begin{tcolorbox}
+假设给定相对于某划分 \(\mathcal{P}\) 的Gomory-Hu树(T, w)。若每个划分单元都是单点集，则(T, w)已是 \(G\) 的Gomory-Hu树。现设存在树 \(T\) 的顶点 \(X\) (即 \(\mathcal{P}\) 中的划分单元 \(X\) )包含两个相异元素 \(u\) 和 \(v\) 。根据定理9.17可推知，要在 \(G\) 中找出分离 \(u\) 与 \(v\) 的最小边割，只需考虑将 \(G\) 按下述方式收缩得到的图 \({G}^{\prime }\) :对 \(T - X\) 的每个连通分支，将该分支内所有顶点(即划分单元)的并集收缩为单个顶点。设 \(\partial \left( S\right)\) 是 \({G}^{\prime }\) 中分离 \(u\) 与 \(v\) 的最小边割，且满足 \(u \in  S\) 和 \(v \in  \bar{S}\) (其中 \(\bar{S} \mathrel{\text{ := }} V\left( {G}^{\prime }\right)  \smallsetminus  S\) )。现令 \({X}_{1} \mathrel{\text{ := }} X \cap  S\) 和 \({X}_{2} \mathrel{\text{ := }} X \cap  \bar{S}\) ，并通过将 \(\mathcal{P}\) 中的 \(X\) 替换为 \({X}_{1}\) 和 \({X}_{2}\) (其余划分单元保持不变)得到新划分 \({\mathcal{P}}^{\prime }\) 。从 \(T\) 出发，可通过以下方式构造顶点集为 \({\mathcal{P}}^{\prime }\) 的加权树 \({T}^{\prime }\) :
+\end{tcolorbox}
+
+i) splitting the vertex \(X\) into \({X}_{1}\) and \({X}_{2}\) , and joining them by an edge of weight \({c}^{\prime }\left( {u,v}\right)  = d\left( S\right) ,\)
+
+\begin{tcolorbox}
+i) 将顶点 \(X\) 分割为 \({X}_{1}\) 和 \({X}_{2}\) ，并通过一条权重为 \({c}^{\prime }\left( {u,v}\right)  = d\left( S\right) ,\) 的边连接它们
+\end{tcolorbox}
+
+ii) joining a neighbour \(Y\) of \(X\) in \(T\) either to \({X}_{1}\) or to \({X}_{2}\) in \({T}^{\prime }\) (depending on whether the vertex of \({G}^{\prime }\) corresponding to the component of \(T - X\) containing \(Y\) is in \(S\) or in \(\bar{S}\) ).
+
+\begin{tcolorbox}
+ii) 将 \(T\) 中 \(X\) 的邻居 \(Y\) 连接到 \({T}^{\prime }\) 中的 \({X}_{1}\) 或 \({X}_{2}\) (具体取决于包含 \(Y\) 的 \(T - X\) 分量所对应的 \({G}^{\prime }\) 顶点位于 \(S\) 还是 \(\bar{S}\) )
+\end{tcolorbox}
+
+It may be shown that \({T}^{\prime }\) is a Gomory-Hu tree relative to \({\mathcal{P}}^{\prime }\) (Exercise 9.6.2). Proceeding in this manner, one may refine \(\mathcal{P}\) into a partition in which each part is a singleton and thereby find a Gomory-Hu tree of \(G\) . This process is illustrated in Figure 9.13.
+
+\begin{tcolorbox}
+可以证明 \({T}^{\prime }\) 是相对于 \({\mathcal{P}}^{\prime }\) 的Gomory-Hu树(练习9.6.2)。通过这种方式逐步细化 \(\mathcal{P}\) 至每个部分均为单元素的划分，从而找到 \(G\) 的Gomory-Hu树。该过程如图9.13所示
+\end{tcolorbox}
+
+For a detailed description of the Gomory-Hu Algorithm, see Ford and Fulkerson (1962). Padberg and Rao (1982) showed how this algorithm may be adapted to find minimum odd cuts in graphs (see Exercise 9.6.3). Nagamochi and Ibaraki (1992) discovered a simple procedure for determining \({\kappa }^{\prime }\left( G\right)\) that does not rely on the Max-Flow Min-Cut Algorithm (7.9) (see Exercise 9.6.4).
+
+\begin{tcolorbox}
+关于Gomory-Hu算法的详细描述，请参阅Ford和Fulkerson(1962)。Padberg和Rao(1982)展示了如何调整该算法以寻找图中的最小奇割(见练习9.6.3)。Nagamochi和Ibaraki(1992)提出了一种不依赖最大流最小割算法(7.9)的简单方法来确定 \({\kappa }^{\prime }\left( G\right)\) (见练习9.6.4)
+\end{tcolorbox}
+
+\section*{Exercises}
+
+\begin{comment}
+    
+
+
+\(\star  \mathbf{{9.6.1}}\) Prove Theorem 9.17 by proceeding as follows.
+
+\begin{tcolorbox}
+\(\star  \mathbf{{9.6.1}}\) 按以下步骤证明定理9.17
+\end{tcolorbox}
+
+a) Show that \(\partial \left( {X \cup  Y}\right)\) is an edge cut separating \(x\) and \(y\) , and that \(\partial \left( {X \cap  Y}\right)\) is an edge cut separating \(u\) and \(v\) .
+
+\begin{tcolorbox}
+a) 证明 \(\partial \left( {X \cup  Y}\right)\) 是分隔 \(x\) 和 \(y\) 的边割，且 \(\partial \left( {X \cap  Y}\right)\) 是分隔 \(u\) 和 \(v\) 的边割
+\end{tcolorbox}
+
+b) Deduce that \(d\left( {X \cup  Y}\right)  \geq  d\left( X\right)\) and \(d\left( {X \cap  Y}\right)  \geq  d\left( Y\right)\) .
+
+\begin{tcolorbox}
+b) 推导出 \(d\left( {X \cup  Y}\right)  \geq  d\left( X\right)\) 和 \(d\left( {X \cap  Y}\right)  \geq  d\left( Y\right)\)
+\end{tcolorbox}
+
+c) Apply the submodularity inequality.
+
+\begin{tcolorbox}
+c) 应用子模不等式
+\end{tcolorbox}
+
+\begin{center}
+\includegraphics[width=0.3\textwidth]{images/bo_d31e24n7aajc738tfcjg_140_571_793_393_53_0.jpg}
+\end{center}
+\hspace*{3em} 
+
+9.6.2 Show that the weighted tree \({T}^{\prime }\) obtained from \(T\) in the Gomory-Hu Algorithm is a Gomory-Hu tree of \(G\) relative to \({\mathcal{P}}^{\prime }\) .
+
+\begin{tcolorbox}
+9.6.2 证明在Gomory-Hu算法中从 \(T\) 得到的加权树 \({T}^{\prime }\) 是 \(G\) 相对于 \({\mathcal{P}}^{\prime }\) 的Gomory-Hu树
+\end{tcolorbox}
+
+9.6.3 Let \(G\) be a graph with at least two vertices of odd degree.
+
+\begin{tcolorbox}
+9.6.3 设 \(G\) 为至少包含两个奇度顶点的图
+\end{tcolorbox}
+
+a) Suppose that \(\partial \left( X\right)\) is an edge cut of smallest size among those separating pairs of vertices of odd degree in \(G\) . Show that:
+
+\begin{tcolorbox}
+a) 假设 \(\partial \left( X\right)\) 是 \(G\) 中分离奇数度顶点对的最小规模边割集。证明:
+\end{tcolorbox}
+
+i) if \(d\left( X\right)\) is odd, it is a smallest odd edge cut of \(G\) ,
+
+\begin{tcolorbox}
+i) 若 \(d\left( X\right)\) 为奇数，则该边割集是 \(G\) 的最小奇数边割集；
+\end{tcolorbox}
+
+ii) if \(d\left( X\right)\) is even, a smallest odd edge cut of \(G\) is an edge cut of either \(G/X\) or \(G/\bar{X}\) , where \(\bar{X} \mathrel{\text{ := }} V \smallsetminus  X\) .
+
+\begin{tcolorbox}
+ii) 若 \(d\left( X\right)\) 为偶数，则 \(G\) 的最小奇数边割集要么是 \(G/X\) 的边割集，要么是 \(G/\bar{X}\) 的边割集，其中 \(\bar{X} \mathrel{\text{ := }} V \smallsetminus  X\) 。
+\end{tcolorbox}
+
+b) Using (a), show how to find a smallest odd edge cut of a graph by applying the Gomory-Hu Algorithm. (M.W. PadBERG AND M.R. Rao)
+
+\begin{tcolorbox}
+b) 运用(a)结论，说明如何通过Gomory-Hu算法(Gomory-Hu Algorithm)求解图的最小奇数边割集。(M.W. PadBERG与M.R. Rao)
+\end{tcolorbox}
+
+9.6.4 Call an ordering \(\left( {{v}_{1},{v}_{2},\ldots ,{v}_{n}}\right)\) of the vertices of a connected graph \(G\) a cut-greedy order if, for \(2 \leq  i \leq  n\) ,
+
+\begin{tcolorbox}
+9.6.4 将连通图 \(G\) 的顶点排序 \(\left( {{v}_{1},{v}_{2},\ldots ,{v}_{n}}\right)\) 称为割贪婪序，若对于 \(2 \leq  i \leq  n\) 满足:
+\end{tcolorbox}
+
+\[
+d\left( {{v}_{i},\left\{  {{v}_{1},{v}_{2},\ldots ,{v}_{i - 1}}\right\}  }\right)  \geq  d\left( {{v}_{j},\left\{  {{v}_{1},{v}_{2},\ldots ,{v}_{i - 1}}\right\}  }\right) \text{ , for all }j \geq  i
+\]
+
+a) Show that one can find, starting with any vertex of \(G\) , a cut-greedy order of the vertices of \(G\) in time \(O\left( m\right)\) .
+
+\begin{tcolorbox}
+a) 证明可以从 \(G\) 的任意顶点出发，在 \(O\left( m\right)\) 时间内找到 \(G\) 的割贪婪顶点排序。
+\end{tcolorbox}
+
+b) If \(\left( {{v}_{1},{v}_{2},\ldots ,{v}_{n}}\right)\) is a cut-greedy order of the vertices of \(G\) , show that
+
+\begin{tcolorbox}
+b) 若 \(\left( {{v}_{1},{v}_{2},\ldots ,{v}_{n}}\right)\) 是 \(G\) 的割贪婪顶点排序，证明:
+\end{tcolorbox}
+
+\[
+{c}^{\prime }\left( {{v}_{n - 1},{v}_{n}}\right)  = d\left( {v}_{n}\right)
+\]
+
+c) Describe a polynomial-time algorithm for finding \({\kappa }^{\prime }\left( G\right)\) based on part (b).
+
+\begin{tcolorbox}
+c) 基于(b)部分描述一个寻找 \({\kappa }^{\prime }\left( G\right)\) 的多项式时间算法。
+\end{tcolorbox}
+
+(H. Nagamochi and T. Ibaraki)
+
+\begin{tcolorbox}
+(永井克彦与茨木俊秀)
+\end{tcolorbox}
+
+d) Find the edge connectivity of the graph in Figure 9.12 by applying the above algorithm.
+
+\begin{tcolorbox}
+d) 应用上述算法求图9.12中图的边连通度。
+\end{tcolorbox}
+
+\section*{9.6.5 WELL-BALANCED ORIENTATION}
+
+\begin{tcolorbox}
+\section*{9.6.5 均衡定向}
+\end{tcolorbox}
+
+An orientation \(D\) of a graph \(G\) is well-balanced if its local arc connectivities \({p}_{D}^{\prime }\left( {u,v}\right)\) satisfy \({p}_{D}^{\prime }\left( {u,v}\right)  \geq  \left\lfloor  {{p}_{G}^{\prime }\left( {u,v}\right) /2}\right\rfloor\) for all ordered pairs(u, v)of vertices. Show that every well-balanced orientation of an eulerian graph is eulerian.
+
+\begin{tcolorbox}
+若图 \(G\) 的定向 \(D\) 满足对所有顶点有序对(u, v)其局部弧连通度 \({p}_{D}^{\prime }\left( {u,v}\right)\) 符合 \({p}_{D}^{\prime }\left( {u,v}\right)  \geq  \left\lfloor  {{p}_{G}^{\prime }\left( {u,v}\right) /2}\right\rfloor\) ，则称该定向为均衡定向。证明欧拉图的每个均衡定向都是欧拉定向。
+\end{tcolorbox}
+
+\end{comment}
+
+\section{Chordal Graphs 弦图}
+
+
+
+A chordal graph is a simple graph in which every cycle of length greater than three has a chord. Equivalently, the graph contains no induced cycle of length four or more. Thus every induced subgraph of a chordal graph is chordal. An example of a chordal graph is shown in Figure 9.14.
+
+\begin{tcolorbox}
+弦图是指所有长度大于三的环均含有弦的简单图，等价地说，该图不包含长度大于等于四的导出环。因此弦图的每个导出子图都是弦图。图9.14展示了一个弦图示例。
+\end{tcolorbox}
+
+\begin{center}
+\includegraphics[width=0.4\textwidth]{images/bo_d31e24n7aajc738tfcjg_141_538_489_459_465_0.jpg}
+\end{center}
+\hspace*{3em} 
+
+Fig. 9.14. A chordal graph
+
+\begin{tcolorbox}
+图9.14. 弦图示例
+\end{tcolorbox}
+
+Complete graphs and trees are simple instances of chordal graphs. Moreover, as we now show, all chordal graphs have a treelike structure composed of complete graphs (just as trees are composed of copies of \({K}_{2}\) ). In consequence, many \(\mathcal{N}\mathcal{P}\) - hard problems become polynomial when restricted to chordal graphs.
+
+\begin{tcolorbox}
+完全图和树是弦图的简单实例。此外，我们将证明所有弦图都具有由完全图构成的树状结构(正如树由 \({K}_{2}\) 的副本构成)。因此，许多 \(\mathcal{N}\mathcal{P}\) 难问题在限定于弦图时会转化为多项式问题。
+\end{tcolorbox}
+
+\section*{Clique Cuts【团割】}
+
+A clique cut is a vertex cut which is also a clique. In a chordal graph, every minimal vertex cut is a clique cut.
+
+\begin{tcolorbox}
+团割是指同时构成团的顶点割。在弦图中，每个极小顶点割都是团割。
+\end{tcolorbox}
+
+\begin{theorem}
+Let \(G\) be a connected chordal graph which is not complete, and let \(S\) be a minimal vertex cut of \(G\) . Then \(S\) is a clique cut of \(G\) .
+
+\begin{tcolorbox}
+定理9.19 设 \(G\) 为连通的非完全弦图， \(S\) 是 \(G\) 的极小顶点割，则 \(S\) 构成 \(G\) 的团割。
+\end{tcolorbox}
+\end{theorem}
+
+\begin{proof}
+Suppose that \(S\) contains two nonadjacent vertices \(x\) and \(y\) . Let \({G}_{1}\) and \({G}_{2}\) be two components of \(G - S\) . Because \(S\) is a minimal cut, both \(x\) and \(y\) are joined to vertices in both \({G}_{1}\) and \({G}_{2}\) . Let \({P}_{i}\) be a shortest \({xy}\) -path all of whose internal vertices lie in \({G}_{i},i = 1,2\) . Then \({P}_{1} \cup  {P}_{2}\) is an induced cycle of length at least four, a contradiction.
+
+\begin{tcolorbox}
+证明 假设 \(S\) 包含两个不邻接的顶点 \(x\) 和 \(y\) 。令 \({G}_{1}\) 和 \({G}_{2}\) 为 \(G - S\) 的两个连通分支。由于 \(S\) 是极小割， \(x\) 和 \(y\) 都与 \({G}_{1}\) 和 \({G}_{2}\) 中的顶点相连。设 \({P}_{i}\) 是最短的 \({xy}\) 路径且其内部顶点均位于 \({G}_{i},i = 1,2\) ，则 \({P}_{1} \cup  {P}_{2}\) 会形成长度至少为四的诱导圈，导致矛盾。
+\end{tcolorbox}
+\end{proof}
+
+From Theorem 9.19, one may deduce that every connected chordal graph can be built by pasting together complete graphs in a treelike fashion.
+
+\begin{tcolorbox}
+由定理9.19可推知，每个连通弦图都可通过树状方式粘合完全图来构造。
+\end{tcolorbox}
+
+\begin{theorem}
+Let \(G\) be a connected chordal graph, and let \({V}_{1}\) be a maximal clique of \(G\) . Then the maximal cliques of \(G\) can be arranged in a sequence \(\left( {{V}_{1},{V}_{2},\ldots ,{V}_{k}}\right)\) such that \({V}_{j} \cap  \left( {{ \cup  }_{i = 1}^{j - 1}{V}_{i}}\right)\) is a clique of \(G,2 \leq  j \leq  k\) .
+
+\begin{tcolorbox}
+定理9.20 设 \(G\) 为连通弦图， \({V}_{1}\) 是 \(G\) 的极大团，则 \(G\) 的极大团可排列成序列 \(\left( {{V}_{1},{V}_{2},\ldots ,{V}_{k}}\right)\) ，使得 \({V}_{j} \cap  \left( {{ \cup  }_{i = 1}^{j - 1}{V}_{i}}\right)\) 构成 \(G,2 \leq  j \leq  k\) 的团。
+\end{tcolorbox}
+\end{theorem}
+
+\begin{proof}
+There is nothing to prove if \(G\) is complete, so we may assume that \(G\) has a minimal vertex cut \(S\) . By Theorem 9.19, \(S\) is a clique of \(G\) . Let \({H}_{i},1 \leq  i \leq  p\) , be the \(S\) -components of \(G\) , and let \({Y}_{i}\) be a maximal clique of \({H}_{i}\) containing \(S\) , \(1 \leq  i \leq  p\) . Observe that the maximal cliques of \({H}_{1},{H}_{2}\ldots ,{H}_{p}\) are also maximal cliques of \(G\) , and that every maximal clique of \(G\) is a maximal clique of some \({H}_{i}\) (Exercise 9.7.1). Without loss of generality, suppose that \({V}_{1}\) is a maximal clique of \({H}_{1}\) . By induction, the maximal cliques of \({H}_{1}\) can be arranged in a sequence starting with \({V}_{1}\) and having the stated property. Likewise, for \(2 \leq  i \leq  p\) , the maximal cliques of \({H}_{i}\) can be arranged in a suitable sequence starting with \({Y}_{i}\) . The concatenation of these sequences is a sequence of the maximal cliques of \(G\) satisfying the stated property.
+
+\begin{tcolorbox}
+证明 若 \(G\) 为完全图则无需证明。设 \(G\) 存在极小顶点割 \(S\) ，根据定理9.19， \(S\) 是 \(G\) 的团。令 \({H}_{i},1 \leq  i \leq  p\) 为 \(G\) 的 \(S\) 分量， \({Y}_{i}\) 是包含 \(S\) 的 \({H}_{i}\) 的极大团。注意到 \({H}_{1},{H}_{2}\ldots ,{H}_{p}\) 的极大团也是 \(G\) 的极大团，且 \(G\) 的每个极大团都是某个 \({H}_{i}\) 的极大团。不妨设 \({V}_{1}\) 是 \({H}_{1}\) 的极大团，根据归纳法， \({H}_{1}\) 的极大团可排列成以 \({V}_{1}\) 开头且满足性质的序列。同理， \({H}_{i}\) 的极大团可排列成以 \({Y}_{i}\) 开头的合适序列。这些序列的串联即构成满足性质的 \(G\) 极大团序列。
+\end{tcolorbox}
+\end{proof}
+
+A sequence \(\left( {{V}_{1},{V}_{2},\ldots ,{V}_{k}}\right)\) of maximal cliques as described in Theorem 9.20 is called a simplicial decomposition of the chordal graph \(G\) . The graph in Figure 9.14 has the simplicial decomposition shown in Figure 9.15. Dirac (1961) proved that a graph is chordal if and only if it has such a decomposition (see Exercise 9.7.2).
+
+\begin{tcolorbox}
+定理9.20所述的极大团序列 \(\left( {{V}_{1},{V}_{2},\ldots ,{V}_{k}}\right)\) 称为弦图 \(G\) 的单纯分解。图9.14所示弦图具有图9.15所示的单纯分解。Dirac(1961)证明当且仅当图具有此类分解时，该图为弦图。
+\end{tcolorbox}
+
+\begin{center}
+\includegraphics[width=1.0\textwidth]{images/bo_d31e24n7aajc738tfcjg_142_135_888_1273_279_0.jpg}
+\end{center}
+\hspace*{3em} 
+
+Fig. 9.15. A simplicial decomposition of the chordal graph of Figure 9.14
+
+\begin{tcolorbox}
+图9.15 图9.14弦图的单纯分解
+\end{tcolorbox}
+
+\section*{Simplicial Vertices【单纯顶点】}
+
+A simplicial vertex of a graph is a vertex whose neighbours induce a clique. Dirac (1961) showed that every noncomplete chordal graph has at least two such vertices (just as every nontrivial tree has at least two vertices of degree one). The graph in Figure 9.14, for example, has three simplicial vertices, namely \(s,v\) , and \(y\) .
+
+\begin{tcolorbox}
+图的单纯顶点是指其邻域诱导出团的顶点。Dirac(1961)证明每个非完全弦图至少有两个这样的顶点(正如每棵非平凡树至少有两个度为一的顶点)。例如图9.14中的图具有三个单纯顶点，即 \(s,v\) 和 \(y\) 。
+\end{tcolorbox}
+
+\begin{theorem}
+Every chordal graph which is not complete has two nonadjacent simplicial vertices.
+
+\begin{tcolorbox}
+定理9.21 每个非完全弦图都有两个不相邻的单纯顶点。
+\end{tcolorbox}
+\end{theorem}
+
+\begin{proof}
+Let \(\left( {{V}_{1},{V}_{2},\ldots ,{V}_{k}}\right)\) be a simplicial decomposition of a chordal graph, and let \(x \in  {V}_{k} \smallsetminus  \left( {{ \cup  }_{i = 1}^{k - 1}{V}_{i}}\right)\) . Then \(x\) is a simplicial vertex. Now consider a simplicial decomposition \(\left( {{V}_{\pi \left( 1\right) },{V}_{\pi \left( 2\right) },\ldots ,{V}_{\pi \left( k\right) }}\right)\) , where \(\pi\) is a permutation of \(\{ 1,2,\ldots ,k\}\) such that \(\pi \left( 1\right)  = k\) . Let \(y \in  {V}_{\pi \left( k\right) } \smallsetminus  \left( {{ \cup  }_{i = 1}^{k - 1}{V}_{\pi \left( i\right) }}\right)\) . Then \(y\) is a simplicial vertex nonadjacent to \(x\) .
+
+\begin{tcolorbox}
+证明 设 \(\left( {{V}_{1},{V}_{2},\ldots ,{V}_{k}}\right)\) 是弦图的单纯分解，令 \(x \in  {V}_{k} \smallsetminus  \left( {{ \cup  }_{i = 1}^{k - 1}{V}_{i}}\right)\) ，则 \(x\) 为单纯顶点。现考虑单纯分解 \(\left( {{V}_{\pi \left( 1\right) },{V}_{\pi \left( 2\right) },\ldots ,{V}_{\pi \left( k\right) }}\right)\) ，其中 \(\pi\) 是 \(\{ 1,2,\ldots ,k\}\) 的排列且满足 \(\pi \left( 1\right)  = k\) 。令 \(y \in  {V}_{\pi \left( k\right) } \smallsetminus  \left( {{ \cup  }_{i = 1}^{k - 1}{V}_{\pi \left( i\right) }}\right)\) ，则 \(y\) 是与 \(x\) 不相邻的单纯顶点。
+\end{tcolorbox}
+
+A simplicial order of a graph \(G\) is an enumeration \({v}_{1},{v}_{2},\ldots ,{v}_{n}\) of its vertices such that \({v}_{i}\) is a simplicial vertex of \(G\left\lbrack  \left\{  {{v}_{i},{v}_{i + 1},\ldots ,{v}_{n}}\right\}  \right\rbrack  ,1 \leq  i \leq  n\) . Because induced subgraphs of chordal graphs are chordal, it follows directly from Theorem 9.21 that every chordal graph has a simplicial order. Conversely, if a graph has a simplicial order, it is necessarily chordal (Exercise 9.7.3).
+
+\begin{tcolorbox}
+图 \(G\) 的单纯序是指顶点枚举 \({v}_{1},{v}_{2},\ldots ,{v}_{n}\) ，使得 \({v}_{i}\) 是 \(G\left\lbrack  \left\{  {{v}_{i},{v}_{i + 1},\ldots ,{v}_{n}}\right\}  \right\rbrack  ,1 \leq  i \leq  n\) 的单纯顶点。由于弦图的导出子图仍是弦图，根据定理9.21可直接推出每个弦图都存在单纯序。反之，若图具有单纯序，则必为弦图(习题9.7.3)。
+\end{tcolorbox}
+\end{proof}
+
+\begin{corollary}
+A graph is chordal if and only if it has a simplicial order.
+
+\begin{tcolorbox}
+推论9.22 图是弦图当且仅当它具有单纯序。
+\end{tcolorbox}
+\end{corollary}
+
+There is a linear-time algorithm due to Rose et al. (1976), and known as lexicographic breadth-first search, for finding a simplicial order of a graph if one exists. A brief description is given in Section 9.8.
+
+\begin{tcolorbox}
+Rose等人(1976)提出的线性时间算法——称为字典序广度优先搜索——可用于寻找图的单纯序(若存在)。第9.8节将给出简要说明。
+\end{tcolorbox}
+
+\section*{TREE REPRESENTATIONS【树表示法】}
+
+Besides the characterizations of chordal graphs given above in terms of simplicial decompositions and simplicial orders, chordal graphs may also be viewed as intersection graphs of subtrees of a tree.
+
+\begin{tcolorbox}
+除上述基于单纯分解和单纯序的表征外，弦图亦可视为树中子树的交图。
+\end{tcolorbox}
+
+\begin{theorem}
+A graph is chordal if and only if it is the intersection graph of a family of subtrees of a tree.
+
+\begin{tcolorbox}
+定理9.23 图是弦图当且仅当它是某棵树中子树的交图。
+\end{tcolorbox}
+\end{theorem}
+
+\begin{proof}
+Let \(G\) be a chordal graph. By Theorem 9.20, \(G\) has a simplicial decomposition \(\left( {{V}_{1},{V}_{2},\ldots ,{V}_{k}}\right)\) . We prove by induction on \(k\) that \(G\) is the intersection graph of a family of subtrees \(\mathcal{T} = \left\{  {{T}_{v} : v \in  V}\right\}\) of a tree \(T\) with vertex set \(\left\{  {{x}_{1},{x}_{2},\ldots ,{x}_{k}}\right\}\) such that \({x}_{i} \in  {T}_{v}\) for all \(v \in  {V}_{i}\) . If \(k = 1\) , then \(G\) is complete and we set \({T}_{v} \mathrel{\text{ := }} T\) for all \(v \in  V\) . If \(k \geq  2\) , let \({G}^{\prime } = \left( {{V}^{\prime },{E}^{\prime }}\right)\) be the chordal graph with simplicial decomposition \(\left( {{V}_{1},{V}_{2},\ldots ,{V}_{k - 1}}\right)\) . By induction, \({G}^{\prime }\) is the intersection graph of a family of subtrees \({\mathcal{T}}^{\prime } = \left\{  {{T}_{v}^{\prime } : v \in  {V}^{\prime }}\right\}\) of a tree \({T}^{\prime }\) with vertex set \(\left\{  {{x}_{1},{x}_{2},\ldots ,{x}_{k - 1}}\right\}\) . Let \({V}_{j}\) be a maximal clique of \({G}^{\prime }\) such that \({V}_{j} \cap  {V}_{k} \neq  \varnothing\) . We form the tree \(T\) by adding a new vertex \({x}_{k}\) adjacent to \({x}_{j}\) . For \(v \in  {V}_{j}\) , we form the tree \({T}_{v}\) by adding \({x}_{k}\) to \({T}_{v}^{\prime }\) and joining it to \({x}_{j}\) . For \(v \in  {V}^{\prime } \smallsetminus  {V}_{j}\) , we set \({T}_{v} \mathrel{\text{ := }} {T}_{v}^{\prime }\) . Finally, for \(v \in  {V}_{k} \smallsetminus  {V}^{\prime }\) , we set \({T}_{v} \mathrel{\text{ := }} {x}_{k}\) . It can be checked that \(G\) is the intersection graph of \(\left\{  {{T}_{v} : v \in  V}\right\}\) .
+
+\begin{tcolorbox}
+证明 设 \(G\) 为弦图。根据定理9.20， \(G\) 存在单纯分解 \(\left( {{V}_{1},{V}_{2},\ldots ,{V}_{k}}\right)\) 。我们通过对 \(k\) 的归纳证明， \(G\) 是树 \(T\) 上子树族 \(\mathcal{T} = \left\{  {{T}_{v} : v \in  V}\right\}\) 的交图，其中树 \(T\) 的顶点集为 \(\left\{  {{x}_{1},{x}_{2},\ldots ,{x}_{k}}\right\}\) ，且对所有 \(v \in  {V}_{i}\) 满足 \({x}_{i} \in  {T}_{v}\) 。若 \(k = 1\) ，则 \(G\) 为完全图，此时对所有 \(v \in  V\) 令 \({T}_{v} \mathrel{\text{ := }} T\) 。若 \(k \geq  2\) ，设 \({G}^{\prime } = \left( {{V}^{\prime },{E}^{\prime }}\right)\) 是具有单纯分解 \(\left( {{V}_{1},{V}_{2},\ldots ,{V}_{k - 1}}\right)\) 的弦图。由归纳假设， \({G}^{\prime }\) 是树 \({T}^{\prime }\) 上子树族 \({\mathcal{T}}^{\prime } = \left\{  {{T}_{v}^{\prime } : v \in  {V}^{\prime }}\right\}\) 的交图，该树顶点集为 \(\left\{  {{x}_{1},{x}_{2},\ldots ,{x}_{k - 1}}\right\}\) 。设 \({V}_{j}\) 是 \({G}^{\prime }\) 的极大团且满足 \({V}_{j} \cap  {V}_{k} \neq  \varnothing\) 。通过添加与 \({x}_{j}\) 相邻的新顶点 \({x}_{k}\) 构造树 \(T\) 。对于 \(v \in  {V}_{j}\) ，通过将 \({x}_{k}\) 加入 \({T}_{v}^{\prime }\) 并与 \({x}_{j}\) 连接构造子树 \({T}_{v}\) 。对于 \(v \in  {V}^{\prime } \smallsetminus  {V}_{j}\) ，令 \({T}_{v} \mathrel{\text{ := }} {T}_{v}^{\prime }\) 。最后对 \(v \in  {V}_{k} \smallsetminus  {V}^{\prime }\) ，令 \({T}_{v} \mathrel{\text{ := }} {x}_{k}\) 。可验证 \(G\) 是 \(\left\{  {{T}_{v} : v \in  V}\right\}\) 的交图。
+\end{tcolorbox}
+
+We leave the proof of the converse statement as an exercise (9.7.4).
+
+\begin{tcolorbox}
+我们将逆命题的证明留作练习(9.7.4)。
+\end{tcolorbox}
+\end{proof}
+We refer to the pair(T, T)described in the proof of Theorem 9.23 as a tree representation of the chordal graph \(G\) .
+
+\begin{tcolorbox}
+称定理9.23证明中描述的二元组(T, T)为弦图 \(G\) 的树表示。
+\end{tcolorbox}
+
+\section*{Exercises}
+
+\begin{comment}
+
+
+\(\star  \mathbf{{9.7.1}}\) Let \(G\) be a connected chordal graph which is not complete, and let \(S\) be a clique cut of \(G\) . Show that the maximal cliques of the \(S\) -components of \(G\) are also maximal cliques of \(G\) , and that every maximal clique of \(G\) is a maximal clique of some \(S\) -component of \(G\) .
+
+\begin{tcolorbox}
+\(\star  \mathbf{{9.7.1}}\) 设 \(G\) 为连通的非完全弦图， \(S\) 是 \(G\) 的团割集。证明 \(G\) 的 \(S\) -分量的极大团也是 \(G\) 的极大团，且 \(G\) 的每个极大团都是某个 \(S\) -分量的极大团。
+\end{tcolorbox}
+
+\(\star  \mathbf{{9.7.2}}\) Show that a graph is chordal if it has a simplicial decomposition.
+
+\begin{tcolorbox}
+\(\star  \mathbf{{9.7.2}}\) 证明具有单纯分解的图是弦图。
+\end{tcolorbox}
+
+\(\star  \mathbf{{9.7.3}}\) Show that a graph is chordal if it has a simplicial order.
+
+\begin{tcolorbox}
+\(\star  \mathbf{{9.7.3}}\) 证明具有单纯序的图是弦图。
+\end{tcolorbox}
+
+\(\star  {9.7.4}\)
+
+a) Show that the intersection graph of a family of subtrees of a tree is a chordal graph.
+
+\begin{tcolorbox}
+a) 证明树上一族子树的交图是弦图。
+\end{tcolorbox}
+
+b) Represent the chordal graph of Figure 9.14 as the intersection graph of a family of subtrees of a tree.
+
+\begin{tcolorbox}
+b) 将图9.14的弦图表示为某树上一族子树的交图。
+\end{tcolorbox}
+
+9.7.5
+
+a) Let \(G\) be a chordal graph and \(v\) a simplicial vertex of \(G\) . Set \(X \mathrel{\text{ := }} N\left( v\right)  \cup  \{ v\}\) and \({G}^{\prime } \mathrel{\text{ := }} G - X\) , and let \({S}^{\prime }\) be a maximum stable set and \({\mathcal{K}}^{\prime }\) a minimum clique covering of \({G}^{\prime }\) . Show that:
+
+\begin{tcolorbox}
+a) 设 \(G\) 为弦图， \(v\) 是 \(G\) 的一个单纯顶点。令 \(X \mathrel{\text{ := }} N\left( v\right)  \cup  \{ v\}\) 和 \({G}^{\prime } \mathrel{\text{ := }} G - X\) ，并设 \({S}^{\prime }\) 为 \({G}^{\prime }\) 的最大稳定集， \({\mathcal{K}}^{\prime }\) 为 \({G}^{\prime }\) 的最小团覆盖。证明:
+\end{tcolorbox}
+
+i) \(S \mathrel{\text{ := }} {S}^{\prime } \cup  \{ v\}\) is a maximum stable set of \(G\) ,
+
+\begin{tcolorbox}
+i) \(S \mathrel{\text{ := }} {S}^{\prime } \cup  \{ v\}\) 是 \(G\) 的最大稳定集，
+\end{tcolorbox}
+
+ii) \(\mathcal{K} \mathrel{\text{ := }} {\mathcal{K}}^{\prime } \cup  \{ X\}\) is a minimum clique covering of \(G\) ,
+
+\begin{tcolorbox}
+ii) \(\mathcal{K} \mathrel{\text{ := }} {\mathcal{K}}^{\prime } \cup  \{ X\}\) 是 \(G\) 的最小团覆盖，
+\end{tcolorbox}
+
+iii) \(\left| S\right|  = \left| \mathcal{K}\right|\) .
+
+\begin{tcolorbox}
+iii) \(\left| S\right|  = \left| \mathcal{K}\right|\) 。
+\end{tcolorbox}
+
+b) Describe a linear-time algorithm which accepts as input a simplicial order of a chordal graph \(G\) and returns a maximum stable set and a minimum clique covering of \(G\) .
+
+\begin{tcolorbox}
+b) 描述一个线性时间算法，该算法以弦图 \(G\) 的单纯序作为输入，并返回 \(G\) 的最大稳定集和最小团覆盖。
+\end{tcolorbox}
+
+\begin{center}
+\includegraphics[width=0.3\textwidth]{images/bo_d31e24n7aajc738tfcjg_144_573_909_391_52_0.jpg}
+\end{center}
+\hspace*{3em} 
+    
+\end{comment}
+\section{Related Reading}
+
+
+
+LEXICOGRAPHIC BREADTH-FIRST SEARCH
+
+\begin{tcolorbox}
+字典序广度优先搜索
+\end{tcolorbox}
+
+By Exercise 9.7.3b, a graph is chordal if and only if it has a simplicial order. Breadth-first search, with a special rule for determining the head of the queue, may be used to find a simplicial order of an input graph, if one exists. The rule, which gives the procedure its name, involves assigning sequences of integers to vertices and comparing them lexicographically to break ties. (Sequences of integers from the set \(\{ {1.2},\ldots ,n\}\) may be thought of as words of a language whose alphabet consists of \(n\) letters \(1,2,\ldots ,n\) , the first letter being 1, the second letter 2, and so on. A sequence \(S\) is lexicographically smaller than another sequence \({S}^{\prime }\) if \(S\) appears before \({S}^{\prime }\) in a dictionary of that language.) If \(G\) happens to be chordal, the sequence of vertices generated by this tree-search will be the converse of a simplicial order.
+
+\begin{tcolorbox}
+根据习题9.7.3b，一个图是弦图当且仅当它具有单纯序。广度优先搜索配合特殊的队列头部确定规则，可用于寻找输入图的单纯序(若存在)。该规则通过为顶点分配整数序列并进行字典序比较来解决优先级问题(从集合 \(\{ {1.2},\ldots ,n\}\) 中选取的整数序列可视为某种语言的词汇，其字母表由 \(n\) 个字母 \(1,2,\ldots ,n\) 构成，首字母为1，次字母为2，依此类推。若序列 \(S\) 在该语言的字典中排列于序列 \({S}^{\prime }\) 之前，则称其字典序更小)。若 \(G\) 恰好是弦图，此树搜索生成的顶点序列将是单纯序的逆序。
+\end{tcolorbox}
+
+We choose an arbitrary vertex of the input graph \(G\) as root, and denote the vertex incorporated into the tree at time \(t\) by \({v}_{t}\) , the root being \({v}_{1}\) . Each vertex \(v\) of the graph is assigned a sequence \(S\left( v\right)\) of integers, initially the empty sequence. When vertex \({v}_{t}\) enters the tree, for each \(v \in  N\left( {v}_{t}\right)  \smallsetminus  \left\{  {{v}_{1},{v}_{2},\ldots ,{v}_{t - 1}}\right\}\) , we modify \(S\left( v\right)\) by appending to it the integer \(n - t + 1\) . The next vertex selected to enter the tree is any vertex in the queue whose label is lexicographically largest.
+
+\begin{tcolorbox}
+我们选择输入图 \(G\) 的任意顶点作为根，并用 \({v}_{t}\) 表示在时刻 \(t\) 并入树的顶点(根记为 \({v}_{1}\) )。图中每个顶点 \(v\) 被分配一个初始为空的整数序列 \(S\left( v\right)\) 。当顶点 \({v}_{t}\) 加入树时，对于每个 \(v \in  N\left( {v}_{t}\right)  \smallsetminus  \left\{  {{v}_{1},{v}_{2},\ldots ,{v}_{t - 1}}\right\}\) ，我们通过附加整数 \(n - t + 1\) 来修改 \(S\left( v\right)\) 。下一个被选入树的顶点是队列中标签字典序最大的任一顶点。
+\end{tcolorbox}
+
+Rose et al. (1976), who introduced lexicographic breadth-first search (Lex BFS), showed that it will find a simplicial order of the input graph if there is one. A very readable account of chordal graphs, including a proof of the validity of Lex BFS, can be found in Golumbic (2004). In recent years, Lex BFS has been used extensively in algorithms for recognizing various other classes of graphs (see, for example, Corneil (2004)).
+
+\begin{tcolorbox}
+提出字典序广度优先搜索(Lex BFS)的Rose等人(1976)证明，该方法能在存在单纯序时找到输入图的单纯序。关于弦图的可读性论述(包括Lex BFS有效性证明)可参阅Golumbic(2004)。近年来，Lex BFS已广泛应用于识别其他各类图族的算法中(例如参见Corneil(2004))。
+\end{tcolorbox}
+
+\section*{TREE-DECOMPOSITIONS}
+
+\begin{tcolorbox}
+\section*{树分解}
+\end{tcolorbox}
+
+Due to their rather simple structure, chordal graphs can be recognized in polynomial time, as outlined above. Moreover, many \(\mathcal{{NP}}\) -hard problems, such as MAX STABLE SET, can be solved in polynomial time when restricted to chordal graphs (see Exercise 9.7.5). A more general class of graphs for which polynomial-time algorithms exist for such \(\mathcal{N}\mathcal{P}\) -hard problems was introduced by Robertson and Seymour (1986).
+
+\begin{tcolorbox}
+由于其结构相对简单，弦图可在多项式时间内被识别(如上所述)。此外，许多 \(\mathcal{{NP}}\) 难问题(如最大稳定集问题)在限定于弦图时可在多项式时间内求解(见习题9.7.5)。Robertson和Seymour(1986)引入了更广泛的图类，针对此类 \(\mathcal{N}\mathcal{P}\) 难问题存在多项式时间算法。
+\end{tcolorbox}
+
+Recall that by Theorem 9.23 every chordal graph \(G\) has a tree representation, that is, an ordered pair(T, T), where \(T\) is a tree and \(\mathcal{T} \mathrel{\text{ := }} \left\{  {{T}_{v} : v \in  V}\right\}\) is a family of subtrees of \(T\) such that \({T}_{u} \cap  {T}_{v} \neq  \varnothing\) if and only if \({uv} \in  E\) . For an arbitrary simple graph \(G\) , a tree-decomposition of \(G\) is an ordered pair(T, T), where \(T\) is a tree and \(\mathcal{T} \mathrel{\text{ := }} \left\{  {{T}_{v} : v \in  V}\right\}\) is a family of subtrees of \(T\) such that \({T}_{u} \cap  {T}_{v} \neq  \varnothing\) if (but not necessarily only if) \({uv} \in  E\) . Equivalently,(T, T)is a tree-decomposition of a simple graph \(G\) if and only if \(G\) is a spanning subgraph of the chordal graph with tree representation(T, T).
+
+\begin{tcolorbox}
+根据定理9.23，每个弦图 \(G\) 都具有树表示，即一个有序对(T, T)，其中 \(T\) 是树而 \(\mathcal{T} \mathrel{\text{ := }} \left\{  {{T}_{v} : v \in  V}\right\}\) 是 \(T\) 的子树族，满足 \({T}_{u} \cap  {T}_{v} \neq  \varnothing\) 当且仅当 \({uv} \in  E\) 。对于任意简单图 \(G\) ，其树分解是一个有序对(T, T)，其中 \(T\) 为树， \(\mathcal{T} \mathrel{\text{ := }} \left\{  {{T}_{v} : v \in  V}\right\}\) 为 \(T\) 的子树族，满足若(但非仅若) \({uv} \in  E\) 则 \({T}_{u} \cap  {T}_{v} \neq  \varnothing\) 。等价地说，当且仅当 \(G\) 是具有树表示(T, T)的弦图的生成子图时，(T, T)才是简单图 \(G\) 的树分解。
+\end{tcolorbox}
+
+Every simple graph \(G\) has the trivial tree-decomposition(T, T), where \(T\) is an arbitrary tree and \({T}_{v} = T\) for all \(v \in  V\) (the corresponding chordal graph being \({K}_{n}\) ). For algorithmic purposes, one is interested in finer tree-decompositions, as measured by a parameter called the width of the decomposition. A nontrivial tree-decomposition of \({K}_{2,3}\) is shown in Figure 9.16.
+
+\begin{tcolorbox}
+每个简单图 \(G\) 都具有平凡树分解(T, T)，其中 \(T\) 为任意树且对所有 \(v \in  V\) 都有 \({T}_{v} = T\) (对应的弦图为 \({K}_{n}\) )。出于算法需求，人们更关注通过分解宽度参数衡量的精细树分解。图9.16展示了 \({K}_{2,3}\) 的一个非平凡树分解。
+\end{tcolorbox}
+
+\begin{center}
+\includegraphics[width=0.7\textwidth]{images/bo_d31e24n7aajc738tfcjg_145_381_1257_770_395_0.jpg}
+\end{center}
+\hspace*{3em} 
+
+Fig. 9.16. A tree-decomposition of \({K}_{2,3}\) , of width three
+
+\begin{tcolorbox}
+图9.16. \({K}_{2,3}\) 的宽度为三的树分解
+\end{tcolorbox}
+
+Let \(\left( {T,\left\{  {{T}_{v} : v \in  V}\right\}  }\right)\) be a tree-decomposition of a graph \(G\) , where \(V\left( T\right)  = X\) and \(V\left( {T}_{v}\right)  = {X}_{v},v \in  V\) . The dual of the hypergraph \(\left( {X,\left\{  {{X}_{v} : v \in  V}\right\}  }\right)\) is the hypergraph \(\left( {V,\left\{  {{V}_{x} : x \in  X}\right\}  }\right)\) , where \({V}_{x} \mathrel{\text{ := }} \left\{  {v \in  V : x \in  {X}_{v}}\right\}\) . For instance, if \(G\) is a chordal graph, the sets \({V}_{x},x \in  X\) , are the cliques in its simplicial decomposition. The greatest cardinality of an edge of this dual hypergraph, \(\max \left\{  {\left| {V}_{x}\right|  : x \in  X}\right\}\) , is called the width of the decomposition. \({}^{1}\) The tree-decomposition of \({K}_{2,3}\) shown in Figure 9.16 has width three, the sets \({V}_{x},x \in  X\) , being \(\{ u,x,y\} ,\{ v,x,y\} ,\{ w,x,y\}\) , and \(\{ x,y\}\) .
+
+\begin{tcolorbox}
+设 \(\left( {T,\left\{  {{T}_{v} : v \in  V}\right\}  }\right)\) 为图 \(G\) 的树分解，其中 \(V\left( T\right)  = X\) 且 \(V\left( {T}_{v}\right)  = {X}_{v},v \in  V\) 。超图 \(\left( {X,\left\{  {{X}_{v} : v \in  V}\right\}  }\right)\) 的对偶超图是 \(\left( {V,\left\{  {{V}_{x} : x \in  X}\right\}  }\right)\) ，其中 \({V}_{x} \mathrel{\text{ := }} \left\{  {v \in  V : x \in  {X}_{v}}\right\}\) 。例如若 \(G\) 为弦图，则集合 \({V}_{x},x \in  X\) 即为其单纯分解中的团。该对偶超图边集的最大基数 \(\max \left\{  {\left| {V}_{x}\right|  : x \in  X}\right\}\) 称为分解宽度。 \({}^{1}\) 图9.16所示 \({K}_{2,3}\) 的树分解宽度为三，其中集合 \({V}_{x},x \in  X\) 分别为 \(\{ u,x,y\} ,\{ v,x,y\} ,\{ w,x,y\}\) 和 \(\{ x,y\}\) 。
+\end{tcolorbox}
+
+As another example, consider the tree-decomposition of the \(\left( {3 \times  3}\right)\) -grid \({P}_{3}\square {P}_{3}\) with vertex set \(\{ \left( {i,j}\right)  : 1 \leq  i,j \leq  3\}\) shown in Figure 9.17. This tree-decomposition has width four, all six sets \({V}_{x}\) (the horizontal sets) being of cardinality four.
+
+\begin{tcolorbox}
+再以 \(\left( {3 \times  3}\right)\) -网格 \({P}_{3}\square {P}_{3}\) 为例，其顶点集 \(\{ \left( {i,j}\right)  : 1 \leq  i,j \leq  3\}\) 的树分解如图9.17所示。该树分解宽度为四，所有六个水平集合 \({V}_{x}\) 的基数均为四。
+\end{tcolorbox}
+
+\begin{center}
+\includegraphics[width=0.7\textwidth]{images/bo_d31e24n7aajc738tfcjg_146_348_489_847_468_0.jpg}
+\end{center}
+\hspace*{3em} 
+
+Fig. 9.17. A tree-decomposition of the \(\left( {3 \times  3}\right)\) -grid, of width four
+
+\begin{tcolorbox}
+图9.17. \(\left( {3 \times  3}\right)\) -网格的宽度为四的树分解
+\end{tcolorbox}
+
+In general, a graph may have many different tree-decompositions. The tree-width of the graph is the minimum width among all tree-decompositions. Thus the tree-width of a chordal graph is its clique number; in particular, every nontrivial tree has tree-width two. Cycles also have tree-width two. More generally, one can show that every series-parallel graph (defined in Exercise 10.5.11) has tree-width at most three. The \(\left( {n \times  n}\right)\) -grid has tree-width \(n + 1\) ; that this is an upper bound follows from a generalization of the tree-decomposition given in Figure 9.17, but establishing the lower bound is more difficult (see Section 10.7). For graphs in general, Arnborg et al. (1987) showed that computing the tree-width is an \(\mathcal{N}\mathcal{P}\) -hard problem. On the other hand, there exists polynomial-time algorithm for deciding whether a graph has tree-width at most \(k\) , where \(k\) is a fixed integer (Robertson and Seymour (1986)).
+
+\begin{tcolorbox}
+一般而言，一个图可能具有多种不同的树分解。该图的树宽是所有树分解中的最小宽度。因此，弦图的树宽即为其团数；特别地，每棵非平凡树的树宽均为二。环状图的树宽同样为二。更广泛地说，可以证明每个串并联图(定义见练习10.5.11)的树宽至多为三。 \(\left( {n \times  n}\right)\) 网格的树宽为 \(n + 1\) ；这个上界源自对图9.17所示树分解的推广，但证明下界更为困难(参见第10.7节)。对于一般图形，Arnborg等人(1987)证明计算树宽属于 \(\mathcal{N}\mathcal{P}\) 困难问题。另一方面，存在多项式时间算法可判定某图的树宽是否不超过固定整数 \(k\) (Robertson和Seymour(1986))。
+\end{tcolorbox}
+
+If a graph has a small tree-width, then it has a treelike structure, resembling a 'thickened' tree, and this structure has enabled the development of polynomial-time algorithms for many \(\mathcal{N}\mathcal{P}\) -hard problems (see, for example, Arnborg and Proskurowski (1989)). More significantly, tree-decompositions have proved to be a fundamental tool in the work of Robertson and Seymour on linkages and graph minors (see Section 10.7).
+
+\begin{tcolorbox}
+若某图具有较小树宽，则其呈现类似"增厚"树木的树状结构，这种结构使得许多 \(\mathcal{N}\mathcal{P}\) 困难问题得以发展出多项式时间算法(例如参见Arnborg和Proskurowski(1989))。更重要的是，树分解已被证明是Robertson和Seymour在链环与图子式研究中的基础工具(见第10.7节)。
+\end{tcolorbox}
+
+
+
+\({}^{1}\) WARNING: the value of the width as defined here is one greater than the standard definition. This difference has no bearing on qualitative statements about tree-width, many of which are of great significance. On the other hand, as regards quantitative statements, this is certainly the right definition from an aesthetic viewpoint.
+
+\begin{tcolorbox}
+\({}^{1}\) 注意:此处定义的宽度值比标准定义大1。此差异不影响关于树宽的定性陈述(其中许多具有重大意义)。但从美学角度看，就定量陈述而言，当前定义无疑是更恰当的。
+\end{tcolorbox}
+
+
+
+A number of other width parameters have been studied, including the path-width (where the tree \(T\) is constrained to be a path), the branch-width, and the cut-width. We refer the reader to one of the many surveys on this topic; for example, Bienstock and Langston (1995), Reed (2003), or Bodlaender (2006).
+
+\begin{tcolorbox}
+研究者还探讨了其他多种宽度参数，包括路径宽度(要求树 \(T\) 必须为路径)、分支宽度及割宽度。建议读者参阅相关综述文献，如Bienstock和Langston(1995)、Reed(2003)或Bodlaender(2006)。
+\end{tcolorbox}

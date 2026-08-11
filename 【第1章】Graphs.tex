@@ -1,0 +1,2561 @@
+
+
+\section{Graphs and Their Representation【图及其表示方法】}
+
+\subsection{Definitions and Examples}
+
+Many real-world situations can conveniently be described by means of a diagram consisting of a set of points together with lines joining certain pairs of these points. For example, the points could represent people, with lines joining pairs of friends; or the points might be communication centres, with lines representing communication links. Notice that in such diagrams one is mainly interested in whether two given points are joined by a line; the manner in which they are joined is immaterial. A mathematical abstraction of situations of this type gives rise to the concept of a graph.
+
+\begin{tcolorbox}
+许多现实场景可以便捷地通过由一组点及连接某些点对的线构成的图表来描述。例如，这些点可代表人，连线表示朋友关系；或这些点代表通信中心，连线表示通信链路。需注意的是，在此类图表中，我们主要关注两个给定点是否被线连接，而连接方式无关紧要。这类情境的数学抽象便催生了图论中"图"的概念。
+\end{tcolorbox}
+
+A graph \(G\) is an ordered pair \(\left( {V\left( G\right) ,E\left( G\right) }\right)\) consisting of a set \(V\left( G\right)\) of vertices and a set \(E\left( G\right)\) , disjoint from \(V\left( G\right)\) , of edges, together with an incidence function \({\psi }_{G}\) that associates with each edge of \(G\) an unordered pair of (not necessarily distinct) vertices of \(G\) . If \(e\) is an edge and \(u\) and \(v\) are vertices such that \({\psi }_{G}\left( e\right)  =\)  \(\{ u,v\}\) , then \(e\) is said to join \(u\) and \(v\) , and the vertices \(u\) and \(v\) are called the ends of \(e\) . We denote the numbers of vertices and edges in \(G\) by \(v\left( G\right)\) and \(e\left( G\right)\) ; these two basic parameters are called the order and size of \(G\) , respectively.
+
+\begin{tcolorbox}
+图 \(G\) 是由顶点集 \(V\left( G\right)\) 与边集 \(E\left( G\right)\) (与 \(V\left( G\right)\) 互不相交)构成的有序对 \(\left( {V\left( G\right) ,E\left( G\right) }\right)\) ，并配有关联函数 \({\psi }_{G}\) ，该函数将 \(G\) 的每条边映射到 \(G\) 的一个无序顶点对(顶点可相同)。若边 \(e\) 满足 \({\psi }_{G}\left( e\right)  =\)  \(\{ u,v\}\) 连接顶点 \(u\) 与 \(v\) ，则称 \(u\) 和 \(v\) 为边 \(e\) 的端点。我们用 \(v\left( G\right)\) 和 \(e\left( G\right)\) 分别表示 \(G\) 的顶点数与边数，这两个基本参数称为图的阶和规模。
+\end{tcolorbox}
+
+Two examples of graphs should serve to clarify the definition. For notational simplicity, we write \({uv}\) for the unordered pair \(\{ u,v\}\) .
+
+\begin{tcolorbox}
+以下两个图例将帮助阐明定义。为简化标记，我们用 \({uv}\) 表示无序对 \(\{ u,v\}\) 。
+\end{tcolorbox}
+\begin{example}
+
+\[
+G = \left( {V\left( G\right) ,E\left( G\right) }\right)
+\]
+
+where
+
+\[
+V\left( G\right)  = \{ u,v,w,x,y\}
+\]
+
+\[
+E\left( G\right)  = \{ a,b,c,d,e,f,g,h\}
+\]
+
+and \({\psi }_{G}\) is defined by
+
+\[
+{\psi }_{G}\left( a\right)  = {uv}\;{\psi }_{G}\left( b\right)  = {uu}\;{\psi }_{G}\left( c\right)  = {vw}\;{\psi }_{G}\left( d\right)  = {wx}
+\]
+
+\[
+{\psi }_{G}\left( e\right)  = {vx}\;{\psi }_{G}\left( f\right)  = {wx}\;{\psi }_{G}\left( g\right)  = {ux}\;{\psi }_{G}\left( h\right)  = {xy}
+\]
+\end{example}
+\begin{example}
+
+\[
+H = \left( {V\left( H\right) ,E\left( H\right) }\right)
+\]
+
+where
+
+\begin{tcolorbox}
+其中
+\end{tcolorbox}
+
+\[
+V\left( H\right)  = \left\{  {{v}_{0},{v}_{1},{v}_{2},{v}_{3},{v}_{4},{v}_{5}}\right\}
+\]
+
+\[
+E\left( H\right)  = \left\{  {{e}_{1},{e}_{2},{e}_{3},{e}_{4},{e}_{5},{e}_{6},{e}_{7},{e}_{8},{e}_{9},{e}_{10}}\right\}
+\]
+
+and \({\psi }_{H}\) is defined by
+
+\begin{tcolorbox}
+且 \({\psi }_{H}\) 定义为
+\end{tcolorbox}
+
+\({\psi }_{H}\left( {e}_{1}\right)  = {v}_{1}{v}_{2}\;{\psi }_{H}\left( {e}_{2}\right)  = {v}_{2}{v}_{3}\;{\psi }_{H}\left( {e}_{3}\right)  = {v}_{3}{v}_{4}\;{\psi }_{H}\left( {e}_{4}\right)  = {v}_{4}{v}_{5}\;{\psi }_{H}\left( {e}_{5}\right)  = {v}_{5}{v}_{1}\)
+
+\({\psi }_{H}\left( {e}_{6}\right)  = {v}_{0}{v}_{1}\;{\psi }_{H}\left( {e}_{7}\right)  = {v}_{0}{v}_{2}\;{\psi }_{H}\left( {e}_{8}\right)  = {v}_{0}{v}_{3}\;{\psi }_{H}\left( {e}_{9}\right)  = {v}_{0}{v}_{4}\;{\psi }_{H}\left( {e}_{10}\right)  = {v}_{0}{v}_{5}\)
+\end{example}
+
+\subsection{Drawings of Graphs【图的图示法】}
+
+Graphs are so named because they can be represented graphically, and it is this graphical representation which helps us understand many of their properties. Each vertex is indicated by a point, and each edge by a line joining the points representing its ends. Diagrams of \(G\) and \(H\) are shown in Figure 1.1. (For clarity, vertices are represented by small circles.)
+
+\begin{tcolorbox}
+图之所以得名，正因其可用图形表示，这种可视化呈现有助于理解其诸多性质。每个顶点用点表示，每条边用连接其端点的线表示。图1.1展示了 \(G\) 和 \(H\) 的图示(为清晰起见，顶点用小圆圈表示)。
+\end{tcolorbox}
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.9\textwidth]{images/bo_d2kros3ef24c73b1929g_8_257_182_1023_422_0.jpg}
+    \caption{Diagrams of the graphs \(G\) and \(H\)【图 \(G\) 与 \(H\) 的图示】}
+    \label{}
+\end{figure}
+
+There is no single correct way to draw a graph; the relative positions of points representing vertices and the shapes of lines representing edges usually have no significance. In Figure 1.1, the edges of \(G\) are depicted by curves, and those of \(H\) by straight-line segments. A diagram of a graph merely depicts the incidence relation holding between its vertices and edges. However, we often draw a diagram of a graph and refer to it as the graph itself; in the same spirit, we call its points 'vertices' and its lines 'edges'.
+
+\begin{tcolorbox}
+绘制图并无唯一正确方式——顶点位置的相对关系及边线的形状通常无关紧要。图1.1中， \(G\) 的边用曲线绘制， \(H\) 的边用直线段绘制。图的图示仅展现其顶点与边之间的关联关系。但实践中，我们常将图示直接称为图本身，并称图中的点为"顶点"，线为"边"。
+\end{tcolorbox}
+
+Most of the definitions and concepts in graph theory are suggested by this graphical representation. The ends of an edge are said to be incident with the edge, and vice versa. Two vertices which are incident with a common edge are adjacent, as are two edges which are incident with a common vertex, and two distinct adjacent vertices are neighbours. The set of neighbours of a vertex \(v\) in a graph \(G\) is denoted by \({N}_{G}\left( v\right)\) .
+
+\begin{tcolorbox}
+图论中大多数定义与概念都源于这种图形表示。边的端点称为与该边关联，反之亦然。共享同一条边的两个顶点互为邻接，共享同一顶点的两条边亦互为邻接，两个不同邻接顶点互为邻居。图 \(G\) 中顶点 \(v\) 的邻居集记作 \({N}_{G}\left( v\right)\) 。
+\end{tcolorbox}
+
+An edge with identical ends is called a loop, and an edge with distinct ends a link. Two or more links with the same pair of ends are said to be parallel edges. In the graph \(G\) of Figure 1.1, the edge \(b\) is a loop, and all other edges are links; the edges \(d\) and \(f\) are parallel edges.
+
+\begin{tcolorbox}
+端点相同的边称为自环，端点不同的边称为连杆。具有相同端点对的多条连杆称为平行边。在图1.1的 \(G\) 中，边 \(b\) 是自环，其余均为连杆；边 \(d\) 与 \(f\) 是平行边。
+\end{tcolorbox}
+
+Throughout the book, the letter \(G\) denotes a graph. Moreover, when there is no scope for ambiguity, we omit the letter \(G\) from graph-theoretic symbols and write, for example, \(V\) and \(E\) instead of \(V\left( G\right)\) and \(E\left( G\right)\) . In such instances, we denote the numbers of vertices and edges of \(G\) by \(n\) and \(m\) , respectively.
+
+\begin{tcolorbox}
+全书采用字母 \(G\) 表示图。若无歧义，图论符号中可省略该字母，例如用 \(V\) 和 \(E\) 替代 \(V\left( G\right)\) 与 \(E\left( G\right)\) 。此时， \(G\) 的顶点数与边数分别记作 \(n\) 和 \(m\) 。
+\end{tcolorbox}
+
+A graph is finite if both its vertex set and edge set are finite. In this book, we mainly study finite graphs, and the term 'graph' always means 'finite graph'. The graph with no vertices (and hence no edges) is the null graph. Any graph with just one vertex is referred to as trivial. All other graphs are nontrivial. We admit the null graph solely for mathematical convenience. Thus, unless otherwise specified, all graphs under discussion should be taken to be nonnull.
+
+\begin{tcolorbox}
+当顶点集与边集均为有限集时，该图称为有限图。本书主要研究有限图，术语"图"默认指"有限图"。无顶点(故无边)的图称为空图。仅含单个顶点的图称为\textbf{平凡图}，其余皆为非平凡图。引入空图仅出于数学便利性考量，故除非特别说明，所讨论的图均默认为非空图。
+\end{tcolorbox}
+
+A graph is simple if it has no loops or parallel edges. The graph \(H\) in Example 2 is simple, whereas the graph \(G\) in Example 1 is not. Much of graph theory is concerned with the study of simple graphs.
+
+\begin{tcolorbox}
+若图不含自环与平行边，则称其为\textbf{简单图}。示例2中的图 \(H\) 为简单图，而示例1中的 \(G\) 则非简单图。图论研究多聚焦于简单图。
+\end{tcolorbox}
+
+A set \(V\) , together with a set \(E\) of two-element subsets of \(V\) , defines a simple graph$(V, E)$, where the ends of an edge \({uv}\) are precisely the vertices \(u\) and \(v\) . Indeed, in any simple graph we may dispense with the incidence function \(\psi\) by renaming each edge as the unordered pair of its ends. In a diagram of such a graph, the labels of the edges may then be omitted.
+
+\begin{tcolorbox}
+集合 \(V\) 与其二元素子集族 \(E\) 可定义简单图(V, E)，其中边 \({uv}\) 的端点恰为顶点 \(u\) 与 \(v\) 。事实上，任何简单图均可通过将边重命名为无序端点对来省略关联函数 \(\psi\) 。此类图的图示中可省略边标签。
+\end{tcolorbox}
+
+\subsection{SPECIAL FAMILIES OF GRAPHS【特殊图族】}
+
+Certain types of graphs play prominent roles in graph theory. A complete graph is a simple graph in which any two vertices are adjacent, an empty graph one in which no two vertices are adjacent (that is, one whose edge set is empty). A graph is bipartite if its vertex set can be partitioned into two subsets \(X\) and \(Y\) so that every edge has one end in \(X\) and one end in \(Y\) ; such a partition(X, Y)is called a bipartition of the graph, and \(X\) and \(Y\) its parts. We denote a bipartite graph \(G\) with bipartition(X, Y)by \(G\left\lbrack  {X,Y}\right\rbrack\) . If \(G\left\lbrack  {X,Y}\right\rbrack\) is simple and every vertex in \(X\) is joined to every vertex in \(Y\) , then \(G\) is called a complete bipartite graph. A star is a complete bipartite graph \(G\left\lbrack  {X,Y}\right\rbrack\) with \(\left| X\right|  = 1\) or \(\left| Y\right|  = 1\) . Figure 1.2 shows diagrams of a complete graph, a complete bipartite graph, and a star.
+
+\begin{tcolorbox}
+特定类型图在图论中具有重要地位。\textbf{完全图}是任意两顶点皆相邻的简单图，\textbf{空图}则是任意两顶点均不相邻之图(即边集为空)。若图的顶点集可划分为 \(X\) 与 \(Y\) ，使每条边一端属 \(X\) 另一端属 \(Y\) ，则称该图为\textbf{二分图}；此划分$(X, Y)$称为图的二分划， \(X\) 与 \(Y\) 称为其部集。具有二分划$(X, Y)$的二分图 \(G\) 记作 \(G\left\lbrack  {X,Y}\right\rbrack\) 。若 \(G\left\lbrack  {X,Y}\right\rbrack\) 为简单图且 \(X\) 中每个顶点均与 \(Y\) 中所有顶点相连，则称 \(G\) 为\textbf{完全二分图}。\textbf{星图}是完全二分图 \(G\left\lbrack  {X,Y}\right\rbrack\) 满足 \(\left| X\right|  = 1\) 或 \(\left| Y\right|  = 1\) 的情形。图1.2展示了完全图、完全二分图及星图的图示。
+\end{tcolorbox}
+
+\begin{figure}[htbp]
+    \centering
+        \includegraphics[width=1.0\textwidth]{images/bo_d2kros3ef24c73b1929g_9_199_1013_1143_375_0.jpg}
+    \caption{(a) A complete graph, (b) a complete bipartite graph, and (c) a star【(a)完全图 (b)完全二分图 (c)星图】}
+    \label{}
+\end{figure}
+
+A path is a simple graph whose vertices can be arranged in a linear sequence in such a way that two vertices are adjacent if they are consecutive in the sequence, and are nonadjacent otherwise. Likewise, a cycle on three or more vertices is a simple graph whose vertices can be arranged in a cyclic sequence in such a way that two vertices are adjacent if they are consecutive in the sequence, and are nonadjacent otherwise; a cycle on one vertex consists of a single vertex with a loop, and a cycle on two vertices consists of two vertices joined by a pair of parallel edges. The length of a path or a cycle is the number of its edges. A path or cycle of length \(k\) is called a \(k\) -path or \(k\) -cycle, respectively; the path or cycle is odd or even according to the parity of \(k\) . A 3-cycle is often called a triangle, a 4-cycle a quadrilateral, a 5-cycle a pentagon, a 6-cycle a hexagon, and so on. Figure 1.3 depicts a 3-path and a 5-cycle.
+
+\begin{tcolorbox}
+\textbf{路径}是指顶点可线性排列的简单图，其中当且仅当两顶点在序列中相邻时才存在边相连。类似地，三元及以上\textbf{环}是指顶点可环形排列的简单图，当且仅当两顶点序列相邻时存在边；单顶点环由带自环的顶点构成，双顶点环由一对平行边连接的两个顶点构成。路径或环的长度指其\textbf{边数}。长度为 \(k\) 的路径或环分别称为 \(k\) -路径或 \(k\) -环；根据 \(k\) 的奇偶性称其为\textbf{奇或偶路径/环}。3-环常称三角形，4-环称四边形，5-环称五边形，6-环称六边形，以此类推。图1.3展示了一条3-路径与一个5-环。
+\end{tcolorbox}
+
+\begin{figure}[htbp]
+    \centering
+        \includegraphics[width=0.6\textwidth]{images/bo_d2kros3ef24c73b1929g_10_437_180_658_335_0.jpg}
+    \caption{(a) A path of length three, and (b) a cycle of length five【(a)长度为三的路径 (b)长度为五的环】}
+    \label{}
+\end{figure}
+
+A graph is connected if, for every partition of its vertex set into two nonempty sets \(X\) and \(Y\) , there is an edge with one end in \(X\) and one end in \(Y\) ; otherwise the graph is disconnected. In other words, a graph is disconnected if its vertex set can be partitioned into two nonempty subsets \(X\) and \(Y\) so that no edge has one end in \(X\) and one end in \(Y\) . (It is instructive to compare this definition with that of a bipartite graph.) Examples of connected and disconnected graphs are displayed in Figure 1.4.
+
+\begin{tcolorbox}
+若对于图的顶点集被划分为两个非空集 \(X\) 和 \(Y\) 的每一种情况，都存在一条边其一端在 \(X\) 而另一端在 \(Y\) ，则该图是\textbf{连通}的；否则就是不连通的。换言之，若图的顶点集能被划分为两个非空子集 \(X\) 和 \(Y\) ，且不存在任何边其一端在 \(X\) 而另一端在 \(Y\) ，则该图是\textbf{不连通}的。(将此定义与二分图的定义进行对比颇具启发性。)图1.4展示了连通图与非连通图的实例。
+\end{tcolorbox}
+
+\begin{figure}[htbp]
+    \centering
+        \includegraphics[width=0.9\textwidth]{images/bo_d2kros3ef24c73b1929g_10_229_1006_1084_325_0.jpg}
+    \caption{(a) A connected graph, and (b) a disconnected graph(a)连通图与(b)非连通图
+}
+    \label{}
+\end{figure}
+
+As observed earlier, examples of graphs abound in the real world. Graphs also arise naturally in the study of other mathematical structures such as polyhedra, lattices, and groups. These graphs are generally defined by means of an adjacency rule, prescribing which unordered pairs of vertices are edges and which are not. A number of such examples are given in the exercises at the end of this section and in Section 1.3.
+
+\begin{tcolorbox}
+如前所述，现实世界中存在大量图的实例。在研究多面体、格结构和群等其他数学结构时，图也会自然出现。这类图通常通过邻接规则来定义，该规则规定了哪些无序顶点对构成边而哪些不构成。本节末尾及1.3节的习题中提供了若干此类实例。
+\end{tcolorbox}
+
+For the sake of clarity, we observe certain conventions in representing graphs by diagrams: we do not allow an edge to intersect itself, nor let an edge pass through a vertex that is not an end of the edge; clearly, this is always possible. However, two edges may intersect at a point that does not correspond to a vertex, as in the drawings of the first two graphs in Figure 1.2. A graph which can be drawn in the plane in such a way that edges meet only at points corresponding to their common ends is called a planar graph, and such a drawing is called a planar embedding of the graph. For instance, the graphs \(G\) and \(H\) of Examples 1 and 2 are both planar, even though there are crossing edges in the particular drawing of \(G\) shown in Figure 1.1. The first two graphs in Figure 1.2, on the other hand, are not planar, as proved later.
+
+\begin{tcolorbox}
+为清晰起见，我们在用图示表示图时遵循以下约定:不允许边自相交，也不允许边穿过非其端点的顶点；显然这总是可以实现的。但两条边可以在非顶点处相交，如图1.2前两图所示。若一个图能在平面中绘制且其边仅在公共端点处相交，则称为\textbf{平面图}，这种绘制方式称为图的\textbf{平面嵌入}。例如，例1和例2中的图 \(G\) 与 \(H\) 都是平面图，尽管图1.1中 \(G\) 的特定绘制存在边交叉。而图1.2的前两图则如后文所证是非平面的。
+\end{tcolorbox}
+
+Although not all graphs are planar, every graph can be drawn on some surface so that its edges intersect only at their ends. Such a drawing is called an embedding of the graph on the surface. Figure 1.21 provides an example of an embedding of a graph on the torus. Embeddings of graphs on surfaces are discussed in Chapter 3 and, more thoroughly, in Chapter 10.
+
+\begin{tcolorbox}
+虽然并非所有图都是平面图，但每个图都可在某个曲面上绘制，使得其边仅在端点处相交。这种绘制称为图在\textbf{曲面上的嵌入}。图1.21展示了环面上图嵌入的实例。图在曲面上的嵌入将在第3章讨论，并在第10章深入探讨。
+\end{tcolorbox}
+
+\subsection{INCIDENCE AND ADJACENCY MATRICES【关联矩阵与邻接矩阵】}
+
+Although drawings are a convenient means of specifying graphs, they are clearly not suitable for storing graphs in computers, or for applying mathematical methods to study their properties. For these purposes, we consider two matrices associated with a graph, its incidence matrix and its adjacency matrix.
+
+\begin{tcolorbox}
+尽管图示是描述图的有效方式，但其显然不适合在计算机中存储图或应用数学方法研究图的性质。为此，我们考虑与图相关的两种矩阵:关联矩阵和邻接矩阵。
+\end{tcolorbox}
+
+Let \(G\) be a graph, with vertex set \(V\) and edge set \(E\) . The incidence matrix of \(G\) is the \(n \times  m\) matrix \({\mathbf{M}}_{G} \mathrel{\text{ := }} \left( {m}_{ve}\right)\) , where \({m}_{ve}\) is the number of times(0,1, or 2) that vertex \(v\) and edge \(e\) are incident. Clearly, the incidence matrix is just another way of specifying the graph.
+
+\begin{tcolorbox}
+设 \(G\) 是一个图，其顶点集为 \(V\) ，边集为 \(E\) 。 \(G\) 的关联矩阵是 \(n \times  m\) 矩阵 \({\mathbf{M}}_{G} \mathrel{\text{ := }} \left( {m}_{ve}\right)\) ，其中 \({m}_{ve}\) 表示顶点 \(v\) 与边 \(e\) 的关联次数(0、1或2次)。显然，关联矩阵是描述图的另一种方式。
+\end{tcolorbox}
+
+The adjacency matrix of \(G\) is the \(n \times  n\) matrix \({\mathbf{A}}_{G} \mathrel{\text{ := }} \left( {a}_{uv}\right)\) , where \({a}_{uv}\) is the number of edges joining vertices \(u\) and \(v\) , each loop counting as two edges. Incidence and adjacency matrices of the graph \(G\) of Figure 1.1 are shown in Figure 1.5.
+
+\begin{tcolorbox}
+\(G\) 的邻接矩阵是 \(n \times  n\) 矩阵 \({\mathbf{A}}_{G} \mathrel{\text{ := }} \left( {a}_{uv}\right)\) ，其中 \({a}_{uv}\) 表示连接顶点 \(u\) 和 \(v\) 的边数(每个自环计为两条边)。图1.1所示图 \(G\) 的关联矩阵和邻接矩阵如图1.5所示。
+\end{tcolorbox}
+
+\begin{figure}[htbp]
+    \centering
+        \includegraphics[width=1.0\textwidth]{images/bo_d2kros3ef24c73b1929g_11_183_1178_1162_416_0.jpg}
+    \caption{Incidence and adjacency matrices of a graph【图的关联矩阵与邻接矩阵】}
+    \label{}
+\end{figure}
+
+Because most graphs have many more edges than vertices, the adjacency matrix of a graph is generally much smaller than its incidence matrix and thus requires less storage space. When dealing with simple graphs, an even more compact representation is possible. For each vertex \(v\) , the neighbours of \(v\) are listed in some order. A list \(\left( {N\left( v\right)  : v \in  V}\right)\) of these lists is called an adjacency list of the graph. Simple graphs are usually stored in computers as adjacency lists.
+
+\begin{tcolorbox}
+由于大多数图的边数远多于顶点数，图的邻接矩阵通常比关联矩阵小得多，因而占用更少存储空间。处理简单图时，可采用更紧凑的表示方式:对每个顶点 \(v\) ，按某种顺序列出其邻接顶点。这些列表的集合 \(\left( {N\left( v\right)  : v \in  V}\right)\) 称为图的邻接表。简单图在计算机中通常存储为邻接表。
+\end{tcolorbox}
+
+When \(G\) is a bipartite graph, as there are no edges joining pairs of vertices belonging to the same part of its bipartition, a matrix of smaller size than the adjacency matrix may be used to record the numbers of edges joining pairs of vertices. Suppose that \(G\left\lbrack  {X,Y}\right\rbrack\) is a bipartite graph, where \(X \mathrel{\text{ := }} \left\{  {{x}_{1},{x}_{2},\ldots ,{x}_{r}}\right\}\) and \(Y \mathrel{\text{ := }} \left\{  {{y}_{1},{y}_{2},\ldots ,{y}_{s}}\right\}\) . We define the bipartite adjacency matrix of \(G\) to be the \(r \times  s\) matrix \({\mathbf{B}}_{G} = \left( {b}_{ij}\right)\) , where \({b}_{ij}\) is the number of edges joining \({x}_{i}\) and \({y}_{j}\) .
+
+\begin{tcolorbox}
+当 \(G\) 是二分图时，由于不存在连接同一划分部分内顶点的边，可采用比邻接矩阵更小规模的矩阵来记录顶点间的连接边数。设 \(G\left\lbrack  {X,Y}\right\rbrack\) 为二分图，其中 \(X \mathrel{\text{ := }} \left\{  {{x}_{1},{x}_{2},\ldots ,{x}_{r}}\right\}\) 和 \(Y \mathrel{\text{ := }} \left\{  {{y}_{1},{y}_{2},\ldots ,{y}_{s}}\right\}\) 。我们定义 \(G\) 的二分邻接矩阵为 \(r \times  s\) 阶矩阵 \({\mathbf{B}}_{G} = \left( {b}_{ij}\right)\) ，其中 \({b}_{ij}\) 表示连接 \({x}_{i}\) 与 \({y}_{j}\) 的边数。
+\end{tcolorbox}
+
+\subsection{VERTEX DEGREES【顶点度数】}
+
+The degree of a vertex \(v\) in a graph \(G\) , denoted by \({d}_{G}\left( v\right)\) , is the number of edges of \(G\) incident with \(v\) , each loop counting as two edges. In particular, if \(G\) is a simple graph, \({d}_{G}\left( v\right)\) is the number of neighbours of \(v\) in \(G\) . A vertex of degree zero is called an isolated vertex. We denote by \(\delta \left( G\right)\) and \(\Delta \left( G\right)\) the minimum and maximum degrees of the vertices of \(G\) , and by \(d\left( G\right)\) their average degree, \(\frac{1}{n}\mathop{\sum }\limits_{{v \in  V}}d\left( v\right)\) . The following theorem establishes a fundamental identity relating the degrees of the vertices of a graph and the number of its edges.
+
+\begin{tcolorbox}
+图 \(G\) 中顶点 \(v\) 的\textbf{度数}(记作 \({d}_{G}\left( v\right)\) )是指与该顶点关联的边数(每个环计为两条边)。特别地，若 \(G\) 为简单图， \({d}_{G}\left( v\right)\) 即表示 \(v\) 在图 \(G\) 中的邻点数量。度数为零的顶点称为\textbf{孤立顶点}。我们用 \(\delta \left( G\right)\) 和 \(\Delta \left( G\right)\) 分别表示图 \(G\) 中顶点的最小度数和最大度数， \(d\left( G\right)\) 表示平均度数(\(\dfrac{1}{n}\mathop{\sum }\limits_{{v \in  V}}d\left( v\right)\))。以下定理建立了图的顶点度数与边数之间的基本恒等式。
+\end{tcolorbox}
+\begin{theorem}
+    For any graph \(G\) ,
+\[
+\mathop{\sum }\limits_{{v \in  V}}d\left( v\right)  = {2m} \tag{1.1}
+\]
+\end{theorem}
+
+\begin{proof}
+    Consider the incidence matrix \(\mathbf{M}\) of \(G\) . The sum of the entries in the row corresponding to vertex \(v\) is precisely \(d\left( v\right)\) . Therefore \(\mathop{\sum }\limits_{{v \in  V}}d\left( v\right)\) is just the sum of all the entries in \(\mathbf{M}\) . But this sum is also \({2m}\) , because each of the \(m\) column sums of \(\mathbf{M}\) is 2, each edge having two ends.
+
+\begin{tcolorbox}
+证明 考察图 \(G\) 的关联矩阵 \(\mathbf{M}\) 。对应于顶点 \(v\) 的行元素之和恰好等于 \(d\left( v\right)\) 。因此 \(\mathop{\sum }\limits_{{v \in  V}}d\left( v\right)\) 即为 \(\mathbf{M}\) 所有元素的总和。但该总和也等于 \({2m}\) ，因为 \(\mathbf{M}\) 的 \(m\) 个列和均为2(每条边有两个端点)。
+\end{tcolorbox}
+\end{proof}
+\begin{corollary}
+ In any graph, the number of vertices of odd degree is even.
+\begin{tcolorbox}
+任意图中，奇数度顶点的数量必为偶数。
+\end{tcolorbox}
+\end{corollary}
+
+\begin{proof}
+Consider equation (1.1) modulo 2. We have
+\end{proof}
+
+
+\begin{tcolorbox}
+证明 将方程(1.1)对2取模，可得
+\end{tcolorbox}
+
+\[
+d\left( v\right)  \equiv  \left\{  \begin{array}{ll} 1\left( {\;\operatorname{mod}\;2}\right) & \text{ if }d\left( v\right) \text{ is odd, } \\  0\left( {\;\operatorname{mod}\;2}\right) & \text{ if }d\left( v\right) \text{ is even. } \end{array}\right.
+\]
+
+Thus, modulo 2, the left-hand side is congruent to the number of vertices of odd degree, and the right-hand side is zero. The number of vertices of odd degree is therefore congruent to zero modulo 2 .
+
+\begin{tcolorbox}
+因此模2运算下，等式左侧与奇数度顶点数同余，右侧为零。故奇数度顶点数必为偶数。
+\end{tcolorbox}
+
+A graph \(G\) is \(k\) -regular if \(d\left( v\right)  = k\) for all \(v \in  V\) ; a regular graph is one that is \(k\) -regular for some \(k\) . For instance, the complete graph on \(n\) vertices is(n - 1)- regular, and the complete bipartite graph with \(k\) vertices in each part is \(k\) -regular. For \(k = 0,1\) and 2, \(k\) -regular graphs have very simple structures and are easily characterized (Exercise 1.1.5). By contrast, 3-regular graphs can be remarkably complex. These graphs, also referred to as cubic graphs, play a prominent role in graph theory. We present a number of interesting examples of such graphs in the next section. 
+
+\begin{tcolorbox}
+若图 \(G\) 满足对所有 \(v \in  V\) 有 \(d\left( v\right)  = k\) ，则称其为 \(k\) -正则图；正则图指存在某个 \(k\) 使图成为 \(k\) -正则图。例如， \(n\) 阶完全图是(n-1)-正则的，而每部分含 \(k\) 个顶点的完全二分图是 \(k\) -正则的。当 \(k = 0,1\) 取值为1和2时， \(k\) -正则图结构极为简单且易于表征(习题1.1.5)。相比之下，3-正则图可能异常复杂，这类被称为三次图的图在图论中具有重要地位。下节我们将展示此类图的若干有趣实例。
+\end{tcolorbox}
+\subsection{Proof Technique: Counting in Two Ways证明技巧:双重计数法}
+
+In proving Theorem 1.1, we used a common proof technique in combinatorics, known as counting in two ways. It consists of considering a suitable matrix and computing the sum of its entries in two different ways: firstly as the sum of its row sums, and secondly as the sum of its column sums. Equating these two quantities results in an identity. In the case of Theorem 1.1, the matrix we considered was the incidence matrix of \(G\) . In order to prove the identity of Exercise 1.1.9a, the appropriate matrix to consider is the bipartite adjacency matrix of the bipartite graph \(G\left\lbrack  {X,Y}\right\rbrack\) . In both these cases, the choice of the appropriate matrix is fairly obvious. However, in some cases, making the right choice requires ingenuity.
+
+\begin{tcolorbox}
+在证明定理1.1时，我们采用了组合数学中一种常见的证明技巧——双向计数法。该方法通过构造适当矩阵，分别按行求和与按列求和得到两个表达式，将二者等同从而建立恒等式。对于定理1.1，我们选取的是 \(G\) 的关联矩阵。而要证明习题1.1.9a的恒等式，则需要考虑二分图 \(G\left\lbrack  {X,Y}\right\rbrack\) 的邻接矩阵。这两种情形下，矩阵的选择都较为直观。但在某些情况下，找到合适的矩阵需要创造性思维。
+\end{tcolorbox}
+
+Note that an upper bound on the sum of the column sums of a matrix is clearly also an upper bound on the sum of its row sums (and vice versa). The method of counting in two ways may therefore be adapted to establish inequalities. The proof of the following proposition illustrates this idea.
+
+\begin{tcolorbox}
+注意矩阵列和的上界显然也是其行和的上界(反之亦然)。因此双向计数法可推广用于证明不等式关系，下述命题的证明即体现了这一思路。
+\end{tcolorbox}
+\begin{proposition}
+
+Let \(G\left\lbrack  {X,Y}\right\rbrack\) be a bipartite graph without isolated vertices such that \(d\left( x\right)  \geq  d\left( y\right)\) for all \({xy} \in  E\) , where \(x \in  X\) and \(y \in  Y\) . Then \(\left| X\right|  \leq  \left| Y\right|\) , with equality if and only if \(d\left( x\right)  = d\left( y\right)\) for all \({xy} \in  E\) .
+
+\begin{tcolorbox}
+设 \(G\left\lbrack  {X,Y}\right\rbrack\) 为不含孤立点的二分图，对所有 \({xy} \in  E\) 满足 \(d\left( x\right)  \geq  d\left( y\right)\) ，其中 \(x \in  X\) 且 \(y \in  Y\) 。则 \(\left| X\right|  \leq  \left| Y\right|\) 成立，当且仅当对所有 \({xy} \in  E\) 有 \(d\left( x\right)  = d\left( y\right)\) 时取等号。
+\end{tcolorbox}
+
+\end{proposition}
+Proof The first assertion follows if we can find a matrix with \(\left| X\right|\) rows and \(\left| Y\right|\) columns in which each row sum is one and each column sum is at most one. Such a matrix can be obtained from the bipartite adjacency matrix \(\mathbf{B}\) of \(G\left\lbrack  {X,Y}\right\rbrack\) by dividing the row corresponding to vertex \(x\) by \(d\left( x\right)\) , for each \(x \in  X\) . (This is possible since \(d\left( x\right)  \neq  0\) .) Because the sum of the entries of \(\mathbf{B}\) in the row corresponding to \(x\) is \(d\left( x\right)\) , all row sums of the resulting matrix \(\widetilde{\mathbf{B}}\) are equal to one. On the other hand, the sum of the entries in the column of \(\widetilde{\mathbf{B}}\) corresponding to vertex \(y\) is \(\sum 1/d\left( x\right)\) , the sum being taken over all edges \({xy}\) incident to \(y\) , and this sum is at most one because \(1/d\left( x\right)  \leq  1/d\left( y\right)\) for each edge \({xy}\) , by hypothesis, and because there are \(d\left( y\right)\) edges incident to \(y\) .
+
+\begin{tcolorbox}
+证明 若能构造一个 \(\left| X\right|\) 行 \(\left| Y\right|\) 列的矩阵，使其每行和为1且每列和不超过1，则第一结论得证。该矩阵可从二分图 \(G\left\lbrack  {X,Y}\right\rbrack\) 的邻接矩阵 \(\mathbf{B}\) 导出:对每个 \(x \in  X\) ，将顶点 \(x\) 对应行除以 \(d\left( x\right)\) (因 \(d\left( x\right)  \neq  0\) 故可行)。由于 \(\mathbf{B}\) 中 \(x\) 对应行条目和为 \(d\left( x\right)\) ，所得矩阵 \(\widetilde{\mathbf{B}}\) 各行和均为1。另一方面， \(\widetilde{\mathbf{B}}\) 中顶点 \(y\) 对应列的条目和为 \(\sum 1/d\left( x\right)\) (求和范围是与 \(y\) 关联的所有边 \({xy}\) )，根据假设条件每条边 \({xy}\) 满足 \(1/d\left( x\right)  \leq  1/d\left( y\right)\) ，且关联边数为 \(d\left( y\right)\) ，故该列和不超过1。
+\end{tcolorbox}
+
+The above argument may be expressed more concisely as follows.
+
+\begin{tcolorbox}
+上述论证可简化为以下表述。
+\end{tcolorbox}
+
+\[
+\left| X\right|  = \mathop{\sum }\limits_{{x \in  X}}\mathop{\sum }\limits_{\substack{{y \in  Y} \\  {{xy} \in  E} }}\frac{1}{d\left( x\right) } = \mathop{\sum }\limits_{\substack{{x \in  X} \\  {y \in  Y} }}\mathop{\sum }\limits_{{{xy} \in  E}}\frac{1}{d\left( x\right) } \leq  \mathop{\sum }\limits_{\substack{{x \in  X} \\  {y \in  Y} }}\mathop{\sum }\limits_{{{xy} \in  E}}\frac{1}{d\left( y\right) } = \mathop{\sum }\limits_{{y \in  Y}}\mathop{\sum }\limits_{\substack{{x \in  X} \\  {{xy} \in  E} }}\frac{1}{d\left( y\right) } = \left| Y\right|
+\]
+
+Furthermore, if \(\left| X\right|  = \left| Y\right|\) , the middle inequality must be an equality, implying that \(d\left( x\right)  = d\left( y\right)\) for all \({xy} \in  E\) .
+
+\begin{tcolorbox}
+此外，若 \(\left| X\right|  = \left| Y\right|\) ，则中间不等式必取等号，这意味着对所有 \({xy} \in  E\) 有 \(d\left( x\right)  = d\left( y\right)\) 。
+\end{tcolorbox}
+
+An application of this proof technique to a problem in set theory about geometric configurations is described in Exercise 1.3.15.
+
+\begin{tcolorbox}
+习题1.3.15阐述了如何将此证明技巧应用于集合论中关于几何构型的问题。
+\end{tcolorbox}
+
+\subsection{Exercises}
+
+1.1.1 Let \(G\) be a simple graph. Show that \(m \leq  \left( \begin{array}{l} n \\  2 \end{array}\right)\) , and determine when equality holds.
+
+\begin{tcolorbox}
+1.1.1 设 \(G\) 为简单图。证明 \(m \leq  \left( \begin{array}{l} n \\  2 \end{array}\right)\) ，并确定取等条件。
+\end{tcolorbox}
+
+1.1.2 Let \(G\left\lbrack  {X,Y}\right\rbrack\) be a simple bipartite graph, where \(\left| X\right|  = r\) and \(\left| Y\right|  = s\) .
+
+\begin{tcolorbox}
+1.1.2 设 \(G\left\lbrack  {X,Y}\right\rbrack\) 为简单二分图，其中 \(\left| X\right|  = r\) 且 \(\left| Y\right|  = s\) 。
+\end{tcolorbox}
+
+a) Show that \(m \leq  {rs}\) .
+
+\begin{tcolorbox}
+a) 证明 \(m \leq  {rs}\) 。
+\end{tcolorbox}
+
+b) Deduce that \(m \leq  {n}^{2}/4\) .
+
+\begin{tcolorbox}
+b) 推导 \(m \leq  {n}^{2}/4\) 。
+\end{tcolorbox}
+
+c) Describe the simple bipartite graphs \(G\) for which equality holds in (b).
+
+\begin{tcolorbox}
+c) 描述在(b)中等式成立的简单二分图 \(G\) 。
+\end{tcolorbox}
+
+\(\star  {1.1.3}\) Show that:
+
+\begin{tcolorbox}
+\(\star  {1.1.3}\) 证明:
+\end{tcolorbox}
+
+a) every path is bipartite,
+
+\begin{tcolorbox}
+a) 每条路径都是二分图，
+\end{tcolorbox}
+
+b) a cycle is bipartite if and only if its length is even.
+
+\begin{tcolorbox}
+b) 一个环是二分图当且仅当其长度为偶数。
+\end{tcolorbox}
+
+1.1.4 Show that, for any graph \(G,\delta \left( G\right)  \leq  d\left( G\right)  \leq  \Delta \left( G\right)\) .
+
+\begin{tcolorbox}
+1.1.4 证明对于任意图 \(G,\delta \left( G\right)  \leq  d\left( G\right)  \leq  \Delta \left( G\right)\) 。
+\end{tcolorbox}
+
+1.1.5 For \(k = 0,1,2\) , characterize the \(k\) -regular graphs.
+
+\begin{tcolorbox}
+1.1.5 对于 \(k = 0,1,2\) ，刻画 \(k\) 正则图的特征。
+\end{tcolorbox}
+
+1.1.6
+
+a) Show that, in any group of two or more people, there are always two who have exactly the same number of friends within the group.
+
+\begin{tcolorbox}
+a) 证明在任何两人或以上的群体中，总存在两人在该群体内拥有完全相同数量的朋友。
+\end{tcolorbox}
+
+b) Describe a group of five people, any two of whom have exactly one friend in common. Can you find a group of four people with this same property?
+
+\begin{tcolorbox}
+b) 描述一个五人群体，其中任意两人恰好有一个共同朋友。你能找到具有相同性质的四人群体吗？
+\end{tcolorbox}
+
+1.1.7 n-CUBE
+
+\begin{tcolorbox}
+1.1.7 n维立方体
+\end{tcolorbox}
+
+The \(n\) -cube \({Q}_{n}\left( {n \geq  1}\right)\) is the graph whose vertex set is the set of all \(n\) -tuples of 0 s and 1s, where two \(n\) -tuples are adjacent if they differ in precisely one coordinate.
+
+\begin{tcolorbox}
+\(n\) 立方体 \({Q}_{n}\left( {n \geq  1}\right)\) 是指顶点集由所有0和1的 \(n\) 元组构成的图，其中两个 \(n\) 元组若恰有一个坐标不同则相邻。
+\end{tcolorbox}
+
+a) Draw \({Q}_{1},{Q}_{2},{Q}_{3}\) , and \({Q}_{4}\) .
+
+\begin{tcolorbox}
+a) 绘制 \({Q}_{1},{Q}_{2},{Q}_{3}\) 、 \({Q}_{4}\) 。
+\end{tcolorbox}
+
+b) Determine \(v\left( {Q}_{n}\right)\) and \(e\left( {Q}_{n}\right)\) .
+
+\begin{tcolorbox}
+b) 确定 \(v\left( {Q}_{n}\right)\) 和 \(e\left( {Q}_{n}\right)\) 。
+\end{tcolorbox}
+
+c) Show that \({Q}_{n}\) is bipartite for all \(n \geq  1\) .
+
+\begin{tcolorbox}
+c) 证明对所有 \(n \geq  1\) ， \({Q}_{n}\) 都是二分图。
+\end{tcolorbox}
+
+1.1.8 The boolean lattice \(B{L}_{n}\left( {n \geq  1}\right)\) is the graph whose vertex set is the set of all subsets of \(\{ 1,2,\ldots ,n\}\) , where two subsets \(X\) and \(Y\) are adjacent if their symmetric difference has precisely one element.
+
+\begin{tcolorbox}
+1.1.8 布尔格 \(B{L}_{n}\left( {n \geq  1}\right)\) 是指顶点集由 \(\{ 1,2,\ldots ,n\}\) 的所有子集构成的图，其中两个子集 \(X\) 和 \(Y\) 若对称差恰有一个元素则相邻。
+\end{tcolorbox}
+
+a) Draw \(B{L}_{1},B{L}_{2},B{L}_{3}\) , and \(B{L}_{4}\) .
+
+\begin{tcolorbox}
+a) 绘制 \(B{L}_{1},B{L}_{2},B{L}_{3}\) 、 \(B{L}_{4}\) 。
+\end{tcolorbox}
+
+b) Determine \(v\left( {B{L}_{n}}\right)\) and \(e\left( {B{L}_{n}}\right)\) .
+
+\begin{tcolorbox}
+b) 确定 \(v\left( {B{L}_{n}}\right)\) 和 \(e\left( {B{L}_{n}}\right)\) 。
+\end{tcolorbox}
+
+c) Show that \(B{L}_{n}\) is bipartite for all \(n \geq  1\) .
+
+\begin{tcolorbox}
+c) 证明对于所有 \(n \geq  1\) ， \(B{L}_{n}\) 都是二部图。
+\end{tcolorbox}
+
+\(\star  \mathbf{{1.1}.9}\) Let \(G\left\lbrack  {X,Y}\right\rbrack\) be a bipartite graph.
+
+\begin{tcolorbox}
+\(\star  \mathbf{{1.1}.9}\) 设 \(G\left\lbrack  {X,Y}\right\rbrack\) 为一个二部图。
+\end{tcolorbox}
+
+a) Show that \(\mathop{\sum }\limits_{{v \in  X}}d\left( v\right)  = \mathop{\sum }\limits_{{v \in  Y}}d\left( v\right)\) .
+
+\begin{tcolorbox}
+a) 证明 \(\mathop{\sum }\limits_{{v \in  X}}d\left( v\right)  = \mathop{\sum }\limits_{{v \in  Y}}d\left( v\right)\) 。
+\end{tcolorbox}
+
+b) Deduce that if \(G\) is \(k\) -regular, with \(k \geq  1\) , then \(\left| X\right|  = \left| Y\right|\) . *1.1.10 k-Partite Graph
+
+\begin{tcolorbox}
+b) 推导出若 \(G\) 是 \(k\) 正则的，且 \(k \geq  1\) ，则 \(\left| X\right|  = \left| Y\right|\) 。*1.1.10 k部图
+\end{tcolorbox}
+
+A k-partite graph is one whose vertex set can be partitioned into \(k\) subsets, or parts, in such a way that no edge has both ends in the same part. (Equivalently, one may think of the vertices as being colourable by \(k\) colours so that no edge joins two vertices of the same colour.) Let \(G\) be a simple \(k\) -partite graph with parts of sizes \({a}_{1},{a}_{2},\ldots ,{a}_{k}\) . Show that \(m \leq  \frac{1}{2}\mathop{\sum }\limits_{{i = 1}}^{k}{a}_{i}\left( {n - {a}_{i}}\right)\) .
+
+\begin{tcolorbox}
+k部图是指其顶点集可划分为 \(k\) 个子集(或称部分)，且任一条边的两个端点不在同一部分中。(等价地，可理解为顶点可用 \(k\) 种颜色着色，使得同色顶点间无边相连。)设 \(G\) 为一个简单的 \(k\) 部图，各部分大小为 \({a}_{1},{a}_{2},\ldots ,{a}_{k}\) 。证明 \(m \leq  \frac{1}{2}\mathop{\sum }\limits_{{i = 1}}^{k}{a}_{i}\left( {n - {a}_{i}}\right)\) 。
+\end{tcolorbox}
+
+*1.1.11 Turán Graph【图兰图】
+
+A \(k\) -partite graph is complete if any two vertices in different parts are adjacent. A simple complete \(k\) -partite graph on \(n\) vertices whose parts are of equal or almost equal sizes (that is, \(\lfloor n/k\rfloor\) or \(\lceil n/k\rceil\) ) is called a Turán graph and denoted \({T}_{k,n}\) .
+
+\begin{tcolorbox}
+若 \(k\) 部图中不同部分的任意两个顶点都相邻，则称其为完全图。在 \(n\) 个顶点上，各部分大小相等或近似相等(即 \(\lfloor n/k\rfloor\) 或 \(\lceil n/k\rceil\) )的简单完全 \(k\) 部图，称为图兰图，记作 \({T}_{k,n}\) 。
+\end{tcolorbox}
+
+a) Show that \({T}_{k,n}\) has more edges than any other simple complete \(k\) -partite graph on \(n\) vertices.
+
+\begin{tcolorbox}
+a) 证明 \({T}_{k,n}\) 比任何其他具有 \(n\) 个顶点的简单完全 \(k\) 部图有更多的边。
+\end{tcolorbox}
+
+b) Determine \(e\left( {T}_{k,n}\right)\) .
+
+\begin{tcolorbox}
+b) 确定 \(e\left( {T}_{k,n}\right)\) 。
+\end{tcolorbox}
+
+1.1.12
+
+a) Show that if \(G\) is simple and \(m > \left( \begin{matrix} n - 1 \\  2 \end{matrix}\right)\) , then \(G\) is connected.
+
+\begin{tcolorbox}
+a) 证明若 \(G\) 是简单图且 \(m > \left( \begin{matrix} n - 1 \\  2 \end{matrix}\right)\) ，则 \(G\) 是连通的。
+\end{tcolorbox}
+
+b) For \(n > 1\) , find a disconnected simple graph \(G\) with \(m = \left( \begin{matrix} n - 1 \\  2 \end{matrix}\right)\) .
+
+\begin{tcolorbox}
+b) 对于 \(n > 1\) ，找出一个不连通的简单图 \(G\) ，其满足 \(m = \left( \begin{matrix} n - 1 \\  2 \end{matrix}\right)\) 。
+\end{tcolorbox}
+
+1.1.13
+
+a) Show that if \(G\) is simple and \(\delta  > \frac{1}{2}\left( {n - 2}\right)\) , then \(G\) is connected.
+
+\begin{tcolorbox}
+a) 证明若 \(G\) 是简单图且 \(\delta  > \frac{1}{2}\left( {n - 2}\right)\) ，则 \(G\) 是连通的。
+\end{tcolorbox}
+
+b) For \(n\) even, find a disconnected \(\frac{1}{2}\left( {n - 2}\right)\) -regular simple graph.
+
+\begin{tcolorbox}
+b) 对于偶数 \(n\) ，找出一个不连通的 \(\frac{1}{2}\left( {n - 2}\right)\) 正则简单图。
+\end{tcolorbox}
+
+1.1.14 For a simple graph \(G\) , show that the diagonal entries of both \({\mathbf{A}}^{2}\) and \({\mathbf{{MM}}}^{t}\) (where \({\mathbf{M}}^{t}\) denotes the transpose of \(\mathbf{M}\) ) are the degrees of the vertices of \(G\) .
+
+\begin{tcolorbox}
+1.1.14 对于简单图 \(G\) ，证明 \({\mathbf{A}}^{2}\) 和 \({\mathbf{{MM}}}^{t}\) (其中 \({\mathbf{M}}^{t}\) 表示 \(\mathbf{M}\) 的转置)的对角线元素均为 \(G\) 顶点的度数。
+\end{tcolorbox}
+
+1.1.15 Show that the rank over \({GF}\left( 2\right)\) of the incidence matrix of a graph \(G\) is at most \(n - 1\) , with equality if and only if \(G\) is connected.
+
+\begin{tcolorbox}
+1.1.15 证明图 \(G\) 的关联矩阵在 \({GF}\left( 2\right)\) 上的秩至多为 \(n - 1\) ，且当且仅当 \(G\) 连通时取等。
+\end{tcolorbox}
+
+1.1.16 DEGREE SEQUENCE【度序列】
+
+If \(G\) has vertices \({v}_{1},{v}_{2},\ldots ,{v}_{n}\) , the sequence \(\left( {d\left( {v}_{1}\right) ,d\left( {v}_{2}\right) ,\ldots ,d\left( {v}_{n}\right) }\right)\) is called a degree sequence of \(G\) . Let \(\mathbf{d} \mathrel{\text{ := }} \left( {{d}_{1},{d}_{2},\ldots ,{d}_{n}}\right)\) be a nonincreasing sequence of nonnegative integers, that is, \({d}_{1} \geq  {d}_{2} \geq  \cdots  \geq  {d}_{n} \geq  0\) . Show that:
+
+\begin{tcolorbox}
+若 \(G\) 具有顶点集 \({v}_{1},{v}_{2},\ldots ,{v}_{n}\) ，则称序列 \(\left( {d\left( {v}_{1}\right) ,d\left( {v}_{2}\right) ,\ldots ,d\left( {v}_{n}\right) }\right)\) 为 \(G\) 的度序列。设 \(\mathbf{d} \mathrel{\text{ := }} \left( {{d}_{1},{d}_{2},\ldots ,{d}_{n}}\right)\) 为非负整数的非增序列，即 \({d}_{1} \geq  {d}_{2} \geq  \cdots  \geq  {d}_{n} \geq  0\) 。证明:
+\end{tcolorbox}
+
+a) there is a graph with degree sequence \(\mathbf{d}\) if and only if \(\mathop{\sum }\limits_{{i = 1}}^{n}{d}_{i}\) is even,
+
+\begin{tcolorbox}
+a) 存在以 \(\mathbf{d}\) 为度序列的图当且仅当 \(\mathop{\sum }\limits_{{i = 1}}^{n}{d}_{i}\) 为偶数；
+\end{tcolorbox}
+
+b) there is a loopless graph with degree sequence \(\mathbf{d}\) if and only if \(\mathop{\sum }\limits_{{i = 1}}^{n}{d}_{i}\) is even and \({d}_{1} \leq  \mathop{\sum }\limits_{{i = 2}}^{n}{d}_{i}\) .
+
+\begin{tcolorbox}
+b) 存在以 \(\mathbf{d}\) 为度序列的无环图当且仅当 \(\mathop{\sum }\limits_{{i = 1}}^{n}{d}_{i}\) 为偶数且满足 \({d}_{1} \leq  \mathop{\sum }\limits_{{i = 2}}^{n}{d}_{i}\) 。
+\end{tcolorbox}
+
+1.1.17 COMPLEMENT OF A GRAPH【图的补图】
+
+Let \(G\) be a simple graph. The complement \(\bar{G}\) of \(G\) is the simple graph whose vertex set is \(V\) and whose edges are the pairs of nonadjacent vertices of \(G\) .
+
+\begin{tcolorbox}
+设 \(G\) 为简单图，其补图 \(\bar{G}\) 是以 \(V\) 为顶点集，且边由 \(G\) 中不相邻顶点对构成的简单图。
+\end{tcolorbox}
+
+a) Express the degree sequence of \(\bar{G}\) in terms of the degree sequence of \(G\) .
+
+\begin{tcolorbox}
+a) 用 \(G\) 的度序列表示 \(\bar{G}\) 的度序列。
+\end{tcolorbox}
+
+b) Show that if \(G\) is disconnected, then \(\bar{G}\) is connected. Is the converse true?
+
+\begin{tcolorbox}
+b) 证明若 \(G\) 不连通，则 \(\bar{G}\) 必连通。反之是否成立？
+\end{tcolorbox}
+
+1.1.18 Graphic Sequence【可图序列】
+
+A sequence \(\mathbf{d} = \left( {{d}_{1},{d}_{2},\ldots ,{d}_{n}}\right)\) is graphic if there is a simple graph with degree sequence \(\mathbf{d}\) . Show that:
+
+\begin{tcolorbox}
+若存在以 \(\mathbf{d}\) 为度序列的简单图，则称序列 \(\mathbf{d} = \left( {{d}_{1},{d}_{2},\ldots ,{d}_{n}}\right)\) 可图。证明:
+\end{tcolorbox}
+
+a) the sequences(7,6,5,4,3,3,2)and(6,6,5,4,3,3,1)are not graphic,
+
+\begin{tcolorbox}
+a) 序列(7,6,5,4,3,3,2)与(6,6,5,4,3,3,1)不可图；
+\end{tcolorbox}
+
+b) if \(\mathbf{d} = \left( {{d}_{1},{d}_{2},\ldots ,{d}_{n}}\right)\) is graphic and \({d}_{1} \geq  {d}_{2} \geq  \cdots  \geq  {d}_{n}\) , then \(\mathop{\sum }\limits_{{i = 1}}^{n}{d}_{i}\) is even and
+
+\begin{tcolorbox}
+b) 若 \(\mathbf{d} = \left( {{d}_{1},{d}_{2},\ldots ,{d}_{n}}\right)\) 可图且满足 \({d}_{1} \geq  {d}_{2} \geq  \cdots  \geq  {d}_{n}\) ，则 \(\mathop{\sum }\limits_{{i = 1}}^{n}{d}_{i}\) 为偶数且
+\end{tcolorbox}
+
+\[
+\mathop{\sum }\limits_{{i = 1}}^{k}{d}_{i} \leq  k\left( {k - 1}\right)  + \mathop{\sum }\limits_{{i = k + 1}}^{n}\min \left\{  {k,{d}_{i}}\right\}  ,\;1 \leq  k \leq  n
+\]
+
+(Erdős and Gallai (1960) showed that these necessary conditions for a sequence to be graphic are also sufficient.)
+
+\begin{tcolorbox}
+(Erdős与Gallai (1960)证明这些可图序列的必要条件同时也是充分条件。)
+\end{tcolorbox}
+
+1.1.19 Let \(\mathbf{d} = \left( {{d}_{1},{d}_{2},\ldots ,{d}_{n}}\right)\) be a nonincreasing sequence of nonnegative integers. Set \({\mathbf{d}}^{\prime } \mathrel{\text{ := }} \left( {{d}_{2} - 1,{d}_{3} - 1,\ldots ,{d}_{{d}_{1} + 1} - 1,{d}_{{d}_{1} + 2},\ldots ,{d}_{n}}\right)\) .
+
+\begin{tcolorbox}
+1.1.19 设 \(\mathbf{d} = \left( {{d}_{1},{d}_{2},\ldots ,{d}_{n}}\right)\) 为非负整数的非增序列，令 \({\mathbf{d}}^{\prime } \mathrel{\text{ := }} \left( {{d}_{2} - 1,{d}_{3} - 1,\ldots ,{d}_{{d}_{1} + 1} - 1,{d}_{{d}_{1} + 2},\ldots ,{d}_{n}}\right)\) 。
+\end{tcolorbox}
+
+a) Show that \(\mathbf{d}\) is graphic if and only if \({\mathbf{d}}^{\prime }\) is graphic.
+
+\begin{tcolorbox}
+a) 证明 \(\mathbf{d}\) 可图当且仅当 \({\mathbf{d}}^{\prime }\) 可图。
+\end{tcolorbox}
+
+b) Using (a), describe an algorithm which accepts as input a nonincreasing sequence \(\mathbf{d}\) of nonnegative integers, and returns either a simple graph with degree sequence \(\mathbf{d}\) , if such a graph exists, or else a proof that \(\mathbf{d}\) is not graphic.
+
+\begin{tcolorbox}
+b) 利用(a)，设计算法:输入非负整数的非增序列 \(\mathbf{d}\) ，输出对应度序列的简单图(若存在)，或给出 \(\mathbf{d}\) 不可图的证明。
+\end{tcolorbox}
+
+(V. Havel and S.L. Hakimi)
+
+\begin{tcolorbox}
+(V. Havel与S.L. Hakimi)
+\end{tcolorbox}
+
+1.1.20 Let \(S\) be a set of \(n\) points in the plane, the distance between any two of which is at least one. Show that there are at most \({3n}\) pairs of points of \(S\) at distance exactly one.
+
+\begin{tcolorbox}
+1.1.20 设 \(S\) 为平面上的一组 \(n\) 个点，其中任意两点之间的距离至少为一。证明在 \(S\) 中，距离恰好为一的点对最多有 \({3n}\) 对。
+\end{tcolorbox}
+
+1.1.21 Eigenvalues of a Graph【图的特征值】
+
+Recall that the eigenvalues of a square matrix \(\mathbf{A}\) are the roots of its characteristic polynomial \(\det \left( {\mathbf{A} - x\mathbf{I}}\right)\) . An eigenvalue of a graph is an eigenvalue of its adjacency matrix. Likewise, the characteristic polynomial of a graph is the characteristic polynomial of its adjacency matrix. Show that:
+
+\begin{tcolorbox}
+记方阵 \(\mathbf{A}\) 的特征值是其特征多项式 \(\det \left( {\mathbf{A} - x\mathbf{I}}\right)\) 的根。图的特征值即其邻接矩阵的特征值。类似地，图的特征多项式即其邻接矩阵的特征多项式。证明:
+\end{tcolorbox}
+
+a) every eigenvalue of a graph is real,
+
+\begin{tcolorbox}
+a) 图的每个特征值都是实数，
+\end{tcolorbox}
+
+b) every rational eigenvalue of a graph is integral.
+
+\begin{tcolorbox}
+b) 图的每个有理特征值都是整数。
+\end{tcolorbox}
+
+1.1.22
+
+a) Let \(G\) be a \(k\) -regular graph. Show that:
+
+\begin{tcolorbox}
+a) 设 \(G\) 为 \(k\) 正则图。证明:
+\end{tcolorbox}
+
+i) \({\mathbf{{MM}}}^{t} = \mathbf{A} + k\mathbf{I}\) , where \(\mathbf{I}\) is the \(n \times  n\) identity matrix,
+
+\begin{tcolorbox}
+i) \({\mathbf{{MM}}}^{t} = \mathbf{A} + k\mathbf{I}\) ，其中 \(\mathbf{I}\) 为 \(n \times  n\) 单位矩阵，
+\end{tcolorbox}
+
+ii) \(k\) is an eigenvalue of \(G\) , with corresponding eigenvector1, the \(n\) -vector in which each entry is 1 .
+
+\begin{tcolorbox}
+ii) \(k\) 是 \(G\) 的一个特征值，对应的特征向量1是各元素均为1的 \(n\) 向量。
+\end{tcolorbox}
+
+b) Let \(G\) be a complete graph of order \(n\) . Denote by \(\mathbf{J}\) the \(n \times  n\) matrix all of whose entries are 1 . Show that:
+
+\begin{tcolorbox}
+b) 设 \(G\) 为 \(n\) 阶完全图，用 \(\mathbf{J}\) 表示所有元素均为1的 \(n \times  n\) 矩阵。证明:
+\end{tcolorbox}
+
+i) \(\mathbf{A} = \mathbf{J} - \mathbf{I}\) ,
+
+ii) \(\det \left( {\mathbf{J} - \left( {1 + \lambda }\right) \mathbf{I}}\right)  = \left( {1 + \lambda  - n}\right) {\left( 1 + \lambda \right) }^{n - 1}\) .
+
+\begin{tcolorbox}
+ii) \(\det \left( {\mathbf{J} - \left( {1 + \lambda }\right) \mathbf{I}}\right)  = \left( {1 + \lambda  - n}\right) {\left( 1 + \lambda \right) }^{n - 1}\) 。
+\end{tcolorbox}
+
+c) Derive from (b) the eigenvalues of a complete graph and their multiplicities, and determine the corresponding eigenspaces.
+
+\begin{tcolorbox}
+c) 由(b)推导完全图的特征值及其重数，并确定对应的特征空间。
+\end{tcolorbox}
+
+1.1.23 Let \(G\) be a simple graph.
+
+\begin{tcolorbox}
+1.1.23 设 \(G\) 为简单图。
+\end{tcolorbox}
+
+a) Show that \(\bar{G}\) has adjacency matrix \(\mathbf{J} - \mathbf{I} - \mathbf{A}\) .
+
+\begin{tcolorbox}
+a) 证明 \(\bar{G}\) 的邻接矩阵是 \(\mathbf{J} - \mathbf{I} - \mathbf{A}\) 。
+\end{tcolorbox}
+
+b) Suppose now that \(G\) is \(k\) -regular.
+
+\begin{tcolorbox}
+b) 现假设 \(G\) 是 \(k\) -正则图。
+\end{tcolorbox}
+
+i) Deduce from Exercise 1.1.22 that \(n - k - 1\) is an eigenvalue of \(\bar{G}\) , with corresponding eigenvector 1 .
+
+\begin{tcolorbox}
+i) 由习题1.1.22推导出 \(n - k - 1\) 是 \(\bar{G}\) 的特征值，对应特征向量为1。
+\end{tcolorbox}
+
+ii) Show that if \(\lambda\) is an eigenvalue of \(G\) different from \(k\) , then \(- 1 - \lambda\) is an eigenvalue of \(\bar{G}\) , with the same multiplicity. (Recall that eigenvectors corresponding to distinct eigenvalues of a real symmetric matrix are orthogonal.)
+
+\begin{tcolorbox}
+ii) 证明若 \(\lambda\) 是 \(G\) 异于 \(k\) 的特征值，则 \(- 1 - \lambda\) 是 \(\bar{G}\) 的特征值且重数相同。(注:实对称矩阵不同特征值对应的特征向量正交。)
+\end{tcolorbox}
+
+1.1.24 Show that:
+
+\begin{tcolorbox}
+1.1.24 证明:
+\end{tcolorbox}
+
+a) no eigenvalue of a graph \(G\) has absolute value greater than \(\Delta\) ,
+
+\begin{tcolorbox}
+a) 图 \(G\) 的特征值绝对值均不超过 \(\Delta\) ，
+\end{tcolorbox}
+
+b) if \(G\) is a connected graph and \(\Delta\) is an eigenvalue of \(G\) , then \(G\) is regular,
+
+\begin{tcolorbox}
+b) 若 \(G\) 是连通图且 \(\Delta\) 是 \(G\) 的特征值，则 \(G\) 必为正则图，
+\end{tcolorbox}
+
+c) if \(G\) is a connected graph and \(- \Delta\) is an eigenvalue of \(G\) , then \(G\) is both regular and bipartite.
+
+\begin{tcolorbox}
+c) 若 \(G\) 是连通图且 \(- \Delta\) 是 \(G\) 的特征值，则 \(G\) 既是正则图又是二分图。
+\end{tcolorbox}
+
+1.1.25 Strongly Regular Graph【强正则图】
+
+A simple graph \(G\) which is neither empty nor complete is said to be strongly regular with parameters \(\left( {v,k,\lambda ,\mu }\right)\) if:
+
+\begin{tcolorbox}
+若非空非完全的简单图 \(G\) 满足以下条件，则称其具有参数 \(\left( {v,k,\lambda ,\mu }\right)\) 的强正则性:
+\end{tcolorbox}
+
+\(v\left( G\right)  = v,\)
+
+\(G\) is \(k\) -regular,
+
+\begin{tcolorbox}
+\(G\) 是 \(k\) -正则图，
+\end{tcolorbox}
+
+any two adjacent vertices of \(G\) have \(\lambda\) common neighbours,
+
+\begin{tcolorbox}
+\(G\) 的任意两个相邻顶点具有 \(\lambda\) 个共同邻居，
+\end{tcolorbox}
+
+any two nonadjacent vertices of \(G\) have \(\mu\) common neighbours.
+
+\begin{tcolorbox}
+\(G\) 的任意两个非相邻顶点具有 \(\mu\) 个共同邻居。
+\end{tcolorbox}
+
+Let \(G\) be a strongly regular graph with parameters \(\left( {v,k,\lambda ,\mu }\right)\) . Show that:
+
+\begin{tcolorbox}
+设 \(G\) 是参数为 \(\left( {v,k,\lambda ,\mu }\right)\) 的强正则图，证明:
+\end{tcolorbox}
+
+a) \(\bar{G}\) is strongly regular,
+
+\begin{tcolorbox}
+a) \(\bar{G}\) 是强正则图，
+\end{tcolorbox}
+
+b) \(k\left( {k - \lambda  - 1}\right)  = \left( {v - k - 1}\right) \mu\) ,
+
+c) \({\mathbf{A}}^{2} = k\mathbf{I} + \lambda \mathbf{A} + \mu \left( {\mathbf{J} - \mathbf{I} - \mathbf{A}}\right)\) .
+
+\section{Isomorphisms and Automorphisms【同构与自同构】}
+
+\subsection{Isomorphisms【同构】}
+
+Two graphs \(G\) and \(H\) are identical, written \(G = H\) , if \(V\left( G\right)  = V\left( H\right) ,E\left( G\right)  =\)  \(E\left( H\right)\) , and \({\psi }_{G} = {\psi }_{H}\) . If two graphs are identical, they can clearly be represented by identical diagrams. However, it is also possible for graphs that are not identical to have essentially the same diagram. For example, the graphs \(G\) and \(H\) in Figure 1.6 can be represented by diagrams which look exactly the same, as the second drawing of \(H\) shows; the sole difference lies in the labels of their vertices and edges. Although the graphs \(G\) and \(H\) are not identical, they do have identical structures, and are said to be isomorphic.
+
+\begin{tcolorbox}
+若两个图 \(G\) 与 \(H\) 满足 \(V\left( G\right)  = V\left( H\right) ,E\left( G\right)  =\)  \(E\left( H\right)\) 且 \({\psi }_{G} = {\psi }_{H}\) ，则称二者相同，记作 \(G = H\) 。相同图示必然相同，但不同图示可能呈现相同结构。例如图1.6中 \(G\) 与 \(H\) 的差异仅在于顶点和边的标签，通过 \(H\) 的二次绘制可见其结构完全一致，这种情形称为同构。
+\end{tcolorbox}
+
+In general, two graphs \(G\) and \(H\) are isomorphic, written \(G \cong  H\) , if there are bijections \(\theta  : V\left( G\right)  \rightarrow  V\left( H\right)\) and \(\phi  : E\left( G\right)  \rightarrow  E\left( H\right)\) such that \({\psi }_{G}\left( e\right)  = {uv}\) if and only if \({\psi }_{H}\left( {\phi \left( e\right) }\right)  = \theta \left( u\right) \theta \left( v\right)\) ; such a pair of mappings is called an isomorphism between \(G\) and \(H\) .
+
+\begin{tcolorbox}
+一般地，若存在双射 \(\theta  : V\left( G\right)  \rightarrow  V\left( H\right)\) 和 \(\phi  : E\left( G\right)  \rightarrow  E\left( H\right)\) 使得 \({\psi }_{G}\left( e\right)  = {uv}\) 当且仅当 \({\psi }_{H}\left( {\phi \left( e\right) }\right)  = \theta \left( u\right) \theta \left( v\right)\) ，则称图 \(G\) 与 \(H\) \textbf{同构}，记作 \(G \cong  H\) ，该映射对称为 \(G\) 到 \(H\) 的同构映射。
+\end{tcolorbox}
+\begin{figure}[htbp]
+    \centering
+        \includegraphics[width=1.0\textwidth]{images/bo_d2kros3ef24c73b1929g_18_199_176_1147_356_0.jpg}
+    \caption{Isomorphic graphs同构图示例}
+    \label{}
+\end{figure}
+
+In order to show that two graphs are isomorphic, one must indicate an isomorphism between them. The pair of mappings \(\left( {\theta ,\phi }\right)\) defined by
+
+\begin{tcolorbox}
+证明两图同构需给出具体同构映射。如下定义的映射对 \(\left( {\theta ,\phi }\right)\) :
+\end{tcolorbox}
+
+\[
+\theta  \mathrel{\text{ := }} \left( \begin{array}{llll} a & b & c & d \\  w & z & y & x \end{array}\right) \;\phi  \mathrel{\text{ := }} \left( \begin{array}{llllll} {e}_{1} & {e}_{2} & {e}_{3} & {e}_{4} & {e}_{5} & {e}_{6} \\  {f}_{3} & {f}_{4} & {f}_{1} & {f}_{6} & {f}_{5} & {f}_{2} \end{array}\right)
+\]
+
+is an isomorphism between the graphs \(G\) and \(H\) in Figure 1.6.
+
+\begin{tcolorbox}
+即为图1.6中 \(G\) 与 \(H\) 的同构映射。
+\end{tcolorbox}
+
+In the case of simple graphs, the definition of isomorphism can be stated more concisely, because if \(\left( {\theta ,\phi }\right)\) is an isomorphism between simple graphs \(G\) and \(H\) , the mapping \(\phi\) is completely determined by \(\theta\) ; indeed, \(\phi \left( e\right)  = \theta \left( u\right) \theta \left( v\right)\) for any edge \(e = {uv}\) of \(G\) . Thus one may define an isomorphism between two simple graphs \(G\) and \(H\) as a bijection \(\theta  : V\left( G\right)  \rightarrow  V\left( H\right)\) which preserves adjacency (that is, the vertices \(u\) and \(v\) are adjacent in \(G\) if and only if their images \(\theta \left( u\right)\) and \(\theta \left( v\right)\) are adjacent in \(H\) ).
+
+\begin{tcolorbox}
+对于简单图，同构定义可简化为:若双射 \(\theta  : V\left( G\right)  \rightarrow  V\left( H\right)\) 保持邻接关系(即 \(u\) 与 \(v\) 在 \(G\) 中相邻当且仅当 \(\theta \left( u\right)\) 与 \(\theta \left( v\right)\) 在 \(H\) 中相邻)，则该映射即为简单图 \(G\) 到 \(H\) 的同构映射。
+\end{tcolorbox}
+
+Consider, for example, the graphs \(G\) and \(H\) in Figure 1.7.
+
+\begin{tcolorbox}
+例如考察图1.7中的图 \(G\) 与 \(H\) 。
+\end{tcolorbox}
+\begin{figure}[htbp]
+    \centering
+        \includegraphics[width=0.7\textwidth]{images/bo_d2kros3ef24c73b1929g_18_379_1337_779_403_0.jpg}
+    \caption{Isomorphic simple graphs简单图的同构示例}
+    \label{}
+\end{figure}
+
+The mapping
+
+\begin{tcolorbox}
+映射
+\end{tcolorbox}
+
+\[
+\theta  \mathrel{\text{ := }} \left( \begin{array}{llllll} 1 & 2 & 3 & 4 & 5 & 6 \\  b & d & f & c & e & a \end{array}\right)
+\]
+
+is an isomorphism between \(G\) and \(H\) , as is
+
+\begin{tcolorbox}
+构成 \(G\) 到 \(H\) 的同构映射，同理
+\end{tcolorbox}
+
+\[
+{\theta }^{\prime } \mathrel{\text{ := }} \left( \begin{array}{llllll} 1 & 2 & 3 & 4 & 5 & 6 \\  a & c & e & d & f & b \end{array}\right)
+\]
+
+Isomorphic graphs clearly have the same numbers of vertices and edges. On the other hand, equality of these parameters does not guarantee isomorphism. For instance, the two graphs shown in Figure 1.8 both have eight vertices and twelve edges, but they are not isomorphic. To see this, observe that the graph \(G\) has four mutually nonadjacent vertices, \({v}_{1},{v}_{3},{v}_{6}\) , and \({v}_{8}\) . If there were an isomorphism \(\theta\) between \(G\) and \(H\) , the vertices \(\theta \left( {v}_{1}\right) ,\theta \left( {v}_{3}\right) ,\theta \left( {v}_{6}\right)\) , and \(\theta \left( {v}_{8}\right)\) of \(H\) would likewise be mutually nonadjacent. But it can readily be checked that no four vertices of \(H\) are mutually nonadjacent. We deduce that \(G\) and \(H\) are not isomorphic.
+
+\begin{tcolorbox}
+同构图显然具有相同数量的顶点和边。然而，这些参数的相等并不能保证同构性。例如，图1.8所示的两个图都有八个顶点和十二条边，但它们并非同构。观察可知，图 \(G\) 中存在四个互不邻接的顶点 \({v}_{1},{v}_{3},{v}_{6}\) 和 \({v}_{8}\) 。若存在 \(G\) 与 \(H\) 之间的同构映射 \(\theta\) ，则 \(H\) 中的顶点 \(\theta \left( {v}_{1}\right) ,\theta \left( {v}_{3}\right) ,\theta \left( {v}_{6}\right)\) 和 \(\theta \left( {v}_{8}\right)\) 同样应互不邻接。但显然 \(H\) 中不存在四个互不邻接的顶点，由此可推断 \(G\) 与 \(H\) 不同构。
+\end{tcolorbox}
+\begin{figure}[htbp]
+    \centering
+        \includegraphics[width=0.7\textwidth]{images/bo_d2kros3ef24c73b1929g_19_383_690_777_375_0.jpg}
+    \caption{Nonisomorphic graphs非同构图}
+    \label{fig:nonisomorphic_graphs}
+\end{figure}
+
+It is clear from the foregoing discussion that if two graphs are isomorphic, then they are either identical or differ merely in the names of their vertices and edges, and thus have the same structure. Because it is primarily in structural properties that we are interested, we often omit labels when drawing graphs; formally, we may define an unlabelled graph as a representative of an equivalence class of isomorphic graphs. We assign labels to vertices and edges in a graph mainly for the purpose of referring to them (in proofs, for instance).
+
+\begin{tcolorbox}
+前文已阐明:若两图同构，则它们要么完全相同，要么仅顶点和边的命名不同，因而具有相同结构。由于我们主要关注结构特性，作图时通常省略标签；从形式上说，可将未标注图定义为同构图等价类的代表。为方便引用(如证明时)，我们才给图中的顶点和边分配标签。
+\end{tcolorbox}
+
+Up to isomorphism, there is just one complete graph on \(n\) vertices, denoted \({K}_{n}\) . Similarly, given two positive integers \(m\) and \(n\) , there is a unique complete bipartite graph with parts of sizes \(m\) and \(n\) (again, up to isomorphism), denoted \({K}_{m,n}\) . In this notation, the graphs in Figure 1.2 are \({K}_{5},{K}_{3,3}\) , and \({K}_{1,5}\) , respectively. Likewise, for any positive integer \(n\) , there is a unique path on \(n\) vertices and a unique cycle on \(n\) vertices. These graphs are denoted \({P}_{n}\) and \({C}_{n}\) , respectively. The graphs depicted in Figure 1.3 are \({P}_{4}\) and \({C}_{5}\) .
+
+\begin{tcolorbox}
+在同构意义下，具有 \(n\) 个顶点的完全图唯一，记作 \({K}_{n}\) 。同理，给定两个正整数 \(m\) 和 \(n\) ，存在唯一的完全二分图(仍考虑同构)，其两部分大小分别为 \(m\) 和 \(n\) ，记作 \({K}_{m,n}\) 。按此记法，图1.2中的图分别为 \({K}_{5},{K}_{3,3}\) 和 \({K}_{1,5}\) 。类似地，对任意正整数 \(n\) ，存在唯一的 \(n\) 顶点路径和唯一的 \(n\) 顶点环，分别记作 \({P}_{n}\) 和 \({C}_{n}\) 。图1.3所示即 \({P}_{4}\) 和 \({C}_{5}\) 。
+\end{tcolorbox}
+
+\subsection{TESTING FOR ISOMORPHISM【同构性检验】}
+
+Given two graphs on \(n\) vertices, it is certainly possible in principle to determine whether they are isomorphic. For instance, if \(G\) and \(H\) are simple, one could just consider each of the \(n\) ! bijections between \(V\left( G\right)\) and \(V\left( H\right)\) in turn, and check whether it is an isomorphism between the two graphs. If the graphs happen to be isomorphic, an isomorphism might (with luck) be found quickly. On the other hand, if they are not isomorphic, one would need to check all \(n\) ! bijections to discover this fact. Unfortunately, even for moderately small values of \(n\) (such as \(n = {100}\) ), the number \(n\) ! is unmanageably large (indeed, larger than the number of particles in the universe!), so this 'brute force' approach is not feasible. Of course, if the graphs are not regular, the number of bijections to be checked will be smaller, as an isomorphism must map each vertex to a vertex of the same degree (Exercise 1.2.1a). Nonetheless, except in particular cases, this restriction does not serve to reduce their number sufficiently. Indeed, no efficient generally applicable procedure for testing isomorphism is known. However, by employing powerful group-theoretic methods, Luks (1982) devised an efficient isomorphism-testing algorithm for cubic graphs and, more generally, for graphs of bounded maximum degree.
+
+\begin{tcolorbox}
+对于 \(n\) 个顶点的两个图，原则上可判定其是否同构。例如若 \(G\) 和 \(H\) 是简单图，只需逐个检验 \(V\left( G\right)\) 与 \(V\left( H\right)\) 之间 \(n\) !种双射是否构成同构映射。若两图同构，可能(幸运地)快速发现同构关系；若非同构，则需检查全部 \(n\) !种双射才能确认。遗憾的是，即便 \(n\) 值较小(如 \(n = {100}\) )， \(n\) !的数量级仍超出计算能力(甚至超过宇宙粒子总数)，故这种"暴力"方法不可行。当然，若非正则图，需检验的双射数量会减少，因同构映射必须保持顶点度数相同(习题1.2.1a)。但除非特殊情况，此限制仍不足以将数量降至可操作范围。事实上，目前尚未找到普遍适用的高效同构检验方法。不过通过运用群论方法，Luks(1982)针对三次图及更一般的有限最大度图，设计出了高效的同构检验算法。
+\end{tcolorbox}
+
+There is another important matter related to algorithmic questions such as graph isomorphism. Suppose that two simple graphs \(G\) and \(H\) are isomorphic. It might not be easy to find an isomorphism between them, but once such an isomorphism \(\theta\) has been found, it is a simple matter to verify that \(\theta\) is indeed an isomorphism: one need merely check that, for each of the \(\left( \begin{array}{l} n \\  2 \end{array}\right)\) pairs \({uv}\) of vertices of \(G,{uv} \in  E\left( G\right)\) if and only if \(\theta \left( u\right) \theta \left( v\right)  \in  E\left( H\right)\) . On the other hand, if \(G\) and \(H\) happen not to be isomorphic, how can one verify this fact, short of checking all possible bijections between \(V\left( G\right)\) and \(V\left( H\right)\) ? In certain cases, one might be able to show that \(G\) and \(H\) are not isomorphic by isolating some structural property of \(G\) that is not shared by \(H\) , as we did for the graphs \(G\) and \(H\) of Figure 1.8. However, in general, verifying that two nonisomorphic graphs are indeed not isomorphic seems to be just as hard as determining in the first place whether they are isomorphic or not.
+
+\begin{tcolorbox}
+另一个与图同构等算法问题相关的重要议题是:假设两个简单图 \(G\) 和 \(H\) 同构，寻找它们之间的同构映射 \(\theta\) 可能并不容易，但一旦找到这样的同构映射 \(\theta\) ，验证其正确性却很简单——只需检查对于 \(G,{uv} \in  E\left( G\right)\) 的 \(\left( \begin{array}{l} n \\  2 \end{array}\right)\) 个顶点对 \({uv}\) ，当且仅当 \(\theta \left( u\right) \theta \left( v\right)  \in  E\left( H\right)\) 时满足邻接关系。然而若 \(G\) 与 \(H\) 实际不同构，如何在不穷举 \(V\left( G\right)\) 与 \(V\left( H\right)\) 间所有双射的情况下验证这一点？某些情况下，可通过找出 \(G\) 独有而 \(H\) 不具备的结构特性(如图1.8所示)来证明二者不同构。但一般而言，验证两个非同构图确实不同构的难度，与最初判定它们是否同构的难度相当。
+\end{tcolorbox}
+
+\subsection{AUTOMORPHISMS【自同构】}
+
+An automorphism of a graph is an \underline{isomorphism} of the graph to itself. In the case of a simple graph, an automorphism is just a permutation \(\alpha\) of its vertex set which preserves adjacency: if \({uv}\) is an edge then so is \(\alpha \left( u\right) \alpha \left( v\right)\) .
+
+\begin{tcolorbox}
+\textbf{图的自同构}是指该图到自身的同构映射。对于简单图而言，自同构即顶点集的一个置换 \(\alpha\) ，该置换保持邻接关系:若 \({uv}\) 是边，则 \(\alpha \left( u\right) \alpha \left( v\right)\) 也必为边。
+\end{tcolorbox}
+
+The automorphisms of a graph reflect its symmetries. For example, if \(u\) and \(v\) are two vertices of a simple graph, and if there is an automorphism \(\alpha\) which maps \(u\) to \(v\) , then \(u\) and \(v\) are alike in the graph, and are referred to as similar vertices. Graphs in which all vertices are similar, such as the complete graph \({K}_{n}\) , the complete bipartite graph \({K}_{n,n}\) and the \(n\) -cube \({Q}_{n}\) , are called vertex-transitive. Graphs in which no two vertices are similar are called asymmetric; these are the graphs which have only the identity permutation as automorphism (see Exercise 1.2.14).
+
+\begin{tcolorbox}
+图的自同构反映其对称性。例如简单图中若存在将顶点 \(u\) 映射到 \(v\) 的自同构 \(\alpha\) ，则称这两个顶点在\textbf{图中地位相似}。所有顶点均相似的图称为\textbf{顶点传递图}，如完全图 \({K}_{n}\) 、完全二分图 \({K}_{n,n}\) 和 \(n\) 维立方体 \({Q}_{n}\) 。没有任何两个顶点相似的图称为\textbf{非对称图}，这类图仅以恒等置换作为自同构(见习题1.2.14)。
+\end{tcolorbox}
+
+Particular drawings of a graph may often be used to display its symmetries. As an example, consider the three drawings shown in Figure 1.9 of the Petersen graph, a graph which turns out to have many special properties. (We leave it as an exercise (1.2.5) that they are indeed drawings of one and the same graph.) The first drawing shows that the five vertices of the outer pentagon are similar (under rotational symmetry), as are the five vertices of the inner pentagon. The third drawing exhibits six similar vertices (under reflective or rotational symmetry), namely the vertices of the outer hexagon. Combining these two observations, we conclude that all ten vertices of the Petersen graph are similar, and thus that the graph is vertex-transitive.
+
+\begin{tcolorbox}
+特定图形绘制方式常能展现图的对称性。以彼得森图(一种具有诸多特殊性质的图)为例，图1.9展示了其三种绘制方案(读者可通过习题1.2.5验证三者实为同一图)。第一幅图显示外层五边形顶点(具有旋转对称性)与内层五边形顶点各自相似；第三幅图则通过外六边形顶点展示了六个(具有反射或旋转对称性的)相似顶点。综合可知彼得森图所有十个顶点均相似，故该图是顶点传递图。
+\end{tcolorbox}
+\begin{figure}[htbp]
+    \centering
+        \includegraphics[width=1.0\textwidth]{images/bo_d2kros3ef24c73b1929g_21_196_456_1143_299_0.jpg}
+    \caption{Three drawings of the Petersen graph彼得森图的三种绘制方案}
+    \label{fig:Three drawings of the Petersen graph}
+\end{figure}
+
+We denote the set of all automorphisms of a graph \(G\) by \(\operatorname{Aut}\left( G\right)\) , and their number by aut(G). It can be verified that \(\operatorname{Aut}\left( G\right)\) is a group under the operation of composition (Exercise 1.2.9). This group is called the automorphism group of \(G\) . The automorphism group of \({K}_{n}\) is the symmetric group \({S}_{n}\) , consisting of all permutations of its vertex set. In general, for any simple graph \(G\) on \(n\) vertices, \(\operatorname{Aut}\left( G\right)\) is a subgroup of \({S}_{n}\) . For instance, the automorphism group of \({C}_{n}\) is \({D}_{n}\) , the dihedral group on \(n\) elements (Exercise 1.2.10).
+
+\begin{tcolorbox}
+我们用 \(\operatorname{Aut}\left( G\right)\) 表示图 \(G\) 所有自同构的集合，其数量记为aut(G)。可以验证 \(\operatorname{Aut}\left( G\right)\) 在复合运算下构成群(习题1.2.9)，称为图 \(G\) 的自同构群。对于 \({K}_{n}\) ，其自同构群是对称群 \({S}_{n}\) (即顶点集的所有置换群)。一般而言，任何具有 \(n\) 个顶点的简单图 \(G\) ，其 \(\operatorname{Aut}\left( G\right)\) 都是 \({S}_{n}\) 的子群。例如 \({C}_{n}\) 的自同构群是 \({D}_{n}\) ( \(n\) 元二面体群，见习题1.2.10)。
+\end{tcolorbox}
+
+\subsection{LABELLED GRAPHS【标号图】}
+
+As we have seen, the edge set \(E\) of a simple graph \(G = \left( {V,E}\right)\) is usually considered to be a subset of \(\left( \begin{array}{l} V \\  2 \end{array}\right)\) , the set of all 2-subsets of \(V\) ; edge labels may then be omitted in drawings of such graphs. A simple graph whose vertices are labelled, but whose edges are not, is referred to as a labelled simple graph. If \(\left| V\right|  = n\) , there are \({2}^{\left( \begin{array}{l} n \\  2 \end{array}\right) }\) distinct subsets of \(\left( \begin{array}{l} V \\  2 \end{array}\right)\) , so \({2}^{\left( \begin{array}{l} n \\  2 \end{array}\right) }\) labelled simple graphs with vertex set \(V\) . We denote by \({\mathcal{G}}_{n}\) the set of labelled simple graphs with vertex set \(V \mathrel{\text{ := }} \left\{  {{v}_{1},{v}_{2},\ldots ,{v}_{n}}\right\}\) . The set \({\mathcal{G}}_{3}\) is shown in Figure 1.10.
+
+\begin{tcolorbox}
+如前所述，简单图 \(G = \left( {V,E}\right)\) 的边集 \(E\) 通常被视为 \(V\) 所有二元子集 \(\left( \begin{array}{l} V \\  2 \end{array}\right)\) 的子集；这类图的边标在绘制时可省略。顶点带标记而边不带标记的简单图称为\textbf{标记简单图}。若 \(\left| V\right|  = n\) ，则存在 \({2}^{\left( \begin{array}{l} n \\  2 \end{array}\right) }\) 个不同的 \(\left( \begin{array}{l} V \\  2 \end{array}\right)\) 子集，因此有 \({2}^{\left( \begin{array}{l} n \\  2 \end{array}\right) }\) 个以 \(V\) 为顶点集的标记简单图。我们用 \({\mathcal{G}}_{n}\) 表示以 \(V \mathrel{\text{ := }} \left\{  {{v}_{1},{v}_{2},\ldots ,{v}_{n}}\right\}\) 为顶点集的标记简单图集合，该集合如图1.10所示。
+\end{tcolorbox}
+
+A priori, there are \(n\) ! ways of assigning the labels \({v}_{1},{v}_{2},\ldots ,{v}_{n}\) to the vertices of an unlabelled simple graph on \(n\) vertices. But two of these will yield the same labelled graph if there is an automorphism of the graph mapping one labelling to the other. For example, all six labellings of \({K}_{3}\) result in the same element of \({\mathcal{G}}_{3}\) , whereas the six labellings of \({P}_{3}\) yield three distinct labelled graphs, as shown in Figure 1.10. The number of distinct labellings of a given unlabelled simple graph \(G\) on \(n\) vertices is, in fact, \(n!/\operatorname{aut}\left( G\right)\) (Exercise 1.2.15). Consequently,
+
+\begin{tcolorbox}
+先验地，对于具有 \(n\) 个顶点的未标记简单图，存在 \(n\) !种方式将标签 \({v}_{1},{v}_{2},\ldots ,{v}_{n}\) 分配给顶点。但若存在将一种标记映射为另一种标记的图自同构，则不同标记会产生相同的标记图。例如， \({K}_{3}\) 的六种标记都对应 \({\mathcal{G}}_{3}\) 中的同一元素，而 \({P}_{3}\) 的六种标记产生三个不同的标记图(见图1.10)。实际上，具有 \(n\) 个顶点的给定未标记简单图 \(G\) 的不同标记数为 \(n!/\operatorname{aut}\left( G\right)\) (习题1.2.15)。因此，
+\end{tcolorbox}
+
+\[
+\mathop{\sum }\limits_{G}\frac{n!}{\operatorname{aut}\left( G\right) } = {2}^{\left( \begin{matrix} n \\  2 \end{matrix}\right) }
+\]
+
+where the sum is over all unlabelled simple graphs on \(n\) vertices. In particular, the number of unlabelled simple graphs on \(n\) vertices is at least
+
+\begin{tcolorbox}
+其中求和范围覆盖所有具有 \(n\) 个顶点的未标记简单图。特别地，具有 \(n\) 个顶点的未标记简单图数量至少为
+\end{tcolorbox}
+
+\[
+\left\lceil  \frac{{2}^{\left( \begin{array}{l} n \\  2 \end{array}\right) }}{n!}\right\rceil   \tag{1.2}
+\]
+
+\begin{figure}[htbp]
+    \centering
+        \includegraphics[width=0.8\textwidth]{images/bo_d2kros3ef24c73b1929g_22_326_177_886_440_0.jpg}
+    \caption{The eight labelled graphs on three vertices三个顶点上的八种标记图}
+    \label{}
+\end{figure}
+
+For small values of \(n\) , this bound is not particularly good. For example, there are four unlabelled simple graphs on three vertices, but the bound (1.2) is just two. Likewise, the number of unlabelled simple graphs on four vertices is eleven (Exercise 1.2.6), whereas the bound given by (1.2) is three. Nonetheless, when \(n\) is large, this bound turns out to be a good approximation to the actual number of unlabelled simple graphs on \(n\) vertices because the vast majority of graphs are asymmetric (see Exercise 1.2.15d).
+
+\begin{tcolorbox}
+当 \(n\) 取值较小时，此下界并不理想。例如三个顶点存在四种未标记简单图，但(1.2)式给出的下界仅为二。同理，四个顶点有十一种未标记简单图(习题1.2.6)，而(1.2)式下界为三。然而当 \(n\) 较大时，由于绝大多数图是非对称的(见习题1.2.15d)，该下界会成为 \(n\) 顶点未标记简单图实际数量的良好近似。
+\end{tcolorbox}
+
+\subsection{Exercises【习题】}
+
+\section*{1.2.1}
+
+a) Show that any isomorphism between two graphs maps each vertex to a vertex of the same degree.
+
+\begin{tcolorbox}
+a) 证明两个图之间的任何同构映射都会将每个顶点映射到相同度数的顶点。
+\end{tcolorbox}
+
+b) Deduce that isomorphic graphs necessarily have the same (nonincreasing) degree sequence.
+
+\begin{tcolorbox}
+b) 推导出同构图必然具有相同的(非递增)度数序列。
+\end{tcolorbox}
+
+1.2.2 Show that the graphs in Figure 1.11 are not isomorphic (even though they have the same degree sequence).
+
+\begin{tcolorbox}
+1.2.2 证明图1.11中的图不同构(尽管它们具有相同的度数序列)。
+\end{tcolorbox}
+
+1.2.3 Let \(G\) be a connected graph. Show that every graph which is isomorphic to \(G\) is connected.
+
+\begin{tcolorbox}
+1.2.3 设 \(G\) 为连通图，证明任何与 \(G\) 同构的图都是连通的。
+\end{tcolorbox}
+
+\section*{1.2.4 Determine:}
+
+\begin{tcolorbox}
+\section*{1.2.4 确定:}
+\end{tcolorbox}
+
+a) the number of isomorphisms between the graphs \(G\) and \(H\) of Figure 1.7,
+
+\begin{tcolorbox}
+a) 图1.7中图 \(G\) 与 \(H\) 之间的同构映射数量，
+\end{tcolorbox}
+
+\begin{center}
+\includegraphics[width=0.5\textwidth]{images/bo_d2kros3ef24c73b1929g_23_445_176_645_251_0.jpg}
+\end{center}
+\hspace*{3em} 
+
+Fig. 1.11. Nonisomorphic graphs
+
+\begin{tcolorbox}
+图1.11 不同构图
+\end{tcolorbox}
+
+b) the number of automorphisms of each of these graphs.
+
+\begin{tcolorbox}
+b) 各图的自同构数量。
+\end{tcolorbox}
+
+\(\star  \mathbf{{1.2.5}}\) Show that the three graphs in Figure 1.9 are isomorphic. 1.2.6 Draw:
+
+\begin{tcolorbox}
+\(\star  \mathbf{{1.2.5}}\) 证明图1.9中三个图同构。1.2.6 绘制:
+\end{tcolorbox}
+
+a) all the labelled simple graphs on four vertices,
+
+\begin{tcolorbox}
+a) 四个顶点上所有标记简单图，
+\end{tcolorbox}
+
+b) all the unlabelled simple graphs on four vertices,
+
+\begin{tcolorbox}
+b) 所有四个顶点上的未标记简单图，
+\end{tcolorbox}
+
+c) all the unlabelled simple cubic graphs on eight or fewer vertices.
+
+\begin{tcolorbox}
+c) 所有八个或更少顶点上的未标记简单三次图。
+\end{tcolorbox}
+
+1.2.7 Show that the \(n\) -cube \({Q}_{n}\) and the boolean lattice \(B{L}_{n}\) (defined in Exercises 1.1.7 and 1.1.8) are isomorphic.
+
+\begin{tcolorbox}
+1.2.7 证明 \(n\) -立方体 \({Q}_{n}\) 与布尔格 \(B{L}_{n}\) (定义见习题1.1.7和1.1.8)是同构的。
+\end{tcolorbox}
+
+1.2.8 Show that two simple graphs \(G\) and \(H\) are isomorphic if and only if there exists a permutation matrix \(\mathbf{P}\) such that \({\mathbf{A}}_{H} = \mathbf{P}{\mathbf{A}}_{G}{\mathbf{P}}^{t}\) .
+
+\begin{tcolorbox}
+1.2.8 证明两个简单图 \(G\) 和 \(H\) 同构当且仅当存在置换矩阵 \(\mathbf{P}\) 使得 \({\mathbf{A}}_{H} = \mathbf{P}{\mathbf{A}}_{G}{\mathbf{P}}^{t}\) 。
+\end{tcolorbox}
+
+1.2.9 Show that \(\operatorname{Aut}\left( G\right)\) is a group under the operation of composition.
+
+\begin{tcolorbox}
+1.2.9 证明 \(\operatorname{Aut}\left( G\right)\) 在复合运算下构成一个群。
+\end{tcolorbox}
+
+1.2.10
+
+a) Show that, for \(n \geq  2\) , Aut \(\left( {P}_{n}\right)  \cong  {S}_{2}\) and \(\operatorname{Aut}\left( {C}_{n}\right)  = {D}_{n}\) , the dihedral group on \(n\) elements (where \(\cong\) denotes isomorphism of groups; see, for example, Herstein (1996)).
+
+\begin{tcolorbox}
+a) 证明对于 \(n \geq  2\) ，Aut \(\left( {P}_{n}\right)  \cong  {S}_{2}\) 与 \(\operatorname{Aut}\left( {C}_{n}\right)  = {D}_{n}\) (即 \(n\) 个元素上的二面体群)满足 \(\cong\) (其中 \(\cong\) 表示群的同构关系；参见Herstein(1996)等文献)。
+\end{tcolorbox}
+
+b) Determine the automorphism group of the complete bipartite graph \({K}_{m,n}\) .
+
+\begin{tcolorbox}
+b) 确定完全二分图 \({K}_{m,n}\) 的自同构群。
+\end{tcolorbox}
+
+1.2.11 Show that, for any simple graph \(G,\operatorname{Aut}\left( G\right)  = \operatorname{Aut}\left( \bar{G}\right)\) .
+
+\begin{tcolorbox}
+1.2.11 证明对于任意简单图 \(G,\operatorname{Aut}\left( G\right)  = \operatorname{Aut}\left( \bar{G}\right)\) 。
+\end{tcolorbox}
+
+1.2.12 Consider the subgroup \(\Gamma\) of \({S}_{3}\) with elements \(\left( 1\right) \left( 2\right) \left( 3\right) ,\left( {123}\right)\) , and (132).
+
+\begin{tcolorbox}
+1.2.12 考虑 \({S}_{3}\) 的子群 \(\Gamma\) ，其元素为 \(\left( 1\right) \left( 2\right) \left( 3\right) ,\left( {123}\right)\) 和(132)。
+\end{tcolorbox}
+
+a) Show that there is no simple graph whose automorphism group is \(\Gamma\) .
+
+\begin{tcolorbox}
+a) 证明不存在自同构群为 \(\Gamma\) 的简单图。
+\end{tcolorbox}
+
+b) Find a simple graph whose automorphism group is isomorphic to \(\Gamma\) . (Frucht (1938) showed that every abstract group is isomorphic to the automorphism group of some simple graph.)
+
+\begin{tcolorbox}
+b) 找出一个自同构群与 \(\Gamma\) 同构的简单图。(Frucht(1938)证明了每个抽象群都同构于某个简单图的自同构群。)
+\end{tcolorbox}
+
+1.2.13 ORBITS OF A GRAPH
+
+\begin{tcolorbox}
+1.2.13 图的轨道
+\end{tcolorbox}
+
+a) Show that similarity is an equivalence relation on the vertex set of a graph.
+
+\begin{tcolorbox}
+a) 证明相似性是图顶点集上的等价关系。
+\end{tcolorbox}
+
+b) The equivalence classes with respect to similarity are called the orbits of the graph. Determine the orbits of the graphs in Figure 1.12.
+
+\begin{tcolorbox}
+b) 关于相似性的等价类称为图的轨道。确定图1.12中各图的轨道。
+\end{tcolorbox}
+
+\begin{center}
+\includegraphics[width=1.0\textwidth]{images/bo_d2kros3ef24c73b1929g_24_196_180_1146_345_0.jpg}
+\end{center}
+\hspace*{3em} 
+
+Fig. 1.12. Determine the orbits of these graphs (Exercise 1.2.13)
+
+\begin{tcolorbox}
+图1.12. 确定这些图的轨道(习题1.2.13)
+\end{tcolorbox}
+
+\section*{1.2.14}
+
+a) Show that there is no asymmetric simple graph on five or fewer vertices. b) For each \(n \geq  6\) , find an asymmetric simple graph on \(n\) vertices.
+
+\begin{tcolorbox}
+a) 证明不存在五个或更少顶点上的非对称简单图。b) 对于每个 \(n \geq  6\) ，找出一个具有 \(n\) 个顶点的非对称简单图。
+\end{tcolorbox}
+
+\begin{center}
+\includegraphics[width=0.3\textwidth]{images/bo_d2kros3ef24c73b1929g_24_571_840_393_50_0.jpg}
+\end{center}
+\hspace*{3em} 
+
+1.2.15 Let \(G\) and \(H\) be isomorphic members of \({\mathcal{G}}_{n}\) , let \(\theta\) be an isomorphism between \(G\) and \(H\) , and let \(\alpha\) be an automorphism of \(G\) .
+
+\begin{tcolorbox}
+1.2.15 设 \(G\) 和 \(H\) 是 \({\mathcal{G}}_{n}\) 中同构的成员， \(\theta\) 是 \(G\) 与 \(H\) 之间的同构映射，且 \(\alpha\) 是 \(G\) 的自同构。
+\end{tcolorbox}
+
+a) Show that \({\theta \alpha }\) is an isomorphism between \(G\) and \(H\) .
+
+\begin{tcolorbox}
+a) 证明 \({\theta \alpha }\) 是 \(G\) 与 \(H\) 之间的同构映射。
+\end{tcolorbox}
+
+b) Deduce that the set of all isomorphisms between \(G\) and \(H\) is the coset \(\theta \operatorname{Aut}\left( G\right)\) of \(\operatorname{Aut}\left( G\right)\) .
+
+\begin{tcolorbox}
+b) 推导出 \(G\) 与 \(H\) 间所有同构映射的集合是 \(\operatorname{Aut}\left( G\right)\) 的陪集 \(\theta \operatorname{Aut}\left( G\right)\) 。
+\end{tcolorbox}
+
+c) Deduce that the number of labelled graphs isomorphic to \(G\) is equal to \(n!/\operatorname{aut}\left( G\right)\) .
+
+\begin{tcolorbox}
+c) 推导出与 \(G\) 同构的标记图数量等于 \(n!/\operatorname{aut}\left( G\right)\) 。
+\end{tcolorbox}
+
+d) Erdős and Rényi (1963) have shown that almost all simple graphs are asymmetric (that is, the proportion of simple graphs on \(n\) vertices that are asymmetric tends to one as \(n\) tends to infinity). Using this fact, deduce from (c) that the number of unlabelled graphs on \(n\) vertices is asymptotically equal to \({2}^{\left( \begin{array}{l} n \\  2 \end{array}\right) }/n!\) (G. PóLYA)
+
+\begin{tcolorbox}
+d) Erdős和Rényi(1963)证明了几乎所有简单图都是非对称的(即当 \(n\) 趋近无穷时，具有 \(n\) 个顶点的非对称简单图比例趋近于1)。据此事实，结合(c)推导出 \(n\) 个顶点上的未标记图数量渐近等于 \({2}^{\left( \begin{array}{l} n \\  2 \end{array}\right) }/n!\) (G. Pólya)
+\end{tcolorbox}
+
+\section*{1.2.16 Self-Complementary Graph}
+
+\begin{tcolorbox}
+\section*{1.2.16 自补图}
+\end{tcolorbox}
+
+A simple graph is self-complementary if it is isomorphic to its complement. Show that:
+
+\begin{tcolorbox}
+若简单图与其补图同构，则称其为自补图。证明:
+\end{tcolorbox}
+
+a) each of the graphs \({P}_{4}\) and \({C}_{5}\) (shown in Figure 1.3) is self-complementary,
+
+\begin{tcolorbox}
+a) 图 \({P}_{4}\) 和 \({C}_{5}\) (如图1.3所示)均为自补图，
+\end{tcolorbox}
+
+b) every self-complementary graph is connected,
+
+\begin{tcolorbox}
+b) 所有自补图都是连通图，
+\end{tcolorbox}
+
+c) if \(G\) is self-complementary, then \(n \equiv  0,1\left( {\;\operatorname{mod}\;4}\right)\) ,
+
+\begin{tcolorbox}
+c) 若 \(G\) 是自补图，则 \(n \equiv  0,1\left( {\;\operatorname{mod}\;4}\right)\) ，
+\end{tcolorbox}
+
+d) every self-complementary graph on \({4k} + 1\) vertices has a vertex of degree \({2k}\) .
+
+\begin{tcolorbox}
+d) 每个具有 \({4k} + 1\) 个顶点的自补图都存在一个度为 \({2k}\) 的顶点。
+\end{tcolorbox}
+
+\section*{1.2.17 EDGE-TRANSITIVE GRAPH}
+
+\begin{tcolorbox}
+\section*{1.2.17 边传递图}
+\end{tcolorbox}
+
+A simple graph is edge-transitive if, for any two edges \({uv}\) and \({xy}\) , there is an automorphism \(\alpha\) such that \(\alpha \left( u\right) \alpha \left( v\right)  = {xy}\) .
+
+\begin{tcolorbox}
+对于简单图，若任意两条边 \({uv}\) 和 \({xy}\) 都存在自同构 \(\alpha\) 使得 \(\alpha \left( u\right) \alpha \left( v\right)  = {xy}\) ，则称该图为边传递图。
+\end{tcolorbox}
+
+a) Find a graph which is vertex-transitive but not edge-transitive.
+
+\begin{tcolorbox}
+a) 找出一个顶点传递但非边传递的图。
+\end{tcolorbox}
+
+b) Show that any graph without isolated vertices which is edge-transitive but not vertex-transitive is bipartite. (E. Dauber)
+
+\begin{tcolorbox}
+b) 证明所有无孤立点、边传递但非顶点传递的图都是二部图。(E. Dauber)
+\end{tcolorbox}
+
+\section*{1.2.18 The Folkman Graph}
+
+\begin{tcolorbox}
+\section*{1.2.18 Folkman图}
+\end{tcolorbox}
+
+a) Show that the graph shown in Figure 1.13a is edge-transitive but not vertex-transitive.
+
+\begin{tcolorbox}
+a) 证明图1.13a所示的图是边传递的(edge-transitive)，但不是顶点传递的(vertex-transitive)。
+\end{tcolorbox}
+
+\begin{center}
+\includegraphics[width=0.9\textwidth]{images/bo_d2kros3ef24c73b1929g_25_254_386_1022_516_0.jpg}
+\end{center}
+\hspace*{3em} 
+
+Fig. 1.13. Construction of the Folkman graph
+
+\begin{tcolorbox}
+图1.13. 福克曼图(Folkman graph)的构造
+\end{tcolorbox}
+
+b) The Folkman graph, depicted in Figure 1.13b, is the 4-regular graph obtained from the graph of Figure 1.13a by replacing each vertex \(v\) of degree eight by two vertices of degree four, both of which have the same four neighbours as \(v\) . Show that the Folkman graph is edge-transitive but not vertex-transitive.
+
+\begin{tcolorbox}
+b) 如图1.13b所示的福克曼图，是通过将图1.13a中每个度数为八的顶点 \(v\) 替换为两个度数为四的顶点而得到的4-正则图，这两个新顶点均与原顶点 \(v\) 的四个邻居保持相同连接。证明福克曼图具有边传递性但不具有顶点传递性。
+\end{tcolorbox}
+
+(J. FOLKMAN)
+
+\begin{tcolorbox}
+(J·福克曼)
+\end{tcolorbox}
+
+\section*{1.2.19 Generalized Petersen Graph}
+
+\begin{tcolorbox}
+\section*{1.2.19 广义彼得森图}
+\end{tcolorbox}
+
+Let \(k\) and \(n\) be positive integers, with \(n > {2k}\) . The generalized Petersen graph \({P}_{k,n}\) is the simple graph with vertices \({x}_{1},{x}_{2},\ldots ,{x}_{n},{y}_{1},{y}_{2},\ldots ,{y}_{n}\) , and edges \({x}_{i}{x}_{i + 1},{y}_{i}{y}_{i + k},{x}_{i}{y}_{i},1 \leq  i \leq  n\) , indices being taken modulo \(n\) . (Note that \({P}_{2,5}\) is the Petersen graph.)
+
+\begin{tcolorbox}
+设 \(k\) 和 \(n\) 为正整数，且 \(n > {2k}\) 。广义彼得森图 \({P}_{k,n}\) 是满足以下条件的简单图:顶点集为 \({x}_{1},{x}_{2},\ldots ,{x}_{n},{y}_{1},{y}_{2},\ldots ,{y}_{n}\) ，边集为 \({x}_{i}{x}_{i + 1},{y}_{i}{y}_{i + k},{x}_{i}{y}_{i},1 \leq  i \leq  n\) ，其中所有下标按模 \(n\) 计算。(注: \({P}_{2,5}\) 即为彼得森图。)
+\end{tcolorbox}
+
+a) Draw the graphs \({P}_{2,7}\) and \({P}_{3,8}\) .
+
+\begin{tcolorbox}
+a) 绘制 \({P}_{2,7}\) 和 \({P}_{3,8}\) 这两个图。
+\end{tcolorbox}
+
+b) Which of these two graphs are vertex-transitive, and which are edge-transitive?
+
+\begin{tcolorbox}
+b) 这两个图中哪些具有顶点传递性？哪些具有边传递性？
+\end{tcolorbox}
+
+1.2.20 Show that if \(G\) is simple and the eigenvalues of \(\mathbf{A}\) are distinct, then every automorphism of \(G\) is of order one or two. (A. Mowshowitz)
+
+\begin{tcolorbox}
+1.2.20 证明若 \(G\) 是简单图且 \(\mathbf{A}\) 的特征值互不相同，则该图的自同构群阶数只能为1或2。(A·莫肖维茨)
+\end{tcolorbox}
+
+\section{Graphs Arising from Other Structures【源于其他结构的图】}
+
+As remarked earlier, interesting graphs can often be constructed from geometric and algebraic objects. Such constructions are often quite straightforward, but in some instances they rely on experience and insight.
+
+\begin{tcolorbox}
+如前所述，从几何和代数对象中常能构造出有趣的图。这类构造通常较为直接，但有时也需要经验与洞察力。
+\end{tcolorbox}
+
+\subsection{POLYHEDRAL GRAPHS【多面体图】}
+
+A polyhedral graph is the 1-skeleton of a polyhedron, that is, the graph whose vertices and edges are just the vertices and edges of the polyhedron, with the same incidence relation. In particular, the five platonic solids (the tetrahedron, the cube, the octahedron, the dodecahedron, and the icosahedron) give rise to the five platonic graphs shown in Figure 1.14. For classical polyhedra such as these, we give the graph the same name as the polyhedron from which it is derived.
+
+\begin{tcolorbox}
+\textbf{多面体图}是指多面体的1-骨架，即顶点和边与多面体完全对应且保持相同关联关系的图。特别地，五种正多面体(正四面体、立方体、正八面体、正十二面体和正二十面体)对应图1.14所示的五种正多面体图。对于这类经典多面体，其对应图沿用多面体原名。
+\end{tcolorbox}
+
+\begin{figure}[htbp]
+    \centering
+        \includegraphics[width=0.9\textwidth]{images/bo_d2kros3ef24c73b1929g_26_256_571_1020_728_0.jpg}
+    \caption{The five platonic graphs: (a) the tetrahedron, (b) the octahedron, (c) the cube, (d) the dodecahedron, (e) the icosahedron【五种正多面体图:(a)正四面体，(b)正八面体，(c)立方体，(d)正十二面体，(e)正二十面体】}
+    \label{}
+\end{figure}
+
+\subsection{SET SYSTEMS AND HYPERGRAPHS【集系与超图】}
+
+A set system is an ordered pair(V, F), where \(V\) is a set of elements and \(\mathcal{F}\) is a family of subsets of \(V\) . Note that when \(\mathcal{F}\) consists of pairs of elements of \(V\) , the set system(V, F)is a loopless graph. Thus set systems can be thought of as generalizations of graphs, and are usually referred to as hypergraphs, particularly when one seeks to extend properties of graphs to set systems (see Berge (1973)). The elements of \(V\) are then called the vertices of the hypergraph, and the elements of \(\mathcal{F}\) its edges or hyperedges. A hypergraph is \(k\) -uniform if each edge is a \(k\) -set (a set of \(k\) elements). As we show below, set systems give rise to graphs in two principal ways: incidence graphs and intersection graphs.
+
+\begin{tcolorbox}
+\textbf{集系}是有序对\((V, \mathcal{F})\)，其中 \(V\) 是元素集合， \(\mathcal{F}\) 是 \(V\) 的子集族。当 \(\mathcal{F}\) 仅含 \(V\) 中元素对时，集系\((V, \mathcal{F})\)即为无环图。因此集系可视为图的推广，在将图的性质延伸至集系时通常称为\textbf{超图}(参见Berge(1973))。 \(V\) 的元素称为超图的\textbf{顶点}， \(\mathcal{F}\) 的元素称为\textbf{边或超边}。若每条边都是 \(k\) 元集，则称该超图为 \(k\) -\textbf{均匀超图}。如下所述，集系主要通过两种方式生成图:关联图和交集图。
+\end{tcolorbox}
+
+Many interesting examples of hypergraphs are provided by geometric configurations. A geometric configuration(P, L)consists of a finite set \(P\) of elements called points, and a finite family \(\mathcal{L}\) of subsets of \(P\) called lines, with the property that at most one line contains any given pair of points. Two classical examples of geometric configurations are the Fano plane and the Desargues configuration. These two configurations are shown in Figure 1.15. In both cases, each line consists of three points. These configurations thus give rise to 3-uniform hypergraphs; the Fano hypergraph has seven vertices and seven edges, the Desargues hypergraph ten vertices and ten edges.
+
+\begin{tcolorbox}
+几何构型提供了许多有趣的超图实例。\textbf{几何构型}\((P, \mathcal{L})\)由有限点集 \(P\) 和有限线族 \(\mathcal{L}\) 组成，其中每条线是 \(P\) 的子集，且任意两点至多属于同一条线。法诺平面和德萨格构型是两类经典几何构型，如图1.15所示。这两个构型的每条线均含三个点，因此对应生成3-均匀超图:法诺超图含7个顶点和7条边，德萨格超图含10个顶点和10条边。
+\end{tcolorbox}
+\begin{figure}[htbp]
+    \centering
+        \includegraphics[width=1.0\textwidth]{images/bo_d2kros3ef24c73b1929g_27_194_534_1158_467_0.jpg}
+    \caption{(a) The Fano plane, and (b) the Desargues configuration (a)法诺平面，(b)德萨格构型}
+    \label{}
+\end{figure}
+
+The Fano plane is the simplest of an important family of geometric configurations, the projective planes (see Exercise 1.3.13). The Desargues configuration arises from a well-known theorem in projective geometry. Other examples of interesting geometric configurations are described in Coxeter (1950) and Godsil and Royle (2001).
+
+\begin{tcolorbox}
+\textbf{法诺平面}(Fano plane)是几何构型中重要家族——射影平面(参见习题1.3.13)的最简单实例。德萨格构型(Desargues configuration)源自射影几何中的著名定理。更多有趣的几何构型案例可参阅Coxeter (1950)及Godsil与Royle (2001)的著作。
+\end{tcolorbox}
+
+\subsection{INCIDENCE GRAPHS关联图}
+
+A natural graph associated with a set system \(H = \left( {V,\mathcal{F}}\right)\) is the bipartite graph \(G\left\lbrack  {V,\mathcal{F}}\right\rbrack\) , where \(v \in  V\) and \(F \in  \mathcal{F}\) are adjacent if \(v \in  F\) . This bipartite graph \(G\) is called the incidence graph of the set system \(H\) , and the bipartite adjacency matrix of \(G\) the incidence matrix of \(H\) ; these are simply alternative ways of representing a set system. Incidence graphs of geometric configurations often give rise to interesting bipartite graphs; in this context, the incidence graph is sometimes called the Levi graph of the configuration. The incidence graph of the Fano plane is shown in Figure 1.16. This graph is known as the Heawood graph.
+
+\begin{tcolorbox}
+集合系统 \(H = \left( {V,\mathcal{F}}\right)\) 的自然关联图是二分图 \(G\left\lbrack  {V,\mathcal{F}}\right\rbrack\) ，其中 \(v \in  V\) 与 \(F \in  \mathcal{F}\) 相邻当且仅当 \(v \in  F\) 。该二分图 \(G\) 称为集合系统 \(H\) 的关联图，其二分邻接矩阵即 \(H\) 的关联矩阵——这些仅是集合系统的不同表示方式。几何构型的关联图常产生有趣的二分图；在此语境下，关联图有时也被称为构型的莱维图(Levi graph)。图1.16展示了法诺平面的关联图，该图被称为希伍德图(Heawood graph)。
+\end{tcolorbox}
+
+\begin{figure}[htbp]
+    \centering
+        \includegraphics[width=0.6\textwidth]{images/bo_d2kros3ef24c73b1929g_28_451_182_657_300_0.jpg}
+    \caption{The incidence graph of the Fano plane: the Heawood graph【法诺平面的关联图:希伍德图】}
+    \label{}
+\end{figure}
+\subsection{INTERSECTION GRAPHS交集图}
+
+With each set system(V, F)one may associate its intersection graph. This is the graph whose vertex set is \(\mathcal{F}\) , two sets in \(\mathcal{F}\) being adjacent if their intersection is nonempty. For instance, when \(V\) is the vertex set of a simple graph \(G\) and \(\mathcal{F} \mathrel{\text{ := }} E\) ,the edge set of \(G\) , the intersection graph of(V, F)has as vertices the edges of \(G\) , two edges being adjacent if they have an end in common. For historical reasons, this graph is known as the line graph of \(G\) and denoted \(L\left( G\right)\) . Figure 1.17 depicts a graph and its line graph.
+
+\begin{tcolorbox}
+对任意集合系统(V, F)，可定义其交集图。该图的顶点集为 \(\mathcal{F}\) ，若两个集合的交非空则相邻。例如当 \(V\) 是简单图 \(G\) 的顶点集且 \(\mathcal{F} \mathrel{\text{ := }} E\) 时，以 \(G\) 的边集为集合系统，(V, F)的交集图以 \(G\) 的边为顶点，若两条边有公共端点则相邻。由于历史原因，该图称为 \(G\) 的线图(line graph)，记作 \(L\left( G\right)\) 。图1.17展示了一个图及其线图。
+\end{tcolorbox}
+
+\begin{figure}[htbp]
+    \centering
+        \includegraphics[width=0.7\textwidth]{images/bo_d2kros3ef24c73b1929g_28_385_846_781_406_0.jpg}
+    \caption{A graph and its line graph图及其线图}
+    \label{}
+\end{figure}
+
+It can be shown that the intersection graph of the Desargues configuration is isomorphic to the line graph of \({K}_{5}\) , which in turn is isomorphic to the complement of the Petersen graph (Exercise 1.3.2). As for the Fano plane, its intersection graph is isomorphic to \({K}_{7}\) , because any two of its seven lines have a point in common.
+
+\begin{tcolorbox}
+可以证明，德萨格构型的交集图同构于 \({K}_{5}\) 的线图，后者又与彼得森图(Petersen graph)的补图同构(习题1.3.2)。对于法诺平面，其交集图同构于 \({K}_{7}\) ，因其七条直线中任意两条必有公共点。
+\end{tcolorbox}
+
+The definition of the line graph \(L\left( G\right)\) may be extended to all loopless graphs \(G\) as being the graph with vertex set \(E\) in which two vertices are joined by just as many edges as their number of common ends in \(G\) .
+
+\begin{tcolorbox}
+线图 \(L\left( G\right)\) 的定义可推广至所有无环图 \(G\) :其顶点集为 \(E\) ，两顶点间的边数等于它们在 \(G\) 中的公共端点数。
+\end{tcolorbox}
+
+When \(V = \mathbb{R}\) and \(\mathcal{F}\) is a set of closed intervals of \(\mathbb{R}\) , the intersection graph of (V, F)is called an interval graph. Examples of practical situations which give rise to interval graphs can be found in the book by Berge (1973). Berge even wrote a detective story whose resolution relies on the theory of interval graphs; see Berge (1995).
+
+\begin{tcolorbox}
+当 \(V = \mathbb{R}\) 且 \(\mathcal{F}\) 是 \(\mathbb{R}\) 的闭区间集时，(V, F)的交集图称为区间图(interval graph)。Berge (1973)的著作中给出了区间图的实际应用案例。Berge甚至创作了一部侦探小说，其破案关键依赖于区间图理论，详见Berge (1995)。
+\end{tcolorbox}
+
+It should be evident from the above examples that graphs are implicit in a wide variety of structures. Many such graphs are not only interesting in their own right but also serve to provide insight into the structures from which they arise.
+
+\begin{tcolorbox}
+上述例子清晰表明，图论结构广泛隐含于各类系统中。这些图不仅本身具有研究价值，更能深刻揭示其源起结构的本质特征。
+\end{tcolorbox}
+
+\section*{Exercises}
+
+\begin{tcolorbox}
+\section*{习题}
+\end{tcolorbox}
+
+1.3.1
+
+a) Show that the graph in Figure 1.18 is isomorphic to the Heawood graph (Figure 1.16).
+
+\begin{tcolorbox}
+a) 证明图1.18中的图与希伍德图(图1.16)同构。
+\end{tcolorbox}
+
+\begin{center}
+\includegraphics[width=0.3\textwidth]{images/bo_d2kros3ef24c73b1929g_29_571_464_393_385_0.jpg}
+\end{center}
+\hspace*{3em} 
+
+Fig. 1.18. Another drawing of the Heawood graph
+
+\begin{tcolorbox}
+图1.18. 希伍德图的另一种绘制方式
+\end{tcolorbox}
+
+b) Deduce that the Heawood graph is vertex-transitive.
+
+\begin{tcolorbox}
+b) 推导希伍德图具有顶点传递性。
+\end{tcolorbox}
+
+1.3.2 Show that the following three graphs are isomorphic:
+
+\begin{tcolorbox}
+1.3.2 证明以下三个图是同构的:
+\end{tcolorbox}
+
+the intersection graph of the Desargues configuration,
+
+\begin{tcolorbox}
+德萨格构型(Desargues configuration)的交集图，
+\end{tcolorbox}
+
+the line graph of \({K}_{5}\) ,
+
+\begin{tcolorbox}
+\({K}_{5}\) 的线图，
+\end{tcolorbox}
+
+the complement of the Petersen graph.
+
+\begin{tcolorbox}
+彼得森图(Petersen graph)的补图。
+\end{tcolorbox}
+
+1.3.3 Show that the line graph of \({K}_{3,3}\) is self-complementary.
+
+\begin{tcolorbox}
+1.3.3 证明 \({K}_{3,3}\) 的线图是自补的。
+\end{tcolorbox}
+
+1.3.4 Show that neither of the graphs displayed in Figure 1.19 is a line graph.
+
+\begin{tcolorbox}
+1.3.4 证明图1.19中显示的两个图均非线图。
+\end{tcolorbox}
+
+1.3.5 Let \(H \mathrel{\text{ := }} \left( {V,\mathcal{F}}\right)\) be a hypergraph. The number of edges incident with a vertex \(v\) of \(H\) is its degree, denoted \(d\left( v\right)\) . A degree sequence of \(H\) is a vector \(\mathbf{d} \mathrel{\text{ := }} \left( {d\left( v\right)  : v \in  V}\right)\) . Let \(\mathbf{M}\) be the incidence matrix of \(H\) and \(\mathbf{d}\) the corresponding degree sequence of \(H\) . Show that the sum of the columns of \(\mathbf{M}\) is equal to \(\mathbf{d}\) .
+
+\begin{tcolorbox}
+1.3.5 设 \(H \mathrel{\text{ := }} \left( {V,\mathcal{F}}\right)\) 为超图。顶点 \(v\) 关联的边数称为其度(degree)，记作 \(d\left( v\right)\) 。 \(H\) 的度序列是向量 \(\mathbf{d} \mathrel{\text{ := }} \left( {d\left( v\right)  : v \in  V}\right)\) 。令 \(\mathbf{M}\) 为 \(H\) 的关联矩阵， \(\mathbf{d}\) 为 \(H\) 对应的度序列。证明 \(\mathbf{M}\) 的列和等于 \(\mathbf{d}\) 。
+\end{tcolorbox}
+
+1.3.6 Let \(H \mathrel{\text{ := }} \left( {V,\mathcal{F}}\right)\) be a hypergraph. For \(v \in  V\) , let \({\mathcal{F}}_{v}\) denote the set of edges of \(H\) incident to \(v\) . The dual of \(H\) is the hypergraph \({H}^{ * }\) whose vertex set is \(\mathcal{F}\) and whose edges are the sets \({\mathcal{F}}_{v},v \in  V\) .
+
+\begin{tcolorbox}
+1.3.6 设 \(H \mathrel{\text{ := }} \left( {V,\mathcal{F}}\right)\) 为超图。对于 \(v \in  V\) ，令 \({\mathcal{F}}_{v}\) 表示 \(H\) 中与 \(v\) 关联的边集。 \(H\) 的对偶超图是顶点集为 \(\mathcal{F}\) 、边集为 \({\mathcal{F}}_{v},v \in  V\) 的超图 \({H}^{ * }\) 。
+\end{tcolorbox}
+
+\begin{center}
+\includegraphics[width=0.5\textwidth]{images/bo_d2kros3ef24c73b1929g_29_442_1763_648_227_0.jpg}
+\end{center}
+\hspace*{3em} 
+
+Fig. 1.19. Two graphs that are not line graphs
+
+\begin{tcolorbox}
+图1.19 两个非线图示例
+\end{tcolorbox}
+
+a) How are the incidence graphs of \(H\) and \({H}^{ * }\) related?
+
+\begin{tcolorbox}
+a) \(H\) 与 \({H}^{ * }\) 的关联图有何关联？
+\end{tcolorbox}
+
+b) Show that the dual of \({H}^{ * }\) is isomorphic to \(H\) .
+
+\begin{tcolorbox}
+b) 证明 \({H}^{ * }\) 的对偶图与 \(H\) 同构。
+\end{tcolorbox}
+
+c) A hypergraph is self-dual if it is isomorphic to its dual. Show that the Fano and Desargues hypergraphs are self-dual.
+
+\begin{tcolorbox}
+c) 若超图与其对偶同构则称自对偶。证明法诺超图(Fano)和德萨格超图(Desargues)具有自对偶性。
+\end{tcolorbox}
+
+\subsection*{1.3.7 HELLY PROPERTY(海利性质)}
+
+A family of sets has the Helly Property if the members of each pairwise intersecting subfamily have an element in common.
+
+\begin{tcolorbox}
+若集合族中任意两两相交的子族成员都有共同元素，则该族具有海利性质。
+\end{tcolorbox}
+
+a) Show that the family of closed intervals on the real line has the Helly Property. (E. HELLY) b) Deduce that the graph in Figure 1.20 is not an interval graph.
+
+\begin{tcolorbox}
+a) 证明实数轴上的闭区间族具有海利性质。(E.海利) b) 由此推导图1.20所示图形不是区间图。
+\end{tcolorbox}
+
+\begin{center}
+\includegraphics[width=0.2\textwidth]{images/bo_d2kros3ef24c73b1929g_30_633_717_269_238_0.jpg}
+\end{center}
+\hspace*{3em} 
+
+Fig. 1.20. A graph that is not an interval graph
+
+\begin{tcolorbox}
+图1.20 非区间图示例
+\end{tcolorbox}
+
+\section*{1.3.8 Kneser Graph}
+
+\begin{tcolorbox}
+\section*{1.3.8 克内瑟尔图(Kneser Graph)}
+\end{tcolorbox}
+
+Let \(m\) and \(n\) be positive integers, where \(n > {2m}\) . The Kneser graph \(K{G}_{m,n}\) is the graph whose vertices are the \(m\) -subsets of an \(n\) -set \(S\) , two such subsets being adjacent if and only if their intersection is empty. Show that:
+
+\begin{tcolorbox}
+设 \(m\) 和 \(n\) 为正整数，其中 \(n > {2m}\) 。克内瑟尔图 \(K{G}_{m,n}\) 是指其顶点集由 \(n\) 元集合 \(S\) 的所有 \(m\) 元子集构成，且当且仅当两个子集交集为空时相邻的图。证明:
+\end{tcolorbox}
+
+a) \(K{G}_{1,n} \cong  {K}_{n},n \geq  3\) ,
+
+b) \(K{G}_{2,n}\) is isomorphic to the complement of \(L\left( {K}_{n}\right) ,n \geq  5\) .
+
+\begin{tcolorbox}
+b) \(K{G}_{2,n}\) 同构于 \(L\left( {K}_{n}\right) ,n \geq  5\) 的补图。
+\end{tcolorbox}
+
+1.3.9 Let \(G\) be a simple graph with incidence matrix \(\mathbf{M}\) .
+
+\begin{tcolorbox}
+1.3.9 设 \(G\) 为具有关联矩阵 \(\mathbf{M}\) 的简单图。
+\end{tcolorbox}
+
+a) Show that the adjacency matrix of its line graph \(L\left( G\right)\) is \({\mathbf{M}}^{t}\mathbf{M} - 2\mathbf{I}\) , where \(\mathbf{I}\) is the \(m \times  m\) identity matrix.
+
+\begin{tcolorbox}
+a) 证明其线图 \(L\left( G\right)\) 的邻接矩阵为 \({\mathbf{M}}^{t}\mathbf{M} - 2\mathbf{I}\) ，其中 \(\mathbf{I}\) 是 \(m \times  m\) 阶单位矩阵。
+\end{tcolorbox}
+
+b) Using the fact that \({\mathbf{M}}^{t}\mathbf{M}\) is positive-semidefinite, deduce that:
+
+\begin{tcolorbox}
+b) 利用 \({\mathbf{M}}^{t}\mathbf{M}\) 是半正定矩阵的性质，推导:
+\end{tcolorbox}
+
+i) each eigenvalue of \(L\left( G\right)\) is at least -2,
+
+\begin{tcolorbox}
+i) \(L\left( G\right)\) 的每个特征值至少为-2，
+\end{tcolorbox}
+
+ii) if the rank of \(\mathbf{M}\) is less than \(m\) , then -2 is an eigenvalue of \(L\left( G\right)\) .
+
+\begin{tcolorbox}
+ii) 若 \(\mathbf{M}\) 的秩小于 \(m\) ，则-2是 \(L\left( G\right)\) 的特征值。
+\end{tcolorbox}
+
+\[
+\text{ \_\_\_\_\_22\_\_\_\_\_ }
+\]
+
+\section*{1.3.10}
+
+a) Consider the following two matrices \(\mathbf{B}\) and \(\mathbf{C}\) , where \(x\) is an indeterminate, \(\mathbf{M}\) is an arbitrary \(n \times  m\) matrix, and \(\mathbf{I}\) is an identity matrix of the appropriate
+
+\begin{tcolorbox}
+a) 考虑以下两个矩阵 \(\mathbf{B}\) 和 \(\mathbf{C}\) ，其中 \(x\) 为未定元， \(\mathbf{M}\) 为任意 \(n \times  m\) 矩阵， \(\mathbf{I}\) 为相应维数的单位矩阵
+\end{tcolorbox}
+
+dimension.
+
+\begin{tcolorbox}
+。
+\end{tcolorbox}
+
+\[
+\mathbf{B} \mathrel{\text{ := }} \left\lbrack  \begin{matrix} \mathbf{I} & \mathbf{M} \\  {\mathbf{M}}^{t} & x\mathbf{I} \end{matrix}\right\rbrack  \;\mathbf{C} \mathrel{\text{ := }} \left\lbrack  \begin{matrix} x\mathbf{I} - \mathbf{M} \\  \mathbf{0}\;\mathbf{I} \end{matrix}\right\rbrack
+\]
+
+By equating the determinants of \(\mathbf{{BC}}\) and \(\mathbf{{CB}}\) , derive the identity
+
+\begin{tcolorbox}
+通过令 \(\mathbf{{BC}}\) 与 \(\mathbf{{CB}}\) 的行列式相等，导出恒等式
+\end{tcolorbox}
+
+\[
+\det \left( {x\mathbf{I} - {\mathbf{M}}^{t}\mathbf{M}}\right)  = {x}^{m - n}\det \left( {x\mathbf{I} - {\mathbf{{MM}}}^{t}}\right)
+\]
+
+b) Let \(G\) be a simple \(k\) -regular graph with \(k \geq  2\) . By appealing to Exercise 1.3.9 and using the above identity, establish the following relationship between the characteristic polynomials of \(L\left( G\right)\) and \(G\) .
+
+\begin{tcolorbox}
+b) 设 \(G\) 是 \(k\) 正则简单图且 \(k \geq  2\) 。借助习题1.3.9并运用上述恒等式，建立 \(L\left( G\right)\) 与 \(G\) 的特征多项式间的关系式。
+\end{tcolorbox}
+
+\[
+\det \left( {{\mathbf{A}}_{L\left( G\right) } - x\mathbf{I}}\right)  = {\left( -1\right) }^{m - n}{\left( x + 2\right) }^{m - n}\det \left( {{\mathbf{A}}_{G} - \left( {x + 2 - k}\right) \mathbf{I}}\right)
+\]
+
+c) Deduce that:
+
+\begin{tcolorbox}
+c) 由此推出:
+\end{tcolorbox}
+
+i) to each eigenvalue \(\lambda  \neq   - k\) of \(G\) , there corresponds an eigenvalue \(\lambda  + k - 2\) of \(L\left( G\right)\) , with the same multiplicity,
+
+\begin{tcolorbox}
+i) 对 \(G\) 的每个特征值 \(\lambda  \neq   - k\) ，存在 \(L\left( G\right)\) 的对应特征值 \(\lambda  + k - 2\) 且重数相同，
+\end{tcolorbox}
+
+ii) -2 is an eigenvalue of \(L\left( G\right)\) with multiplicity \(m - n + r\) , where \(r\) is the multiplicity of the eigenvalue \(- k\) of \(G\) . (If \(- k\) is not an eigenvalue of \(G\) then \(r = 0\) .) (H. Sachs)
+
+\begin{tcolorbox}
+ii) -2是 \(L\left( G\right)\) 的 \(m - n + r\) 重特征值，其中 \(r\) 表示 \(G\) 的特征值 \(- k\) 的重数(若 \(- k\) 不是 \(G\) 的特征值，则 \(r = 0\) )。(H. Sachs)
+\end{tcolorbox}
+
+\section*{1.3.11}
+
+a) Using Exercises 1.1.22 and 1.3.10, show that the eigenvalues of \(L\left( {K}_{5}\right)\) are
+
+\begin{tcolorbox}
+a) 利用习题1.1.22和1.3.10，证明 \(L\left( {K}_{5}\right)\) 的特征值为
+\end{tcolorbox}
+
+\[
+\left( {6,1,1,1,1, - 2, - 2, - 2, - 2, - 2}\right)
+\]
+
+b) Applying Exercise 1.1.23, deduce that the Petersen graph has eigenvalues
+
+\begin{tcolorbox}
+b) 应用习题1.1.23，推导出彼得森图(Petersen graph)具有特征值
+\end{tcolorbox}
+
+\[
+\left( {3,1,1,1,1,1, - 2, - 2, - 2, - 2}\right)
+\]
+
+\section*{1.3.12 SPERNER'S LEMMA}
+
+\begin{tcolorbox}
+\section*{1.3.12 斯佩纳引理(SPERNER'S LEMMA)}
+\end{tcolorbox}
+
+Let \(T\) be a triangle in the plane. A subdivision of \(T\) into triangles is simplicial if any two of the triangles which intersect have either a vertex or an edge in common. Consider an arbitrary simplicial subdivision of \(T\) into triangles. Assign the colours red, blue, and green to the vertices of these triangles in such a way that each colour is missing from one side of \(T\) but appears on the other two sides. (Thus, in particular, the vertices of \(T\) are assigned the colours red, blue, and green in some order.)
+
+\begin{tcolorbox}
+设 \(T\) 为平面上的一个三角形。若将 \(T\) 细分为若干小三角形，且任意两个相交的小三角形要么共享一个顶点，要么共享一条边，则称该划分为单纯剖分。考虑对 \(T\) 进行任意单纯剖分后，用红、蓝、绿三色为这些小三角形的顶点着色，要求每种颜色在 \(T\) 的某一条边上不出现，但需出现在另外两条边上。(特别地， \(T\) 的三个顶点须按某种顺序分别着红、蓝、绿三色。)
+\end{tcolorbox}
+
+a) Show that the number of triangles in the subdivision whose vertices receive all three colours is odd. (E. SPERNER)
+
+\begin{tcolorbox}
+a) 证明该剖分中所有顶点被赋予三种不同颜色的小三角形数量为奇数。(E. 斯佩纳)
+\end{tcolorbox}
+
+b) Deduce that there is always at least one such triangle.
+
+\begin{tcolorbox}
+b) 由此推导出至少存在一个这样的小三角形。
+\end{tcolorbox}
+
+(Sperner’s Lemma, generalized to \(n\) -dimensional simplices, is the key ingredient in a proof of Brouwer's Fixed Point Theorem: every continuous mapping of a closed n-disc to itself has a fixed point; see Bondy and Murty (1976).)
+
+\begin{tcolorbox}
+(斯佩纳引理推广到 \(n\) 维单纯形后，成为布劳威尔不动点定理证明的关键:闭n维圆盘到自身的连续映射必存在不动点，参见Bondy和Murty(1976)。)
+\end{tcolorbox}
+
+\section*{1.3.13 Finite Projective Plane}
+
+\begin{tcolorbox}
+\section*{1.3.13 有限射影平面}
+\end{tcolorbox}
+
+A finite projective plane is a geometric configuration(P, L)in which:
+
+\begin{tcolorbox}
+有限射影平面是一种几何构型(P, L)，满足:
+\end{tcolorbox}
+
+i) any two points lie on exactly one line,
+
+\begin{tcolorbox}
+i) 任意两点恰位于一条直线上，
+\end{tcolorbox}
+
+ii) any two lines meet in exactly one point,
+
+\begin{tcolorbox}
+ii) 任意两直线恰相交于一点，
+\end{tcolorbox}
+
+iii) there are four points no three of which lie on a line.
+
+\begin{tcolorbox}
+iii) 存在四个点，其中任意三点不共线。
+\end{tcolorbox}
+
+(Condition (iii) serves only to exclude two trivial configurations - the pencil, in which all points are collinear, and the near-pencil, in which all but one of the points are collinear.)
+
+\begin{tcolorbox}
+(条件iii仅用于排除两种平凡构型——所有点共线的线束构型，以及仅有一点不共线的近线束构型。)
+\end{tcolorbox}
+
+a) Let(P, L)be a finite projective plane. Show that there is an integer \(n \geq  2\) such that \(\left| P\right|  = \left| \mathcal{L}\right|  = {n}^{2} + n + 1\) , each point lies on \(n + 1\) lines, and each line contains \(n + 1\) points (the instance \(n = 2\) being the Fano plane). This integer \(n\) is called the order of the projective plane.
+
+\begin{tcolorbox}
+a) 设(P, L)为有限射影平面。证明存在整数 \(n \geq  2\) 使得 \(\left| P\right|  = \left| \mathcal{L}\right|  = {n}^{2} + n + 1\) ，每个点位于 \(n + 1\) 条直线上，每条直线包含 \(n + 1\) 个点(当 \(n = 2\) 时为法诺平面)。该整数 \(n\) 称为射影平面的阶。
+\end{tcolorbox}
+
+b) How many vertices has the incidence graph of a finite projective plane of order \(n\) , and what are their degrees?
+
+\begin{tcolorbox}
+b) 阶为 \(n\) 的有限射影平面的关联图有多少个顶点？其度数分别是多少？
+\end{tcolorbox}
+
+1.3.14 Consider the nonzero vectors in \({\mathbb{F}}^{3}\) , where \(\mathbb{F} = {GF}\left( q\right)\) and \(q\) is a prime power. Define two of these vectors to be equivalent if one is a multiple of the other. One can form a finite projective plane(P, L)of order \(q\) by taking as points and lines the \(\left( {{q}^{3} - 1}\right) /\left( {q - 1}\right)  = {q}^{2} + q + 1\) equivalence classes defined by this equivalence relation and defining a point(a, b, c)and line(x, y, z)to be incident if \({ax} + {by} + {cz} = 0\) (in \({GF}\left( q\right)\) ). This plane is denoted \(P{G}_{2,q}\) .
+
+\begin{tcolorbox}
+1.3.14 考虑 \({\mathbb{F}}^{3}\) 中的非零向量，其中 \(\mathbb{F} = {GF}\left( q\right)\) 且 \(q\) 为素数幂。若两向量互为倍数则定义为等价。通过此等价关系将 \(\left( {{q}^{3} - 1}\right) /\left( {q - 1}\right)  = {q}^{2} + q + 1\) 个等价类作为点和直线，并定义点(a, b, c)与直线(x, y, z)关联当且仅当 \({ax} + {by} + {cz} = 0\) (在 \({GF}\left( q\right)\) 中)，可构造出阶为 \(q\) 的有限射影平面(P, L)。该平面记作 \(P{G}_{2,q}\) 。
+\end{tcolorbox}
+
+a) Show that \(P{G}_{2,2}\) is isomorphic to the Fano plane.
+
+\begin{tcolorbox}
+a) 证明 \(P{G}_{2,2}\) 与法诺平面同构。
+\end{tcolorbox}
+
+b) Construct \(P{G}_{2,3}\) .
+
+\begin{tcolorbox}
+b) 构造 \(P{G}_{2,3}\) 。
+\end{tcolorbox}
+
+\section*{1.3.15 The de Bruijn-Erdós Theorem}
+
+\begin{tcolorbox}
+\section*{1.3.15 德布鲁因-厄尔多斯定理}
+\end{tcolorbox}
+
+a) Let \(G\left\lbrack  {X,Y}\right\rbrack\) be a bipartite graph, each vertex of which is joined to at least one, but not all, vertices in the other part. Suppose that \(d\left( x\right)  \geq  d\left( y\right)\) for all \({xy} \notin  E\) . Show that \(\left| Y\right|  \geq  \left| X\right|\) , with equality if and only if \(d\left( x\right)  = d\left( y\right)\) for all \({xy} \notin  E\) with \(x \in  X\) and \(y \in  Y\) .
+
+\begin{tcolorbox}
+a) 设 \(G\left\lbrack  {X,Y}\right\rbrack\) 为二分图，其每个顶点均与另一部分中至少一个(但非全部)顶点相连。假设对所有 \({xy} \notin  E\) 有 \(d\left( x\right)  \geq  d\left( y\right)\) 。证明 \(\left| Y\right|  \geq  \left| X\right|\) ，当且仅当对所有满足 \(x \in  X\) 和 \(y \in  Y\) 的 \({xy} \notin  E\) 有 \(d\left( x\right)  = d\left( y\right)\) 时取等号。
+\end{tcolorbox}
+
+b) Deduce the following theorem.
+
+\begin{tcolorbox}
+b) 推导以下定理。
+\end{tcolorbox}
+
+Let(P, L)be a geometric configuration in which any two points lie on exactly one line and not all points lie on a single line. Then \(\left| \mathcal{L}\right|  \geq  \left| P\right|\) . Furthermore, if \(\left| \mathcal{L}\right|  = \left| P\right|\) , then(P, L)is either a finite projective plane or a near-pencil.
+
+\begin{tcolorbox}
+设(P, L)为几何构型，其中任意两点恰位于一条直线上且并非所有点共线。则 \(\left| \mathcal{L}\right|  \geq  \left| P\right|\) 。此外，若 \(\left| \mathcal{L}\right|  = \left| P\right|\) ，则(P, L)要么是有限射影平面，要么是近铅笔构型。
+\end{tcolorbox}
+
+(N.G. De Bruijn and P. Erdős)
+
+\begin{tcolorbox}
+(N.G. 德布鲁因与P. 厄尔多斯)
+\end{tcolorbox}
+
+\section*{1.3.16 Show that:}
+
+\begin{tcolorbox}
+\section*{1.3.16 证明:}
+\end{tcolorbox}
+
+a) the line graphs \(L\left( {K}_{n}\right) ,n \geq  4\) , and \(L\left( {K}_{n,n}\right) ,n \geq  2\) , are strongly regular,
+
+\begin{tcolorbox}
+a) 线图 \(L\left( {K}_{n}\right) ,n \geq  4\) 和 \(L\left( {K}_{n,n}\right) ,n \geq  2\) 是强正则的，
+\end{tcolorbox}
+
+b) the Shrikhande graph, displayed in Figure 1.21 (where vertices with the same label are to be identified), is strongly regular, with the same parameters as those of \(L\left( {K}_{4,4}\right)\) , but is not isomorphic to \(L\left( {K}_{4,4}\right)\) .
+
+\begin{tcolorbox}
+b) 图1.21所示的Shrikhande图(标号相同的顶点需视为同一顶点)是强正则图，其参数与 \(L\left( {K}_{4,4}\right)\) 相同，但与 \(L\left( {K}_{4,4}\right)\) 不同构。
+\end{tcolorbox}
+
+\section*{1.3.17}
+
+a) Show that:
+
+\begin{tcolorbox}
+a) 证明:
+\end{tcolorbox}
+
+i) \(\operatorname{Aut}\left( {L\left( {K}_{n}\right) }\right)  ≆ \operatorname{Aut}\left( {K}_{n}\right)\) for \(n = 2\) and \(n = 4\) ,
+
+\begin{tcolorbox}
+i) 对 \(n = 2\) 和 \(n = 4\) 有 \(\operatorname{Aut}\left( {L\left( {K}_{n}\right) }\right)  ≆ \operatorname{Aut}\left( {K}_{n}\right)\) ，
+\end{tcolorbox}
+
+ii) \(\operatorname{Aut}\left( {L\left( {K}_{n}\right) }\right)  \cong  \operatorname{Aut}\left( {K}_{n}\right)\) for \(n = 3\) and \(n \geq  5\) .
+
+\begin{tcolorbox}
+ii) 对 \(n = 3\) 和 \(n \geq  5\) 有 \(\operatorname{Aut}\left( {L\left( {K}_{n}\right) }\right)  \cong  \operatorname{Aut}\left( {K}_{n}\right)\) 。
+\end{tcolorbox}
+
+b) Appealing to Exercises 1.2.11 and 1.3.2, deduce that the automorphism group of the Petersen graph is isomorphic to the symmetric group \({S}_{5}\) .
+
+\begin{tcolorbox}
+b) 根据习题1.2.11和1.3.2，可推得Petersen图的自同构群与对称群 \({S}_{5}\) 同构。
+\end{tcolorbox}
+
+\begin{center}
+\includegraphics[width=0.4\textwidth]{images/bo_d2kros3ef24c73b1929g_33_504_184_541_525_0.jpg}
+\end{center}
+\hspace*{3em} 
+
+Fig. 1.21. An embedding of the Shrikhande graph on the torus
+
+\begin{tcolorbox}
+图1.21. Shrikhande图在环面上的嵌入
+\end{tcolorbox}
+
+\section*{1.3.18 CAYLEY GRAPH}
+
+\begin{tcolorbox}
+\section*{1.3.18 凯莱图}
+\end{tcolorbox}
+
+Let \(\Gamma\) be a group, and let \(S\) be a set of elements of \(\Gamma\) not including the identity element. Suppose, furthermore, that the inverse of every element of \(S\) also belongs to \(S\) . The Cayley graph of \(\Gamma\) with respect to \(S\) is the graph \(\operatorname{CG}\left( {\Gamma ,S}\right)\) with vertex set \(\Gamma\) in which two vertices \(x\) and \(y\) are adjacent if and only if \(x{y}^{-1} \in  S\) . (Note that, because \(S\) is closed under taking inverses, if \(x{y}^{-1} \in  S\) , then \(y{x}^{-1} \in  S\) .)
+
+\begin{tcolorbox}
+设 \(\Gamma\) 为群， \(S\) 为 \(\Gamma\) 中不包含单位元的元素集合。进一步假设 \(S\) 中每个元素的逆元仍属于 \(S\) 。关于 \(S\) 的 \(\Gamma\) 的凯莱图是指顶点集为 \(\Gamma\) 的图 \(\operatorname{CG}\left( {\Gamma ,S}\right)\) ，其中两顶点 \(x\) 和 \(y\) 相邻当且仅当 \(x{y}^{-1} \in  S\) 。(注意:由于 \(S\) 对取逆元封闭，若 \(x{y}^{-1} \in  S\) ，则 \(y{x}^{-1} \in  S\) 。)
+\end{tcolorbox}
+
+a) Show that the \(n\) -cube is a Cayley graph.
+
+\begin{tcolorbox}
+a) 证明 \(n\) -立方体是一个凯莱图(Cayley graph)。
+\end{tcolorbox}
+
+b) Let \(G\) be a Cayley graph \(\operatorname{CG}\left( {\Gamma ,S}\right)\) and let \(x\) be an element of \(\Gamma\) .
+
+\begin{tcolorbox}
+b) 设 \(G\) 为凯莱图(Cayley graph) \(\operatorname{CG}\left( {\Gamma ,S}\right)\) ，且 \(x\) 是 \(\Gamma\) 中的一个元素。
+\end{tcolorbox}
+
+i) Show that the mapping \({\alpha }_{x}\) defined by the rule that \({\alpha }_{x}\left( y\right)  \mathrel{\text{ := }} {xy}\) is an automorphism of \(G\) .
+
+\begin{tcolorbox}
+i) 证明由规则 \({\alpha }_{x}\left( y\right)  \mathrel{\text{ := }} {xy}\) 定义的映射 \({\alpha }_{x}\) 是 \(G\) 的自同构(automorphism)。
+\end{tcolorbox}
+
+ii) Deduce that every Cayley graph is vertex-transitive.
+
+\begin{tcolorbox}
+ii) 推导出每个凯莱图都是顶点传递的(vertex-transitive)。
+\end{tcolorbox}
+
+c) By considering the Petersen graph, show that not every vertex-transitive graph
+
+\begin{tcolorbox}
+c) 通过考察佩特森图(Petersen graph)，说明并非所有顶点传递图
+\end{tcolorbox}
+
+is a Cayley graph.
+
+\begin{tcolorbox}
+都是凯莱图。
+\end{tcolorbox}
+
+\section*{1.3.19 Circulant}
+
+\begin{tcolorbox}
+\section*{1.3.19 循环图}
+\end{tcolorbox}
+
+A circulant is a Cayley graph \(\operatorname{CG}\left( {{\mathbb{Z}}_{n},S}\right)\) , where \({\mathbb{Z}}_{n}\) is the additive group of integers modulo \(n\) . Let \(p\) be a prime, and let \(i\) and \(j\) be two nonzero elements of \({\mathbb{Z}}_{p}\) .
+
+\begin{tcolorbox}
+循环图(Circulant)是凯莱图 \(\operatorname{CG}\left( {{\mathbb{Z}}_{n},S}\right)\) ，其中 \({\mathbb{Z}}_{n}\) 是整数模 \(n\) 的加法群。设 \(p\) 为素数， \(i\) 和 \(j\) 是 \({\mathbb{Z}}_{p}\) 中的两个非零元素。
+\end{tcolorbox}
+
+a) Show that \(\operatorname{CG}\left( {{\mathbb{Z}}_{p},\{ i, - i\} }\right)  \cong  \operatorname{CG}\left( {{\mathbb{Z}}_{p},\{ j, - j\} }\right)\) .
+
+\begin{tcolorbox}
+a) 证明 \(\operatorname{CG}\left( {{\mathbb{Z}}_{p},\{ i, - i\} }\right)  \cong  \operatorname{CG}\left( {{\mathbb{Z}}_{p},\{ j, - j\} }\right)\) 。
+\end{tcolorbox}
+
+b) Determine when \(\operatorname{CG}\left( {{\mathbb{Z}}_{p},\{ 1, - 1,i, - i\} }\right)  \cong  \operatorname{CG}\left( {{\mathbb{Z}}_{p},\{ 1, - 1,j, - j\} }\right)\) .
+
+\begin{tcolorbox}
+b) 确定何时满足 \(\operatorname{CG}\left( {{\mathbb{Z}}_{p},\{ 1, - 1,i, - i\} }\right)  \cong  \operatorname{CG}\left( {{\mathbb{Z}}_{p},\{ 1, - 1,j, - j\} }\right)\) 。
+\end{tcolorbox}
+
+1.3.20 PALEY GRAPH
+
+\begin{tcolorbox}
+1.3.20 佩利图
+\end{tcolorbox}
+
+Let \(q\) be a prime power, \(q \equiv  1\left( {\;\operatorname{mod}\;4}\right)\) . The Paley graph \({\mathrm{{PG}}}_{q}\) is the graph whose vertex set is the set of elements of the field \({GF}\left( q\right)\) , two vertices being adjacent if their difference is a nonzero square in \({GF}\left( q\right)\) .
+
+\begin{tcolorbox}
+设 \(q\) 为素数幂， \(q \equiv  1\left( {\;\operatorname{mod}\;4}\right)\) 。佩利图(Paley graph) \({\mathrm{{PG}}}_{q}\) 的顶点集是域 \({GF}\left( q\right)\) 的元素集合，若两顶点的差是 \({GF}\left( q\right)\) 中的非零平方数，则它们相邻。
+\end{tcolorbox}
+
+a) Draw \({\mathrm{{PG}}}_{5},{\mathrm{{PG}}}_{9}\) , and \({\mathrm{{PG}}}_{13}\) .
+
+\begin{tcolorbox}
+a) 绘制 \({\mathrm{{PG}}}_{5},{\mathrm{{PG}}}_{9}\) 和 \({\mathrm{{PG}}}_{13}\) 。
+\end{tcolorbox}
+
+b) Show that these three graphs are self-complementary.
+
+\begin{tcolorbox}
+b) 证明这三个图都是自补图(self-complementary)。
+\end{tcolorbox}
+
+c) Let \(a\) be a nonsquare in \({GF}\left( q\right)\) . By considering the mapping \(\theta  : {GF}\left( q\right)  \rightarrow\)  \({GF}\left( q\right)\) defined by \(\theta \left( x\right)  \mathrel{\text{ := }} {ax}\) , show that \({\mathrm{{PG}}}_{q}\) is self-complementary for all \(q\) .
+
+\begin{tcolorbox}
+c) 设 \(a\) 是 \({GF}\left( q\right)\) 中的非平方数。通过考察由 \(\theta \left( x\right)  \mathrel{\text{ := }} {ax}\) 定义的映射 \(\theta  : {GF}\left( q\right)  \rightarrow\)  \({GF}\left( q\right)\) ，证明对所有 \(q\) ， \({\mathrm{{PG}}}_{q}\) 都是自补图。
+\end{tcolorbox}
+
+\section{Constructing Graphs from Other Graphs从其他图构造图}
+
+We have already seen a couple of ways in which we may associate with each graph another graph: the complement (in the case of simple graphs) and the line graph. If we start with two graphs \(G\) and \(H\) rather than just one, a new graph may be defined in several ways. For notational simplicity, we assume that \(G\) and \(H\) are simple, so that each edge is an unordered pair of vertices; the concepts described here can be extended without difficulty to the general context.
+
+\begin{tcolorbox}
+我们已经了解了几种将一个图与另一个图相关联的方式:补图(针对简单图)和线图。若从两个图 \(G\) 和 \(H\) 而非单一图出发，可通过多种方式定义新图。为简化符号表示，我们假定 \(G\) 和 \(H\) 是简单图，因此每条边都是顶点的无序对；这里描述的概念可轻松推广至一般情形。
+\end{tcolorbox}
+
+\subsection{Union and Intersection并集与交集}
+
+Two graphs are disjoint if they have no vertex in common, and edge-disjoint if they have no edge in common. The most basic ways of combining graphs are by union and intersection. The union of simple graphs \(G\) and \(H\) is the graph \(G \cup  H\) with vertex set \(V\left( G\right)  \cup  V\left( H\right)\) and edge set \(E\left( G\right)  \cup  E\left( H\right)\) . If \(G\) and \(H\) are disjoint, we refer to their union as a disjoint union, and generally denote it by \(G + H\) . These operations are associative and commutative, and may be extended to an arbitrary number of graphs. It can be seen that a graph is disconnected if and only if it is a disjoint union of two (nonnull) graphs. More generally, every graph \(G\) may be expressed uniquely (up to order) as a disjoint union of connected graphs (Exercise 1.4.1). These graphs are called the connected components, or simply the components, of \(G\) . The number of components of \(G\) is denoted \(c\left( G\right)\) . (The null graph has the anomalous property of being the only graph without components.)
+
+\begin{tcolorbox}
+若两图无公共顶点则称为不相交，若无公共边则称为边不相交。图的基本组合方式包括并集与交集。简单图 \(G\) 与 \(H\) 的并集是顶点集为 \(V\left( G\right)  \cup  V\left( H\right)\) 、边集为 \(E\left( G\right)  \cup  E\left( H\right)\) 的图 \(G \cup  H\) 。若 \(G\) 与 \(H\) 不相交，其并集称为不相交并集，通常记作 \(G + H\) 。这些运算具有结合律与交换律，可推广至任意数量图。显然，一个图是非连通的当且仅当它是两个(非空)图的不相交并集。更一般地，每个图 \(G\) 都可唯一(不计顺序)表示为连通图的不相交并集(习题1.4.1)。这些连通图称为 \(G\) 的连通分支或简称分支，其数量记作 \(c\left( G\right)\) 。(空图具有特殊性质，是唯一没有分支的图。)
+\end{tcolorbox}
+
+The intersection \(G \cap  H\) of \(G\) and \(H\) is defined analogously. (Note that when \(G\) and \(H\) are disjoint, their intersection is the null graph.) Figure 1.22 illustrates these concepts. The graph \(G \cup  H\) shown in Figure 1.22 has just one component, whereas the graph \(G \cap  H\) has two components.
+
+\begin{tcolorbox}
+类似地定义 \(G\) 与 \(H\) 的交集 \(G \cap  H\) 。(注意当 \(G\) 与 \(H\) 不相交时，其交集为空图。)图1.22展示了这些概念。该图中 \(G \cup  H\) 只有一个分支，而 \(G \cap  H\) 有两个分支。
+\end{tcolorbox}
+\begin{figure}[htbp]
+    \centering
+        \includegraphics[width=1.0\textwidth]{images/bo_d2kros3ef24c73b1929g_34_196_1368_1146_308_0.jpg}
+    \caption{The union and intersection of two graphs两图的并集与交集}
+    \label{}
+\end{figure}
+
+\subsection{Cartesian Product笛卡尔积}
+
+There are also several ways of forming from two graphs a new graph whose vertex set is the cartesian product of their vertex sets. These constructions are consequently referred to as 'products'. We now describe one of them.
+
+\begin{tcolorbox}
+还有多种方法可从两个图生成新图，其顶点集是原图顶点集的笛卡尔积。这些构造因此被称为"积"。下面介绍其中一种。
+\end{tcolorbox}
+
+The cartesian product of simple graphs \(G\) and \(H\) is the graph \(G\square H\) whose vertex set is \(V\left( G\right)  \times  V\left( H\right)\) and whose edge set is the set of all pairs \(\left( {{u}_{1},{v}_{1}}\right) \left( {{u}_{2},{v}_{2}}\right)\) such that either \({u}_{1}{u}_{2} \in  E\left( G\right)\) and \({v}_{1} = {v}_{2}\) , or \({v}_{1}{v}_{2} \in  E\left( H\right)\) and \({u}_{1} = {u}_{2}\) . Thus, for each edge \({u}_{1}{u}_{2}\) of \(G\) and each edge \({v}_{1}{v}_{2}\) of \(H\) , there are four edges in \(G\square H\) , namely \(\left( {{u}_{1},{v}_{1}}\right) \left( {{u}_{2},{v}_{1}}\right) ,\left( {{u}_{1},{v}_{2}}\right) \left( {{u}_{2},{v}_{2}}\right) ,\left( {{u}_{1},{v}_{1}}\right) \left( {{u}_{1},{v}_{2}}\right)\) , and \(\left( {{u}_{2},{v}_{1}}\right) \left( {{u}_{2},{v}_{2}}\right)\) (see Figure 1.23a); the notation used for the cartesian product reflects this fact. More generally, the cartesian product \({P}_{m}\square {P}_{n}\) of two paths is the \(\left( {m \times  n}\right)\) -grid. An example is shown in Figure 1.23b.
+
+\begin{tcolorbox}
+简单图 \(G\) 与 \(H\) 的笛卡尔积是图 \(G\square H\) ，其顶点集为 \(V\left( G\right)  \times  V\left( H\right)\) ，边集由所有满足 \({u}_{1}{u}_{2} \in  E\left( G\right)\) 且 \({v}_{1} = {v}_{2}\) ，或 \({v}_{1}{v}_{2} \in  E\left( H\right)\) 且 \({u}_{1} = {u}_{2}\) 的边对 \(\left( {{u}_{1},{v}_{1}}\right) \left( {{u}_{2},{v}_{2}}\right)\) 构成。因此，对于 \(G\) 的每条边 \({u}_{1}{u}_{2}\) 和 \(H\) 的每条边 \({v}_{1}{v}_{2}\) ， \(G\square H\) 中存在四条边: \(\left( {{u}_{1},{v}_{1}}\right) \left( {{u}_{2},{v}_{1}}\right) ,\left( {{u}_{1},{v}_{2}}\right) \left( {{u}_{2},{v}_{2}}\right) ,\left( {{u}_{1},{v}_{1}}\right) \left( {{u}_{1},{v}_{2}}\right)\) 和 \(\left( {{u}_{2},{v}_{1}}\right) \left( {{u}_{2},{v}_{2}}\right)\) (见图1.23a)；笛卡尔积的符号表示反映了这一特性。更一般地，两条路径的笛卡尔积 \({P}_{m}\square {P}_{n}\) 形成 \(\left( {m \times  n}\right)\) 网格，如图1.23b所示。
+\end{tcolorbox}
+
+\begin{center}
+\includegraphics[width=0.8\textwidth]{images/bo_d2kros3ef24c73b1929g_35_280_579_967_420_0.jpg}
+\end{center}
+\hspace*{3em} 
+
+Fig. 1.23. (a) The cartesian product \({K}_{2}\square {K}_{2}\) , and (b) the \(\left( {5 \times  4}\right)\) -grid
+
+\begin{tcolorbox}
+图1.23 (a)笛卡尔积 \({K}_{2}\square {K}_{2}\) ，(b) \(\left( {5 \times  4}\right)\) 网格
+\end{tcolorbox}
+
+For \(n \geq  3\) , the cartesian product \({C}_{n}\square {K}_{2}\) is a polyhedral graph, the \(n\) -prism; the 3-prism, 4-prism, and 5-prism are commonly called the triangular prism, the cube, and the pentagonal prism (see Figure 1.24). The cartesian product is arguably the most basic of graph products. There exist a number of others, each arising naturally in various contexts. We encounter several of these in later chapters.
+
+\begin{tcolorbox}
+当 \(n \geq  3\) 时，笛卡尔积 \({C}_{n}\square {K}_{2}\) 构成多面体图，即 \(n\) 棱柱；3棱柱、4棱柱和5棱柱通常分别称为三棱柱、立方体和五棱柱(见图1.24)。笛卡尔积堪称最基本的图积运算。还存在其他多种图积运算，各自在不同场景中自然出现，后续章节将涉及其中几种。
+\end{tcolorbox}
+
+\begin{center}
+\includegraphics[width=0.7\textwidth]{images/bo_d2kros3ef24c73b1929g_35_383_1425_768_305_0.jpg}
+\end{center}
+\hspace*{3em} 
+
+Fig. 1.24. The triangular and pentagonal prisms
+
+\begin{tcolorbox}
+图1.24 三棱柱与五棱柱
+\end{tcolorbox}
+
+\subsection*{Exercises习题}
+
+1.4.1 Show that every graph may be expressed uniquely (up to order) as a disjoint union of connected graphs.
+
+\begin{tcolorbox}
+1.4.1 证明每个图均可唯一表示为连通图的不交并(不计顺序)。
+\end{tcolorbox}
+
+1.4.2 Show that the rank over \({GF}\left( 2\right)\) of the incidence matrix of a graph \(G\) is \(n - c\) .
+
+\begin{tcolorbox}
+1.4.2 证明图 \(G\) 的关联矩阵在 \({GF}\left( 2\right)\) 上的秩为 \(n - c\) 。
+\end{tcolorbox}
+
+1.4.3 Show that the cartesian product is both associative and commutative.
+
+\begin{tcolorbox}
+1.4.3 证明笛卡尔积运算同时满足结合律与交换律。
+\end{tcolorbox}
+
+1.4.4 Find an embedding of the cartesian product \({C}_{m}\square {C}_{n}\) on the torus.
+
+\begin{tcolorbox}
+1.4.4 找出笛卡尔积 \({C}_{m}\square {C}_{n}\) 在环面上的嵌入方式。
+\end{tcolorbox}
+
+1.4.5
+
+a) Show that the cartesian product of two vertex-transitive graphs is vertex-transitive.
+
+\begin{tcolorbox}
+a) 证明两个顶点传递图的笛卡尔积仍是顶点传递图。
+\end{tcolorbox}
+
+b) Give an example to show that the cartesian product of two edge-transitive graphs need not be edge-transitive.
+
+\begin{tcolorbox}
+b) 举例说明两个边传递图的笛卡尔积未必是边传递图。
+\end{tcolorbox}
+
+\section*{1.4.6}
+
+a) Let \(G\) be a self-complementary graph and let \(P\) be a path of length three disjoint from \(G\) . Form a new graph \(H\) from \(G \cup  P\) by joining the first and third vertices of \(P\) to each vertex of \(G\) . Show that \(H\) is self-complementary.
+
+\begin{tcolorbox}
+a) 设 \(G\) 为自补图， \(P\) 是与 \(G\) 不相交的长度为3的路径。将 \(P\) 的第一与第三顶点分别与 \(G\) 的每个顶点相连，构造新图 \(H\) ，证明 \(H\) 是自补图。
+\end{tcolorbox}
+
+b) Deduce (by appealing to Exercise 1.2.16) that there exists a self-complementary graph on \(n\) vertices if and only if \(n \equiv  0,1\left( {\;\operatorname{mod}\;4}\right)\) .
+
+\begin{tcolorbox}
+b) 通过习题1.2.16推导:当且仅当 \(n \equiv  0,1\left( {\;\operatorname{mod}\;4}\right)\) 时，存在具有 \(n\) 个顶点的自补图。
+\end{tcolorbox}
+
+\section{Directed Graphs有向图}
+
+Although many problems lend themselves to graph-theoretic formulation, the concept of a graph is sometimes not quite adequate. When dealing with problems of traffic flow, for example, it is necessary to know which roads in the network are one-way, and in which direction traffic is permitted. Clearly, a graph of the network is not of much use in such a situation. What we need is a graph in which each link has an assigned orientation, namely a directed graph.
+
+\begin{tcolorbox}
+尽管许多问题适合用图论方法建模，但图的概念有时仍显不足。例如处理交通流问题时，需明确路网中哪些道路是单行道及其通行方向。显然，这种情况下普通的路网图作用有限，我们需要的是每条边都带有方向标记的有向图。
+\end{tcolorbox}
+
+Formally, a directed graph \(D\) is an ordered pair \(\left( {V\left( D\right) ,A\left( D\right) }\right)\) consisting of a set \(V \mathrel{\text{ := }} V\left( D\right)\) of vertices and a set \(A \mathrel{\text{ := }} A\left( D\right)\) , disjoint from \(V\left( D\right)\) , of arcs, together with an incidence function \({\psi }_{D}\) that associates with each arc of \(D\) an ordered pair of (not necessarily distinct) vertices of \(D\) . If \(a\) is an arc and \({\psi }_{D}\left( a\right)  = \left( {u,v}\right)\) , then \(a\) is said to join \(u\) to \(v\) ; we also say that \(u\) dominates \(v\) . The vertex \(u\) is the tail of \(a\) , and the vertex \(v\) its head; they are the two ends of \(a\) . Occasionally, the orientation of an arc is irrelevant to the discussion. In such instances, we refer to the arc as an edge of the directed graph. The number of arcs in \(D\) is denoted by \(a\left( D\right)\) . The vertices which dominate a vertex \(v\) are its in-neighbours, those which are dominated by the vertex its outneighbours. These sets are denoted by \({N}_{D}^{ - }\left( v\right)\) and \({N}_{D}^{ + }\left( v\right)\) , respectively.
+
+\begin{tcolorbox}
+形式化定义中，有向图 \(D\) 是由顶点集 \(V \mathrel{\text{ := }} V\left( D\right)\) 和与 \(V\left( D\right)\) 不相交的弧集 \(A \mathrel{\text{ := }} A\left( D\right)\) 构成的序对 \(\left( {V\left( D\right) ,A\left( D\right) }\right)\) ，并配备关联函数 \({\psi }_{D}\) 将每条弧映射到 \(D\) 的顶点序对(顶点可相同)。若 \(a\) 是弧且 \({\psi }_{D}\left( a\right)  = \left( {u,v}\right)\) ，则称 \(a\) 从 \(u\) 连接至 \(v\) ，此时 \(u\) 支配 \(v\) 。 \(u\) 称为弧尾， \(v\) 称为弧头，二者统称弧的端点。当弧的朝向无关紧要时，可将其视为有向图的边。有向图 \(D\) 的弧数记作 \(a\left( D\right)\) 。支配顶点 \(v\) 的顶点称为其入邻，被 \(v\) 支配的顶点称为其出邻，分别记作 \({N}_{D}^{ - }\left( v\right)\) 和 \({N}_{D}^{ + }\left( v\right)\) 。
+\end{tcolorbox}
+
+For convenience, we abbreviate the term 'directed graph' to digraph. A strict digraph is one with no loops or parallel arcs (arcs with the same head and the same tail).
+
+\begin{tcolorbox}
+为简便起见，将"有向图"简写为digraph。严格有向图是指不含自环和平行弧(具有相同弧尾和弧头的弧)的有向图。
+\end{tcolorbox}
+
+With any digraph \(D\) , we can associate a graph \(G\) on the same vertex set simply by replacing each arc by an edge with the same ends. This graph is the underlying graph of \(D\) , denoted \(G\left( D\right)\) . Conversely, any graph \(G\) can be regarded as a digraph, by replacing each of its edges by two oppositely oriented arcs with the same ends; this digraph is the associated digraph of \(G\) , denoted \(D\left( G\right)\) . One may also obtain a digraph from a graph \(G\) by replacing each edge by just one of the two possible arcs with the same ends. Such a digraph is called an orientation of \(G\) . We occasionally use the symbol \(\overrightarrow{G}\) to specify an orientation of \(G\) (even though a graph generally has many orientations). An orientation of a simple graph is referred to as an oriented graph. One particularly interesting instance is an orientation of a complete graph. Such an oriented graph is called a tournament, because it can be viewed as representing the results of a round-robin tournament, one in which each team plays every other team (and there are no ties).
+
+\begin{tcolorbox}
+对于任何有向图 \(D\) ，我们可以通过将每条弧替换为具有相同端点的边，从而在相同顶点集上关联一个无向图 \(G\) 。该图称为 \(D\) 的基础图，记作 \(G\left( D\right)\) 。反之，任何无向图 \(G\) 均可视为有向图——将其每条边替换为两条方向相反且端点相同的弧；该有向图称为 \(G\) 的关联有向图，记作 \(D\left( G\right)\) 。也可通过仅保留两种可能弧中的一条来将无向图 \(G\) 转化为有向图，此类有向图称为 \(G\) 的定向。我们偶尔使用符号 \(\overrightarrow{G}\) 来指定 \(G\) 的某个定向(尽管一个图通常存在多种定向)。简单图的定向称为定向图，其中完全图的定向尤为特殊，此类定向图称为竞赛图，因其可表示循环赛结果——即每支队伍均与其他所有队伍比赛(且无平局)的赛制。
+\end{tcolorbox}
+
+Digraphs, like graphs, have a simple pictorial representation. A digraph is represented by a diagram of its underlying graph together with arrows on its edges, each arrow pointing towards the head of the corresponding arc. The four unlabelled tournaments on four vertices are shown in Figure 1.25 (see Exercise 1.5.3a).
+
+\begin{tcolorbox}
+有向图与无向图类似，可通过图形直观表示。其图示由基础图及标有箭头的边组成，箭头指向对应弧的头端。图1.25展示了四个顶点上的四种未标记竞赛图(参见习题1.5.3a)。
+\end{tcolorbox}
+
+\begin{center}
+\includegraphics[width=1.0\textwidth]{images/bo_d2kros3ef24c73b1929g_37_165_1084_1204_239_0.jpg}
+\end{center}
+\hspace*{3em} 
+
+Fig. 1.25. The four unlabelled tournaments on four vertices
+
+\begin{tcolorbox}
+图1.25 四个顶点上的四种未标记竞赛图
+\end{tcolorbox}
+
+Every concept that is valid for graphs automatically applies to digraphs too. For example, the degree of a vertex \(v\) in a digraph \(D\) is simply the degree of \(v\) in \(G\left( D\right)\) , the underlying graph of \(D.{}^{1}\) Likewise, a digraph is said to be connected if its underlying graph is connected. \({}^{2}\) But there are concepts in which orientations play an essential role. For instance, the indegree \({d}_{D}^{ - }\left( v\right)\) of a vertex \(v\) in \(D\) is the number of arcs with head \(v\) , and the outdegree \({d}_{D}^{ + }\left( v\right)\) of \(v\) is the number of arcs with tail \(v\) . The minimum indegree and outdegree of \(D\) are denoted by \({\delta }^{ - }\left( D\right)\) and \({\delta }^{ + }\left( D\right)\) , respectively; likewise, the maximum indegree and outdegree of \(D\) are denoted \({\Delta }^{ - }\left( D\right)\) and \({\Delta }^{ + }\left( D\right)\) , respectively. A digraph is \(k\) -diregular if each indegree and each outdegree is equal to \(k\) . A vertex of indegree zero is called a source, one of outdegree zero a sink. A directed path or directed cycle is an orientation of a path or cycle in which each vertex dominates its successor in the sequence. There is also a notion of connectedness in digraphs which takes directions into account, as we shall see in Chapter 2.
+
+\begin{tcolorbox}
+适用于无向图的所有概念均自动适用于有向图。例如，有向图 \(D\) 中顶点 \(v\) 的度即为基础图 \(G\left( D\right)\) ( \(D.{}^{1}\) 的基础图)中 \(v\) 的度。同理，若基础图连通，则称该有向图连通。 \({}^{2}\) 但某些概念中方向性至关重要，如有向图 \(D\) 中顶点 \(v\) 的入度 \({d}_{D}^{ - }\left( v\right)\) 是以 \(v\) 为头的弧数，出度 \({d}_{D}^{ + }\left( v\right)\) 是以 \(v\) 为尾的弧数。最小入度与出度分别记作 \({\delta }^{ - }\left( D\right)\) 和 \({\delta }^{ + }\left( D\right)\) ，最大入度与出度记作 \({\Delta }^{ - }\left( D\right)\) 和 \({\Delta }^{ + }\left( D\right)\) 。若各顶点入度与出度均为 \(k\) ，则称该有向图 \(k\) -正则有向图。入度为零的顶点称为源点，出度为零的顶点称为汇点。有向路径或有向环是路径或环的定向，其中每个顶点支配序列中的后继顶点。有向图中还存在考虑方向性的连通性概念，详见第2章。
+\end{tcolorbox}
+
+\({}^{1}\) In such cases, we employ the same notation as for graphs (with \(G\) replaced by \(D\) ). Thus the degree of \(v\) in \(D\) is denoted by \({d}_{D}\left( v\right)\) . These instances of identical notation are recorded only once in the glossaries, namely for graphs.
+
+\begin{tcolorbox}
+\({}^{1}\) 此类情况下，我们采用与无向图相同的记法(将 \(G\) 替换为 \(D\) )。因此 \(D\) 中 \(v\) 的度记作 \({d}_{D}\left( v\right)\) 。这些相同记法的实例仅在术语表中记录一次，即针对无向图的部分。
+\end{tcolorbox}
+
+\({}^{2}\) The index includes only those definitions for digraphs which differ substantively from their analogues for graphs. Thus the term 'connected digraph' does not appear there, only 'connected graph'.
+
+\begin{tcolorbox}
+\({}^{2}\) 本索引仅收录与无向图定义存在实质性差异的有向图定义。因此"连通有向图"未单独列出，仅保留"连通无向图"条目。
+\end{tcolorbox}
+
+Two special digraphs are shown in Figure 1.26. The first of these is a 2-diregular digraph, the second a 3-diregular digraph (see Bondy (1978)); we adopt here the convention of representing two oppositely oriented arcs by an edge. These digraphs can both be constructed from the Fano plane (Exercise 1.5.9). They also possess other unusual properties, to be described in Chapter 2.
+
+\begin{tcolorbox}
+图1.26展示两种特殊有向图:其一是2-正则有向图，其二是3-正则有向图(参见Bondy(1978))。我们约定用一条边表示两条方向相反的弧。这两种有向图均可由法诺平面构造(习题1.5.9)，并具有将在第2章阐述的其他独特性质。
+\end{tcolorbox}
+
+\begin{center}
+\includegraphics[width=0.8\textwidth]{images/bo_d2kros3ef24c73b1929g_38_319_708_891_390_0.jpg}
+\end{center}
+\hspace*{3em} 
+
+Fig. 1.26. (a) the Koh-Tindell digraph, and (b) a directed analogue of the Petersen graph
+
+\begin{tcolorbox}
+图1.26 (a)高-廷德尔有向图 (b)彼得森图的有向版本
+\end{tcolorbox}
+
+Further examples of interesting digraphs can be derived from other mathematical structures, such as groups. For example, there is a natural directed analogue of a Cayley graph. If \(\Gamma\) is a group, and \(S\) a subset of \(\Gamma\) not including the identity element, the Cayley digraph of \(\Gamma\) with respect to \(S\) is the digraph, denoted \(\mathrm{{CD}}\left( {\Gamma ,S}\right)\) , whose vertex set is \(\Gamma\) and in which vertex \(x\) dominates vertex \(y\) if and only if \(x{y}^{-1} \in  S\) . A directed circulant is a Cayley digraph \(\mathrm{{CD}}\left( {{\mathbb{Z}}_{n},S}\right)\) , where \({\mathbb{Z}}_{n}\) is the group of integers modulo \(n\) . The Koh-Tindell digraph of Figure 1.26a is a directed circulant based on \({\mathbb{Z}}_{7}\) .
+
+\begin{tcolorbox}
+有趣有向图的更多示例可从其他数学结构中衍生，例如群论。以凯莱图(Cayley graph)的天然有向类比为例:若 \(\Gamma\) 是一个群， \(S\) 是该群不含单位元的子集，则 \(\Gamma\) 关于 \(S\) 的凯莱有向图(记作 \(\mathrm{{CD}}\left( {\Gamma ,S}\right)\) )的顶点集为 \(\Gamma\) ，其中顶点 \(x\) 支配顶点 \(y\) 当且仅当 \(x{y}^{-1} \in  S\) 。有向循环图是一种凯莱有向图 \(\mathrm{{CD}}\left( {{\mathbb{Z}}_{n},S}\right)\) ，其中 \({\mathbb{Z}}_{n}\) 是模 \(n\) 整数群。图1.26a所示的Koh-Tindell有向图便是基于 \({\mathbb{Z}}_{7}\) 构建的有向循环图。
+\end{tcolorbox}
+
+With each digraph \(D\) , one may associate another digraph, \(\bar{D}\) , obtained by reversing each arc of \(D\) . The digraph \(\overleftarrow{D}\) is called the converse of \(D\) . Because the converse of the converse is just the original digraph, the converse of a digraph can be thought of as its 'directional dual'. This point of view gives rise to a simple yet useful principle.
+
+\begin{tcolorbox}
+对于每个有向图 \(D\) ，可通过反转其所有弧得到伴随有向图 \(\bar{D}\) ，称为 \(D\) 的逆图(converse)。由于逆图的逆图即原图，有向图的逆图可视为其"方向对偶"。这一观点引出了一个简单而实用的原理。
+\end{tcolorbox}
+
+\section*{PRINCIPLE OF DIRECTIONAL DUALITY}
+
+\begin{tcolorbox}
+\section*{方向对偶性原理}
+\end{tcolorbox}
+
+Any statement about a digraph has an accompanying 'dual' statement, obtained by applying the statement to the converse of the digraph and reinterpreting it in terms of the original digraph.
+
+\begin{tcolorbox}
+任何关于有向图的陈述都存在对应的"对偶"陈述，只需将该陈述应用于其逆图，并根据原图重新解读即可。
+\end{tcolorbox}
+
+For instance, the sum of the indegrees of the vertices of a digraph is equal to the total number of arcs (Exercise 1.5.2). Applying the Principle of Directional Duality, we immediately deduce that the sum of the outdegrees is also equal to the number of arcs.
+
+\begin{tcolorbox}
+例如，有向图顶点入度之和等于弧的总数(习题1.5.2)。运用方向对偶性原理可立即推导出:顶点出度之和也等于弧数。
+\end{tcolorbox}
+
+Apart from the practical aspect mentioned earlier, assigning suitable orientations to the edges of a graph is a convenient way of exploring properties of the graph, as we shall see in Chapter 6.
+
+\begin{tcolorbox}
+除了前文提到的实用价值外，为图的边赋予适当方向是探索图性质的有效方法，我们将在第六章详述。
+\end{tcolorbox}
+
+\section*{Exercises}
+
+\begin{tcolorbox}
+\section*{习题}
+\end{tcolorbox}
+
+1.5.1 How many orientations are there of a labelled graph \(G\) ?
+
+\begin{tcolorbox}
+1.5.1 标号图 \(G\) 有多少种定向方式？
+\end{tcolorbox}
+
+\(\star  \mathbf{{1.5}.2}\) Let \(D\) be a digraph.
+
+\begin{tcolorbox}
+\(\star  \mathbf{{1.5}.2}\) 设 \(D\) 为有向图。
+\end{tcolorbox}
+
+a) Show that \(\mathop{\sum }\limits_{{v \in  V}}{d}^{ - }\left( v\right)  = m\) .
+
+\begin{tcolorbox}
+a) 证明 \(\mathop{\sum }\limits_{{v \in  V}}{d}^{ - }\left( v\right)  = m\) 。
+\end{tcolorbox}
+
+b) Using the Principle of Directional Duality, deduce that \(\mathop{\sum }\limits_{{v \in  V}}{d}^{ + }\left( v\right)  = m\) .
+
+\begin{tcolorbox}
+b) 运用方向对偶性原理，推导 \(\mathop{\sum }\limits_{{v \in  V}}{d}^{ + }\left( v\right)  = m\) 。
+\end{tcolorbox}
+
+1.5.3 Two digraphs \(D\) and \({D}^{\prime }\) are isomorphic, written \(D \cong  {D}^{\prime }\) , if there are bijections \(\theta  : V\left( D\right)  \rightarrow  V\left( {D}^{\prime }\right)\) and \(\phi  : A\left( D\right)  \rightarrow  A\left( {D}^{\prime }\right)\) such that \({\psi }_{D}\left( a\right)  = \left( {u,v}\right)\) if and only if \({\psi }_{{D}^{\prime }}\left( {\phi \left( a\right) }\right)  = \left( {\theta \left( u\right) ,\theta \left( v\right) }\right)\) . Such a pair of mappings is called an isomorphism between \(D\) and \({D}^{\prime }\) .
+
+\begin{tcolorbox}
+1.5.3 若有双射 \(\theta  : V\left( D\right)  \rightarrow  V\left( {D}^{\prime }\right)\) 和 \(\phi  : A\left( D\right)  \rightarrow  A\left( {D}^{\prime }\right)\) 使得 \({\psi }_{D}\left( a\right)  = \left( {u,v}\right)\) 当且仅当 \({\psi }_{{D}^{\prime }}\left( {\phi \left( a\right) }\right)  = \left( {\theta \left( u\right) ,\theta \left( v\right) }\right)\) ，则称有向图 \(D\) 与 \({D}^{\prime }\) 同构，记作 \(D \cong  {D}^{\prime }\) 。该映射对称为 \(D\) 与 \({D}^{\prime }\) 间的同构映射。
+\end{tcolorbox}
+
+a) Show that the four tournaments in Figure 1.25 are pairwise nonisomorphic, and that these are the only ones on four vertices, up to isomorphism.
+
+\begin{tcolorbox}
+a) 证明图1.25中四个竞赛图两两不同构，且这些是四个顶点上所有可能的非同构竞赛图。
+\end{tcolorbox}
+
+b) How many tournaments are there on five vertices, up to isomorphism?
+
+\begin{tcolorbox}
+b) 五个顶点上的竞赛图有多少种非同构类型？
+\end{tcolorbox}
+
+1.5.4
+
+a) Define the notions of vertex-transitivity and arc-transitivity for digraphs.
+
+\begin{tcolorbox}
+a) 定义有向图的顶点传递性与弧传递性概念。
+\end{tcolorbox}
+
+b) Show that:
+
+\begin{tcolorbox}
+b) 证明:
+\end{tcolorbox}
+
+i) every vertex-transitive digraph is diregular,
+
+\begin{tcolorbox}
+i) 每个顶点传递有向图都是正则的，
+\end{tcolorbox}
+
+ii) the Koh-Tindell digraph (Figure 1.26a) is vertex-transitive but not arc-transitive.
+
+\begin{tcolorbox}
+ii) Koh-Tindell有向图(图1.26a)是顶点传递的但非弧传递的。
+\end{tcolorbox}
+
+1.5.5 A digraph is self-converse if it is isomorphic to its converse. Show that both digraphs in Figure 1.26 are self-converse.
+
+\begin{tcolorbox}
+1.5.5 若一个有向图与其逆图同构，则称其为自逆的。证明图1.26中的两个有向图都是自逆的。
+\end{tcolorbox}
+
+\section*{1.5.6 Incidence Matrix of a Digraph}
+
+\begin{tcolorbox}
+\section*{1.5.6 有向图的关联矩阵}
+\end{tcolorbox}
+
+Let \(D\) be a digraph with vertex set \(V\) and arc set \(A\) . The incidence matrix of \(D\) (with respect to given orderings of its vertices and arcs) is the \(n \times  m\) matrix \({\mathbf{M}}_{D} \mathrel{\text{ := }} \left( {m}_{va}\right)\) , where
+
+\begin{tcolorbox}
+设 \(D\) 是一个顶点集为 \(V\) 、弧集为 \(A\) 的有向图。 \(D\) 的关联矩阵(基于给定的顶点和弧排序)是一个 \(n \times  m\) 矩阵 \({\mathbf{M}}_{D} \mathrel{\text{ := }} \left( {m}_{va}\right)\) ，其中
+\end{tcolorbox}
+
+\[
+{m}_{va} = \begin{cases} 1 & \text{ if arc }a\text{ is a link and vertex }v\text{ is the tail of }a \\   - 1 & \text{ if arc }a\text{ is a link and vertex }v\text{ is the head of }a \\  0 & \text{ otherwise } \end{cases}
+\]
+
+Let \(\mathbf{M}\) be the incidence matrix of a connected digraph \(D\) . Show that the rank of M is \(n - 1\) .
+
+\begin{tcolorbox}
+设 \(\mathbf{M}\) 为连通有向图 \(D\) 的关联矩阵。证明矩阵M的秩为 \(n - 1\) 。
+\end{tcolorbox}
+
+\section*{*1.5.7 TOTALLY UNIMODULAR MATRIX}
+
+\begin{tcolorbox}
+\section*{*1.5.7 全单模矩阵}
+\end{tcolorbox}
+
+A matrix is totally unimodular if each of its square submatrices has determinant equal to \(0, + 1\) , or-1. Let \(\mathbf{M}\) be the incidence matrix of a digraph.
+
+\begin{tcolorbox}
+若矩阵的所有方阵子式的行列式等于 \(0, + 1\) 或-1，则称该矩阵为全单模的。设 \(\mathbf{M}\) 为有向图的关联矩阵。
+\end{tcolorbox}
+
+a) Show that \(\mathbf{M}\) is totally unimodular. (H. Poincaré)
+
+\begin{tcolorbox}
+a) 证明 \(\mathbf{M}\) 是全单模的。(H.庞加莱)
+\end{tcolorbox}
+
+b) Deduce that the matrix equation \(\mathbf{{Mx}} = \mathbf{b}\) has a solution in integers provided that it is consistent and the vector \(\mathbf{b}\) is integral.
+
+\begin{tcolorbox}
+b) 推导出:若矩阵方程 \(\mathbf{{Mx}} = \mathbf{b}\) 相容且向量 \(\mathbf{b}\) 为整型，则该方程存在整数解。
+\end{tcolorbox}
+
+\[
+\text{ \_\_\_\_\_22\_\_\_\_\_ }
+\]
+
+\section*{1.5.8 BALANCED DIGRAPH}
+
+\begin{tcolorbox}
+\section*{1.5.8 平衡有向图}
+\end{tcolorbox}
+
+A digraph \(D\) is balanced if \(\left| {{d}^{ + }\left( v\right)  - {d}^{ - }\left( v\right) }\right|  \leq  1\) , for all \(v \in  V\) . Show that every graph has a balanced orientation.
+
+\begin{tcolorbox}
+若有向图 \(D\) 对所有 \(v \in  V\) 满足 \(\left| {{d}^{ + }\left( v\right)  - {d}^{ - }\left( v\right) }\right|  \leq  1\) ，则称其为平衡的。证明每个图都存在平衡定向。
+\end{tcolorbox}
+
+1.5.9 Describe how the two digraphs in Figure 1.26 can be constructed from the Fano plane.
+
+\begin{tcolorbox}
+1.5.9 描述如何从法诺平面构造图1.26中的两个有向图。
+\end{tcolorbox}
+
+\section*{1.5.10 Paley Tournament}
+
+\begin{tcolorbox}
+\section*{1.5.10 佩利竞赛图}
+\end{tcolorbox}
+
+Let \(q\) be a prime power, \(q \equiv  3\left( {\;\operatorname{mod}\;4}\right)\) . The Paley tournament \({\mathrm{{PT}}}_{q}\) is the tournament whose vertex set is the set of elements of the field \({GF}\left( q\right)\) , vertex \(i\) dominating vertex \(j\) if and only if \(j - i\) is a nonzero square in \({GF}\left( q\right)\) .
+
+\begin{tcolorbox}
+设 \(q\) 为素数幂且 \(q \equiv  3\left( {\;\operatorname{mod}\;4}\right)\) 。佩利竞赛图 \({\mathrm{{PT}}}_{q}\) 是以域 \({GF}\left( q\right)\) 的元素为顶点集的竞赛图，当且仅当 \(j - i\) 是 \({GF}\left( q\right)\) 中的非零平方时，顶点 \(i\) 支配顶点 \(j\) 。
+\end{tcolorbox}
+
+a) Draw \({\mathrm{{PT}}}_{3},{\mathrm{{PT}}}_{7}\) , and \({\mathrm{{PT}}}_{11}\) .
+
+\begin{tcolorbox}
+a) 绘制 \({\mathrm{{PT}}}_{3},{\mathrm{{PT}}}_{7}\) 和 \({\mathrm{{PT}}}_{11}\) 。
+\end{tcolorbox}
+
+b) Show that these three digraphs are self-converse.
+
+\begin{tcolorbox}
+b) 证明这三个有向图是自逆的。
+\end{tcolorbox}
+
+\section*{1.5.11 Stockmeyer Tournament}
+
+\begin{tcolorbox}
+\section*{1.5.11 斯托克迈耶竞赛图}
+\end{tcolorbox}
+
+For a nonzero integer \(k\) , let pow(k)denote the greatest integer \(p\) such that \({2}^{p}\) divides \(k\) , and set \(\operatorname{odd}\left( k\right)  \mathrel{\text{ := }} k/{2}^{p}\) . (For example, pow \(\left( {12}\right)  = 2\) and \(\operatorname{odd}\left( {12}\right)  = 3\) , whereas \(\operatorname{pow}\left( {-1}\right)  = 0\) and \(\operatorname{odd}\left( {-1}\right)  =  - 1\) .) The Stockmeyer tournament \(S{T}_{n}\) , where \(n \geq  1\) , is the tournament whose vertex set is \(\left\{  {1,2,3,\ldots ,{2}^{n}}\right\}\) in which vertex \(i\) dominates vertex \(j\) if \(\operatorname{odd}\left( {j - i}\right)  \equiv  1\left( {\;\operatorname{mod}\;4}\right)\) .
+
+\begin{tcolorbox}
+对于非零整数 \(k\) ，设pow(k)表示满足 \({2}^{p}\) 能整除 \(k\) 的最大整数 \(p\) ，并定义 \(\operatorname{odd}\left( k\right)  \mathrel{\text{ := }} k/{2}^{p}\) 。(例如，pow \(\left( {12}\right)  = 2\) 且 \(\operatorname{odd}\left( {12}\right)  = 3\) ，而 \(\operatorname{pow}\left( {-1}\right)  = 0\) 且 \(\operatorname{odd}\left( {-1}\right)  =  - 1\) 。)斯托克迈耶竞赛图 \(S{T}_{n}\) (其中 \(n \geq  1\) )的顶点集为 \(\left\{  {1,2,3,\ldots ,{2}^{n}}\right\}\) ，当 \(\operatorname{odd}\left( {j - i}\right)  \equiv  1\left( {\;\operatorname{mod}\;4}\right)\) 时，顶点 \(i\) 支配顶点 \(j\) 。
+\end{tcolorbox}
+
+a) Draw \(S{T}_{2}\) and \(S{T}_{3}\) .
+
+\begin{tcolorbox}
+a) 绘制 \(S{T}_{2}\) 和 \(S{T}_{3}\) 。
+\end{tcolorbox}
+
+b) Show that \(S{T}_{n}\) is both self-converse and asymmetric (that is, has no nontrivial automorphisms). (P.K. Stockmeyer)
+
+\begin{tcolorbox}
+b) 证明 \(S{T}_{n}\) 既是自逆的又是非对称的(即不存在非平凡自同构)。(P.K.斯托克迈耶)
+\end{tcolorbox}
+
+\section*{1.5.12 ARC-TRANSITIVE GRAPH}
+
+\begin{tcolorbox}
+\section*{1.5.12 弧传递图}
+\end{tcolorbox}
+
+An undirected graph \(G\) is arc-transitive if its associated digraph \(D\left( G\right)\) is arc-transitive. (Equivalently, \(G\) is arc-transitive if, given any two ordered pairs(x, y) and(u, v)of adjacent vertices, there exists an automorphism of \(G\) which maps (x, y)to(u, v).)
+
+\begin{tcolorbox}
+无向图 \(G\) 若其关联有向图 \(D\left( G\right)\) 是弧传递的，则称该无向图为弧传递图。(等价地，给定任意两个相邻顶点的有序对(x, y)和(u, v)，若存在将(x, y)映射到(u, v)的 \(G\) 自同构，则 \(G\) 是弧传递的。)
+\end{tcolorbox}
+
+a) Show that any graph which is arc-transitive is both vertex-transitive and edge-transitive.
+
+\begin{tcolorbox}
+a) 证明任何弧传递图都同时是顶点传递和边传递的。
+\end{tcolorbox}
+
+b) Let \(G\) be a \(k\) -regular graph which is both vertex-transitive and edge-transitive, but not arc-transitive. Show that \(k\) is even. (An example of such a graph with \(k = 4\) may be found in Godsil and Royle (2001).)
+
+\begin{tcolorbox}
+b) 设 \(G\) 是一个 \(k\) 正则图，它既是顶点传递又是边传递的，但不是弧传递的。证明 \(k\) 必为偶数。(此类图的 \(k = 4\) 实例可参见Godsil和Royle的著作(2001)。)
+\end{tcolorbox}
+
+\section*{1.5.13 ADJACENCY MATRIX OF A DIGRAPH}
+
+\begin{tcolorbox}
+\section*{1.5.13 有向图的邻接矩阵}
+\end{tcolorbox}
+
+The adjacency matrix of a digraph \(D\) is the \(n \times  n\) matrix \({\mathbf{A}}_{D} = \left( {a}_{uv}\right)\) , where \({a}_{uv}\) is the number of arcs in \(D\) with tail \(u\) and head \(v\) . Let \(\mathbf{A}\) be the adjacency matrix of a tournament on \(n\) vertices. Show that rank \(\mathbf{A} = n - 1\) if \(n\) is odd and rank \(\mathbf{A} = n\) if \(n\) is even.
+
+\begin{tcolorbox}
+有向图 \(D\) 的邻接矩阵是 \(n \times  n\) 阶矩阵 \({\mathbf{A}}_{D} = \left( {a}_{uv}\right)\) ，其中 \({a}_{uv}\) 表示 \(D\) 中以 \(u\) 为尾、 \(v\) 为头的弧的数量。设 \(\mathbf{A}\) 为 \(n\) 个顶点竞赛图的邻接矩阵。证明当 \(n\) 为奇数时秩 \(\mathbf{A} = n - 1\) ，偶数时秩 \(\mathbf{A} = n\) 。
+\end{tcolorbox}
+
+\section{Infinite Graphs无限图}
+
+As already mentioned, the graphs studied in this book are assumed to be finite. There is, however, an extensive theory of graphs defined on infinite sets of vertices and/or edges. Such graphs are known as infinite graphs. An infinite graph is countable if both its vertex and edge sets are countable. Figure 1.27 depicts three well-known countable graphs, the square lattice, the triangular lattice, and the hexagonal lattice.
+
+\begin{tcolorbox}
+如前所述，本书研究的图均假定为有限图。但存在大量基于无限顶点集和/或边集的图理论，这类图称为无限图。若图的顶点集和边集都是可数的，则称为可数无限图。图1.27展示了三种著名的可数无限图:方格格网、三角格网和六边形格网。
+\end{tcolorbox}
+
+\begin{center}
+\includegraphics[width=1.0\textwidth]{images/bo_d2kros3ef24c73b1929g_41_163_877_1207_347_0.jpg}
+\end{center}
+\hspace*{3em} 
+
+Fig. 1.27. The square, triangular and hexagonal lattices
+
+\begin{tcolorbox}
+图1.27. 方格、三角和六边形格网
+\end{tcolorbox}
+
+Most notions that are valid for finite graphs are either directly applicable to infinite graphs or else require some simple modification. Whereas the definition of the degree of a vertex is essentially the same as for finite graphs (with 'number' replaced by 'cardinality'), there are two types of infinite path, one having an initial but no terminal vertex (called a one-way infinite path), and one having neither initial nor terminal vertices (called a two-way infinite path); the square lattice is the cartesian product of two two-way infinite paths. However, certain concepts for finite graphs have no natural 'infinite' analogue, the cycle for instance (although, in some circumstances, a two-way infinite path may be regarded as an infinite cycle).
+
+\begin{tcolorbox}
+大多数有限图的概念可直接适用于无限图，或只需简单调整。虽然顶点度的定义本质上与有限图相同(将"数量"替换为"基数")，但无限路径有两种类型:一种有始点无终点(称为单向无限路径)，另一种既无始点也无终点(称为双向无限路径)；方格格网就是两条双向无限路径的笛卡尔积。然而，某些有限图概念没有自然的"无限"对应物，例如环路(尽管在某些情况下，双向无限路径可视为无限环路)。
+\end{tcolorbox}
+
+While the focus of this book is on finite graphs, we include occasional remarks and exercises on infinite graphs, mainly to illustrate the differences between finite and infinite graphs. Readers interested in pursuing the topic are referred to the survey article by Thomassen (1983a) or the book by Diestel (2005), which includes a chapter on infinite graphs.
+
+\begin{tcolorbox}
+尽管本书主要探讨有限图，但我们仍会穿插关于无限图的评注与习题，旨在阐明二者差异。对此专题感兴趣的读者可参阅Thomassen (1983a)的综述论文，或Diestel (2005)所著包含无限图专章的著作。
+\end{tcolorbox}
+
+\section*{Exercises}
+
+\begin{tcolorbox}
+\section*{习题}
+\end{tcolorbox}
+
+\section*{1.6.1 LOCALLY FINITE GRAPH}
+
+\begin{tcolorbox}
+\section*{1.6.1 局部有限图}
+\end{tcolorbox}
+
+An infinite graph is locally finite if every vertex is of finite degree. Give an example of a locally finite graph in which no two vertices have the same degree.
+
+\begin{tcolorbox}
+若无限图中每个顶点的度数均有限，则称该图为局部有限图。试构造一个局部有限图，其中任意两个顶点的度数均不相同。
+\end{tcolorbox}
+
+1.6.2 For each positive integer \(d\) , describe a simple infinite planar graph with minimum degree \(d\) . (We shall see, in Chapter 10, that every simple finite planar graph has a vertex of degree at most five.)
+
+\begin{tcolorbox}
+1.6.2 对每个正整数 \(d\) ，描述一个具有最小度 \(d\) 的简单无限平面图。(我们将在第十章看到，每个简单有限平面图都存在度数不超过五的顶点。)
+\end{tcolorbox}
+
+\[
+\text{ \_\_\_\_\_22\_\_\_\_\_ }
+\]
+
+\section*{1.6.3 Give an example of a self-complementary infinite graph.}
+
+\begin{tcolorbox}
+\section*{1.6.3 构造一个自补无限图的例子。}
+\end{tcolorbox}
+
+\section*{1.6.4 Unit Distance Graph}
+
+\begin{tcolorbox}
+\section*{1.6.4 单位距离图}
+\end{tcolorbox}
+
+The unit distance graph on a subset \(V\) of \({\mathbb{R}}^{2}\) is the graph with vertex set \(V\) in which two vertices \(\left( {{x}_{1},{y}_{1}}\right)\) and \(\left( {{x}_{2},{y}_{2}}\right)\) are adjacent if their euclidean distance is equal to 1, that is, if \({\left( {x}_{1} - {x}_{2}\right) }^{2} + {\left( {y}_{1} - {y}_{2}\right) }^{2} = 1\) . When \(V = {\mathbb{Q}}^{2}\) , this graph is called the rational unit distance graph, and when \(V = {\mathbb{R}}^{2}\) , the real unit distance graph. (Note that these are both infinite graphs.)
+
+\begin{tcolorbox}
+对于 \({\mathbb{R}}^{2}\) 的子集 \(V\) ，其单位距离图是以 \(V\) 为顶点集的图，其中两个顶点 \(\left( {{x}_{1},{y}_{1}}\right)\) 与 \(\left( {{x}_{2},{y}_{2}}\right)\) 相邻当且仅当其欧几里得距离等于1，即满足 \({\left( {x}_{1} - {x}_{2}\right) }^{2} + {\left( {y}_{1} - {y}_{2}\right) }^{2} = 1\) 。当 \(V = {\mathbb{Q}}^{2}\) 时称为有理单位距离图，当 \(V = {\mathbb{R}}^{2}\) 时称为实单位距离图。(注意这两种均为无限图。)
+\end{tcolorbox}
+
+a) Let \(V\) be a finite subset of the vertex set of the infinite 2-dimensional integer lattice (see Figure 1.27), and let \(d\) be an odd positive integer. Denote by \(G\) the graph with vertex set \(V\) in which two vertices \(\left( {{x}_{1},{y}_{1}}\right)\) and \(\left( {{x}_{2},{y}_{2}}\right)\) are adjacent if their euclidean distance is equal to \(d\) . Show that \(G\) is bipartite.
+
+\begin{tcolorbox}
+a) 设 \(V\) 为无限二维整数格点(见图1.27)顶点集的有限子集， \(d\) 为奇数正整数。定义图 \(G\) 的顶点集为 \(V\) ，其中两个顶点 \(\left( {{x}_{1},{y}_{1}}\right)\) 与 \(\left( {{x}_{2},{y}_{2}}\right)\) 相邻当且仅当其欧几里得距离等于 \(d\) 。证明 \(G\) 是二部图。
+\end{tcolorbox}
+
+b) Deduce that the rational unit distance graph is bipartite.
+
+\begin{tcolorbox}
+b) 推导出有理单位距离图是二部图。
+\end{tcolorbox}
+
+c) Show, on the other hand, that the real unit distance graph is not bipartite.
+
+\begin{tcolorbox}
+c) 另一方面，证明实单位距离图不是二部图。
+\end{tcolorbox}
+
+\section{Related Reading延伸阅读}
+
+\subsection{HISTORY OF GRAPH THEORY图论发展史}
+
+An attractive account of the history of graph theory up to 1936, complete with annotated extracts from pivotal papers, can be found in Biggs et al. (1986). The first book on graph theory was published by König (1936). It led to the development of a strong school of graph theorists in Hungary which included P. Erdős and T. Gallai. Also in the thirties, H. Whitney published a series of influential articles (see Whitney (1992)).
+
+\begin{tcolorbox}
+Biggs等人(1986)的著作中记载了1936年之前图论史的精彩述评，附有核心论文的注解选段。首部图论专著由König(1936)出版，由此催生了包括P. Erdős和T. Gallai在内的匈牙利图论学派。三十年代期间，H. Whitney也发表了一系列具有影响力的论文(见Whitney(1992))。
+\end{tcolorbox}
+
+As with every branch of mathematics, graph theory is best learnt by doing. The book Combinatorial Problems and Exercises by Lovász (1993) is highly recommended as a source of stimulating problems and proof techniques. A general guide to solving problems in mathematics is the very readable classic How to Solve It by Pólya (2004). The delightful Proofs from the Book by Aigner and Ziegler (2004) is a compilation of beautiful proofs in mathematics, many of which treat combinatorial questions.
+
+\begin{tcolorbox}
+与其他数学分支一样，图论最佳学习方式是实践。Lovász(1993)所著《组合问题与练习》强烈推荐作为激发性问题与证明技巧的来源。Pólya(2004)的经典读物《怎样解题》是解决数学问题的通用指南，极具可读性。Aigner与Ziegler(2004)编著的《数学天书中的证明》汇集了诸多优美的数学证明，其中多数涉及组合问题。
+\end{tcolorbox}

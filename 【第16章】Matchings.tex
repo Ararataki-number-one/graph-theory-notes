@@ -1,0 +1,2654 @@
+\section{Maximum Matchings【最大匹配】}
+
+
+A matching in a graph is a set of pairwise nonadjacent links. If \(M\) is a matching, the two ends of each edge of \(M\) are said to be matched under \(M\) , and each vertex incident with an edge of \(M\) is said to be covered by \(M\) . A perfect matching is one which covers every vertex of the graph, a maximum matching one which covers as many vertices as possible. A graph is matchable if it has a perfect matching. Not all graphs are matchable. Indeed, no graph of odd order can have a perfect matching, because every matching clearly covers an even number of vertices. Recall that the number of edges in a maximum matching of a graph \(G\) is called the matching number of \(G\) and denoted \({\alpha }^{\prime }\left( G\right)\) . A maximal matching is one which cannot be extended to a larger matching. Equivalently, it is one which may be obtained by choosing edges in a greedy fashion until no further edge can be incorporated. Such a matching is not necessarily a maximum matching. Examples of maximal and perfect matchings in the pentagonal prism are indicated in Figures 16.1 and 16.1b, respectively. The main question we address in this chapter is: 
+\begin{tcolorbox}
+图的匹配是指一组互不相邻的边。若 \(M\) 是匹配，则 \(M\) 中每条边的两个端点称为在 \(M\) 下匹配，每条 \(M\) 边关联的顶点称为被 \(M\) 覆盖。完美匹配是覆盖图中所有顶点的匹配，最大匹配是覆盖尽可能多顶点的匹配。具有完美匹配的图称为可匹配图。并非所有图都可匹配——显然奇数阶图不可能有完美匹配，因为任何匹配都覆盖偶数个顶点。图 \(G\) 的最大匹配边数称为 \(G\) 的匹配数，记作 \({\alpha }^{\prime }\left( G\right)\) 。极大匹配是指无法扩展为更大匹配的匹配，等价于通过贪心算法选边直至无法继续添加所得匹配，其不一定是最大匹配。五棱柱中的极大匹配与完美匹配示例如图16.1与16.1b所示。本章核心问题是:
+\end{tcolorbox}
+
+\begin{proposition}{Problem 16.1 The Maximum Matching Problem}
+
+GIVEN: \(a\) graph \(G\) , 
+
+FIND: a maximum matching \({M}^{ * }\) in \(G\) . 
+
+\end{proposition}
+There are many questions of practical interest which, when translated into the language of graph theory, amount to finding a maximum matching in a graph. One such is:
+
+\begin{tcolorbox}
+问题16.1 最大匹配问题 给定: \(a\) 图 \(G\) ，求: \(G\) 中的最大匹配 \({M}^{ * }\) 。许多实际问题转化为图论问题后都归结为求图的最大匹配，例如:
+\end{tcolorbox}
+
+\begin{center}
+\includegraphics[width=0.8\textwidth]{images/bo_d31e24n7aajc738tfcjg_316_318_746_894_407_0.jpg}
+\end{center}
+\hspace*{3em} 
+
+Fig. 16.1. (a) A maximal matching, (b) a perfect matching
+
+\begin{tcolorbox}
+图16.1 (a)极大匹配，(b)完美匹配
+\end{tcolorbox}
+
+\begin{proposition}{Problem 16.2 The Assignment Problem}
+
+A certain number of jobs are available to be filled. Given a group of applicants for these jobs, fill as many of them as possible, assigning applicants only to jobs for which they are qualified.
+
+\begin{tcolorbox}
+现有若干待填补职位。给定应聘者群体，在确保应聘者仅胜任所分配职位的前提下，尽可能多地填补职位空缺。
+\end{tcolorbox}
+\end{proposition}
+
+This situation can be represented by means of a bipartite graph \(G\left\lbrack  {X,Y}\right\rbrack\) in which \(X\) represents the set of applicants, \(Y\) the set of jobs, and an edge \({xy}\) with \(x \in  X\) and \(y \in  Y\) signifies that applicant \(x\) is qualified for job \(y\) . An assignment of applicants to jobs, one person per job, corresponds to a matching in \(G\) , and the problem of filling as many vacancies as possible amounts to finding a maximum matching in \(G\) .
+
+\begin{tcolorbox}
+该场景可用二分图 \(G\left\lbrack  {X,Y}\right\rbrack\) 表示: \(X\) 代表应聘者集合， \(Y\) 代表职位集合，边 \({xy}\) (其中 \(x \in  X\) 和 \(y \in  Y\) )表示应聘者 \(x\) 能胜任职位 \(y\) 。将应聘者分配至职位(每人对应一职)等价于在 \(G\) 中寻找匹配，而最大化填补空缺数即求 \(G\) 的最大匹配。
+\end{tcolorbox}
+
+As we show in Section 16.5, the Assignment Problem can be solved in polynomial time. Indeed, we present there a polynomial-time algorithm for finding a maximum matching in an arbitrary graph. The notions of alternating and augmenting paths with respect to a given matching, defined below, play an essential role in these algorithms.
+
+\begin{tcolorbox}
+如第16.5节所示，分配问题可在多项式时间内求解。事实上，我们将给出任意图中求最大匹配的多项式时间算法。下述关于给定匹配的交错路径与增广路径概念在这些算法中至关重要。
+\end{tcolorbox}
+
+\section*{Augmenting Paths}
+
+\begin{tcolorbox}
+\section*{增广路径}
+\end{tcolorbox}
+
+Let \(M\) be a matching in a graph \(G\) . An \(M\) -alternating path or cycle in \(G\) is a path or cycle whose edges are alternately in \(M\) and \(E \smallsetminus  M\) . An \(M\) -alternating path might or might not start or end with edges of \(M\) (see Figure 16.2).
+
+\begin{tcolorbox}
+设 \(M\) 是图 \(G\) 中的匹配。 \(G\) 中的 \(M\) -交错路径或圈是指边交替属于 \(M\) 与 \(E \smallsetminus  M\) 的路径或圈。 \(M\) -交错路径的首末边可能属于 \(M\) (见图16.2)。
+\end{tcolorbox}
+
+\begin{center}
+\includegraphics[width=1.0\textwidth]{images/bo_d31e24n7aajc738tfcjg_317_199_787_1135_142_0.jpg}
+\end{center}
+\hspace*{3em} 
+
+Fig. 16.2. Types of \(M\) -alternating paths
+
+\begin{tcolorbox}
+图16.2. \(M\) 交错路径的类型
+\end{tcolorbox}
+
+If neither its origin nor its terminus is covered by \(M\) (as in the top-left path in Figure 16.2) the path is called an \(M\) -augmenting path. Figure 16.3a shows an \(M\) -augmenting path in the pentagonal prism, where \(M\) is the matching indicated in Figure 16.1a.
+
+\begin{tcolorbox}
+若路径的起点与终点均未被 \(M\) 覆盖(如图16.2左上角路径)，则该路径称为 \(M\) 增广路径。图16.3a展示了五棱柱中的一条 \(M\) 增广路径，其中 \(M\) 为图16.1a所示匹配。
+\end{tcolorbox}
+
+\begin{center}
+\includegraphics[width=0.8\textwidth]{images/bo_d31e24n7aajc738tfcjg_317_316_1294_901_415_0.jpg}
+\end{center}
+\hspace*{3em} 
+
+Fig. 16.3. (a) An \(M\) -augmenting path \(P\) ,(b) the matching \(M\bigtriangleup E\left( P\right)\)
+
+\begin{tcolorbox}
+图16.3. (a) \(M\) 增广路径 \(P\) ，(b) 匹配 \(M\bigtriangleup E\left( P\right)\)
+\end{tcolorbox}
+
+\section*{BERGE'S THEOREM}
+
+\begin{tcolorbox}
+\section*{贝尔热定理}
+\end{tcolorbox}
+
+The following theorem, due to Berge (1957), points out the relevance of augmenting paths to the study of maximum matchings.
+
+\begin{tcolorbox}
+贝尔热(Berge)于1957年提出的下述定理，阐明了增广路径在研究最大匹配中的重要性。
+\end{tcolorbox}
+
+
+
+
+\begin{theorem}{BERGE'S THEOREM}
+\(A\) matching \(M\) in a graph \(G\) is a maximum matching if and only if \(G\) contains no \(M\) -augmenting path.
+\begin{tcolorbox}
+当且仅当图 \(G\) 中不存在 \(M\) 增广路径时， \(A\) 匹配 \(M\) 才是最大匹配。
+\end{tcolorbox}
+\end{theorem}
+
+
+Proof Let \(M\) be a matching in \(G\) . Suppose that \(G\) contains an \(M\) -augmenting path \(P\) . Then \({M}^{\prime } \mathrel{\text{ := }} M\bigtriangleup E\left( P\right)\) is a matching in \(G\) , and \(\left| {M}^{\prime }\right|  = \left| M\right|  + 1\) (see Figure 16.3). Thus \(M\) is not a maximum matching.
+
+\begin{tcolorbox}
+证明 设 \(M\) 为 \(G\) 中的匹配。若 \(G\) 包含 \(M\) 增广路径 \(P\) ，则 \({M}^{\prime } \mathrel{\text{ := }} M\bigtriangleup E\left( P\right)\) 构成 \(G\) 的匹配且满足 \(\left| {M}^{\prime }\right|  = \left| M\right|  + 1\) (见图16.3)，故 \(M\) 非最大匹配。
+\end{tcolorbox}
+
+Conversely, suppose that \(M\) is not a maximum matching, and let \({M}^{ * }\) be a maximum matching in \(G\) , so that \(\left| {M}^{ * }\right|  > \left| M\right|\) . Set \(H \mathrel{\text{ := }} G\left\lbrack  {M\bigtriangleup {M}^{ * }}\right\rbrack\) , as illustrated in Figure 16.4.
+
+\begin{tcolorbox}
+反之，假设 \(M\) 不是最大匹配，令 \({M}^{ * }\) 为 \(G\) 中的最大匹配，使得 \(\left| {M}^{ * }\right|  > \left| M\right|\) 。如图16.4所示，设 \(H \mathrel{\text{ := }} G\left\lbrack  {M\bigtriangleup {M}^{ * }}\right\rbrack\) 。
+\end{tcolorbox}
+
+Each vertex of \(H\) has degree one or two in \(H\) , for it can be incident with at most one edge of \(M\) and one edge of \({M}^{ * }\) . Consequently, each component of \(H\) is either an even cycle with edges alternately in \(M\) and \({M}^{ * }\) , or else a path with edges alternately in \(M\) and \({M}^{ * }\) .
+
+\begin{tcolorbox}
+\(H\) 的每个顶点在 \(H\) 中的度数为1或2，因为它最多只能与 \(M\) 的一条边和 \({M}^{ * }\) 的一条边相关联。因此， \(H\) 的每个分量要么是边交替属于 \(M\) 和 \({M}^{ * }\) 的偶环，要么是边交替属于 \(M\) 和 \({M}^{ * }\) 的路径。
+\end{tcolorbox}
+
+\begin{center}
+\includegraphics[width=0.8\textwidth]{images/bo_d31e24n7aajc738tfcjg_318_319_808_896_406_0.jpg}
+\end{center}
+\hspace*{3em} 
+
+Fig. 16.4. (a) Matchings \(M\) (heavy) and \({M}^{ * }\) (broken), and (b) the subgraph \(H \mathrel{\text{ := }}\)  \(G\left\lbrack  {M \bigtriangleup  {M}^{ * }}\right\rbrack\)
+
+\begin{tcolorbox}
+图16.4 (a)匹配 \(M\) (粗线)与 \({M}^{ * }\) (虚线)，及(b)子图 \(H \mathrel{\text{ := }}\)  \(G\left\lbrack  {M \bigtriangleup  {M}^{ * }}\right\rbrack\)
+\end{tcolorbox}
+
+Because \(\left| {M}^{ * }\right|  > \left| M\right|\) , the subgraph \(H\) contains more edges of \({M}^{ * }\) than of \(M\) , and therefore some path-component \(P\) of \(H\) must start and end with edges of \({M}^{ * }\) . The origin and terminus of \(P\) , being covered by \({M}^{ * }\) , are not covered by \(M\) . The path \(P\) is thus an \(M\) -augmenting path in \(G\) .
+
+\begin{tcolorbox}
+由于 \(\left| {M}^{ * }\right|  > \left| M\right|\) ，子图 \(H\) 包含的 \({M}^{ * }\) 边多于 \(M\) 边，因此 \(H\) 的某条路径分量 \(P\) 必然以 \({M}^{ * }\) 的边作为起始和终止。由于 \(P\) 的起点和终点被 \({M}^{ * }\) 覆盖，它们未被 \(M\) 覆盖。故路径 \(P\) 在 \(G\) 中构成一条 \(M\) 增广路径。
+\end{tcolorbox}
+
+\section*{Exercises}
+
+\begin{comment}
+    
+
+
+\section*{16.1.1}
+
+a) Show that the Petersen graph has exactly six perfect matchings.
+
+\begin{tcolorbox}
+a) 证明Petersen图恰有六个完美匹配。
+\end{tcolorbox}
+
+b) Determine \({pm}\left( {K}_{2n}\right)\) and \({pm}\left( {K}_{n,n}\right)\) , where \({pm}\left( G\right)\) denotes the number of perfect matchings in graph \(G\) .
+
+\begin{tcolorbox}
+b) 确定 \({pm}\left( {K}_{2n}\right)\) 和 \({pm}\left( {K}_{n,n}\right)\) ，其中 \({pm}\left( G\right)\) 表示图 \(G\) 中完美匹配的数量。
+\end{tcolorbox}
+
+16.1.2 Show that it is impossible, using \(1 \times  2\) rectangles (dominoes), to tile an \(8 \times  8\) square (chessboard) from which two opposite \(1 \times  1\) corner squares have been removed.
+
+\begin{tcolorbox}
+16.1.2 证明使用 \(1 \times  2\) 矩形(骨牌)无法铺砌被移除两个对角 \(1 \times  1\) 方格的 \(8 \times  8\) 棋盘。
+\end{tcolorbox}
+
+\begin{center}
+\includegraphics[width=0.4\textwidth]{images/bo_d31e24n7aajc738tfcjg_319_511_177_513_464_0.jpg}
+\end{center}
+\hspace*{3em} 
+
+Fig. 16.5. The Sylvester graph: a 3-regular graph with no perfect matching
+
+\begin{tcolorbox}
+图16.5 Sylvester图:无完美匹配的3-正则图
+\end{tcolorbox}
+
+16.1.3 Show that if \(G\) is triangle-free, then \({\alpha }^{\prime }\left( G\right)  = n - \chi \left( \bar{G}\right)\) .
+
+\begin{tcolorbox}
+16.1.3 证明若 \(G\) 不含三角形，则 \({\alpha }^{\prime }\left( G\right)  = n - \chi \left( \bar{G}\right)\) 。
+\end{tcolorbox}
+
+16.1.4 Find a maximal matching \(M\) and a perfect matching \({M}^{ * }\) in the pentagonal prism such that the subgraph induced by \(M\bigtriangleup {M}^{ * }\) has two components, one a cycle and the other an \(M\) -augmenting path.
+
+\begin{tcolorbox}
+16.1.4 在五棱柱中找出一个极大匹配 \(M\) 和一个完美匹配 \({M}^{ * }\) ，使得由 \(M\bigtriangleup {M}^{ * }\) 导出的子图具有两个分量:一个为环，另一个为 \(M\) 增广路径。
+\end{tcolorbox}
+
+\(\star  {16.1.5}\)
+
+a) Let \(M\) and \({M}^{\prime }\) be maximum matchings of a graph \(G\) . Describe the structure of the subgraph \(H \mathrel{\text{ := }} G\left\lbrack  {M\bigtriangleup {M}^{\prime }}\right\rbrack\) .
+
+\begin{tcolorbox}
+a) 设 \(M\) 和 \({M}^{\prime }\) 是图 \(G\) 的两个最大匹配。描述子图 \(H \mathrel{\text{ := }} G\left\lbrack  {M\bigtriangleup {M}^{\prime }}\right\rbrack\) 的结构。
+\end{tcolorbox}
+
+b) Let \(M\) and \({M}^{\prime }\) be perfect matchings of a graph \(G\) . Describe the structure of the subgraph \(H \mathrel{\text{ := }} G\left\lbrack  {M\bigtriangleup {M}^{\prime }}\right\rbrack\) .
+
+\begin{tcolorbox}
+b) 设 \(M\) 和 \({M}^{\prime }\) 是图 \(G\) 的两个完美匹配。描述子图 \(H \mathrel{\text{ := }} G\left\lbrack  {M\bigtriangleup {M}^{\prime }}\right\rbrack\) 的结构。
+\end{tcolorbox}
+
+c) Deduce from (b) that a tree has at most one perfect matching.
+
+\begin{tcolorbox}
+c) 由(b)推导出:树最多只有一个完美匹配。
+\end{tcolorbox}
+
+16.1.6 Let \(M\) and \(N\) be matchings of a graph \(G\) , where \(\left| M\right|  > \left| N\right|\) . Show that there are disjoint matchings \({M}^{\prime }\) and \({N}^{\prime }\) of \(G\) such that \(\left| {M}^{\prime }\right|  = \left| M\right|  - 1,\left| {N}^{\prime }\right|  = \left| N\right|  + 1\) and \({M}^{\prime } \cup  {N}^{\prime } = M \cup  N\) .
+
+\begin{tcolorbox}
+16.1.6 设 \(M\) 和 \(N\) 是图 \(G\) 的两个匹配，其中 \(\left| M\right|  > \left| N\right|\) 。证明存在 \(G\) 的两个不相交互匹配 \({M}^{\prime }\) 和 \({N}^{\prime }\) ，使得 \(\left| {M}^{\prime }\right|  = \left| M\right|  - 1,\left| {N}^{\prime }\right|  = \left| N\right|  + 1\) 且 \({M}^{\prime } \cup  {N}^{\prime } = M \cup  N\) 。
+\end{tcolorbox}
+
+\(* {16.1.7}\)
+
+a) Let \(M\) be a perfect matching in a graph \(G\) and \(S\) a subset of \(V\) . Show that \(\left| {M \cap  \partial \left( S\right) }\right|  \equiv  \left| S\right|\) (mod 2).
+
+\begin{tcolorbox}
+a) 设 \(M\) 是图 \(G\) 的完美匹配， \(S\) 为 \(V\) 的子集。证明 \(\left| {M \cap  \partial \left( S\right) }\right|  \equiv  \left| S\right|\) (模2)。
+\end{tcolorbox}
+
+b) Deduce that if \(M\) is a perfect matching of the Petersen graph, and \(C\) is the edge set of one of its 5-cycles, then \(\left| {M \cap  C}\right|\) is even.
+
+\begin{tcolorbox}
+b) 推论:若 \(M\) 是Petersen图的完美匹配，且 \(C\) 是其某个5圈的边集，则 \(\left| {M \cap  C}\right|\) 为偶数。
+\end{tcolorbox}
+
+16.1.8
+
+a) Let \(M\) be a perfect matching in a graph \(G\) , all of whose vertices are of odd degree. Show that \(M\) includes every cut edge of \(G\) .
+
+\begin{tcolorbox}
+a) 设 \(M\) 是图 \(G\) 的完美匹配，且该图所有顶点度数均为奇数。证明 \(M\) 包含 \(G\) 的每条割边。
+\end{tcolorbox}
+
+b) Deduce that the 3-regular graph of Figure 16.5 has no perfect matching.
+
+\begin{tcolorbox}
+b) 由此推出图16.5中的3-正则图不存在完美匹配。
+\end{tcolorbox}
+
+c) For each \(k \geq  2\) , find a \(\left( {{2k} + 1}\right)\) -regular simple graph with no perfect matching.
+
+\begin{tcolorbox}
+c) 对每个 \(k \geq  2\) ，找出一个 \(\left( {{2k} + 1}\right)\) 正则简单图且无完美匹配。
+\end{tcolorbox}
+
+16.1.9 Let \(M\) be a maximal matching in a graph \(G\) , and let \({M}^{ * }\) be a maximum matching in \(G\) . Show that \(\left| M\right|  \geq  \frac{1}{2}\left| {M}^{ * }\right|\) .
+
+\begin{tcolorbox}
+16.1.9 设 \(M\) 是图 \(G\) 的极大匹配， \({M}^{ * }\) 为 \(G\) 的最大匹配。证明 \(\left| M\right|  \geq  \frac{1}{2}\left| {M}^{ * }\right|\) 。
+\end{tcolorbox}
+
+16.1.10 Consider a complete graph \(K\) on \({2n}\) vertices embedded in the plane, with \(n\) vertices coloured red, \(n\) vertices coloured blue, and each edge a straight-line segment. Show that \(K\) has a perfect matching whose edges do not cross, with each edge joining a red vertex and a blue vertex.
+
+\begin{tcolorbox}
+16.1.10 考虑平面上嵌入的 \({2n}\) 个顶点的完全图 \(K\) ，其中 \(n\) 个顶点染红， \(n\) 个顶点染蓝，每条边为直线段。证明 \(K\) 存在不交叉边的完美匹配，且每条边连接红蓝顶点各一。
+\end{tcolorbox}
+
+16.1.11 The game of Slither is played as follows. Two players alternately select distinct vertices \({v}_{0},{v}_{1},{v}_{2},\ldots\) of a graph \(G\) , where, for \(i \geq  0,{v}_{i + 1}\) is required to be adjacent to \({v}_{i}\) . The last player able to select a vertex wins the game. Show that the first player has a winning strategy if and only if \(G\) has no perfect matching. (W.N. Anderson, Jr.)
+
+\begin{tcolorbox}
+16.1.11 Slither游戏规则如下:两名玩家交替选择图 \(G\) 的不同顶点 \({v}_{0},{v}_{1},{v}_{2},\ldots\) ，其中对于 \(i \geq  0,{v}_{i + 1}\) 必须与 \({v}_{i}\) 相邻。最后能选顶点的玩家获胜。证明先手有必胜策略当且仅当 \(G\) 无完美匹配。(W.N. Anderson, Jr.)
+\end{tcolorbox}
+
+16.1.12 Let \(G\) be a simple graph with \(n \geq  {2\delta }\) . Show that \({\alpha }^{\prime } \geq  \delta\) .
+
+\begin{tcolorbox}
+16.1.12 设 \(G\) 是简单图且 \(n \geq  {2\delta }\) 。证明 \({\alpha }^{\prime } \geq  \delta\) 。
+\end{tcolorbox}
+
+16.1.13 Let \(G\) be a nonempty graph which has a unique perfect matching \(M\) .
+
+\begin{tcolorbox}
+16.1.13 设 \(G\) 是非空图且具有唯一完美匹配 \(M\) 。
+\end{tcolorbox}
+
+a) Show that \(G\) has no \(M\) -alternating cycle, and that the first and last edges of every \(M\) -alternating path belong to \(M\) .
+
+\begin{tcolorbox}
+a) 证明 \(G\) 不含 \(M\) 交错圈，且每条 \(M\) 交错路径的首末边均属于 \(M\) 。
+\end{tcolorbox}
+
+b) Deduce that if \(G \mathrel{\text{ := }} G\left\lbrack  {X,Y}\right\rbrack\) is bipartite, then \(X\) and \(Y\) each contain a vertex of degree one.
+
+\begin{tcolorbox}
+b) 推论:若 \(G \mathrel{\text{ := }} G\left\lbrack  {X,Y}\right\rbrack\) 是二分图，则 \(X\) 和 \(Y\) 各自包含一个一度顶点。
+\end{tcolorbox}
+
+c) Give an example of a graph with a unique perfect matching and no vertex of degree one.
+
+\begin{tcolorbox}
+c) 举例说明存在具有唯一完美匹配但无一度顶点的图。
+\end{tcolorbox}
+
+\section*{16.1.14}
+
+a) Let \(M\) be a matching in a graph \(G\) . Show that there is a maximum matching in \(G\) which covers every vertex covered by \(M\) .
+
+\begin{tcolorbox}
+a) 设 \(M\) 是图 \(G\) 的匹配。证明存在 \(G\) 的最大匹配能覆盖 \(M\) 所覆盖的所有顶点。
+\end{tcolorbox}
+
+b) Deduce that every vertex of a connected nontrivial graph is covered by some maximum matching.
+
+\begin{tcolorbox}
+b) 由此推出连通非平凡图的每个顶点都能被某个最大匹配覆盖。
+\end{tcolorbox}
+
+c) Let \(G\left\lbrack  {X,Y}\right\rbrack\) be a bipartite graph and let \(A \subseteq  X\) and \(B \subseteq  Y\) . Suppose that \(G\) has a matching which covers every vertex in \(A\) and also one which covers every vertex in \(B\) . Show that \(G\) has a matching which covers every vertex in \(A \cup  B\) . (L. Dulmage and N.S. Mendelsohn)
+
+\begin{tcolorbox}
+c) 设 \(G\left\lbrack  {X,Y}\right\rbrack\) 为二分图，令 \(A \subseteq  X\) 和 \(B \subseteq  Y\) 。假设 \(G\) 存在一个匹配覆盖 \(A\) 中所有顶点，同时存在另一个匹配覆盖 \(B\) 中所有顶点。证明 \(G\) 存在一个匹配能覆盖 \(A \cup  B\) 中所有顶点。(L. 杜尔马奇与N.S. 门德尔松)
+\end{tcolorbox}
+
+*16.1.15 ESSENTIAL VERTEX
+
+\begin{tcolorbox}
+*16.1.15 关键顶点
+\end{tcolorbox}
+
+A vertex \(v\) of a graph \(G\) is essential if \(v\) is covered by every maximum matching in \(G\) , that is, if \({\alpha }^{\prime }\left( {G - v}\right)  = {\alpha }^{\prime }\left( G\right)  - 1\) .
+
+\begin{tcolorbox}
+若图 \(G\) 中的顶点 \(v\) 被该图所有最大匹配覆盖(即满足 \({\alpha }^{\prime }\left( {G - v}\right)  = {\alpha }^{\prime }\left( G\right)  - 1\) )，则称 \(v\) 为关键顶点。
+\end{tcolorbox}
+
+a) Describe an infinite family of connected graphs which contain no essential vertices.
+
+\begin{tcolorbox}
+a) 描述一个不包含任何关键顶点的无限连通图族。
+\end{tcolorbox}
+
+b) Show that every nonempty bipartite graph has an essential vertex.
+
+\begin{tcolorbox}
+b) 证明所有非空二分图都存在关键顶点。
+\end{tcolorbox}
+
+(D. DE CAEN)
+
+\begin{tcolorbox}
+(D. 德卡恩)
+\end{tcolorbox}
+
+16.1.16 A factory has \(n\) jobs \(1,2,\ldots ,n\) , to be processed, each requiring one day of processing time. There are two machines available. One can handle one job at a time and process it in one day, whereas the other can process two jobs simultaneously and complete them both in one day. The jobs are subject to precedence constraints represented by a binary relation \(\prec\) , where \(i \prec  j\) signifies that job \(i\) must be completed before job \(j\) is started. The objective is to complete all the jobs while minimizing \({d}_{1} + {d}_{2}\) , where \({d}_{i}\) is the number of days during which machine \(i\) is in use. Formulate this problem as one of finding a maximum matching in a suitably defined graph. (M. Fujii, T. Kasami, and N. Ninomiya)
+
+\begin{tcolorbox}
+16.1.16 某工厂有 \(n\) 项待处理任务 \(1,2,\ldots ,n\) ，每项需占用一天处理时间。现有两台可用机器:单工机器每日处理单个任务，双工机器可同时处理两项任务并在一天内完成。任务间存在由二元关系 \(\prec\) 表示的优先约束， \(i \prec  j\) 表示任务 \(i\) 必须在任务 \(j\) 开始前完成。目标是在最小化 \({d}_{1} + {d}_{2}\) (即机器 \(i\) 的使用天数)的前提下完成所有任务。将该问题建模为在适当定义的图中寻找最大匹配的问题。(藤井、笠见与二宫)
+\end{tcolorbox}
+\end{comment}
+\section{Matchings in Bipartite Graphs【二分图中的匹配】}
+
+
+
+In many applications, one wishes to find a matching in a bipartite graph \(G\left\lbrack  {X,Y}\right\rbrack\) which covers every vertex in \(X\) . Necessary and sufficient conditions for the existence of such a matching were first given by Hall (1935). Recall that if \(S\) is a set of vertices in a graph \(G\) , the set of all neighbours of the vertices in \(S\) is denoted by \(N\left( S\right)\) .
+
+\begin{tcolorbox}
+在二分图 \(G\left\lbrack  {X,Y}\right\rbrack\) 中寻找覆盖 \(X\) 所有顶点的匹配是常见需求。霍尔(1935)首次给出了此类匹配存在的充要条件。需注意:若 \(S\) 是图 \(G\) 的顶点子集，则 \(S\) 中所有顶点的邻接顶点集合记作 \(N\left( S\right)\) 。
+\end{tcolorbox}
+
+\begin{theorem}{HALL's THEOREM}
+
+\(A\) bipartite graph \(G \mathrel{\text{ := }} G\left\lbrack  {X,Y}\right\rbrack\) has a matching which covers every vertex in \(X\) if and only if
+
+\begin{tcolorbox}
+二分图 \(G \mathrel{\text{ := }} G\left\lbrack  {X,Y}\right\rbrack\) 存在覆盖 \(X\) 所有顶点的匹配当且仅当
+\end{tcolorbox}
+
+\[
+\left| {N\left( S\right) }\right|  \geq  \left| S\right| \text{ for all }S \subseteq  X \tag{16.1}
+\]
+\end{theorem}
+
+Proof Let \(G \mathrel{\text{ := }} G\left\lbrack  {X,Y}\right\rbrack\) be a bipartite graph which has a matching \(M\) covering every vertex in \(X\) . Consider a subset \(S\) of \(X\) . The vertices in \(S\) are matched under \(M\) with distinct vertices in \(N\left( S\right)\) . Therefore \(\left| {N\left( S\right) }\right|  \geq  \left| S\right|\) , and (16.1) holds.
+
+\begin{tcolorbox}
+证明 设 \(G \mathrel{\text{ := }} G\left\lbrack  {X,Y}\right\rbrack\) 为存在匹配 \(M\) 覆盖 \(X\) 所有顶点的二分图。取 \(X\) 的子集 \(S\) ，其中顶点在 \(M\) 匹配下与 \(N\left( S\right)\) 中不同顶点对应。因此 \(\left| {N\left( S\right) }\right|  \geq  \left| S\right|\) 成立，(16.1)式得证。
+\end{tcolorbox}
+
+Conversely, let \(G \mathrel{\text{ := }} G\left\lbrack  {X,Y}\right\rbrack\) be a bipartite graph which has no matching covering every vertex in \(X\) . Let \({M}^{ * }\) be a maximum matching in \(G\) and \(u\) a vertex in \(X\) not covered by \({M}^{ * }\) . Denote by \(Z\) the set of all vertices reachable from \(u\) by \({M}^{ * }\) -alternating paths. Because \({M}^{ * }\) is a maximum matching, it follows from Theorem 16.3 that \(u\) is the only vertex in \(Z\) not covered by \({M}^{ * }\) . Set \(R \mathrel{\text{ := }} X \cap  Z\) and \(B \mathrel{\text{ := }} Y \cap  Z\) (see Figure 16.6).
+
+\begin{tcolorbox}
+反之，设 \(G \mathrel{\text{ := }} G\left\lbrack  {X,Y}\right\rbrack\) 为不存在覆盖 \(X\) 所有顶点匹配的二分图。令 \({M}^{ * }\) 为 \(G\) 中的最大匹配， \(u\) 为 \(X\) 中未被 \({M}^{ * }\) 覆盖的顶点。用 \(Z\) 表示通过 \({M}^{ * }\) 交错路径从 \(u\) 可达的所有顶点集合。根据定理16.3，因 \({M}^{ * }\) 是最大匹配， \(u\) 是 \(Z\) 中唯一未被覆盖的顶点。设 \(R \mathrel{\text{ := }} X \cap  Z\) 且 \(B \mathrel{\text{ := }} Y \cap  Z\) (见图16.6)。
+\end{tcolorbox}
+
+\begin{center}
+\includegraphics[width=0.8\textwidth]{images/bo_d31e24n7aajc738tfcjg_321_291_1449_956_395_0.jpg}
+\end{center}
+\hspace*{3em} 
+
+Fig. 16.6. Proof of Hall's Theorem (16.4)
+
+\begin{tcolorbox}
+图16.6. 霍尔定理(16.4)证明示意图
+\end{tcolorbox}
+
+Clearly the vertices of \(R \smallsetminus  \{ u\}\) are matched under \({M}^{ * }\) with the vertices of \(B\) . Therefore \(\left| B\right|  = \left| R\right|  - 1\) and \(N\left( R\right)  \supseteq  B\) . In fact \(N\left( R\right)  = B\) , because every vertex in \(N\left( R\right)\) is connected to \(u\) by an \({M}^{ * }\) -alternating path. These two equations imply that
+
+\begin{tcolorbox}
+显然， \(R \smallsetminus  \{ u\}\) 的顶点在 \({M}^{ * }\) 作用下与 \(B\) 的顶点相匹配。因此 \(\left| B\right|  = \left| R\right|  - 1\) 且 \(N\left( R\right)  \supseteq  B\) 。事实上 \(N\left( R\right)  = B\) ，因为 \(N\left( R\right)\) 中的每个顶点都通过一条 \({M}^{ * }\) -交错路径连接到 \(u\) 。这两个等式意味着
+\end{tcolorbox}
+
+\[
+\left| {N\left( R\right) }\right|  = \left| B\right|  = \left| R\right|  - 1
+\]
+
+Thus Hall’s condition (16.1) fails for the set \(S \mathrel{\text{ := }} R\) .
+
+\begin{tcolorbox}
+因此集合 \(S \mathrel{\text{ := }} R\) 不满足霍尔条件(16.1)。
+\end{tcolorbox}
+
+Theorem 16.4 is also known as the Marriage Theorem, because it can be restated more picturesquely as follows: if every group of girls in a village collectively like at least as many boys as there are girls in the group, then each girl can marry a boy she likes.
+
+\begin{tcolorbox}
+定理16.4也被称为婚姻定理，因为它可以用更生动的语言重新表述为:如果一个村庄里每一群女孩集体喜欢的男孩数量都不少于该群女孩的人数，那么每个女孩都可以嫁给她喜欢的男孩。
+\end{tcolorbox}
+
+Hall's Theorem has proved to be a valuable tool both in graph theory and in other areas of mathematics. It has several equivalent formulations, including the following one in terms of set systems.
+
+\begin{tcolorbox}
+霍尔定理已被证明是图论及数学其他领域中极具价值的工具。它有若干等价表述形式，包括以下关于集合系统的表述。
+\end{tcolorbox}
+
+Let \(\mathcal{A} \mathrel{\text{ := }} \left( {{A}_{i} : i \in  I}\right)\) be a finite family of (not necessarily distinct) subsets of a finite set \(A\) . A system of distinct representatives (SDR) for the family \(\mathcal{A}\) is a set \(\left\{  {{a}_{i} : i \in  I}\right\}\) of distinct elements of \(A\) such that \({a}_{i} \in  {A}_{i}\) for all \(i \in  I\) . In this language, Hall’s Theorem says that \(\mathcal{A}\) has a system of distinct representatives if and only if \(\left| {{ \cup  }_{i \in  J}{A}_{i}}\right|  \geq  \left| J\right|\) for all subsets \(J\) of \(I\) . (To see that this is indeed a reformulation of Hall’s Theorem, let \(G \mathrel{\text{ := }} G\left\lbrack  {X,Y}\right\rbrack\) , where \(X \mathrel{\text{ := }} I,Y \mathrel{\text{ := }} A\) , and \(N\left( i\right)  \mathrel{\text{ := }} {A}_{i}\) for all \(i \in  I\) .) This was, in fact, the form in which Hall presented his theorem. He used it to answer a question in group theory (see Exercise 16.2.20).
+
+\begin{tcolorbox}
+设 \(\mathcal{A} \mathrel{\text{ := }} \left( {{A}_{i} : i \in  I}\right)\) 是有限集 \(A\) 的一个(不必互异)有限子集族。该子集族 \(\mathcal{A}\) 的一个相异代表系(SDR)是指 \(A\) 中一组互异元素构成的集合 \(\left\{  {{a}_{i} : i \in  I}\right\}\) ，使得对所有 \(i \in  I\) 都有 \({a}_{i} \in  {A}_{i}\) 。用这种语言表述时，霍尔定理指出: \(\mathcal{A}\) 存在相异代表系当且仅当对 \(I\) 的所有子集 \(J\) 都有 \(\left| {{ \cup  }_{i \in  J}{A}_{i}}\right|  \geq  \left| J\right|\) 。(要验证这确实是霍尔定理的另一种表述，可令 \(G \mathrel{\text{ := }} G\left\lbrack  {X,Y}\right\rbrack\) ，其中 \(X \mathrel{\text{ := }} I,Y \mathrel{\text{ := }} A\) ，且对所有 \(i \in  I\) 都有 \(N\left( i\right)  \mathrel{\text{ := }} {A}_{i}\) 。)这实际上是霍尔最初提出该定理时的表述形式，他借此解决了群论中的一个问题(见习题16.2.20)。
+\end{tcolorbox}
+
+Hall's Theorem provides a criterion for a bipartite graph to have a perfect matching.
+
+\begin{tcolorbox}
+霍尔定理为判断二分图是否存在完美匹配提供了准则。
+\end{tcolorbox}
+
+\begin{corollary}
+Corollary 16.5 A bipartite graph \(G\left\lbrack  {X,Y}\right\rbrack\) has a perfect matching if and only if \(\left| X\right|  = \left| Y\right|\) and \(\left| {N\left( S\right) }\right|  \geq  \left| S\right|\) for all \(S \subseteq  X\) .
+
+\begin{tcolorbox}
+推论16.5 二分图 \(G\left\lbrack  {X,Y}\right\rbrack\) 存在完美匹配当且仅当 \(\left| X\right|  = \left| Y\right|\) 且对所有 \(S \subseteq  X\) 都有 \(\left| {N\left( S\right) }\right|  \geq  \left| S\right|\) 。
+\end{tcolorbox}
+
+\end{corollary}
+This criterion is satisfied by all nonempty regular bipartite graphs.
+
+\begin{tcolorbox}
+所有非空正则二分图都满足该准则。
+\end{tcolorbox}
+
+\begin{corollary}
+Every nonempty regular bipartite graph has a perfect matching.
+
+\begin{tcolorbox}
+推论16.6 每个非空正则二分图都存在完美匹配。
+\end{tcolorbox}
+\end{corollary}
+
+Proof Let \(G\left\lbrack  {X,Y}\right\rbrack\) be a \(k\) -regular bipartite graph, where \(k \geq  1\) . Then \(\left| X\right|  = \left| Y\right|\) (Exercise 1.1.9).
+
+\begin{tcolorbox}
+证明 设 \(G\left\lbrack  {X,Y}\right\rbrack\) 是 \(k\) -正则二分图，其中 \(k \geq  1\) 。则有 \(\left| X\right|  = \left| Y\right|\) (习题1.1.9)。
+\end{tcolorbox}
+
+Now let \(S\) be a subset of \(X\) and let \({E}_{1}\) and \({E}_{2}\) denote the sets of edges of \(G\) incident with \(S\) and \(N\left( S\right)\) , respectively. By definition of \(N\left( S\right)\) , we have \({E}_{1} \subseteq  {E}_{2}\) . Therefore
+
+\begin{tcolorbox}
+现设 \(S\) 是 \(X\) 的子集，并令 \({E}_{1}\) 和 \({E}_{2}\) 分别表示 \(G\) 中与 \(S\) 和 \(N\left( S\right)\) 关联的边集。根据 \(N\left( S\right)\) 的定义，我们有 \({E}_{1} \subseteq  {E}_{2}\) 。因此
+\end{tcolorbox}
+
+\[
+k\left| {N\left( S\right) }\right|  = \left| {E}_{2}\right|  \geq  \left| {E}_{1}\right|  = k\left| S\right|
+\]
+
+Because \(k \geq  1\) , it follows that \(\left| {N\left( S\right) }\right|  \geq  \left| S\right|\) and hence, by Corollary 16.5, that \(G\) has a perfect matching.
+
+\begin{tcolorbox}
+由于 \(k \geq  1\) ，可推出 \(\left| {N\left( S\right) }\right|  \geq  \left| S\right|\) ，故由推论16.5可知 \(G\) 存在完美匹配。
+\end{tcolorbox}
+
+\section*{MATCHINGS AND COVERINGS}
+
+\begin{tcolorbox}
+\section*{匹配与覆盖}
+\end{tcolorbox}
+
+Recall that a covering of a graph \(G\) is a subset \(K\) of \(V\) such that every edge of \(G\) has at least one end in \(K\) . A covering \({K}^{ * }\) is a minimum covering if \(G\) has no covering \(K\) with \(\left| K\right|  < \left| {K}^{ * }\right|\) . The number of vertices in a minimum covering of \(G\) is called the covering number of \(G\) , and is denoted by \(\beta \left( G\right)\) . A covering is minimal if none of its proper subsets is itself a covering. Minimal and minimum coverings of the Petersen graph are indicated (by solid vertices) in Figure 16.7.
+
+\begin{tcolorbox}
+需知图 \(G\) 的覆盖是指 \(V\) 的子集 \(K\) ，使得 \(G\) 的每条边至少有一个端点属于 \(K\) 。若 \(G\) 不存在满足 \(\left| K\right|  < \left| {K}^{ * }\right|\) 的覆盖 \(K\) ，则称覆盖 \({K}^{ * }\) 为最小覆盖。图 \(G\) 的最小覆盖所含顶点数称为该图的覆盖数，记作 \(\beta \left( G\right)\) 。若覆盖的真子集均不构成覆盖，则称该覆盖为极小覆盖。图16.7中以实心顶点标明了Petersen图的极小覆盖与最小覆盖。
+\end{tcolorbox}
+
+\begin{center}
+\includegraphics[width=0.8\textwidth]{images/bo_d31e24n7aajc738tfcjg_323_322_176_891_409_0.jpg}
+\end{center}
+\hspace*{3em} 
+
+Fig. 16.7. (a) A minimal covering, (b) a minimum covering
+
+\begin{tcolorbox}
+图16.7. (a) 极小覆盖，(b) 最小覆盖
+\end{tcolorbox}
+
+If \(M\) is a matching of a graph \(G\) , and \(K\) is a covering of \(G\) , then at least one end of each edge of \(M\) belongs to \(K\) . Because all these ends are distinct, \(\left| M\right|  \leq  \left| K\right|\) . Moreover, if equality holds, then \(M\) is a maximum matching and \(K\) is a minimum covering (Exercise 16.2.2):
+
+\begin{tcolorbox}
+若 \(M\) 是图 \(G\) 的匹配， \(K\) 是 \(G\) 的覆盖，则 \(M\) 的每条边至少有一个端点属于 \(K\) 。由于这些端点互异，故 \(\left| M\right|  \leq  \left| K\right|\) 。特别地，当等号成立时， \(M\) 必为最大匹配且 \(K\) 必为最小覆盖(习题16.2.2):
+\end{tcolorbox}
+
+\begin{proposition}
+Let \(M\) be a matching and \(K\) a covering such that \(\left| M\right|  = \left| K\right|\) . Then \(M\) is a maximum matching and \(K\) is a minimum covering.
+
+\begin{tcolorbox}
+命题16.7 设 \(M\) 为匹配， \(K\) 为覆盖，且满足 \(\left| M\right|  = \left| K\right|\) 。则 \(M\) 是最大匹配， \(K\) 是最小覆盖。
+\end{tcolorbox}
+\end{proposition}
+
+The König-Egerváry Theorem (8.32) tells us that equality always holds when \(G\) is bipartite: for all bipartite graphs \(G\) ,
+
+\begin{tcolorbox}
+König-Egerváry定理(8.32)表明对于二分图 \(G\) 等号恒成立:对所有二分图 \(G\) ，
+\end{tcolorbox}
+
+\[
+{\alpha }^{\prime }\left( G\right)  = \beta \left( G\right)
+\]
+
+This identity can be derived with ease from the theory of alternating paths. Let \(G \mathrel{\text{ := }} G\left\lbrack  {X,Y}\right\rbrack\) be a bipartite graph, let \({M}^{ * }\) be a maximum matching in \(G\) , and let \(U\) denote the set of vertices in \(X\) not covered by \({M}^{ * }\) . Denote by \(Z\) the set of all vertices in \(G\) reachable from some vertex in \(U\) by \({M}^{ * }\) -alternating paths, and set \(R \mathrel{\text{ := }} X \cap  Z\) and \(B \mathrel{\text{ := }} Y \cap  Z\) . Then \({K}^{ * } \mathrel{\text{ := }} \left( {X \smallsetminus  R}\right)  \cup  B\) is a covering with \(\left| {K}^{ * }\right|  = \left| {M}^{ * }\right|\) (Exercise 16.2.7). By Proposition 16.7, \({K}^{ * }\) is a minimum covering.
+
+\begin{tcolorbox}
+该等式可通过交错路径理论简单导出。设 \(G \mathrel{\text{ := }} G\left\lbrack  {X,Y}\right\rbrack\) 为二分图， \({M}^{ * }\) 是 \(G\) 中的最大匹配， \(U\) 表示 \(X\) 中未被 \({M}^{ * }\) 覆盖的顶点集。令 \(Z\) 为 \(G\) 中所有能通过 \({M}^{ * }\) -交错路径从 \(U\) 到达的顶点构成的集合，并设 \(R \mathrel{\text{ := }} X \cap  Z\) 与 \(B \mathrel{\text{ := }} Y \cap  Z\) 。此时 \({K}^{ * } \mathrel{\text{ := }} \left( {X \smallsetminus  R}\right)  \cup  B\) 构成满足 \(\left| {K}^{ * }\right|  = \left| {M}^{ * }\right|\) 的覆盖(习题16.2.7)。根据命题16.7， \({K}^{ * }\) 必为最小覆盖。
+\end{tcolorbox}
+
+\section*{Exercises}
+
+\begin{comment}
+
+
+
+\section*{16.2.1}
+
+a) Show that a bipartite graph \(G\) has a perfect matching if and only if \(\left| {N\left( S\right) }\right|  \geq\)  \(\left| S\right|\) for all \(S \subseteq  V\) .
+
+b) Give an example to show that this condition does not guarantee the existence of a perfect matching in an arbitrary graph.
+
+16.2.2 Prove Proposition 16.7.
+
+16.2.3 A line of a matrix is a row or column of the matrix. Show that the minimum number of lines containing all the nonzero entries of a matrix is equal to the maximum number of nonzero entries, no two of which lie in a common line.
+
+\begin{tcolorbox}
+16.2.3 矩阵的线指其行或列。证明:包含矩阵所有非零项的最少线条数，等于互不共线的非零项的最大数目。
+\end{tcolorbox}
+
+16.2.4 Using Exercise 16.1.15, give an inductive proof of the König-Egerváry Theorem (8.32). (D. DE CAEN)
+
+\begin{tcolorbox}
+16.2.4 利用习题16.1.15，给出König-Egerváry定理(8.32)的归纳证明。(D. DE CAEN)
+\end{tcolorbox}
+
+\(\star\) 16.2.5 Let \(\mathcal{A} \mathrel{\text{ := }} \left( {{A}_{i} : i \in  I}\right)\) be a finite family of subsets of a finite set \(A\) , and let \(f : I \rightarrow  \mathbb{N}\) be a nonnegative integer-valued function. An \(f - {SDR}\) of \(\mathcal{A}\) is a family \(\left( {{S}_{i} : i \in  I}\right)\) of disjoint subsets of \(A\) such that \({S}_{i} \subseteq  {A}_{i}\) and \(\left| {S}_{i}\right|  = f\left( i\right) ,i \in  I\) . (Thus, when \(f\left( i\right)  = 1\) for all \(i \in  I\) , an \(f\) -SDR of \(\mathcal{A}\) is simply an SDR of \(\mathcal{A}\) .)
+
+\begin{tcolorbox}
+\(\star\) 16.2.5 设 \(\mathcal{A} \mathrel{\text{ := }} \left( {{A}_{i} : i \in  I}\right)\) 是有限集合 \(A\) 的一个有限子集族， \(f : I \rightarrow  \mathbb{N}\) 为一个非负整数值函数。若存在子集族 \(\left( {{S}_{i} : i \in  I}\right)\) 满足:1) 由 \(A\) 中互不相交的子集构成；2) \({S}_{i} \subseteq  {A}_{i}\) 且 \(\left| {S}_{i}\right|  = f\left( i\right) ,i \in  I\) ，则称 \(\left( {{S}_{i} : i \in  I}\right)\) 为 \(\mathcal{A}\) 的一个 \(f - {SDR}\) 。(因此当对所有 \(i \in  I\) 有 \(f\left( i\right)  = 1\) 时， \(\mathcal{A}\) 的 \(f\) -SDR即为其普通SDR。)
+\end{tcolorbox}
+
+a) Consider the family \(\mathcal{B}\) of subsets of \(A\) consisting of \(f\left( i\right)\) copies of \({A}_{i},i \in  I\) . Show that \(\mathcal{A}\) has an \(f\) -SDR if and only if \(\mathcal{B}\) has an SDR.
+
+\begin{tcolorbox}
+a) 考虑 \(A\) 的子集族 \(\mathcal{B}\) ，其中包含 \({A}_{i},i \in  I\) 的 \(f\left( i\right)\) 个副本。证明 \(\mathcal{A}\) 存在 \(f\) -SDR当且仅当 \(\mathcal{B}\) 存在普通SDR。
+\end{tcolorbox}
+
+b) Deduce, with the aid of Hall’s Theorem (16.4), that \(\mathcal{A}\) has an \(f\) -SDR if and only if
+
+\begin{tcolorbox}
+b) 借助霍尔定理(16.4)推导: \(\mathcal{A}\) 存在 \(f\) -SDR当且仅当
+\end{tcolorbox}
+
+\[
+\left| {\mathop{\bigcup }\limits_{{i \in  J}}{A}_{i}}\right|  \geq  \mathop{\sum }\limits_{{i \in  J}}f\left( i\right) \;\text{ for all }J \subseteq  I
+\]
+
+16.2 .6
+
+a) Show that every minimal covering of a bipartite graph \(G\left\lbrack  {X,Y}\right\rbrack\) is of the form \(N\left( S\right)  \cup  \left( {X \smallsetminus  S}\right)\) for some subset \(S\) of \(X\) .
+
+\begin{tcolorbox}
+a) 证明二分图 \(G\left\lbrack  {X,Y}\right\rbrack\) 的每个极小覆盖均可表示为 \(X\) 的某个子集 \(S\) 对应的 \(N\left( S\right)  \cup  \left( {X \smallsetminus  S}\right)\) 形式。
+\end{tcolorbox}
+
+b) Deduce Hall's Theorem (16.4) from the König-Egerváry Theorem (8.32).
+
+\begin{tcolorbox}
+b) 由König-Egerváry定理(8.32)推导霍尔定理(16.4)。
+\end{tcolorbox}
+
+\(\star\) 16.2.7 Let \(G \mathrel{\text{ := }} G\left\lbrack  {X,Y}\right\rbrack\) be a bipartite graph, let \({M}^{ * }\) be a maximum matching in \(G\) , and let \(U\) be the set of vertices in \(X\) not covered by \({M}^{ * }\) . Denote by \(Z\) the set of all vertices in \(G\) reachable from some vertex in \(U\) by \({M}^{ * }\) -alternating paths, and set \(R \mathrel{\text{ := }} X \cap  Z\) and \(B \mathrel{\text{ := }} Y \cap  Z\) . Show that:
+
+\begin{tcolorbox}
+\(\star\) 16.2.7 设 \(G \mathrel{\text{ := }} G\left\lbrack  {X,Y}\right\rbrack\) 为二分图， \({M}^{ * }\) 是 \(G\) 中的最大匹配， \(U\) 表示 \(X\) 中未被 \({M}^{ * }\) 覆盖的顶点集。记 \(Z\) 为 \(G\) 中所有可通过 \({M}^{ * }\) -交错路径从 \(U\) 到达的顶点，并设 \(R \mathrel{\text{ := }} X \cap  Z\) 与 \(B \mathrel{\text{ := }} Y \cap  Z\) 。证明:
+\end{tcolorbox}
+
+a) \({K}^{ * } \mathrel{\text{ := }} \left( {X \smallsetminus  R}\right)  \cup  B\) is a covering of \(G\) ,
+
+\begin{tcolorbox}
+a) \({K}^{ * } \mathrel{\text{ := }} \left( {X \smallsetminus  R}\right)  \cup  B\) 构成 \(G\) 的覆盖集，
+\end{tcolorbox}
+
+b) \(\left| {K}^{ * }\right|  = \left| {M}^{ * }\right|\) .
+
+*16.2.8 The König-Ore Formula
+
+\begin{tcolorbox}
+*16.2.8 König-Ore公式
+\end{tcolorbox}
+
+a) Let \(G \mathrel{\text{ := }} G\left\lbrack  {X,Y}\right\rbrack\) be a bipartite graph, \(M\) a matching in \(G\) , and \(U\) the set of vertices in \(X\) not covered by \(M\) . Show that:
+
+\begin{tcolorbox}
+a) 设 \(G \mathrel{\text{ := }} G\left\lbrack  {X,Y}\right\rbrack\) 为二分图， \(M\) 是 \(G\) 中的匹配， \(U\) 表示 \(X\) 中未被 \(M\) 覆盖的顶点集。证明:
+\end{tcolorbox}
+
+i) for any subset \(S\) of \(X,\left| U\right|  \geq  \left| {N\left( S\right) }\right|  - \left| S\right|\) ,
+
+\begin{tcolorbox}
+i) 对 \(X,\left| U\right|  \geq  \left| {N\left( S\right) }\right|  - \left| S\right|\) 的任意子集 \(S\) ，有
+\end{tcolorbox}
+
+ii) \(\left| U\right|  = \left| {N\left( S\right) }\right|  - \left| S\right|\) if and only if \(M\) is a maximum matching of \(G\) .
+
+\begin{tcolorbox}
+ii) \(\left| U\right|  = \left| {N\left( S\right) }\right|  - \left| S\right|\) 当且仅当 \(M\) 是 \(G\) 的最大匹配。
+\end{tcolorbox}
+
+b) Prove the following generalization of Hall's Theorem (16.4):
+
+\begin{tcolorbox}
+b) 证明霍尔定理(16.4)的如下推广形式:
+\end{tcolorbox}
+
+The matching number of a bipartite graph \(G \mathrel{\text{ := }} G\left\lbrack  {X,Y}\right\rbrack\) is given by:
+
+\begin{tcolorbox}
+二分图 \(G \mathrel{\text{ := }} G\left\lbrack  {X,Y}\right\rbrack\) 的匹配数由下式给出:
+\end{tcolorbox}
+
+\[
+{\alpha }^{\prime } = \left| X\right|  - \max \{ \left| S\right|  - \left| {N\left( S\right) }\right|  : S \subseteq  X\}
+\]
+
+This expression for \({\alpha }^{\prime }\) is known as the König-Ore Formula.
+
+\begin{tcolorbox}
+此 \({\alpha }^{\prime }\) 表达式称为König-Ore公式。
+\end{tcolorbox}
+
+16.2.9 Deduce from the König-Egerváry Theorem (8.32) that if \(G \mathrel{\text{ := }} G\left\lbrack  {X,Y}\right\rbrack\) is a simple bipartite graph, with \(\left| X\right|  = \left| Y\right|  = n\) and \(m > \left( {k - 1}\right) n\) , then \({\alpha }^{\prime } \geq  k\) .
+
+\begin{tcolorbox}
+16.2.9 根据柯尼希-埃盖尔瓦里定理(8.32)推导:若 \(G \mathrel{\text{ := }} G\left\lbrack  {X,Y}\right\rbrack\) 是简单二分图，其中 \(\left| X\right|  = \left| Y\right|  = n\) 且 \(m > \left( {k - 1}\right) n\) ，则 \({\alpha }^{\prime } \geq  k\) 。
+\end{tcolorbox}
+
+16.2.10
+
+a) Let \(G\) be a graph and let(X, Y)be a partition of \(V\) such that \(G\left\lbrack  X\right\rbrack\) and \(G\left\lbrack  Y\right\rbrack\) are both \(k\) -colourable. If the edge cut \(\left\lbrack  {X,Y}\right\rbrack\) has at most \(k - 1\) edges, show that \(G\) also is \(k\) -colourable. (P. KAINEN)
+
+\begin{tcolorbox}
+a) 设 \(G\) 为图，(X, Y)是 \(V\) 的划分，使得 \(G\left\lbrack  X\right\rbrack\) 和 \(G\left\lbrack  Y\right\rbrack\) 均可 \(k\) 着色。若边割集 \(\left\lbrack  {X,Y}\right\rbrack\) 最多有 \(k - 1\) 条边，证明 \(G\) 也可 \(k\) 着色。(P.凯南)
+\end{tcolorbox}
+
+b) Deduce that every \(k\) -critical graph is(k - 1)-edge-connected. (G.A. DIRAC)
+
+\begin{tcolorbox}
+b) 由此推导:每个 \(k\) 临界图都是(k-1)边连通的。(G.A.狄拉克)
+\end{tcolorbox}
+
+\[
+\text{ \_\_\_\_\_22\_\_\_\_\_ }
+\]
+
+\(\star  \mathbf{{16.2.11}}\) Recall that an edge covering of a graph without isolated vertices is a set of edges incident with all the vertices, and that the number of edges in a minimum edge covering of a graph \(G\) is denoted by \({\beta }^{\prime }\left( G\right)\) . Show that \({\alpha }^{\prime } + {\beta }^{\prime } = n\) for any graph \(G\) without isolated vertices. (T. GALLAI)
+
+\begin{tcolorbox}
+\(\star  \mathbf{{16.2.11}}\) 回忆:无孤立点图的边覆盖是指与所有顶点关联的边集，图 \(G\) 的最小边覆盖边数记作 \({\beta }^{\prime }\left( G\right)\) 。证明对于任意无孤立点的图 \(G\) ，有 \({\alpha }^{\prime } + {\beta }^{\prime } = n\) 。(T.加莱)
+\end{tcolorbox}
+
+16.2.12 Let \(G \mathrel{\text{ := }} G\left\lbrack  {X,Y}\right\rbrack\) be a bipartite graph in which each vertex of \(X\) is of odd degree. Suppose that any two vertices of \(X\) have an even number of common neighbours. Show that \(G\) has a matching covering every vertex of \(X\) . (N. ALON)
+
+\begin{tcolorbox}
+16.2.12 设 \(G \mathrel{\text{ := }} G\left\lbrack  {X,Y}\right\rbrack\) 为二分图，其中 \(X\) 的每个顶点度数均为奇数。若 \(X\) 中任意两顶点有偶数个共同邻居，证明 \(G\) 存在覆盖 \(X\) 所有顶点的匹配。(N.阿隆)
+\end{tcolorbox}
+
+16.2.13 Let \(G \mathrel{\text{ := }} G\left\lbrack  {X,Y}\right\rbrack\) be a bipartite graph such that \(d\left( x\right)  \geq  1\) for all \(x \in  X\) and \(d\left( x\right)  \geq  d\left( y\right)\) for all \({xy} \in  E\) , where \(x \in  X\) and \(y \in  Y\) . Show that \(G\) has a matching covering every vertex of \(X\) . (N. Alon)
+
+\begin{tcolorbox}
+16.2.13 设 \(G \mathrel{\text{ := }} G\left\lbrack  {X,Y}\right\rbrack\) 为二分图，满足对所有 \(x \in  X\) 有 \(d\left( x\right)  \geq  1\) ，对所有 \({xy} \in  E\) 有 \(d\left( x\right)  \geq  d\left( y\right)\) ，其中 \(x \in  X\) 且 \(y \in  Y\) 。证明 \(G\) 存在覆盖 \(X\) 所有顶点的匹配。(N.阿隆)
+\end{tcolorbox}
+
+16.2.14 Show that a bipartite graph \(G\left\lbrack  {X,Y}\right\rbrack\) has an \(f\) -factor with \(f\left( x\right)  = 1\) for all \(x \in  X\) and \(f\left( y\right)  \leq  k\) for all \(y \in  Y\) if and only if \(\left| {N\left( S\right) }\right|  \geq  \left| S\right| /k\) for all \(S \subseteq  X\) .
+
+\begin{tcolorbox}
+16.2.14 证明二分图 \(G\left\lbrack  {X,Y}\right\rbrack\) 存在 \(f\) 因子，使得对所有 \(x \in  X\) 有 \(f\left( x\right)  = 1\) 且对所有 \(y \in  Y\) 有 \(f\left( y\right)  \leq  k\) ，当且仅当对所有 \(S \subseteq  X\) 满足 \(\left| {N\left( S\right) }\right|  \geq  \left| S\right| /k\) 。
+\end{tcolorbox}
+
+16.2.15 A 2-branching is a branching in which each vertex other than the root has outdegree at most two. Let \(T\) be a tournament, and let \(v\) be a vertex of maximum outdegree in \(T\) . Set \(Y \mathrel{\text{ := }} {N}^{ + }\left( v\right)\) and \(X \mathrel{\text{ := }} V \smallsetminus  \left( {Y\cup \{ v\} }\right)\) , and denote by \(G\left\lbrack  {X,Y}\right\rbrack\) the bipartite graph in which \(x \in  X\) is adjacent to \(y \in  Y\) if and only if \(y\) dominates \(x\) in \(T\) . For \(S \subseteq  X\) , denote by \(N\left( S\right)\) the set of neighbours of \(S\) in \(G\) .
+
+\begin{tcolorbox}
+16.2.15 2-分支是指除根节点外每个顶点出度不超过二的分支。设 \(T\) 为竞赛图， \(v\) 是 \(T\) 中出度最大的顶点。令 \(Y \mathrel{\text{ := }} {N}^{ + }\left( v\right)\) ， \(X \mathrel{\text{ := }} V \smallsetminus  \left( {Y\cup \{ v\} }\right)\) ，并用 \(G\left\lbrack  {X,Y}\right\rbrack\) 表示二分图，其中 \(x \in  X\) 与 \(y \in  Y\) 相邻当且仅当 \(y\) 在 \(T\) 中支配 \(x\) 。对于 \(S \subseteq  X\) ，用 \(N\left( S\right)\) 表示 \(S\) 在 \(G\) 中的邻居集。
+\end{tcolorbox}
+
+a) Show that \(\left| {N\left( S\right) }\right|  \geq  \frac{1}{2}\left| S\right|\) , for all \(S \subseteq  X\) .
+
+\begin{tcolorbox}
+a) 证明对于所有 \(S \subseteq  X\) ， \(\left| {N\left( S\right) }\right|  \geq  \frac{1}{2}\left| S\right|\) 成立。
+\end{tcolorbox}
+
+b) By applying Exercise 16.2.14, deduce that \(T\) has a spanning 2-branching of depth at most two with root \(x\) .
+
+\begin{tcolorbox}
+b) 通过应用习题16.2.14，推导出 \(T\) 存在一个深度至多为二、以 \(x\) 为根的生成2-分支。
+\end{tcolorbox}
+
+(X. Lu)
+
+16.2.16 Let \(\mathcal{C} = \left\{  {{C}_{i} : 1 \leq  i \leq  n}\right\}\) be a family of \(n\) directed cycles in a digraph \(D\) . Show that there exist arcs \({a}_{i} \in  A\left( {C}_{i}\right) ,1 \leq  i \leq  n\) , such that \(D\left\lbrack  \left\{  {{a}_{i} : 1 \leq  i \leq  n}\right\}  \right\rbrack\) contains a directed cycle. (A. Frank and L. Lovász)
+
+\begin{tcolorbox}
+16.2.16 设 \(\mathcal{C} = \left\{  {{C}_{i} : 1 \leq  i \leq  n}\right\}\) 为有向图 \(D\) 中由 \(n\) 条有向环组成的族。证明存在弧 \({a}_{i} \in  A\left( {C}_{i}\right) ,1 \leq  i \leq  n\) ，使得 \(D\left\lbrack  \left\{  {{a}_{i} : 1 \leq  i \leq  n}\right\}  \right\rbrack\) 包含一个有向环。(A. Frank与L. Lovász)
+\end{tcolorbox}
+
+\section*{16.2.17}
+
+a) Let \(G\) be a graph in which each vertex is of degree either \(k\) or \(k + 1\) , where \(k \geq  1\) . Prove that \(G\) has a spanning subgraph \(H\) in which:
+
+\begin{tcolorbox}
+a) 设 \(G\) 为每个顶点度数均为 \(k\) 或 \(k + 1\) 的图，其中 \(k \geq  1\) 。证明 \(G\) 存在满足以下条件的生成子图 \(H\) :
+\end{tcolorbox}
+
+i) each vertex is of degree either \(k\) or \(k + 1\) ,
+
+\begin{tcolorbox}
+i) 每个顶点度数均为 \(k\) 或 \(k + 1\) ，
+\end{tcolorbox}
+
+ii) the vertices of degree \(k + 1\) form a stable set.
+
+\begin{tcolorbox}
+ii) 度数为 \(k + 1\) 的顶点构成一个独立集。
+\end{tcolorbox}
+
+b) Let \(H\) be a graph satisfying conditions (i) and (ii) of (a), where \(k \geq  1\) . Denote by \(X\) the set of vertices in \(H\) of degree \(k + 1\) and by \(Y\) the set of vertices in \(H\) of degree \(k\) . Prove that \(H\) has a spanning bipartite subgraph \(B\left( {X,Y}\right)\) in which:
+
+\begin{tcolorbox}
+b) 设 \(H\) 为满足(a)中条件(i)和(ii)的图，其中 \(k \geq  1\) 。用 \(X\) 表示 \(H\) 中度数为 \(k + 1\) 的顶点集， \(Y\) 表示 \(H\) 中度数为 \(k\) 的顶点集。证明 \(H\) 存在满足以下条件的生成二分子图 \(B\left( {X,Y}\right)\) :
+\end{tcolorbox}
+
+i) each vertex of \(X\) has degree \(k + 1\) ,
+
+\begin{tcolorbox}
+i) \(X\) 的每个顶点度数均为 \(k + 1\) ，
+\end{tcolorbox}
+
+ii) each vertex of \(Y\) has degree at most \(k\) .
+
+\begin{tcolorbox}
+ii) \(Y\) 的每个顶点度数至多为 \(k\) 。
+\end{tcolorbox}
+
+c) Let \(B\left( {X,Y}\right)\) be a bipartite graph satisfying conditions (i) and (ii) of (b). Prove that there is a matching \(M\) in \(B\) which covers every vertex of \(X\) .
+
+\begin{tcolorbox}
+c) 设 \(B\left( {X,Y}\right)\) 为满足(b)中条件(i)和(ii)的二部图。证明存在 \(B\) 中的一个匹配 \(M\) 能覆盖 \(X\) 的所有顶点。
+\end{tcolorbox}
+
+d) Deduce from (a),(b), and (c) that if \(G\) is a graph in which each vertex is of degree either \(k\) or \(k + 1\) , where \(k \geq  1\) , then \(G\) contains a spanning subgraph in which each vertex is of degree either \(k - 1\) or \(k\) .
+
+\begin{tcolorbox}
+d) 由(a)、(b)和(c)推导:若 \(G\) 是每个顶点度数为 \(k\) 或 \(k + 1\) 的图(其中 \(k \geq  1\) )，则 \(G\) 存在一个生成子图，其中每个顶点度数为 \(k - 1\) 或 \(k\) 。
+\end{tcolorbox}
+
+(W.T. Tutte; C. Thomassen)
+
+\begin{tcolorbox}
+(W.T. Tutte; C. Thomassen)
+\end{tcolorbox}
+
+16.2.18 The Birkhoff-von Neumann Theorem
+
+\begin{tcolorbox}
+16.2.18 伯克霍夫-冯·诺伊曼定理
+\end{tcolorbox}
+
+A nonnegative real matrix is doubly stochastic if each of its line sums is 1 . A permutation matrix is a(0,1)-matrix which has exactly one 1 in each line. (Thus every permutation matrix is doubly stochastic.) Let \(\mathbf{Q}\) be a doubly stochastic matrix. Show that:
+
+\begin{tcolorbox}
+若非负实数矩阵每行每列的和均为1，则称为双随机矩阵。置换矩阵是每行每列恰有一个1的(0,1)矩阵(因此每个置换矩阵都是双随机的)。设 \(\mathbf{Q}\) 为双随机矩阵，证明:
+\end{tcolorbox}
+
+a) \(\mathbf{Q}\) is a square matrix,
+
+\begin{tcolorbox}
+a) \(\mathbf{Q}\) 是方阵，
+\end{tcolorbox}
+
+b) \(\mathbf{Q}\) can be expressed as a convex linear combination of permutation matrices, that is,
+
+\begin{tcolorbox}
+b) \(\mathbf{Q}\) 可表示为置换矩阵的凸线性组合，即
+\end{tcolorbox}
+
+\[
+\mathbf{Q} = {c}_{1}{\mathbf{P}}_{1} + {c}_{2}{\mathbf{P}}_{2} + \cdots  + {c}_{k}{\mathbf{P}}_{k}
+\]
+
+where each \({\mathbf{P}}_{i}\) is a permutation matrix, each \({c}_{i}\) is a nonnegative real number, and \(\mathop{\sum }\limits_{{i = 1}}^{k}{c}_{i} = 1\) .
+
+\begin{tcolorbox}
+其中每个 \({\mathbf{P}}_{i}\) 是置换矩阵，每个 \({c}_{i}\) 是非负实数，且 \(\mathop{\sum }\limits_{{i = 1}}^{k}{c}_{i} = 1\) 。
+\end{tcolorbox}
+
+16.2.19 Let \(\mathcal{A} \mathrel{\text{ := }} \left( {{A}_{i} : i \in  I}\right)\) and \(\mathcal{B} \mathrel{\text{ := }} \left( {{B}_{i} : i \in  I}\right)\) be two finite families of subsets of a finite set \(A\) . Construct a digraph \(D\left( {x,y}\right)\) with the property that some SDR of \(\mathcal{A}\) is also an SDR of \(\mathcal{B}\) if and only if there are \(\left| I\right|\) internally disjoint directed (x, y)-paths in \(D\) .
+
+\begin{tcolorbox}
+16.2.19 设 \(\mathcal{A} \mathrel{\text{ := }} \left( {{A}_{i} : i \in  I}\right)\) 和 \(\mathcal{B} \mathrel{\text{ := }} \left( {{B}_{i} : i \in  I}\right)\) 是有限集 \(A\) 的两个有限子集族。构造有向图 \(D\left( {x,y}\right)\) 使得: \(\mathcal{A}\) 的某个SDR同时也是 \(\mathcal{B}\) 的SDR，当且仅当 \(D\) 中存在 \(\left| I\right|\) 条内部不相交的(x, y)-有向路径。
+\end{tcolorbox}
+
+16.2.20 Let \(H\) be a finite group and let \(K\) be a subgroup of \(H\) . Show that there exist elements \({h}_{1},{h}_{2},\ldots ,{h}_{n} \in  H\) such that \({h}_{1}K,{h}_{2}K,\ldots ,{h}_{n}K\) are the left cosets of \(K\) and \(K{h}_{1},K{h}_{2},\ldots ,K{h}_{n}\) are the right cosets of \(K\) . (P. HALL)
+
+\begin{tcolorbox}
+16.2.20 设 \(H\) 为有限群， \(K\) 是其子群。证明存在元素 \({h}_{1},{h}_{2},\ldots ,{h}_{n} \in  H\) 使得 \({h}_{1}K,{h}_{2}K,\ldots ,{h}_{n}K\) 构成 \(K\) 的左陪集，且 \(K{h}_{1},K{h}_{2},\ldots ,K{h}_{n}\) 构成 \(K\) 的右陪集。(P.HALL)
+\end{tcolorbox}
+
+16.2.21 Let \(G\left\lbrack  {X,Y}\right\rbrack\) be a bipartite graph, and let \({S}_{1}\) and \({S}_{2}\) be subsets of \(X\) . Show that
+
+\begin{tcolorbox}
+16.2.21 设 \(G\left\lbrack  {X,Y}\right\rbrack\) 为二部图， \({S}_{1}\) 和 \({S}_{2}\) 是 \(X\) 的子集。证明:
+\end{tcolorbox}
+
+\[
+\left| {N\left( {S}_{1}\right) }\right|  + \left| {N\left( {S}_{2}\right) }\right|  \geq  \left| {N\left( {{S}_{1} \cup  {S}_{2}}\right) }\right|  + \left| {N\left( {{S}_{1} \cap  {S}_{2}}\right) }\right|
+\]
+
+16.2.22 Let \(G\left\lbrack  {X,Y}\right\rbrack\) be a bipartite graph in which \(\left| {N\left( S\right) }\right|  \geq  \left| S\right|\) for all \(S \subseteq  X\) .
+
+\begin{tcolorbox}
+16.2.22 设 \(G\left\lbrack  {X,Y}\right\rbrack\) 为满足对所有 \(S \subseteq  X\) 有 \(\left| {N\left( S\right) }\right|  \geq  \left| S\right|\) 的二部图。
+\end{tcolorbox}
+
+a) A subset \(S\) of \(X\) is said to be tight if \(\left| {N\left( S\right) }\right|  = \left| S\right|\) . Deduce from Exercise 16.2.21 that the union and intersection of tight subsets are tight also.
+
+\begin{tcolorbox}
+a) 若 \(X\) 的子集 \(S\) 满足 \(\left| {N\left( S\right) }\right|  = \left| S\right|\) ，则称其为紧子集。由习题16.2.21推导:紧子集的并集和交集仍是紧子集。
+\end{tcolorbox}
+
+b) Deduce Hall’s Theorem (16.4), that \(G\) has a matching covering \(X\) , by induction on \(n\) , proceeding as follows.
+
+\begin{tcolorbox}
+b) 通过对 \(n\) 进行归纳，按以下步骤推导霍尔定理(16.4): \(G\) 存在覆盖 \(X\) 的匹配。
+\end{tcolorbox}
+
+i) Suppose, first, that there are no nonempty proper tight subsets of \(X\) . Let \({xy}\) be an edge of \(G\left\lbrack  {X,Y}\right\rbrack\) with \(x \in  X\) and \(y \in  Y\) . Show that, for every subset \(S\) of \(X \smallsetminus  \{ x\} ,\left| {{N}_{{G}^{\prime }}\left( S\right) }\right|  \geq  \left| S\right|\) , where \({G}^{\prime } = G - \{ x,y\}\) . (In this case, by induction, \({G}^{\prime }\) has a matching \({M}^{\prime }\) that covers \(X \smallsetminus  \{ x\}\) , and \({M}^{\prime } \cup  \{ {xy}\}\) is a matching of \(G\) that covers \(X\) .)
+
+\begin{tcolorbox}
+i) 首先假设 \(X\) 不存在非空真紧子集。设 \({xy}\) 为 \(G\left\lbrack  {X,Y}\right\rbrack\) 的一条边，其中 \(x \in  X\) 且 \(y \in  Y\) 。证明对于 \(X \smallsetminus  \{ x\} ,\left| {{N}_{{G}^{\prime }}\left( S\right) }\right|  \geq  \left| S\right|\) 的每个子集 \(S\) (其中 \({G}^{\prime } = G - \{ x,y\}\) )，均有...(此情形下，根据归纳法， \({G}^{\prime }\) 存在覆盖 \(X \smallsetminus  \{ x\}\) 的匹配 \({M}^{\prime }\) ，且 \({M}^{\prime } \cup  \{ {xy}\}\) 是覆盖 \(X\) 的 \(G\) 匹配。)
+\end{tcolorbox}
+
+ii) Suppose, now, that \(T\) is a nonempty proper tight subset of \(X\) . Let \({G}_{1}\) denote the subgraph of \(G\) induced by \(T \cup  N\left( T\right)\) and let \({G}_{2} \mathrel{\text{ := }} G - (T \cup\)  \(N\left( T\right) )\) . Show that \(\left| {{N}_{{G}_{1}}\left( S\right) }\right|  \geq  \left| S\right|\) , for all \(S \subseteq  T\) and \(\left| {{N}_{{G}_{2}}\left( S\right) }\right|  \geq  \left| S\right|\) , for all \(S \subseteq  X \smallsetminus  T\) . (In this case, by induction, \({G}_{1}\) has a matching \({M}_{1}\) that covers \(T\) , and \({G}_{2}\) has a matching \({M}_{2}\) that covers \(X \smallsetminus  T\) , so \({M}_{1} \cup  {M}_{2}\) is a matching of \(G\) that covers \(X\) .) (P.R. HALMOS AND H.E. VAUGHN)
+
+\begin{tcolorbox}
+ii) 现假设 \(T\) 是 \(X\) 的非空真紧子集。令 \({G}_{1}\) 表示 \(T \cup  N\left( T\right)\) 在 \(G\) 上诱导的子图，并设 \({G}_{2} \mathrel{\text{ := }} G - (T \cup\)  \(N\left( T\right) )\) 。证明对所有 \(S \subseteq  T\) 有 \(\left| {{N}_{{G}_{1}}\left( S\right) }\right|  \geq  \left| S\right|\) ，且对所有 \(S \subseteq  X \smallsetminus  T\) 有 \(\left| {{N}_{{G}_{2}}\left( S\right) }\right|  \geq  \left| S\right|\) (此情形下，根据归纳法， \({G}_{1}\) 存在覆盖 \(T\) 的匹配 \({M}_{1}\) ， \({G}_{2}\) 存在覆盖 \(X \smallsetminus  T\) 的匹配 \({M}_{2}\) ，因此 \({M}_{1} \cup  {M}_{2}\) 是覆盖 \(X\) 的 \(G\) 匹配。)(P·R·哈尔莫斯与H·E·沃恩)
+\end{tcolorbox}
+
+16.2.23 A nonempty connected graph is matching-covered if every edge belongs to some perfect matching. Let \(G \mathrel{\text{ := }} G\left\lbrack  {X,Y}\right\rbrack\) be a connected bipartite graph with a perfect matching. Show that:
+
+\begin{tcolorbox}
+16.2.23 若连通图中每条边都属于某个完美匹配，则称该非空连通图为匹配覆盖图。设 \(G \mathrel{\text{ := }} G\left\lbrack  {X,Y}\right\rbrack\) 为具有完美匹配的连通二分图，证明:
+\end{tcolorbox}
+
+a) \(G\) is matching-covered if and only if \(X\) has no nonempty proper tight subsets,
+
+\begin{tcolorbox}
+a) \(G\) 是匹配覆盖图当且仅当 \(X\) 不存在非空真紧子集
+\end{tcolorbox}
+
+b) if \(G\) is matching covered, then \(G - \{ x,y\}\) has a perfect matching for all \(x \in  X\) and all \(y \in  Y\) .
+
+\begin{tcolorbox}
+b) 若 \(G\) 是匹配覆盖图，则对于所有 \(x \in  X\) 和 \(y \in  Y\) ， \(G - \{ x,y\}\) 都存在完美匹配
+\end{tcolorbox}
+
+16.2.24 DULMAGE-MENDELSOHN DECOMPOSITION
+
+\begin{tcolorbox}
+16.2.24 杜尔马格-门德尔松分解
+\end{tcolorbox}
+
+Let \(G\left\lbrack  {X,Y}\right\rbrack\) be a bipartite graph with a perfect matching. Show that there exist a positive integer \(k\) and partitions \(\left( {{X}_{1},{X}_{2},\ldots ,{X}_{k}}\right)\) of \(X\) and \(\left( {{Y}_{1},{Y}_{2},\ldots ,{Y}_{k}}\right)\) of \(Y\) such that, for \(1 \leq  i \leq  k\) ,
+
+\begin{tcolorbox}
+设 \(G\left\lbrack  {X,Y}\right\rbrack\) 为具有完美匹配的二分图。证明存在正整数 \(k\) 及 \(X\) 的划分 \(\left( {{X}_{1},{X}_{2},\ldots ,{X}_{k}}\right)\) 与 \(Y\) 的划分 \(\left( {{Y}_{1},{Y}_{2},\ldots ,{Y}_{k}}\right)\) ，使得对于 \(1 \leq  i \leq  k\) 满足:
+\end{tcolorbox}
+
+i) the subgraph \(G\left\lbrack  {{X}_{i} \cup  {Y}_{i}}\right\rbrack\) of \(G\left\lbrack  {X,Y}\right\rbrack\) induced by \({X}_{i} \cup  {Y}_{i}\) is matching-covered,
+
+\begin{tcolorbox}
+i) 由 \({X}_{i} \cup  {Y}_{i}\) 在 \(G\left\lbrack  {X,Y}\right\rbrack\) 上诱导的子图 \(G\left\lbrack  {{X}_{i} \cup  {Y}_{i}}\right\rbrack\) 是匹配覆盖图
+\end{tcolorbox}
+
+ii) \(N\left( {X}_{i}\right)  \subseteq  {Y}_{1} \cup  {Y}_{2} \cup  \cdots  \cup  {Y}_{i}\) . (L. DulMAGE AND N.S. MendelsOHN)
+
+\begin{tcolorbox}
+ii) \(N\left( {X}_{i}\right)  \subseteq  {Y}_{1} \cup  {Y}_{2} \cup  \cdots  \cup  {Y}_{i}\) (L·杜尔马格与N·S·门德尔松)
+\end{tcolorbox}
+
+16.2.25 Let \(G\) be a matching-covered bipartite graph.
+
+\begin{tcolorbox}
+16.2.25 设 \(G\) 为匹配覆盖二分图
+\end{tcolorbox}
+
+a) Show that \(G\) has an odd-ear decomposition, that is, a nested sequence of subgraphs \(\left( {{G}_{0},{G}_{1},\ldots ,{G}_{k}}\right)\) such that \({G}_{0} \cong  {K}_{2},{G}_{k} = G\) , and, \({G}_{i + 1} = {G}_{i} \cup  {P}_{i}\) , \(0 \leq  i < k\) , where \({P}_{i}\) is an ear of \({G}_{i}\) of odd length.
+
+\begin{tcolorbox}
+a) 证明 \(G\) 具有奇耳分解，即存在子图嵌套序列 \(\left( {{G}_{0},{G}_{1},\ldots ,{G}_{k}}\right)\) 使得 \({G}_{0} \cong  {K}_{2},{G}_{k} = G\) ，且 \({G}_{i + 1} = {G}_{i} \cup  {P}_{i}\) 、 \(0 \leq  i < k\) ，其中 \({P}_{i}\) 是 \({G}_{i}\) 的奇数长度耳。
+\end{tcolorbox}
+
+b) Show that, in any such decomposition, \({G}_{i}\) is matching-covered for all i, \(0 \leq\)  \(i \leq  k\) .
+
+\begin{tcolorbox}
+b) 证明在任何此类分解中， \({G}_{i}\) 对所有i都是匹配覆盖的， \(0 \leq\)  \(i \leq  k\) 。
+\end{tcolorbox}
+
+c) Deduce that \(G\) has \(m - n + 2\) perfect matchings whose incidence vectors are linearly independent.
+
+\begin{tcolorbox}
+c) 推导出 \(G\) 具有 \(m - n + 2\) 个完美匹配，其关联向量线性无关。
+\end{tcolorbox}
+
+d) The matching space of \(G\) is the vector space generated by the set of incidence vectors of perfect matchings of \(G\) . Show that the dimension of this space is \(m - n + 2\) . (J. Edmonds, L. Lovász, AND W.R. PulLEYBLANK)
+
+\begin{tcolorbox}
+d) \(G\) 的匹配空间是由 \(G\) 所有完美匹配的关联向量生成的向量空间。证明该空间的维度为 \(m - n + 2\) 。(J. Edmonds, L. Lovász, W.R. Pulleyblank)
+\end{tcolorbox}
+
+(The corresponding results for nonbipartite matching-covered graphs are considerably more difficult; see Carvalho et al. (2002).)
+
+\begin{tcolorbox}
+(非二分匹配覆盖图的相应结果要困难得多，参见Carvalho等人(2002)的研究。)
+\end{tcolorbox}
+
+\section*{16.2.26}
+
+a) Let \(G\left\lbrack  {X,Y}\right\rbrack\) be a bipartite graph on \({2n}\) vertices in which all vertices have degree three except for one vertex in \(X\) and one vertex in \(Y\) , which have degree two. Show that \({pm}\left( G\right)  \geq  2{\left( 4/3\right) }^{n - 1}\) .
+
+\begin{tcolorbox}
+a) 设 \(G\left\lbrack  {X,Y}\right\rbrack\) 是 \({2n}\) 个顶点上的二分图，其中除 \(X\) 和 \(Y\) 中各有一个度为2的顶点外，其余顶点度均为3。证明 \({pm}\left( G\right)  \geq  2{\left( 4/3\right) }^{n - 1}\) 。
+\end{tcolorbox}
+
+b) Deduce that if \(G\) is a cubic bipartite graph on \({2n}\) vertices, then \({pm}\left( G\right)  \geq\)  \({\left( 4/3\right) }^{n}\) . (M. Voorhoeve)
+
+\begin{tcolorbox}
+b) 推导若 \(G\) 是 \({2n}\) 个顶点上的三次二分图，则 \({pm}\left( G\right)  \geq\)  \({\left( 4/3\right) }^{n}\) 。(M. Voorhoeve)
+\end{tcolorbox}
+
+\section*{16.2 .27}
+
+a) Let \(G\left\lbrack  {X,Y}\right\rbrack\) be an infinite bipartite graph. Show that the condition \(\left| {N\left( S\right) }\right|  \geq\)  \(\left| S\right|\) , for every finite subset \(S\) of \(X\) , is a necessary condition for \(G\) to have a matching covering every vertex of \(X\) .
+
+\begin{tcolorbox}
+a) 设 \(G\left\lbrack  {X,Y}\right\rbrack\) 为无限二分图。证明对 \(X\) 的任意有限子集 \(S\) ，条件 \(\left| {N\left( S\right) }\right|  \geq\)  \(\left| S\right|\) 是 \(G\) 存在覆盖 \(X\) 所有顶点的匹配的必要条件。
+\end{tcolorbox}
+
+b) Give an example of a countable bipartite graph \(G\left\lbrack  {X,Y}\right\rbrack\) for which this condition is not sufficient for the existence of such a matching.
+
+\begin{tcolorbox}
+b) 给出可数二分图 \(G\left\lbrack  {X,Y}\right\rbrack\) 的实例，说明该条件不足以保证此类匹配的存在。
+\end{tcolorbox}
+\end{comment}
+\section{Matchings in Arbitrary Graphs【任意图中的匹配】}
+
+In this section, we derive a min-max formula for the number of edges in a maximum matching of an arbitrary graph, analogous to the König-Ore Formula for bipartite graphs (see Exercise 16.2.8). We begin by establishing an upper bound for this number.
+
+\begin{tcolorbox}
+本节将推导任意图中最大匹配边数的极小-极大公式，类比于二分图的König-Ore公式(见习题16.2.8)。我们首先建立该数值的上界。
+\end{tcolorbox}
+
+\section*{BARRIERS}
+
+\begin{tcolorbox}
+\section*{障碍集}
+\end{tcolorbox}
+
+If \(M\) is a matching in a graph \(G\) , each odd component of \(G\) must clearly include at least one vertex not covered by \(M\) . Therefore \(\left| U\right|  \geq  o\left( G\right)\) , where \(U\) denotes the set of such vertices and \(o\left( G\right)\) the number of odd components of \(G\) . This inequality can be extended to all induced subgraphs of \(G\) as follows.
+
+\begin{tcolorbox}
+若 \(M\) 是图 \(G\) 中的匹配，则 \(G\) 的每个奇分支显然至少包含一个未被 \(M\) 覆盖的顶点。因此 \(\left| U\right|  \geq  o\left( G\right)\) ，其中 \(U\) 表示此类顶点集合， \(o\left( G\right)\) 表示 \(G\) 的奇分支数。该不等式可推广至 \(G\) 的所有诱导子图如下。
+\end{tcolorbox}
+
+Let \(S\) be a proper subset of \(V\) and let \(M\) be a matching in \(G\) . Consider an odd component \(H\) of \(G - S\) . If every vertex of \(H\) is covered by \(M\) , at least one vertex of \(H\) must be matched with a vertex of \(S\) . Because no more than \(\left| S\right|\) vertices of \(G - S\) can be matched with vertices of \(S\) , at least \(o\left( {G - S}\right)  - \left| S\right|\) odd components of \(G\) must contain vertices not covered by \(M\) . This observation yields the following inequality, valid for all proper subsets \(S\) of \(V\) .
+
+\begin{tcolorbox}
+设 \(S\) 是 \(V\) 的真子集， \(M\) 为 \(G\) 中的匹配。考虑 \(G - S\) 的奇分支 \(H\) 。若 \(H\) 所有顶点均被 \(M\) 覆盖，则至少有一个顶点需与 \(S\) 中顶点匹配。由于 \(G - S\) 中最多有 \(\left| S\right|\) 个顶点可与 \(S\) 匹配，故 \(G\) 中至少有 \(o\left( {G - S}\right)  - \left| S\right|\) 个奇分支包含未被 \(M\) 覆盖的顶点。由此可得以下不等式，该式对所有 \(V\) 的真子集 \(S\) 成立。
+\end{tcolorbox}
+
+\[
+\left| U\right|  \geq  o\left( {G - S}\right)  - \left| S\right|  \tag{16.2}
+\]
+
+From this inequality we may deduce, for example, that the Sylvester graph (of Figure 16.5) has no perfect matching, because three odd components are obtained upon deleting its central cut vertex. Likewise, the indicated set \(S\) of three vertices in the graph \(G\) of Figure 16.8a shows that any matching \(M\) must leave at least \(5 - 3 = 2\) uncovered vertices because \(G - S\) has five odd components (and one even component), as shown in Figure 16.8b.
+
+\begin{tcolorbox}
+由此不等式可推知，例如图16.5所示的西尔维斯特图(Sylvester graph)不存在完美匹配，因为删除其中心割点后会产生三个奇数分量。同理，图16.8a中图 \(G\) 所示的三顶点集 \(S\) 表明，任何匹配 \(M\) 必然至少遗漏 \(5 - 3 = 2\) 个未覆盖顶点，因为如图16.8b所示， \(G - S\) 具有五个奇数分量(及一个偶数分量)。
+\end{tcolorbox}
+
+Note that if equality should hold in (16.2) for some matching \(M\) and some subset \(S \mathrel{\text{ := }} B\) of \(V\) , that is, if
+
+\begin{tcolorbox}
+注意若对某匹配 \(M\) 和 \(V\) 的某子集 \(S \mathrel{\text{ := }} B\) 满足等式(16.2)，即若
+\end{tcolorbox}
+
+\[
+\left| U\right|  = o\left( {G - B}\right)  - \left| B\right|  \tag{16.3}
+\]
+
+where \(\left| U\right|  = v\left( G\right)  - 2\left| M\right|\) , then the set \(B\) would show that the matching \(M\) leaves as few uncovered vertices as possible, and hence is a maximum matching (Exercise 16.3.1). Thus, \(B\) would serve as a succinct certificate of the optimality of \(M\) . Such a set \(B\) is called a barrier of \(G\) . The set of three vertices indicated in the graph of Figure 16.8 is a barrier, because this graph has a matching covering all but two of its vertices (see Figure 16.15a).
+
+\begin{tcolorbox}
+当 \(\left| U\right|  = v\left( G\right)  - 2\left| M\right|\) 时，集合 \(B\) 将证明匹配 \(M\) 能最小化未覆盖顶点数，故为最大匹配(习题16.3.1)。因此 \(B\) 可作为 \(M\) 最优性的简明证明，此类集合 \(B\) 称为 \(G\) 的障碍。图16.8中所示的三顶点集即为一障碍，因该图存在覆盖除两顶点外所有顶点的匹配(见图16.15a)。
+\end{tcolorbox}
+
+\begin{center}
+\includegraphics[width=1.0\textwidth]{images/bo_d31e24n7aajc738tfcjg_329_163_183_1213_313_0.jpg}
+\end{center}
+\hspace*{3em} 
+
+Fig. 16.8. A set \(S\) with \(o\left( {G - S}\right)  > \left| S\right|\)
+
+\begin{tcolorbox}
+图16.8. 具有 \(o\left( {G - S}\right)  > \left| S\right|\) 的集合 \(S\)
+\end{tcolorbox}
+
+A matchable graph (one with a perfect matching) has both the empty set and all singletons as barriers. The empty set is also a barrier of a graph when some vertex-deleted subgraph is matchable. Graphs which are very nearly matchable, in the sense that every vertex-deleted subgraph is matchable, are said to be hypomatchable or factor-critical. In particular, trivial graphs are hypomatchable. For future reference, we state as a lemma the observation that all hypomatchable graphs have the empty set as a barrier. (Indeed, the empty set is their only barrier, see Exercise 16.3.8.)
+
+\begin{tcolorbox}
+可匹配图(存在完美匹配者)以空集及所有单点集为障碍。当某顶点删除子图可匹配时，空集亦为该图的障碍。若每个顶点删除子图皆可匹配，则称该图为准可匹配或因子临界的。特别地，平凡图是准可匹配的。作为引理，我们指出所有准可匹配图皆以空集为障碍(事实上空集是其唯一障碍，见习题16.3.8)。
+\end{tcolorbox}
+
+\begin{lemma}
+Lemma 16.8 The empty set is a barrier of every hypomatchable graph.
+
+\begin{tcolorbox}
+引理16.8 空集是所有准可匹配图的障碍。
+\end{tcolorbox}
+\end{lemma}
+
+\section*{The Tutte-Berge Theorem}
+
+\begin{tcolorbox}
+\section*{塔特-贝尔热定理}
+\end{tcolorbox}
+
+In a bipartite graph, a minimum covering constitutes a barrier of the graph (Exercise 16.3.4). More generally, every graph has a barrier. This fact is known as the Tutte-Berge Theorem. We present a proof by Gallai (1964a) of this theorem. It proceeds by induction on the number of vertices. By Lemma 16.8, a trivial graph has the empty set as barrier.
+
+\begin{tcolorbox}
+在二分图中，最小覆盖构成该图的障碍(习题16.3.4)。更一般地，所有图均存在障碍，此即塔特-贝尔热定理。我们呈现伽莱(Gallai 1964a)的归纳证明法，其基于顶点数进行归纳。根据引理16.8，平凡图以空集为障碍。
+\end{tcolorbox}
+
+Recall that a vertex \(v\) of a graph \(G\) is essential if every maximum matching covers \(v\) , and inessential otherwise. Thus \(v\) is essential if \({\alpha }^{\prime }\left( {G - v}\right)  = {\alpha }^{\prime }\left( G\right)  - 1\) and inessential if \({\alpha }^{\prime }\left( {G - v}\right)  = {\alpha }^{\prime }\left( G\right)\) . We leave the proof of the following lemma as an exercise (16.3.5).
+
+\begin{tcolorbox}
+称图 \(G\) 中顶点 \(v\) 为本质的，若所有最大匹配皆覆盖 \(v\) ，否则为非本质的。故当 \({\alpha }^{\prime }\left( {G - v}\right)  = {\alpha }^{\prime }\left( G\right)  - 1\) 时为本质顶点， \({\alpha }^{\prime }\left( {G - v}\right)  = {\alpha }^{\prime }\left( G\right)\) 时则为非本质。以下引理的证明留作练习(16.3.5)。
+\end{tcolorbox}
+
+\begin{lemma}
+Lemma 16.9 Let \(v\) be an essential vertex of a graph \(G\) and let \(B\) be a barrier of \(G - v\) . Then \(B \cup  \{ v\}\) is a barrier of \(G\) .
+
+\begin{tcolorbox}
+引理16.9 设 \(v\) 为图 \(G\) 的本质顶点， \(B\) 为 \(G - v\) 的障碍，则 \(B \cup  \{ v\}\) 是 \(G\) 的障碍。
+\end{tcolorbox}
+\end{lemma}
+
+By Lemma 16.9, in order to show that every graph has a barrier, it suffices to consider graphs with no essential vertices. It turns out that such graphs always have the empty set as a barrier. We establish this fact for connected graphs. Its validity for all graphs can be deduced without difficulty from this special case (Exercise 16.3.6).
+
+\begin{tcolorbox}
+根据引理16.9，为证所有图皆有障碍，仅需考虑无非本质顶点的图。此类图恒以空集为障碍。我们针对连通图证明此结论，该结论对所有图的普适性可由此特例推得(习题16.3.6)。
+\end{tcolorbox}
+
+\begin{lemma}
+Lemma 16.10 Let \(G\) be a connected graph no vertex of which is essential. Then \(G\) is hypomatchable.
+
+\begin{tcolorbox}
+引理16.10 设 \(G\) 为无本质顶点的连通图，则 \(G\) 是准可匹配的。
+\end{tcolorbox}
+\end{lemma}
+
+Proof Since no vertex of \(G\) is essential, \(G\) has no perfect matching. It remains to show that every vertex-deleted subgraph has a perfect matching. If this is not so, then each maximum matching leaves at least two vertices uncovered. Thus it suffices to show that for any maximum matching and any two vertices in \(G\) , the matching covers at least one of these vertices. We establish this by induction on the distance between these two vertices.
+
+\begin{tcolorbox}
+证明 因 \(G\) 无本质顶点，故不存在完美匹配。需证每个顶点删除子图皆有完美匹配。若不成立，则每个最大匹配至少遗漏两顶点。因此只需证对任意最大匹配及 \(G\) 中任意两顶点，该匹配至少覆盖其中之一。我们通过这两顶点间距离的归纳法证明之。
+\end{tcolorbox}
+
+Consider a maximum matching \(M\) and two vertices \(x\) and \(y\) in \(G\) . Let \({xPy}\) be a shortest \({xy}\) -path in \(G\) . Suppose that neither \(x\) nor \(y\) is covered by \(M\) . Because \(M\) is maximal, \(P\) has length at least two. Let \(v\) be an internal vertex of \(P\) . Since \({xPv}\) is shorter than \(P\) , the vertex \(v\) is covered by \(M\) , by induction. On the other hand, because \(v\) is inessential, \(G\) has a maximum matching \({M}^{\prime }\) which does not cover \(v\) . Furthermore, because \({xPv}\) and \({vPy}\) are both shorter than \(P\) , the matching \({M}^{\prime }\) covers both \(x\) and \(y\) , again by induction.
+
+\begin{tcolorbox}
+考虑一个最大匹配 \(M\) 以及图 \(G\) 中的两个顶点 \(x\) 和 \(y\) 。设 \({xPy}\) 为 \(G\) 中最短的 \({xy}\) -路径。假设 \(x\) 和 \(y\) 均未被 \(M\) 覆盖。由于 \(M\) 是极大的， \(P\) 的长度至少为二。令 \(v\) 为 \(P\) 的一个内部顶点。根据归纳法，由于 \({xPv}\) 比 \(P\) 短，顶点 \(v\) 被 \(M\) 覆盖。另一方面，由于 \(v\) 是非本质顶点， \(G\) 存在一个不覆盖 \(v\) 的最大匹配 \({M}^{\prime }\) 。此外，根据归纳法，由于 \({xPv}\) 和 \({vPy}\) 都比 \(P\) 短，匹配 \({M}^{\prime }\) 同时覆盖了 \(x\) 和 \(y\) 。
+\end{tcolorbox}
+
+The components of \(G\left\lbrack  {M\bigtriangleup {M}^{\prime }}\right\rbrack\) are even paths and cycles whose edges belong alternately to \(M\) and \({M}^{\prime }\) (Exercise 16.1.5). Each of the vertices \(x,v,y\) is covered by exactly one of the two matchings and thus is an end of one of the paths. Because the paths are even, \(x\) and \(y\) are not ends of the same path. Moreover, the paths starting at \(x\) and \(y\) cannot both end at \(v\) . We may therefore suppose that the path \(Q\) that starts at \(x\) ends neither at \(v\) nor at \(y\) . But then the matching \({M}^{\prime }\bigtriangleup E\left( Q\right)\) is a maximum matching which covers neither \(x\) nor \(v\) , contradicting the induction hypothesis and establishing the lemma.
+
+\begin{tcolorbox}
+\(G\left\lbrack  {M\bigtriangleup {M}^{\prime }}\right\rbrack\) 的组成部分是边交替属于 \(M\) 和 \({M}^{\prime }\) 的偶路径和环(习题16.1.5)。每个顶点 \(x,v,y\) 恰好被两个匹配之一覆盖，因此是某条路径的端点。由于路径是偶的， \(x\) 和 \(y\) 不是同一条路径的端点。此外，从 \(x\) 和 \(y\) 出发的路径不可能同时终止于 \(v\) 。因此可以假设从 \(x\) 开始的路径 \(Q\) 既不终止于 \(v\) 也不终止于 \(y\) 。但这样匹配 \({M}^{\prime }\bigtriangleup E\left( Q\right)\) 就是一个既不覆盖 \(x\) 也不覆盖 \(v\) 的最大匹配，与归纳假设矛盾，从而证明了引理。
+\end{tcolorbox}
+
+One may now deduce (Exercise 16.3.7) the following fundamental theorem and corollary. These results, obtained by Berge (1958), can also be derived from a theorem of Tutte (1947a) on perfect matchings (Theorem 16.13).
+
+\begin{tcolorbox}
+现在可以推导出(习题16.3.7)以下基本定理和推论。这些由Berge(1958年)得出的结果，也可以从Tutte(1947a)关于完美匹配的定理(定理16.13)中导出。
+\end{tcolorbox}
+
+\begin{theorem}
+Theorem 16.11 The Tutte-Berge Theorem Every graph has a barrier.
+
+\begin{tcolorbox}
+定理16.11 Tutte-Berge定理 每个图都有一个障碍集。
+\end{tcolorbox}
+\end{theorem}
+
+\begin{corollary}{THE TUTTE-BERGE FORMULA}
+
+For any graph \(G\) :
+
+\[
+{\alpha }^{\prime }\left( G\right)  = \frac{1}{2}\min \{ v\left( G\right)  - \left( {o\left( {G - S}\right)  - \left| S\right| }\right)  : S \subset  V\}
+\]
+\end{corollary}
+
+A refinement of Theorem 16.11 states that every graph \(G\) has a barrier \(B\) such that each odd component of \(G - B\) is hypomatchable and each even component of \(G - B\) has a perfect matching. Such a barrier is known as a Gallai barrier. In Section 16.5, we present a polynomial-time algorithm which finds not only a maximum matching in a graph, but also a succinct certificate for the optimality of the matching, namely a Gallai barrier.
+
+\begin{tcolorbox}
+定理16.11的一个细化版本指出，每个图 \(G\) 都有一个障碍集 \(B\) ，使得 \(G - B\) 的每个奇数分量都是欠可匹配的，而每个偶数分量都有一个完美匹配。这样的障碍集称为Gallai障碍集。在第16.5节中，我们将介绍一个多项式时间算法，不仅能找到图中的最大匹配，还能为匹配的最优性提供一个简洁的证明，即一个Gallai障碍集。
+\end{tcolorbox}
+
+\section*{Exercises}
+
+\begin{comment}
+    
+
+
+\(\star  \mathbf{{16.3}.1}\) Let \(M\) be a matching in a graph \(G\) , and let \(B\) be a set of vertices of \(G\) such that \(\left| U\right|  = o\left( {G - B}\right)  - \left| B\right|\) , where \(U\) is the set of vertices of \(G\) not covered by \(M\) . Show that \(M\) is a maximum matching of \(G\) .
+
+\begin{tcolorbox}
+\(\star  \mathbf{{16.3}.1}\) 设 \(M\) 是图 \(G\) 中的一个匹配， \(B\) 是 \(G\) 的一个顶点集，满足 \(\left| U\right|  = o\left( {G - B}\right)  - \left| B\right|\) ，其中 \(U\) 是 \(G\) 中未被 \(M\) 覆盖的顶点集。证明 \(M\) 是 \(G\) 的一个最大匹配。
+\end{tcolorbox}
+
+\(\star  \mathbf{{16.3}.2}\) Let \(G\) be a graph and \(S\) a proper subset of \(V\) . Show that \(o\left( {G - S}\right)  - \left| S\right|  \equiv\)  \(v\left( G\right)\) (mod 2).
+
+\begin{tcolorbox}
+\(\star  \mathbf{{16.3}.2}\) 设 \(G\) 是一个图， \(S\) 是 \(V\) 的一个真子集。证明 \(o\left( {G - S}\right)  - \left| S\right|  \equiv\)  \(v\left( G\right)\) (模2)。
+\end{tcolorbox}
+
+\(\star  \mathbf{{16.3.3}}\) Show that the union of barriers of the components of a graph is a barrier of the entire graph.
+
+\begin{tcolorbox}
+\(\star  \mathbf{{16.3.3}}\) 证明一个图的各分量障碍集的并集是该图整体的一个障碍集。
+\end{tcolorbox}
+
+\(\star  \mathbf{{16.3}.4}\) Show that, in a bipartite graph, any minimum covering is a barrier of the graph.
+
+\begin{tcolorbox}
+\(\star  \mathbf{{16.3}.4}\) 证明在二分图中，任何最小覆盖都是该图的一个障碍集。
+\end{tcolorbox}
+
+\(\star  \mathbf{{16.3}.5}\) Give a proof of Lemma 16.9.
+
+\begin{tcolorbox}
+\(\star  \mathbf{{16.3}.5}\) 给出引理16.9的证明。
+\end{tcolorbox}
+
+\(\star  \mathbf{{16.3.6}}\) Deduce from Lemma 16.10 that the empty set is a barrier of every graph without essential vertices.
+
+\begin{tcolorbox}
+\(\star  \mathbf{{16.3.6}}\) 从引理16.10推导出:对于没有本质顶点的图，空集是其障碍集。
+\end{tcolorbox}
+
+\(\star  {16.3.7}\)
+
+a) Prove the Tutte-Berge Theorem (Theorem 16.11) by induction on the number of vertices.
+
+\begin{tcolorbox}
+a) 通过对顶点数进行归纳，证明Tutte-Berge定理(定理16.11)。
+\end{tcolorbox}
+
+b) Deduce the Tutte-Berge Formula (Corollary 16.12) from the Tutte-Berge Theorem.
+
+\begin{tcolorbox}
+b) 从Tutte-Berge定理推导出Tutte-Berge公式(推论16.12)。
+\end{tcolorbox}
+
+\[
+\text{ \_\_\_\_\_22\_\_\_\_\_ }
+\]
+
+16.3.8
+
+a) Show that:
+
+\begin{tcolorbox}
+a) 证明:
+\end{tcolorbox}
+
+i) a graph is hypomatchable if and only if each of its blocks is hypomatchable,
+
+\begin{tcolorbox}
+i) 一个图是hypomatchable(欠可匹配)的当且仅当其每个块都是hypomatchable的，
+\end{tcolorbox}
+
+ii) a graph \(G\) is hypomatchable if and only if \(o\left( {G - S}\right)  \leq  \left| S\right|  - 1\) for every nonempty proper subset \(S\) of \(V\) .
+
+\begin{tcolorbox}
+ii) 图 \(G\) 是hypomatchable的当且仅当对于 \(V\) 的每个非空真子集 \(S\) ，有 \(o\left( {G - S}\right)  \leq  \left| S\right|  - 1\) 。
+\end{tcolorbox}
+
+b) Deduce that a graph is hypomatchable if and only if the empty set is its only barrier.
+
+\begin{tcolorbox}
+b) 推导出:一个图是hypomatchable的当且仅当空集是其唯一的障碍集。
+\end{tcolorbox}
+
+16.3.9 Let \(B\) be a maximal barrier of a graph \(G\) . Show that each component of \(G - B\) is hypomatchable.
+
+\begin{tcolorbox}
+16.3.9 设 \(B\) 是图 \(G\) 的一个极大障碍集。证明 \(G - B\) 的每个连通分支都是hypomatchable的。
+\end{tcolorbox}
+
+16.3.10 Let \(G\) be a graph and let(X, Y)be a partition of \(V\) with \(X,Y \neq  \varnothing\) . Show that if both \(G/X\) and \(G/Y\) are hypomatchable, then \(G\) is hypomatchable.
+
+\begin{tcolorbox}
+16.3.10 设 \(G\) 是一个图，(X, Y)是 \(V\) 的一个划分，且满足 \(X,Y \neq  \varnothing\) 。证明如果 \(G/X\) 和 \(G/Y\) 都是hypomatchable的，那么 \(G\) 也是hypomatchable的。
+\end{tcolorbox}
+
+16.3.11 Let \(G\) be a nonseparable graph which has an odd-ear decomposition starting with an odd cycle (instead of \({K}_{2}\) ). Show that \(G\) is hypomatchable.
+
+\begin{tcolorbox}
+16.3.11 设 \(G\) 是一个不可分图，它具有一个从奇圈开始的奇耳分解(而不是 \({K}_{2}\) )。证明 \(G\) 是hypomatchable的。
+\end{tcolorbox}
+
+\section*{16.3.12}
+
+a) Let \(x\) and \(y\) be adjacent inessential vertices of a graph \(G\) and let \(M\) and \(N\) be maximum matchings of \(G - x\) and \(G - y\) , respectively. Show that \(G\) has an \({xy}\) -path of even length whose edges belong alternately to \(N\) and \(M\) .
+
+\begin{tcolorbox}
+a) 设 \(x\) 和 \(y\) 是图 \(G\) 的两个相邻的非本质顶点， \(M\) 和 \(N\) 分别是 \(G - x\) 和 \(G - y\) 的最大匹配。证明 \(G\) 存在一条偶数长度的 \({xy}\) -路径，其边交替属于 \(N\) 和 \(M\) 。
+\end{tcolorbox}
+
+b) Deduce that every nontrivial hypomatchable graph \(G\) contains an odd cycle \(C\) such that \(G/C\) is hypomatchable.
+
+\begin{tcolorbox}
+b) 推导出:每个非平凡的hypomatchable图 \(G\) 都包含一个奇圈 \(C\) ，使得 \(G/C\) 是hypomatchable的。
+\end{tcolorbox}
+
+c) Prove the converse of the statement in Exercise 16.3.11: show that every nontrivial nonseparable hypomatchable graph has an odd-ear decomposition starting with an odd cycle (instead of \({K}_{2}\) ).
+
+\begin{tcolorbox}
+c) 证明练习16.3.11中命题的逆命题:证明每个非平凡的不可分hypomatchable图都有一个从奇圈开始的奇耳分解(而不是 \({K}_{2}\) )。
+\end{tcolorbox}
+
+16.3.13 Let \(G\) be a \(k\) -chromatic graph containing no stable set of three vertices and no clique of \(k\) vertices, where \(k \geq  3\) . Let \({k}_{1} + {k}_{2}\) be a partition of \(k + 1\) such that \({k}_{1},{k}_{2} \geq  2\) . By appealing to Exercises 16.1.3 and 16.3.9, show that \(G\) has disjoint subgraphs \({G}_{1}\) and \({G}_{2}\) such that \(\chi \left( {G}_{1}\right)  = {k}_{1}\) and \(\chi \left( {G}_{2}\right)  = {k}_{2}\) .
+
+\begin{tcolorbox}
+16.3.13 设 \(G\) 是一个 \(k\) -色图，不包含三个顶点的稳定集，也不包含 \(k\) 个顶点的团，其中 \(k \geq  3\) 。设 \({k}_{1} + {k}_{2}\) 是 \(k + 1\) 的一个划分，满足 \({k}_{1},{k}_{2} \geq  2\) 。通过引用练习16.1.3和16.3.9，证明 \(G\) 有不相交的子图 \({G}_{1}\) 和 \({G}_{2}\) ，使得 \(\chi \left( {G}_{1}\right)  = {k}_{1}\) 且 \(\chi \left( {G}_{2}\right)  = {k}_{2}\) 。
+\end{tcolorbox}
+
+(L. Lovász and P.D. Seymour)
+
+\begin{tcolorbox}
+(L. Lovász和P.D. Seymour)
+\end{tcolorbox}
+\end{comment}
+\section{Perfect Matchings and Factors【完美匹配与因子】}
+
+Tutte's Theorem
+
+\begin{tcolorbox}
+Tutte定理
+\end{tcolorbox}
+
+If a graph \(G\) has a perfect matching \(M\) , then it follows from (16.2) that \(o\left( {G - S}\right)  \leq\)  \(\left| S\right|\) for all \(S \subseteq  V\) , because the set \(U\) of uncovered vertices is empty. The following fundamental theorem due to Tutte (1947a) shows that the converse is true. It is a special case of the Tutte-Berge Formula (Corollary 16.12).
+
+\begin{tcolorbox}
+若图 \(G\) 存在完美匹配 \(M\) ，则由(16.2)式可得 \(o\left( {G - S}\right)  \leq\)  \(\left| S\right|\) 对所有 \(S \subseteq  V\) 成立，因为未被覆盖的顶点集 \(U\) 为空。Tutte(1947a)提出的下述基本定理表明其逆命题亦真，此为Tutte-Berge公式(推论16.12)的特例。
+\end{tcolorbox}
+
+
+
+
+\begin{theorem}{Tutte's Theorem}
+A graph \(G\) has a perfect matching if and only if
+
+\begin{tcolorbox}
+图 \(G\) 存在完美匹配当且仅当
+\end{tcolorbox}
+
+\[
+o\left( {G - S}\right)  \leq  \left| S\right| \text{ for all }S \subseteq  V \tag{16.4}
+\]
+
+\end{theorem}
+Proof As already noted,(16.4) holds if \(G\) has a perfect matching. Conversely, let \(G\) be a graph which has no perfect matching. Consider a maximum matching \({M}^{ * }\) of \(G\) , and denote by \(U\) the set of vertices in \(G\) not covered by \({M}^{ * }\) . By Theorem 16.11, \(G\) has a barrier, that is, a subset \(B\) of \(V\) such that \(o\left( {G - B}\right)  - \left| B\right|  = \left| U\right|\) . Because \({M}^{ * }\) is not perfect, \(\left| U\right|\) is positive. Thus
+
+\begin{tcolorbox}
+证明 如前所述，若 \(G\) 存在完美匹配则(16.4)式成立。反之，设 \(G\) 为无完美匹配的图。考虑 \(G\) 的极大匹配 \({M}^{ * }\) ，记 \(U\) 为 \(G\) 中未被 \({M}^{ * }\) 覆盖的顶点集。根据定理16.11， \(G\) 存在障碍集，即 \(V\) 的子集 \(B\) 使得 \(o\left( {G - B}\right)  - \left| B\right|  = \left| U\right|\) 。因 \({M}^{ * }\) 非完美， \(\left| U\right|\) 为正数。故有
+\end{tcolorbox}
+
+\[
+o\left( {G - B}\right)  = \left| B\right|  + \left| U\right|  \geq  \left| B\right|  + 1
+\]
+
+and Tutte’s condition (16.4) fails for the set \(S \mathrel{\text{ := }} B\) .
+
+\begin{tcolorbox}
+集合 \(S \mathrel{\text{ := }} B\) 不满足Tutte条件(16.4)
+\end{tcolorbox}
+
+The first significant result on perfect matchings in graphs was obtained by Petersen (1891) in connection with a problem about factoring homogeneous polynomials into irreducible factors (see Biggs et al. (1986) and Sabidussi (1992)). In this context, perfect matchings correspond to factors of degree one; it is for this reason that they are also referred to as '1-factors'; it is also the origin of the term 'degree'. Petersen was particularly interested in the case of polynomials of degree three; these correspond to 3-regular graphs.
+
+\begin{tcolorbox}
+关于图的完美匹配的首个重要成果由Petersen(1891)在研究齐次多项式因式分解问题时获得(参见Biggs等人(1986)与Sabidussi(1992))。在此语境下，完美匹配对应一次因子，故亦称为"1-因子"；"次数(degree)"术语亦源于此。Petersen特别关注三次多项式情形，其对应3-正则图。
+\end{tcolorbox}
+
+
+
+
+\begin{theorem}{PETERSEN'S THEOREM}
+
+Every 3-regular graph without cut edges has a perfect matching.
+
+\begin{tcolorbox}
+任意无割边的3-正则图必存在完美匹配
+\end{tcolorbox}
+\end{theorem}
+
+Proof We derive Petersen's Theorem from Tutte's Theorem (16.13).
+
+\begin{tcolorbox}
+证明 我们从Tutte定理(16.13)推导Petersen定理
+\end{tcolorbox}
+
+Let \(G\) be a 3-regular graph without cut edges, and let \(S\) be a subset of \(V\) . Consider the vertex sets \({S}_{1},{S}_{2},\ldots ,{S}_{k}\) , of the odd components of \(G - S\) . Because \(G\) has no cut edges, \(d\left( {S}_{i}\right)  \geq  2,1 \leq  i \leq  k\) . But because \(\left| {S}_{i}\right|\) is odd, \(d\left( {S}_{i}\right)\) is odd also (Exercise 2.5.5). Thus, in fact,
+
+\begin{tcolorbox}
+设 \(G\) 为无割边的3-正则图， \(S\) 为 \(V\) 的子集。考虑 \(G - S\) 的奇数阶连通分支顶点集 \({S}_{1},{S}_{2},\ldots ,{S}_{k}\) 。因 \(G\) 无割边， \(d\left( {S}_{i}\right)  \geq  2,1 \leq  i \leq  k\) 。又因 \(\left| {S}_{i}\right|\) 为奇数， \(d\left( {S}_{i}\right)\) 亦为奇数(习题2.5.5)。故实际上有
+\end{tcolorbox}
+
+\[
+d\left( {S}_{i}\right)  \geq  3,\;1 \leq  i \leq  k
+\]
+
+Now the edge cuts \(\partial \left( {S}_{i}\right)\) are pairwise disjoint, and are contained in the edge cut \(\partial \left( S\right)\) , so we have:
+
+\begin{tcolorbox}
+由于边割集 \(\partial \left( {S}_{i}\right)\) 两两不相交且均包含于边割集 \(\partial \left( S\right)\) ，可得:
+\end{tcolorbox}
+
+\[
+{3k} \leq  \mathop{\sum }\limits_{{i = 1}}^{k}d\left( {S}_{i}\right)  = d\left( {{ \cup  }_{i = 1}^{k}{S}_{i}}\right)  \leq  d\left( S\right)  \leq  3\left| S\right|
+\]
+
+Therefore \(o\left( {G - S}\right)  = k \leq  \left| S\right|\) , and it follows from Theorem 16.13 that \(G\) has a perfect matching.
+
+\begin{tcolorbox}
+因此 \(o\left( {G - S}\right)  = k \leq  \left| S\right|\) ，根据定理16.13可知 \(G\) 存在完美匹配
+\end{tcolorbox}
+
+The condition in Petersen's Theorem that the graph be free of cut edges cannot be omitted: the Sylvester graph of Figure 16.5, for instance, has no perfect matching. However, a stronger form of the theorem may be deduced from Tutte's Theorem (16.13), namely that each edge of a 3-regular graph without cut edges belongs to some perfect matching (Exercise 16.4.8).
+
+\begin{tcolorbox}
+Petersen定理中无割边的条件不可省略:例如图16.5的Sylvester图就不存在完美匹配。但根据Tutte定理(16.13)可推出更强的形式——无割边的3-正则图中每条边都存在于某个完美匹配中(习题16.4.8)。
+\end{tcolorbox}
+
+\section*{FACTORS}
+
+\begin{tcolorbox}
+\section*{因子}
+\end{tcolorbox}
+
+Let \(G\) be a graph and let \(f\) be a nonnegative integer-valued function on \(V\) . An \(f\) -factor of \(G\) is a spanning subgraph \(F\) of \(G\) such that \({d}_{F}\left( v\right)  = f\left( v\right)\) for all \(v \in  V\) . A \(k\) -factor of \(G\) is an \(f\) -factor with \(f\left( v\right)  \mathrel{\text{ := }} k\) for all \(v \in  V\) ; in particular, a 1-factor is a spanning subgraph whose edge set is a perfect matching and a 2-factor is a spanning subgraph whose components are cycles.
+
+\begin{tcolorbox}
+设 \(G\) 为一个图， \(f\) 为定义在 \(V\) 上的非负整数值函数。 \(G\) 的 \(f\) -因子是指满足 \({d}_{F}\left( v\right)  = f\left( v\right)\) 对所有 \(v \in  V\) 成立的生成子图 \(F\) 。当 \(f\left( v\right)  \mathrel{\text{ := }} k\) 对所有 \(v \in  V\) 成立时， \(G\) 的 \(k\) -因子即为其 \(f\) -因子；特别地，1-因子是边集构成完美匹配的生成子图，2-因子则是各连通分支均为环的生成子图。
+\end{tcolorbox}
+
+Many interesting graph-theoretical problems can be solved in polynomial time by reducing them to problems about 1-factors. One example is the question of deciding whether a given graph \(G\) has an \(f\) -factor. Tutte (1954b) showed how this problem can be reduced to the problem of deciding whether a related graph \({G}^{\prime }\) has a 1-factor. We now describe this reduction procedure. We may assume that \(d\left( v\right)  \geq  f\left( v\right)\) for all \(v \in  V\) ; otherwise \(G\) obviously has no \(f\) -factor. For simplicity, we assume that our graph \(G\) is loopless.
+
+\begin{tcolorbox}
+许多有趣的图论问题可通过转化为1-因子问题在多项式时间内求解。例如判定给定图 \(G\) 是否具有 \(f\) -因子的问题。Tutte(1954b)证明了该问题可转化为判定相关图 \({G}^{\prime }\) 是否具有1-因子。现描述该转化过程:假设对所有 \(v \in  V\) 有 \(d\left( v\right)  \geq  f\left( v\right)\) (否则<b0></b1>显然无 \(f\) -因子)，且为简化起见，假设图 \(G\) 无自环。
+\end{tcolorbox}
+
+For each vertex \(v\) of \(G\) , we first replace \(v\) by a set \({Y}_{v}\) of \(d\left( v\right)\) vertices, each of degree one. We then add a set \({X}_{v}\) of \(d\left( v\right)  - f\left( v\right)\) vertices and form a complete bipartite graph \({H}_{v}\) by joining each vertex of \({X}_{v}\) to each vertex of \({Y}_{v}\) . In effect, the resulting graph \(H\) is obtained from \(G\) by replacing each vertex \(v\) by a complete bipartite graph \({H}_{v}\left\lbrack  {{X}_{v},{Y}_{v}}\right\rbrack\) and joining each edge incident to \(v\) to a separate element of \({Y}_{v}\) . Figure 16.9 illustrates this construction in the case of 2-factors. Note that \(G\) can be recovered from \(H\) simply by shrinking each bipartite subgraph \({H}_{v}\) to a single vertex \(v\) .
+
+\begin{tcolorbox}
+对于图 \(G\) 的每个顶点 \(v\) ，首先用 \(d\left( v\right)\) 个度数为1的顶点构成的集合 \({Y}_{v}\) 替代 \(v\) ，然后添加含 \(d\left( v\right)  - f\left( v\right)\) 个顶点的集合 \({X}_{v}\) ，并通过将 \({X}_{v}\) 的每个顶点与 \({Y}_{v}\) 的每个顶点相连形成完全二分图 \({H}_{v}\) 。最终图 \(H\) 是通过将 \(G\) 的每个顶点 \(v\) 替换为完全二分图 \({H}_{v}\left\lbrack  {{X}_{v},{Y}_{v}}\right\rbrack\) ，并将原与 \(v\) 关联的每条边连接到 \({Y}_{v}\) 的不同元素而得到。图16.9展示了2-因子情况下的构造过程。注意通过将每个二分子图 \({H}_{v}\) 收缩为单个顶点 \(v\) ，可从 \(H\) 还原出 \(G\) 。
+\end{tcolorbox}
+
+\begin{center}
+\includegraphics[width=0.9\textwidth]{images/bo_d31e24n7aajc738tfcjg_334_256_173_1027_1011_0.jpg}
+\end{center}
+\hspace*{3em} 
+
+Fig. 16.9. Polynomial reduction of the 2-factor problem to the 1-factor problem
+
+\begin{tcolorbox}
+图16.9. 将2-因子问题多项式归约为1-因子问题
+\end{tcolorbox}
+
+In \(H\) , the vertices of \({X}_{v}\) are joined only to the vertices of \({Y}_{v}\) . Thus if \(F\) is a 1-factor of \(H\) , the \(d\left( v\right)  - f\left( v\right)\) vertices of \({X}_{v}\) are matched by \(F\) with \(d\left( v\right)  - f\left( v\right)\) of the \(d\left( v\right)\) vertices in \({Y}_{v}\) . The remaining \(f\left( v\right)\) vertices of \({Y}_{v}\) are therefore matched by \(F\) with \(f\left( v\right)\) vertices of \(V\left( H\right)  \smallsetminus  V\left( {H}_{v}\right)\) . Upon shrinking \(H\) to \(G\) , the 1-factor \(F\) of \(H\) is therefore transformed into an \(f\) -factor of \(G\) . Conversely, any \(f\) -factor of \(G\) can easily be converted into a 1-factor of \(H\) .
+
+\begin{tcolorbox}
+在 \(H\) 中， \({X}_{v}\) 的顶点仅与 \({Y}_{v}\) 的顶点相连。因此若 \(F\) 是 \(H\) 的1-因子，则 \({X}_{v}\) 的 \(d\left( v\right)  - f\left( v\right)\) 个顶点将通过 \(F\) 与 \({Y}_{v}\) 中的 \(d\left( v\right)  - f\left( v\right)\) 个顶点匹配，剩余的 \(f\left( v\right)\) 个顶点则与 \(V\left( H\right)  \smallsetminus  V\left( {H}_{v}\right)\) 的 \(f\left( v\right)\) 个顶点匹配。当将 \(H\) 收缩为 \(G\) 时， \(H\) 的1-因子 \(F\) 即转化为 \(G\) 的 \(f\) -因子。反之， \(G\) 的任何 \(f\) -因子也可轻易转化为 \(H\) 的1-因子。
+\end{tcolorbox}
+
+This reduction of the \(f\) -factor problem to the 1 -factor problem is a polynomial reduction (Exercise 16.4.2).
+
+\begin{tcolorbox}
+将 \(f\) -因子问题归约为1-因子问题的过程属于多项式归约(习题16.4.2)。
+\end{tcolorbox}
+
+\section*{\(T\) -JOINS}
+
+\begin{tcolorbox}
+\section*{\(T\) -连接}
+\end{tcolorbox}
+
+A number of problems in graph theory and combinatorial optimization amount to finding a spanning subgraph \(H\) of a graph \(G\) (or a spanning subgraph of minimum weight, in the case of weighted graphs) whose degrees have prescribed parities (rather than prescribed values, as in the \(f\) -factor problem). Precise statements of such problems require the notion of a \(T\) -join.
+
+\begin{tcolorbox}
+图论与组合优化中的许多问题可归结为寻找图 \(G\) 的生成子图 \(H\) (对于加权图则是寻找最小权重的生成子图)，其度数需满足指定奇偶性(而非如 \(f\) -因子问题中要求的指定数值)。精确表述这类问题需要引入 \(T\) -连接的概念。
+\end{tcolorbox}
+
+Let \(G\) be a graph and let \(T\) be an even subset of \(V\) . A spanning subgraph \(H\) of \(G\) is called a \(T\) -join if \({d}_{H}\left( v\right)\) is odd for all \(v \in  T\) and even for all \(v \in  V \smallsetminus  T\) . For example, a 1-factor of \(G\) is a \(V\) -join; and if \(P\) is an \({xy}\) -path in \(G\) , the spanning subgraph of \(G\) with edge set \(E\left( P\right)\) is an \(\{ x,y\}\) -join.
+
+\begin{tcolorbox}
+设 \(G\) 为图， \(T\) 是 \(V\) 的偶子集。若生成子图 \(H\) 满足:对所有 \(v \in  T\) 顶点度数为奇数，对所有 \(v \in  V \smallsetminus  T\) 顶点度数为偶数，则称其为 \(T\) -连接。例如， \(G\) 的1-因子即是一个 \(V\) -连接；若 \(P\) 是 \(G\) 中的 \({xy}\) -路径，则具有边集 \(E\left( P\right)\) 的生成子图构成 \(\{ x,y\}\) -连接。
+\end{tcolorbox}
+
+\begin{proposition}{Problem 16.15 The WEIGHTED \(T\) -JOIN Problem}
+
+
+\begin{tcolorbox}
+问题16.15 加权 \(T\) -连接问题
+\end{tcolorbox}
+
+GIVEN: \(a\) weighted graph \(G \mathrel{\text{ := }} \left( {G,w}\right)\) and a subset \(T\) of \(V\) ,
+
+\begin{tcolorbox}
+给定:加权图 \(G \mathrel{\text{ := }} \left( {G,w}\right)\) 及顶点子集 \(T\) ⊆ \(V\) ，
+\end{tcolorbox}
+
+FIND: \(a\) minimum-weight \(T\) -join in \(G\) (if one exists).
+
+\begin{tcolorbox}
+求解: \(G\) 中权重最小的 \(T\) -连接(若存在)。
+\end{tcolorbox}
+\end{proposition}
+
+As remarked above, the Shortest Path Problem may be viewed as a particular case of the Weighted \(T\) -Join Problem. Another special case is the Postman Problem, described in Exercise 16.4.22, whose solution involves finding a minimum-weight \(T\) -join when \(T\) is the set of vertices of odd degree in the graph (see Exercises 16.4.21 and 16.4.22).
+
+\begin{tcolorbox}
+如前所述，最短路径问题可视为加权 \(T\) -连接问题的特例。另一特例是习题16.4.22所述的邮差问题，其解需在 \(T\) 为图奇度顶点集时寻找最小权重 \(T\) -连接(参见习题16.4.21与16.4.22)。
+\end{tcolorbox}
+
+By means of a construction similar to Tutte's reduction of the 2-factor problem to the 1-factor problem, one may obtain a polynomial reduction of the Weighted \(T\) -Join Problem to the following problem (see Exercise 16.4.21).
+
+\begin{tcolorbox}
+通过类似Tutte将2-因子问题归约为1-因子问题的方法，可将加权 \(T\) -连接问题多项式归约至下述问题(见习题16.4.21)。
+\end{tcolorbox}
+
+\begin{proposition}{Problem 16.16 The Minimum-Weight Matching Problem}
+
+\begin{tcolorbox}
+问题16.16 最小权重匹配问题
+\end{tcolorbox}
+
+GIVEN: \(a\) weighted complete graph \(G \mathrel{\text{ := }} \left( {G,w}\right)\) of even order,
+
+\begin{tcolorbox}
+给定:偶数阶加权完全图 \(G \mathrel{\text{ := }} \left( {G,w}\right)\) ，
+\end{tcolorbox}
+
+FIND: a minimum-weight perfect matching in \(G\) .
+
+\begin{tcolorbox}
+求解: \(G\) 中的最小权重完美匹配。
+\end{tcolorbox}
+\end{proposition}
+
+This latter problem can be seen to include the maximum matching problem: it suffices to embed the input graph \(G\) in a complete graph of even order, and assign weight zero to each edge of \(G\) and weight one to each of the remaining edges. Edmonds (1965b) found a polynomial-time algorithm for solving the Minimum-Weight Matching Problem. His algorithm relies on techniques from the theory of linear programming, and on his characterization of the perfect matching polytope (see Exercise 17.4.5).
+
+\begin{tcolorbox}
+该问题可涵盖最大匹配问题:只需将输入图 \(G\) 嵌入偶数阶完全图，令 \(G\) 的边权重为零，其余边权重为一。Edmonds(1965b)提出了多项式时间算法求解此问题，其基于线性规划理论及完美匹配多面体表征(见习题17.4.5)。
+\end{tcolorbox}
+
+\section*{Exercises}
+\begin{proposition}
+
+\end{proposition}
+\begin{comment}
+
+
+16.4.1 Show that a tree \(G\) has a perfect matching if and only if \(o\left( {G - v}\right)  = 1\) for all \(v \in  V\) . (V. Chungphaisan)
+
+\begin{tcolorbox}
+16.4.1 证明树 \(G\) 存在完美匹配当且仅当对所有 \(v \in  V\) 满足 \(o\left( {G - v}\right)  = 1\) 。(V. Chungphaisan)
+\end{tcolorbox}
+
+\(\star  {16.4.2}\)
+
+a) Show that Tutte’s reduction of the \(f\) -factor problem to the 1-factor problem is a polynomial reduction.
+
+\begin{tcolorbox}
+a) 证明Tutte将 \(f\) -因子问题归约为1-因子问题是多项式归约。
+\end{tcolorbox}
+
+b) Describe how this polynomial reduction of the \(f\) -factor problem to the 1-factor problem can be generalized to handle graphs with loops.
+
+\begin{tcolorbox}
+b) 阐述如何推广此多项式归约方法以处理含自环的图。
+\end{tcolorbox}
+
+16.4.3 Let \(G\) be a graph, and let \(F \mathrel{\text{ := }} G\left\lbrack  X\right\rbrack\) be an induced subgraph of \(V\) . Form a graph \(H\) from \(G\) as follows.
+
+\begin{tcolorbox}
+16.4.3 设 \(G\) 为图， \(F \mathrel{\text{ := }} G\left\lbrack  X\right\rbrack\) 是 \(V\) 的导出子图。按如下方式从 \(G\) 构造图 \(H\) 。
+\end{tcolorbox}
+
+\(\vartriangleright\) Add edges between nonadjacent pairs of vertices in \(V \smallsetminus  X\) .
+
+\begin{tcolorbox}
+\(\vartriangleright\) 在 \(V \smallsetminus  X\) 的非相邻顶点对之间添加边。
+\end{tcolorbox}
+
+\(\vartriangleright\) If \(n\) is odd, add a new vertex and join it to all vertices in \(V \smallsetminus  X\) .
+
+\begin{tcolorbox}
+\(\vartriangleright\) 若 \(n\) 为奇数，则新增顶点并将其连接到 \(V \smallsetminus  X\) 的所有顶点。
+\end{tcolorbox}
+
+a) Show that there is a matching in \(G\) covering all vertices in \(X\) if and only if \(H\) has a perfect matching.
+
+\begin{tcolorbox}
+a) 证明当且仅当 \(H\) 存在完美匹配时， \(G\) 中存在覆盖 \(X\) 所有顶点的匹配。
+\end{tcolorbox}
+
+b) By applying Tutte’s Theorem (16.13), deduce that \(G\) has a matching covering every vertex in \(X\) if and only, for all \(S \subseteq  V\) , the number of odd components of \(G - S\) which are subgraphs of \(F - S\) is at most \(\left| S\right|\) .
+
+\begin{tcolorbox}
+b) 应用Tutte定理(16.13)推导: \(G\) 存在覆盖 \(X\) 所有顶点的匹配当且仅当对于所有 \(S \subseteq  V\) ，作为 \(F - S\) 子图的 \(G - S\) 的奇数分支数量不超过 \(\left| S\right|\) 。
+\end{tcolorbox}
+
+c) Now suppose that \(F\) is bipartite. Using Exercise 16.3.9, strengthen the statement in (b) to show that there is a matching covering all vertices in \(X\) if and only if, for all \(S \subseteq  V\) , the number of isolated vertices of \(G - S\) which belong to \(F - S\) is at most \(\left| S\right|\) .
+
+\begin{tcolorbox}
+c) 现设 \(F\) 为二分图。利用习题16.3.9强化(b)的结论:存在覆盖 \(X\) 所有顶点的匹配当且仅当对于所有 \(S \subseteq  V\) ，属于 \(F - S\) 的 \(G - S\) 孤立顶点数不超过 \(\left| S\right|\) 。
+\end{tcolorbox}
+
+16.4.4 Using Exercise 16.4.3b, derive Hall's Theorem (16.4) from Tutte's Theorem (16.13).
+
+\begin{tcolorbox}
+16.4.4 运用习题16.4.3b，从Tutte定理(16.13)推导Hall定理(16.4)。
+\end{tcolorbox}
+
+16.4.5 Let \(G\) be a graph whose vertices of degree \(\Delta\) induce a bipartite subgraph. Using Exercise 16.4.3c, show that there is a matching in \(G\) covering all vertices of degree \(\Delta\) . (H. Kierstead)
+
+\begin{tcolorbox}
+16.4.5 设 \(G\) 为度数为 \(\Delta\) 的顶点诱导二分子图的图。利用习题16.4.3c证明 \(G\) 中存在覆盖所有 \(\Delta\) 度顶点的匹配。(H. Kierstead)
+\end{tcolorbox}
+
+\[
+\text{ \_\_\_\_\_22\_\_\_\_\_ }
+\]
+
+16.4.6 Derive the Tutte-Berge Formula (Corollary 16.12) from Tutte's Theorem (16.13).
+
+\begin{tcolorbox}
+16.4.6 从Tutte定理(16.13)推导Tutte-Berge公式(推论16.12)。
+\end{tcolorbox}
+
+16.4.7 Let \(G\) be a graph with a perfect matching and let \(x,y \in  V\) .
+
+\begin{tcolorbox}
+16.4.7 设 \(G\) 为具有完美匹配的图，且设 \(x,y \in  V\) 。
+\end{tcolorbox}
+
+a) Show that there is a barrier of \(G\) containing both \(x\) and \(y\) if and only if \(G - \{ x,y\}\) has no perfect matching.
+
+\begin{tcolorbox}
+a) 证明当且仅当 \(G - \{ x,y\}\) 不存在完美匹配时，存在包含 \(x\) 和 \(y\) 的 \(G\) 障碍集。
+\end{tcolorbox}
+
+b) Suppose that \(x\) and \(y\) are adjacent. Deduce from (a) that there is a perfect matching containing the edge \({xy}\) if and only if no barrier of \(G\) contains both \(x\) and \(y\) .
+
+\begin{tcolorbox}
+b) 若 \(x\) 与 \(y\) 相邻，由(a)推导:存在包含边 \({xy}\) 的完美匹配当且仅当无 \(G\) 的障碍集同时包含 \(x\) 和 \(y\) 。
+\end{tcolorbox}
+
+16.4.8 Deduce from Tutte's Theorem (16.13) that every edge of a 3-regular graph without cut edges belongs to some perfect matching.
+
+\begin{tcolorbox}
+16.4.8 由Tutte定理(16.13)推导:无割边的3-正则图中每条边都属于某个完美匹配。
+\end{tcolorbox}
+
+\section*{16.4.9}
+
+a) For \(k \geq  1\) , show that every(k - 1)-edge-connected \(k\) -regular graph on an even number of vertices has a perfect matching.
+
+\begin{tcolorbox}
+a) 对于 \(k \geq  1\) ，证明每个(k-1)-边连通的 \(k\) 正则偶阶图都有完美匹配。
+\end{tcolorbox}
+
+b) For each \(k \geq  2\) , give an example of a(k - 2)-edge-connected \(k\) -regular graph on an even number of vertices with no perfect matching.
+
+\begin{tcolorbox}
+b) 对每个 \(k \geq  2\) ，给出(k-2)-边连通的 \(k\) 正则偶阶图无完美匹配的实例。
+\end{tcolorbox}
+
+16.4.10 A graph \(G\) on at least three vertices is bicritical if, for any two vertices \(u\) and \(v\) of \(G\) , the subgraph \(G - \{ u,v\}\) has a perfect matching.
+
+\begin{tcolorbox}
+16.4.10 若对图 \(G\) 的任意两顶点 \(u\) 和 \(v\) ，子图 \(G - \{ u,v\}\) 都有完美匹配，则称该至少三顶点的图为双临界图。
+\end{tcolorbox}
+
+a) Show that a graph is bicritical if and only if it has no barriers of cardinality greater than one.
+
+\begin{tcolorbox}
+a) 证明图是双临界图当且仅当其不存在基数大于1的障碍集。
+\end{tcolorbox}
+
+b) Deduce that every essentially 4-edge-connected cubic nonbipartite graph is bicritical.
+
+\begin{tcolorbox}
+b) 推导出每个本质上4边连通的立方非二分图都是双临界的。
+\end{tcolorbox}
+
+16.4.11
+
+a) Show that every connected claw-free graph on an even number of vertices has a perfect matching. (M. Las VERGNAS; D. Sumner)
+
+\begin{tcolorbox}
+a) 证明每个具有偶数顶点的连通无爪图都存在完美匹配。(M. Las VERGNAS; D. Sumner)
+\end{tcolorbox}
+
+b) Deduce that every 2-connected claw-free graph on an odd number of vertices is hypomatchable.
+
+\begin{tcolorbox}
+b) 推导出每个具有奇数顶点的2连通无爪图都是欠匹配的。
+\end{tcolorbox}
+
+16.4.12 Let \(G\) be a simple graph with \(\delta  \geq  2\left( {n - 1}\right)\) and containing no induced \({K}_{1,n}\) , where \(n \geq  3\) . Show that \(G\) has a 2-factor. (K. OTA AND T. TOKUDA)
+
+\begin{tcolorbox}
+16.4.12 设 \(G\) 为简单图，满足 \(\delta  \geq  2\left( {n - 1}\right)\) 且不包含诱导子图 \({K}_{1,n}\) ，其中 \(n \geq  3\) 。证明 \(G\) 具有2因子。(K. OTA 和 T. TOKUDA)
+\end{tcolorbox}
+
+16.4.13 Show that every 2-connected graph that has one perfect matching has at least two perfect matchings. (A. KOTZIG)
+
+\begin{tcolorbox}
+16.4.13 证明每个具有一个完美匹配的2连通图至少存在两个完美匹配。(A. KOTZIG)
+\end{tcolorbox}
+
+16.4.14
+
+a) Show that a simple graph on \({2n}\) vertices with exactly one perfect matching has at most \({n}^{2}\) edges.
+
+\begin{tcolorbox}
+a) 证明在 \({2n}\) 个顶点上且仅有一个完美匹配的简单图最多有 \({n}^{2}\) 条边。
+\end{tcolorbox}
+
+b) For all \(n \geq  1\) , construct a simple graph on \({2n}\) vertices with exactly one perfect matching and exactly \({n}^{2}\) edges.
+
+\begin{tcolorbox}
+b) 对于所有 \(n \geq  1\) ，构造一个在 \({2n}\) 个顶点上仅有一个完美匹配且恰好有 \({n}^{2}\) 条边的简单图。
+\end{tcolorbox}
+
+16.4.15 Let \(H = \left( {V,\mathcal{F}}\right)\) be a hypergraph. A cycle in \(H\) is a sequence \({v}_{1}{F}_{1}{v}_{2}{F}_{2}\ldots {v}_{k}\)  \({F}_{k}{v}_{k + 1}\) , where \({v}_{i},1 \leq  i \leq  k\) , are distinct vertices, \({F}_{i},1 \leq  i \leq  k\) , are distinct edges, \({v}_{k + 1} = {v}_{1}\) , and \(\left\{  {{v}_{i},{v}_{i + 1}}\right\}   \subseteq  {F}_{i},1 \leq  i \leq  k\) . The hypergraph \(H\) is balanced if every odd cycle \({v}_{1}{F}_{1}{v}_{2}{F}_{2}\ldots {v}_{{2k} + 1}{F}_{{2k} + 1}{v}_{1}\) includes an edge containing at least three vertices of the cycle. A perfect matching in \(H\) is a set of disjoint edges whose union is \(V\) . Show that a balanced hypergraph(V, F)has a perfect matching if and only if there exist disjoint subsets \(X\) and \(Y\) of \(V\) such that \(\left| X\right|  > \left| Y\right|\) and \(\left| {X \cap  F}\right|  \leq  \left| {Y \cap  F}\right|\) for all \(F \in  \mathcal{F}\)
+
+\begin{tcolorbox}
+16.4.15 设 \(H = \left( {V,\mathcal{F}}\right)\) 为超图。其环定义为序列 \({v}_{1}{F}_{1}{v}_{2}{F}_{2}\ldots {v}_{k}\)  \({F}_{k}{v}_{k + 1}\) ，其中 \({v}_{i},1 \leq  i \leq  k\) 为不同顶点， \({F}_{i},1 \leq  i \leq  k\) 为不同边， \({v}_{k + 1} = {v}_{1}\) 且 \(\left\{  {{v}_{i},{v}_{i + 1}}\right\}   \subseteq  {F}_{i},1 \leq  i \leq  k\) 。若每个奇数环 \({v}_{1}{F}_{1}{v}_{2}{F}_{2}\ldots {v}_{{2k} + 1}{F}_{{2k} + 1}{v}_{1}\) 都包含至少三个该环顶点的边，则称该超图 \(H\) 是平衡的。完美匹配指一组不相交边且其并集为 \(V\) 。证明平衡超图(V, F)存在完美匹配当且仅当存在 \(V\) 的不交子集 \(X\) 和 \(Y\) ，使得 \(\left| X\right|  > \left| Y\right|\) 且对所有 \(F \in  \mathcal{F}\) 满足 \(\left| {X \cap  F}\right|  \leq  \left| {Y \cap  F}\right|\)
+\end{tcolorbox}
+
+\(\star  \mathbf{{16.4.16}}\) A graph \(G\) is \(k\) -factorable if it admits a decomposition into \(k\) -factors. Show that: a) every \(k\) -regular bipartite graph is 1 -factorable, (D. König) b) every \({2k}\) -regular graph is 2 -factorable. (J. Petersen) 16.4.17
+
+\begin{tcolorbox}
+\(\star  \mathbf{{16.4.16}}\) 若图 \(G\) 可分解为 \(k\) 因子，则称其是 \(k\) 可因子化的。证明:a) 每个 \(k\) 正则二分图都是1可因子化的(D. König)；b) 每个 \({2k}\) 正则图都是2可因子化的(J. Petersen)16.4.17
+\end{tcolorbox}
+
+a) Show that the thickness of a \({2k}\) -regular graph is at most \(k\) .
+
+\begin{tcolorbox}
+a) 证明 \({2k}\) 正则图的厚度至多为 \(k\) 。
+\end{tcolorbox}
+
+b) Find a 4-regular graph of thickness two and a 6-regular graph of thickness three.
+
+\begin{tcolorbox}
+b) 找出一个厚度为二的4正则图和厚度为三的6正则图。
+\end{tcolorbox}
+
+16.4.18 Show that every triangulation with \(m\) edges contains a spanning bipartite subgraph with \({2m}/3\) edges. (F. Harary and D. Matula)
+
+\begin{tcolorbox}
+16.4.18 证明每条具有 \(m\) 条边的三角剖分都包含一个具有 \({2m}/3\) 条边的生成二分子图。(F. Harary 和 D. Matula)
+\end{tcolorbox}
+
+16.4.19 Show that every 2-connected 3-regular graph on four or more vertices admits a decomposition into paths of length three.
+
+\begin{tcolorbox}
+16.4.19 证明每个具有四个或更多顶点的2连通3正则图都可分解为长度为三的路径。
+\end{tcolorbox}
+
+16.4.20 Let \(G\) be a graph. For \(v \in  V\) , let \(L\left( v\right)  \subseteq  \{ 0,1,\ldots ,d\left( v\right) \}\) be a list of integers associated with \(v\) .
+
+\begin{tcolorbox}
+16.4.20 设 \(G\) 为图。对于 \(v \in  V\) ，令 \(L\left( v\right)  \subseteq  \{ 0,1,\ldots ,d\left( v\right) \}\) 为与 \(v\) 关联的整数列表。
+\end{tcolorbox}
+
+a) Show that \(G\) has an \(f\) -factor with \(f\left( v\right)  \in  L\left( v\right)\) for all \(v \in  V\) if \(\left| {L\left( v\right) }\right|  \geq  {d}^{ + }\left( v\right)  + 1\) for all \(v \in  V\) , where \(D\) is an orientation of \(G\) .
+
+\begin{tcolorbox}
+a) 证明当 \(\left| {L\left( v\right) }\right|  \geq  {d}^{ + }\left( v\right)  + 1\) 对所有 \(v \in  V\) 成立时， \(G\) 存在一个具有 \(f\left( v\right)  \in  L\left( v\right)\) 的 \(f\) -因子，其中 \(D\) 是 \(G\) 的一个定向。
+\end{tcolorbox}
+
+(A. Frank, L. Lao, and J. Szabó; J.A. Bondy)
+
+\begin{tcolorbox}
+(A. 弗兰克, L. 劳, 和 J. 萨博; J.A. 邦迪)
+\end{tcolorbox}
+
+b) Deduce that \(G\) has an \(f\) -factor with \(f\left( v\right)  \in  L\left( v\right)\) for all \(v \in  V\) if \(\left| {L\left( v\right) }\right|  >\)  \(\lceil d\left( v\right) /2\rceil\) , for all \(v \in  V\) . (H. SHIRAZI AND J. VERSTRAETE)
+
+\begin{tcolorbox}
+b) 推导出若对所有 \(v \in  V\) 满足 \(\left| {L\left( v\right) }\right|  >\)  \(\lceil d\left( v\right) /2\rceil\) ，则 \(G\) 存在一个具有 \(f\left( v\right)  \in  L\left( v\right)\) 的 \(f\) -因子。(H. 希拉兹 和 J. 维斯特拉特)
+\end{tcolorbox}
+
+16.4.21
+
+a) Find a reduction of the Minimum-Weight \(T\) -Join Problem (16.15) to the Minimum-Weight Matching Problem (16.16).
+
+\begin{tcolorbox}
+a) 找到将最小权重 \(T\) -连接问题(16.15)归约到最小权重匹配问题(16.16)的方法。
+\end{tcolorbox}
+
+b) Let \(G\) be a graph, let \(T\) be the set of vertices of odd degree in \(G\) , and let \(H\) be a \(T\) -join of \(G\) . Show that the graph obtained from \(G\) by duplicating the edges of \(H\) is an even graph.
+
+\begin{tcolorbox}
+b) 设 \(G\) 为图， \(T\) 为 \(G\) 中奇数度顶点的集合， \(H\) 是 \(G\) 的一个 \(T\) -连接。证明通过在 \(G\) 中复制 \(H\) 的边得到的图是偶图。
+\end{tcolorbox}
+
+\section*{16.4.22 THE POSTMAN PROBLEM}
+
+\begin{tcolorbox}
+\section*{16.4.22 邮差问题}
+\end{tcolorbox}
+
+In his job, a postman picks up mail at the post office, delivers it, and then returns to the post office. He must, of course, cover each street at least once. Subject to this condition, he wishes to choose a route entailing as little walking as as possible.
+
+\begin{tcolorbox}
+邮差的工作是从邮局取件、投递，然后返回邮局。他必须确保每条街道至少经过一次。在此条件下，他希望选择行走距离最短的路线。
+\end{tcolorbox}
+
+a) Show that the Postman Problem is equivalent to the following graph-theoretic problem.
+
+\begin{tcolorbox}
+a) 证明邮差问题等价于以下图论问题。
+\end{tcolorbox}
+
+Problem 16.17 Minimum-Weight Eulerian Spanning Subgrapp GIVEN: \(a\) weighted connected graph \(G \mathrel{\text{ := }} \left( {G,w}\right)\) with nonnegative weights,
+
+\begin{tcolorbox}
+问题16.17 最小权重欧拉生成子图 给定:具有非负权重的连通图 \(G \mathrel{\text{ := }} \left( {G,w}\right)\) ，
+\end{tcolorbox}
+
+FIND: by duplicating edges (along with their weights), an eulerian weighted spanning supergraph \(H\) of \(G\) whose weight \(w\left( H\right)\) is as small as possible.
+
+\begin{tcolorbox}
+目标:通过复制边(及其权重)，得到 \(G\) 的一个欧拉加权生成母图 \(H\) ，其权重 \(w\left( H\right)\) 尽可能小。
+\end{tcolorbox}
+
+(An Euler tour in \(H\) can then be found by applying Fleury’s Algorithm (3.3).) (M. Guan)
+
+\begin{tcolorbox}
+(随后可应用弗勒里算法(3.3)在 \(H\) 中找到欧拉环游。)(管梅谷)
+\end{tcolorbox}
+
+b) In the special case where \(G\) has just two vertices of odd degree, explain how the above problem can be solved in polynomial time.
+
+\begin{tcolorbox}
+b) 在 \(G\) 恰好有两个奇数度顶点的特殊情况下，解释如何用多项式时间解决上述问题。
+\end{tcolorbox}
+
+\section*{16.4.23 Shortest Even and Odd Paths}
+
+\begin{tcolorbox}
+\section*{16.4.23 最短偶路径与奇路径}
+\end{tcolorbox}
+
+Let \(G \mathrel{\text{ := }} G\left( {x,y}\right)\) be a graph, and let \(H\) be the graph obtained from \(G\square {K}_{2}\) by deleting the copies of \(x\) and \(y\) in one of the two copies of \(G\) .
+
+\begin{tcolorbox}
+设 \(G \mathrel{\text{ := }} G\left( {x,y}\right)\) 为图， \(H\) 是通过在 \(G\) 的两个副本中删除 \(x\) 和 \(y\) 的副本后从 \(G\square {K}_{2}\) 得到的图。
+\end{tcolorbox}
+
+a) Find a bijection between the \({xy}\) -paths of even length in \(G\) and the perfect matchings in \(H\) .
+
+\begin{tcolorbox}
+a) 找出 \(G\) 中偶数长度 \({xy}\) -路径与 \(H\) 中完美匹配之间的双射关系。
+\end{tcolorbox}
+
+b) By assigning weights 0 and 1 to the edges of \(H\) in an appropriate way and applying the weighted version of Edmonds' Algorithm, show how to find, in polynomial time, a shortest \({xy}\) -path of even length in \(G\) .
+
+\begin{tcolorbox}
+b) 通过适当方式为 \(H\) 的边分配权重0和1，并应用埃德蒙兹算法的加权版本，说明如何在多项式时间内找到 \(G\) 中偶数长度的最短 \({xy}\) -路径。
+\end{tcolorbox}
+
+c) By means of a similar construction, show how to find, in polynomial time, a shortest \({xy}\) -path of odd length in \(G\) .
+
+\begin{tcolorbox}
+c) 通过类似构造方法，展示如何在多项式时间内找到 \(G\) 中长度为奇数的最短 \({xy}\) 路径。
+\end{tcolorbox}
+
+16.4.24 By using minimum-weight matchings, refine the 2-approximation algorithm for the Metric Travelling Salesman Problem presented in Section 8.4, so as to obtain a polynomial-time \(\frac{3}{2}\) -approximation algorithm for this problem. (N. Christofides)
+
+\begin{tcolorbox}
+16.4.24 利用最小权重匹配改进第8.4节给出的度量旅行商问题2-近似算法，从而获得该问题的多项式时间 \(\frac{3}{2}\) 近似算法。(N. Christofides)
+\end{tcolorbox}
+\end{comment}
+\section{Matching Algorithms【匹配算法】}
+
+This final section of the chapter is devoted to the description of a polynomial-time algorithm for finding a maximum matching in an arbitrary graph. We first consider the easier case of bipartite graphs, and then show how that algorithm can be refined to yield one applicable to all graphs.
+
+\begin{tcolorbox}
+本章最后一节将描述在任意图中寻找最大匹配的多项式时间算法。我们首先考虑二分图这一较简单情形，随后展示如何改进该算法以适用于所有图。
+\end{tcolorbox}
+
+\section*{Augmenting Path Search}
+
+\begin{tcolorbox}
+\section*{增广路径搜索}
+\end{tcolorbox}
+
+Berge's Theorem (16.3) suggests a natural approach to finding a maximum matching in a graph. We start with some matching \(M\) (for example, the empty matching) and search for an \(M\) -augmenting path. If such a path \(P\) is found, we replace \(M\) by \(M\bigtriangleup E\left( P\right)\) . We repeat the procedure until no augmenting path with respect to the current matching can be found. This final matching is then a maximum matching.
+
+\begin{tcolorbox}
+Berge定理(16.3)为寻找图中最大匹配提供了自然思路:从某个匹配 \(M\) (如空匹配)开始，搜索 \(M\) 增广路径。若找到该路径 \(P\) ，则将 \(M\) 替换为 \(M\bigtriangleup E\left( P\right)\) 。重复此过程直至无法找到当前匹配的增广路径，此时得到的匹配即为最大匹配。
+\end{tcolorbox}
+
+The challenge here is to carry out an exhaustive search for an \(M\) -augmenting path in an efficient manner. This can indeed be achieved. In this section, we describe a polynomial-time algorithm which either finds an \(M\) -augmenting path in a bipartite graph, or else supplies a succinct certificate that there is no such path. This algorithm, as well as its extension to arbitrary graphs, is based on the notion of an \(M\) -alternating tree.
+
+\begin{tcolorbox}
+关键在于如何高效穷举搜索 \(M\) 增广路径。本节描述的多项式时间算法，可在二分图中找到 \(M\) 增广路径或提供不存在该路径的简明证明。该算法及其向任意图的扩展，均基于 \(M\) 交错树概念。
+\end{tcolorbox}
+
+Let \(G\) be a graph, \(M\) a matching in \(G\) , and \(u\) a vertex not covered by \(M\) . A tree \(T\) of \(G\) is an \(M\) -alternating \(u\) -tree if \(u \in  V\left( T\right)\) and, for any \(v \in  V\left( T\right)\) , the path \({uTv}\) is an \(M\) -alternating path. An \(M\) -alternating \(u\) -tree \(T\) is \(M\) -covered if the matching \(M \cap  E\left( T\right)\) covers all vertices of \(T\) except \(u\) (see Figures 16.10a and 16.10c).
+
+\begin{tcolorbox}
+设 \(G\) 为图， \(M\) 是 \(G\) 中的匹配， \(u\) 是 \(M\) 未覆盖的顶点。若树 \(T\) 满足 \(u \in  V\left( T\right)\) 且对任意 \(v \in  V\left( T\right)\) 路径 \({uTv}\) 都是 \(M\) 交错路径，则称其为 \(M\) 交错 \(u\) 树。当匹配 \(M \cap  E\left( T\right)\) 覆盖除 \(u\) 外 \(T\) 所有顶点时，称该树为 \(M\) 覆盖交错树(见图16.10a和16.10c)。
+\end{tcolorbox}
+
+There is a simple tree-search algorithm, which we refer to as Augmenting Path Search, that finds either an \(M\) -augmenting \(u\) -path or else a maximal \(M\) -covered \(u\) -tree (that is, an \(M\) -covered \(u\) -tree which can be grown no further). We call such a tree an \({APS}\) -tree (rooted at \(u\) ).
+
+\begin{tcolorbox}
+增广路径搜索算法可找到 \(M\) 增广 \(u\) 路径或极大 \(M\) 覆盖 \(u\) 树(即无法继续扩展的覆盖交错树)。我们称此类树为 \({APS}\) 树(以 \(u\) 为根)。
+\end{tcolorbox}
+
+Augmenting Path Search begins with the trivial \(M\) -covered tree consisting of just the vertex \(u\) . At each stage, it attempts to extend the current \(M\) -covered \(u\) -tree \(T\) to a larger one. We refer to those vertices at even distance from \(u\) in \(T\) as red vertices and those at odd distance as blue vertices; these sets will be denoted by \(R\left( T\right)\) and \(B\left( T\right)\) , respectively (so that \(\left( {R\left( T\right) ,B\left( T\right) }\right)\) is a bipartition of \(T\) , with \(u \in  R\left( T\right)\) ). In the \(M\) -covered \(u\) -tree \(T\) displayed in Figure 16.10a, the red vertices are shown as solid dots and the blue vertices as shaded dots.
+
+\begin{tcolorbox}
+增广路径搜索从仅含顶点 \(u\) 的平凡 \(M\) 覆盖树开始。每阶段尝试将当前 \(M\) 覆盖 \(u\) 树 \(T\) 扩展至更大规模。将 \(T\) 中与 \(u\) 距离为偶数的顶点称为红色顶点，奇数距离的称为蓝色顶点，分别记作 \(R\left( T\right)\) 和 \(B\left( T\right)\) (因此 \(\left( {R\left( T\right) ,B\left( T\right) }\right)\) 构成 \(T\) 的二分划分，且 \(u \in  R\left( T\right)\) )。图16.10a所示 \(M\) 覆盖 \(u\) 树 \(T\) 中，红色顶点以实心点表示，蓝色顶点以阴影点表示。
+\end{tcolorbox}
+
+Consider an \(M\) -covered \(u\) -tree \(T\) . Being \(M\) -covered, \(T\) contains no \(M\) -augmenting \(u\) -path. If there is such a path in \(G\) , the edge cut \(\partial \left( T\right)\) necessarily includes an edge of this path. Accordingly, we attempt to extend \(T\) to a larger \(M\) -alternating \(u\) -tree by adding to it an edge from its associated edge cut \(\partial \left( T\right)\) . This is possible only if there is an edge \({xy}\) with \(x \in  R\left( T\right)\) and \(y \in  V\left( G\right)  \smallsetminus  V\left( T\right)\) . If there is no such edge, then \(T\) is an APS-tree rooted at \(u\) , and the procedure terminates. If, on the other hand, there is such an edge, two possibilities arise. Either \(y\) is not covered by \(M\) , in which case we have found our \(M\) -augmenting path (Figure 16.10b), or \(y\) is incident to an edge \({yz}\) of \(M\) , and we grow \(T\) into a larger \(M\) -covered \(u\) -tree by adding the two vertices \(y\) and \(z\) and the two edges \({xy}\) and \({yz}\) (Figure 16.10c).
+
+\begin{tcolorbox}
+考虑一棵 \(M\) 覆盖的 \(u\) 树 \(T\) 。由于被 \(M\) 覆盖， \(T\) 中不存在 \(M\) 增广的 \(u\) 路径。若 \(G\) 中存在此类路径，则边割 \(\partial \left( T\right)\) 必包含该路径的一条边。因此，我们尝试通过从关联边割 \(\partial \left( T\right)\) 中添加边，将 \(T\) 扩展为更大的 \(M\) 交错 \(u\) 树。仅当存在边 \({xy}\) 且满足 \(x \in  R\left( T\right)\) 与 \(y \in  V\left( G\right)  \smallsetminus  V\left( T\right)\) 时，此操作可行。若无此边，则 \(T\) 成为以 \(u\) 为根的APS树，过程终止。反之，若存在此边，则有两种可能:要么 \(y\) 未被 \(M\) 覆盖(此时已找到 \(M\) 增广路径，见图16.10b)，要么 \(y\) 与 \(M\) 的边 \({yz}\) 关联，此时通过添加顶点 \(y\) 、 \(z\) 及边 \({xy}\) 、 \({yz}\) ，将 \(T\) 扩展为更大的 \(M\) 覆盖 \(u\) 树(见图16.10c)。
+\end{tcolorbox}
+
+\begin{center}
+\includegraphics[width=1.0\textwidth]{images/bo_d31e24n7aajc738tfcjg_340_194_324_1152_520_0.jpg}
+\end{center}
+\hspace*{3em} 
+
+Fig. 16.10. Augmenting Path Search: growing an \(M\) -covered tree
+
+\begin{tcolorbox}
+图16.10 增广路径搜索:扩展 \(M\) 覆盖树
+\end{tcolorbox}
+
+This tree-growing operation is repeated until either an \(M\) -augmenting \(u\) -path \(P\) is found, in which case the matching \(M\) is replaced by \(M\bigtriangleup E\left( P\right)\) , or the procedure terminates with an APS-tree \(T\) . It can be summarized as follows.
+
+\begin{tcolorbox}
+重复此树扩展操作，直至找到 \(M\) 增广 \(u\) 路径 \(P\) (此时将匹配 \(M\) 替换为 \(M\bigtriangleup E\left( P\right)\) )，或过程终止于APS树 \(T\) 。该过程可总结如下。
+\end{tcolorbox}
+\begin{proposition}
+
+Algorithm 16.18 Augmenting Path SEARCH: \(\operatorname{APS}\left( {G,M,u}\right)\)
+
+\begin{tcolorbox}
+算法16.18 增广路径搜索: \(\operatorname{APS}\left( {G,M,u}\right)\)
+\end{tcolorbox}
+
+
+
+INPUT: a graph \(G\) , a matching \(M\) in \(G\) , and an uncovered vertex \(u\) of \(G\)
+
+OUTPUT: a matching \(M\) with one more edge than the input matching, or an
+
+APS-tree \(T\) with root \(u\left( T\right)\) , a bipartition \(\left( {R\left( T\right) ,B\left( T\right) }\right)\) of \(T\) , and the set \(M\left( T\right)\)
+
+of matching edges in \(T\)
+
+\hspace*{2em} set \(V\left( T\right)  \mathrel{\text{ := }} \{ u\} ,E\left( T\right)  \mathrel{\text{ := }} \varnothing ,R\left( T\right)  \mathrel{\text{ := }} \{ u\}\)
+
+\hspace*{2em} while there is an edge \({xy}\) with \(x \in  R\left( T\right)\) and \(y \in  V\left( G\right)  \smallsetminus  V\left( T\right)\) do
+
+\hspace*{4em} replace \(V\left( T\right)\) by \(V\left( T\right)  \cup  \{ y\}\) and \(E\left( T\right)\) by \(E\left( T\right)  \cup  \{ {xy}\}\) .
+
+\hspace*{2em} if \(y\) is not covered by \(M\) then
+
+\hspace*{4em} replace \(M\) by \(M\bigtriangleup E\left( P\right)\) , where \(P \mathrel{\text{ := }} {uTy}\)
+
+\hspace*{5em} return \(M\)
+
+\hspace*{1em} 7: else
+
+\hspace*{5em} replace \(V\left( T\right)\) by \(V\left( T\right)  \cup  \{ z\} ,E\left( T\right)\) by \(E\left( T\right)  \cup  \{ {yz}\}\) , and \(R\left( T\right)\) by
+
+\hspace*{5em} \(R\left( T\right)  \cup  \{ z\}\) , where \({yz} \in  M\)
+
+\hspace*{3em} end if
+
+\hspace*{2em} end while
+
+11: set: \(T \mathrel{\text{ := }} \left( {V\left( T\right) ,E\left( T\right) }\right) ,u\left( T\right)  \mathrel{\text{ := }} u,B\left( T\right)  \mathrel{\text{ := }} V\left( T\right)  \smallsetminus  R\left( T\right)\) , and \(M\left( T\right)  \mathrel{\text{ := }}\)
+
+\hspace*{2em} \(M \cap  E\left( T\right)\)
+
+12: return \(\left( {T,u\left( T\right) ,R\left( T\right) ,B\left( T\right) ,M\left( T\right) }\right)\)
+
+\end{proposition}
+
+
+In the event that APS outputs an APS-tree \(T\) , we note for future reference that:
+
+\begin{tcolorbox}
+当APS输出APS树 \(T\) 时，我们记下以下要点供后续参考:
+\end{tcolorbox}
+
+because \(T\) is \(M\) -covered, the vertices of \(R\left( T\right)  \smallsetminus  u\left( T\right)\) are matched with the vertices of \(B\left( T\right)\) , so
+
+\begin{tcolorbox}
+由于 \(T\) 被 \(M\) 覆盖， \(R\left( T\right)  \smallsetminus  u\left( T\right)\) 的顶点与 \(B\left( T\right)\) 的顶点相匹配，因此
+\end{tcolorbox}
+
+\[
+\left| {B\left( T\right) }\right|  = \left| {R\left( T\right) }\right|  - 1 \tag{16.5}
+\]
+
+and
+
+\begin{tcolorbox}
+且
+\end{tcolorbox}
+
+\[
+B\left( T\right)  \subseteq  N\left( {R\left( T\right) }\right)  \tag{16.6}
+\]
+
+(where \(N\left( {R\left( T\right) }\right)\) denotes the set of neighbours of \(R\left( T\right)\) in \(G\) ).
+
+\begin{tcolorbox}
+(其中 \(N\left( {R\left( T\right) }\right)\) 表示 \(R\left( T\right)\) 在 \(G\) 中的邻居集合)。
+\end{tcolorbox}
+
+because \(T\) is maximal, no vertex of \(R\left( T\right)\) is adjacent in \(G\) to any vertex of \(V\left( G\right)  \smallsetminus  V\left( T\right)\) ; that is,
+
+\begin{tcolorbox}
+因 \(T\) 具有极大性， \(R\left( T\right)\) 的顶点在 \(G\) 中不与 \(V\left( G\right)  \smallsetminus  V\left( T\right)\) 的任何顶点相邻；即
+\end{tcolorbox}
+
+\[
+N\left( {R\left( T\right) }\right)  \subseteq  R\left( T\right)  \cup  B\left( T\right)  \tag{16.7}
+\]
+
+If APS finds an \(M\) -augmenting path \({uPy}\) , well and good. We simply apply APS once more, replacing \(M\) by the augmented matching \(M\bigtriangleup E\left( P\right)\) returned by APS. But what if APS returns an APS-tree \(T\) ? Can we then be sure that \(G\) contains no \(M\) -augmenting \(u\) -path? Unfortunately we cannot, as the example in Figure 16.11b illustrates. However, if it so happens that no two red vertices of \(T\) are adjacent in \(G\) , that is, if \(N\left( {R\left( T\right) }\right)  \cap  R\left( T\right)  = \varnothing\) , then (16.6) and (16.7) imply that
+
+\begin{tcolorbox}
+若APS找到 \(M\) 增广路径 \({uPy}\) ，则皆大欢喜。我们只需再次应用APS，用其返回的增广匹配 \(M\bigtriangleup E\left( P\right)\) 替换 \(M\) 。但若APS返回APS树 \(T\) 呢？能否确定 \(G\) 中不含 \(M\) 增广 \(u\) 路径？遗憾的是不能，图16.11b的示例即说明此点。不过，若 \(T\) 的红色顶点在 \(G\) 中互不相邻(即满足 \(N\left( {R\left( T\right) }\right)  \cap  R\left( T\right)  = \varnothing\) )，则由式(16.6)和(16.7)可得
+\end{tcolorbox}
+
+\[
+N\left( {R\left( T\right) }\right)  = B\left( T\right)  \tag{16.8}
+\]
+
+In this case, we may restrict our search for an \(M\) -augmenting path to the subgraph \(G - T\) . Indeed, the following stronger statement is true (Exercise 16.5.3).
+
+\begin{tcolorbox}
+此时可将 \(M\) 增广路径的搜索范围限制于子图 \(G - T\) 。事实上，下述更强结论成立(习题16.5.3)。
+\end{tcolorbox}
+
+\begin{proposition}
+Proposition 16.19 Let \(T\) be an APS-tree returned by \({APS}\left( {G,M,u}\right)\) . Suppose that no two red vertices of \(T\) are adjacent in \(G\) . Then no \(M\) -augmenting path in \(G\) can include any vertex of \(T\) .
+
+\begin{tcolorbox}
+命题16.19 设 \(T\) 为 \({APS}\left( {G,M,u}\right)\) 返回的APS树。若 \(T\) 的红色顶点在 \(G\) 中互不相邻，则 \(G\) 中的任何 \(M\) 增广路径均不包含 \(T\) 的顶点。
+\end{tcolorbox}
+\end{proposition}
+
+\begin{center}
+\includegraphics[width=0.9\textwidth]{images/bo_d31e24n7aajc738tfcjg_341_251_1336_1031_583_0.jpg}
+\end{center}
+\hspace*{3em} 
+
+Fig. 16.11. (a) An APS-tree,(b) an \(M\) -augmenting \(u\) -path
+
+\begin{tcolorbox}
+图16.11. (a) APS树，(b) 一条 \(M\) 增广 \(u\) 路径
+\end{tcolorbox}
+
+One important instance where condition (16.8) is satisfied is when \(G\) is bipartite. In this case, no two red vertices of \(T\) can be adjacent in \(G\) because they all belong to the same part of the bipartition of \(G\) . Thus \(\operatorname{APS}\left( {G,M,u}\right)\) finds all the vertices of \(G\) that can be reached by \(M\) -alternating \(u\) -paths. This observation is the basis of the following algorithm for finding a maximum matching in a bipartite graph. It was conceived by the Hungarian mathematician Egerváry (1931), and for this reason is sometimes referred to as the Hungarian Algorithm.
+
+\begin{tcolorbox}
+满足条件(16.8)的一个重要情形是当 \(G\) 为二分图时。此时， \(T\) 中任意两个红色顶点在 \(G\) 中不可能相邻，因为它们都属于 \(G\) 二分划分的同一部分。因此 \(\operatorname{APS}\left( {G,M,u}\right)\) 能找到 \(G\) 中所有可通过 \(M\) 交错 \(u\) 路径到达的顶点。这一观察构成了下述二分图最大匹配算法的基础。该算法由匈牙利数学家Egerváry(1931)提出，因此有时被称为匈牙利算法。
+\end{tcolorbox}
+
+\section*{EGERVÁRY'S ALGORITHM}
+
+\begin{tcolorbox}
+\section*{埃格瓦里算法}
+\end{tcolorbox}
+
+Let \(G\left\lbrack  {X,Y}\right\rbrack\) be a bipartite graph. In searching for a maximum matching of \(G\) , we start with an arbitrary matching \(M\) of \(G\) (for instance, the empty matching) and apply APS to search for an \(M\) -augmenting \(u\) -path, where \(u\) is an uncovered vertex. (If there are no such vertices, \(M\) is a perfect matching.) The output of APS is either an \(M\) -augmenting \(u\) -path \(P\) , or else an APS-tree \(T\) rooted at \(u\) . In the former case, we replace the matching \(M\) by \(M\bigtriangleup E\left( P\right)\) and apply APS once more, starting with an uncovered vertex of \(G\) with respect to the new matching \(M\) , if there is one. In the latter eventuality, by Proposition 16.19 we may restrict our attention to the subgraph \(G - V\left( T\right)\) in continuing our search for an \(M\) -augmenting path. We simply record the set \(M\left( T\right)  \mathrel{\text{ := }} M \cap  E\left( T\right)\) (this set will be part of our maximum matching), replace the matching \(M\) by the residual matching \(M \smallsetminus  E\left( T\right)\) and the graph \(G\) by the subgraph \(G - V\left( T\right)\) , and then apply APS once more, starting with an uncovered vertex of this subgraph, if there is one. We proceed in this way until the subgraph we are left with has no uncovered vertex (so has a perfect matching). The output of this algorithm is as follows.
+
+\begin{tcolorbox}
+设 \(G\left\lbrack  {X,Y}\right\rbrack\) 为二分图。在寻找 \(G\) 的最大匹配时，我们从 \(G\) 的任意匹配 \(M\) 开始(例如空匹配)，运用APS算法搜索 \(M\) 增广 \(u\) 路径，其中 \(u\) 是未覆盖顶点(若无此类顶点，则 \(M\) 已是完美匹配)。APS算法的输出要么是 \(M\) 增广 \(u\) 路径 \(P\) ，要么是以 \(u\) 为根的APS树 \(T\) 。若是前者，我们将匹配 \(M\) 替换为 \(M\bigtriangleup E\left( P\right)\) ，并针对新匹配 \(M\) 中的未覆盖顶点(若存在)再次应用APS算法。若是后者，根据命题16.19，我们可将注意力限制在子图 \(G - V\left( T\right)\) 上继续搜索 \(M\) 增广路径。此时只需记录集合 \(M\left( T\right)  \mathrel{\text{ := }} M \cap  E\left( T\right)\) (该集合将构成最大匹配的一部分)，将匹配 \(M\) 替换为剩余匹配 \(M \smallsetminus  E\left( T\right)\) ，并将图 \(G\) 替换为子图 \(G - V\left( T\right)\) ，然后针对该子图中的未覆盖顶点(若存在)再次应用APS算法。重复此过程直至最终子图无未覆盖顶点(即存在完美匹配)。该算法的输出如下。
+\end{tcolorbox}
+
+A set \(\mathcal{T}\) of pairwise disjoint APS-trees.
+
+\begin{tcolorbox}
+一组 \(\mathcal{T}\) 两两互不相交的APS树(APS-trees)。
+\end{tcolorbox}
+
+A set \(R \mathrel{\text{ := }}  \cup  \{ R\left( T\right)  : T \in  \mathcal{T}\}\) of red vertices.
+
+\begin{tcolorbox}
+一组 \(R \mathrel{\text{ := }}  \cup  \{ R\left( T\right)  : T \in  \mathcal{T}\}\) 红色顶点。
+\end{tcolorbox}
+
+A set \(B \mathrel{\text{ := }}  \cup  \{ B\left( T\right)  : T \in  \mathcal{T}\}\) of blue vertices.
+
+\begin{tcolorbox}
+一组 \(B \mathrel{\text{ := }}  \cup  \{ B\left( T\right)  : T \in  \mathcal{T}\}\) 蓝色顶点。
+\end{tcolorbox}
+
+A subgraph \(F \mathrel{\text{ := }} G - \left( {R \cup  B}\right)\) with a perfect matching \(M\left( F\right)\) .
+
+\begin{tcolorbox}
+一个子图 \(F \mathrel{\text{ := }} G - \left( {R \cup  B}\right)\) 包含完美匹配 \(M\left( F\right)\) 。
+\end{tcolorbox}
+
+A matching \({M}^{ * } \mathrel{\text{ := }}  \cup  \{ M\left( T\right)  : T \in  \mathcal{T}\}  \cup  M\left( F\right)\) of \(G\) .
+
+\begin{tcolorbox}
+\(G\) 的一个匹配 \({M}^{ * } \mathrel{\text{ := }}  \cup  \{ M\left( T\right)  : T \in  \mathcal{T}\}  \cup  M\left( F\right)\) 。
+\end{tcolorbox}
+
+A set \(U \mathrel{\text{ := }} \{ u\left( T\right)  : T \in  \mathcal{T}\}\) of vertices not covered by \({M}^{ * }\) .
+
+\begin{tcolorbox}
+未被 \({M}^{ * }\) 覆盖的顶点集合 \(U \mathrel{\text{ := }} \{ u\left( T\right)  : T \in  \mathcal{T}\}\) 。
+\end{tcolorbox}
+
+(When the initial matching \(M\) is perfect, \(\mathcal{T} = R = B = \varnothing ,F = G,{M}^{ * } = M\) , and \(U = \varnothing\) .)
+
+\begin{tcolorbox}
+(当初始匹配 \(M\) 为完美匹配时， \(\mathcal{T} = R = B = \varnothing ,F = G,{M}^{ * } = M\) ，且 \(U = \varnothing\) 。)
+\end{tcolorbox}
+\begin{proposition}
+
+Example 16.20 Consider the bipartite graph in Figure 16.12a, with the indicated matching \(M\) . Figure 16.12b shows an \(M\) -alternating \({x}_{1}\) -tree, which is grown until the \(M\) -augmenting \({x}_{1}\) -path \(P \mathrel{\text{ := }} {x}_{1}{y}_{2}{x}_{2}{y}_{1}\) is found. As before, the red vertices are indicated by solid dots and the blue vertices by shaded dots. Figure 16.12c shows the augmented matching \(M\bigtriangleup E\left( P\right)\) (the new matching \(M\) ), and Figure 16.12d an \(M\) -alternating \({x}_{4}\) -tree which contains no \(M\) -augmenting \({x}_{4}\) -path and can be grown no further, and thus is an APS-tree \({T}_{1}\) with \(R\left( {T}_{1}\right)  = \left\{  {{x}_{1},{x}_{3},{x}_{4}}\right\}\) and \(B\left( {T}_{1}\right)  = \left\{  {{y}_{2},{y}_{3}}\right\}\) . The set of all vertices reachable in \(G\) from \({x}_{4}\) by \(M\) -alternating paths is therefore \(V\left( {T}_{1}\right)  = \left\{  {{x}_{1},{x}_{3},{x}_{4},{y}_{2},{y}_{3}}\right\}\) . This set does not include \({y}_{4}\) , the only other vertex not covered by \(M\) . Thus we may conclude that \({M}^{ * } \mathrel{\text{ := }} M\) is a maximum matching. However, for the purpose of illustrating the entire algorithm, we continue, deleting \(V\left( {T}_{1}\right)\) from \(G\) and growing an \(M\) -alternating \({y}_{4}\) -tree in the resulting subgraph (see Figure 16.12e), thereby obtaining the APS-tree \({T}_{2}\) with \(R\left( {T}_{2}\right)  = \left\{  {{y}_{1},{y}_{4},{y}_{5}}\right\}\) and \(B\left( {T}_{2}\right)  = \left\{  {{x}_{2},{x}_{5}}\right\}\) , as shown in Figure 16.12f. The procedure ends there, because every vertex of the graph \(F \mathrel{\text{ := }} G - V\left( {{T}_{1} \cup  {T}_{2}}\right)\) , which consists of the vertices \({x}_{6}\) and \({y}_{6}\) and the edge \({x}_{6}{y}_{6}\) , is covered by \(M\) . The output of the algorithm is therefore:
+
+\begin{tcolorbox}
+示例16.20 考虑图16.12a中的二分图及其标定的匹配 \(M\) 。图16.12b展示了一棵 \(M\) 交错 \({x}_{1}\) 树，该树生长直至找到 \(M\) 增广 \({x}_{1}\) 路径 \(P \mathrel{\text{ := }} {x}_{1}{y}_{2}{x}_{2}{y}_{1}\) 。如前所述，实心点表示红色顶点，阴影点表示蓝色顶点。图16.12c展示了增广后的匹配 \(M\bigtriangleup E\left( P\right)\) (即新匹配 \(M\) )，图16.12d则是一棵 \(M\) 交错 \({x}_{4}\) 树，其中不含 \(M\) 增广 \({x}_{4}\) 路径且无法继续生长，因而成为一棵APS树 \({T}_{1}\) ，具有 \(R\left( {T}_{1}\right)  = \left\{  {{x}_{1},{x}_{3},{x}_{4}}\right\}\) 和 \(B\left( {T}_{1}\right)  = \left\{  {{y}_{2},{y}_{3}}\right\}\) 特性。因此，在 \(G\) 中通过 \(M\) 交错路径从 \({x}_{4}\) 可达的所有顶点集合为 \(V\left( {T}_{1}\right)  = \left\{  {{x}_{1},{x}_{3},{x}_{4},{y}_{2},{y}_{3}}\right\}\) 。该集合不包含 \({y}_{4}\) ——这是唯一未被 \(M\) 覆盖的其他顶点。由此可判定 \({M}^{ * } \mathrel{\text{ := }} M\) 是最大匹配。但为演示完整算法流程，我们继续从 \(G\) 删除 \(V\left( {T}_{1}\right)\) ，并在所得子图中生长 \(M\) 交错 \({y}_{4}\) 树(见图16.12e)，最终获得如图16.12f所示的APS树 \({T}_{2}\) ，其具有 \(R\left( {T}_{2}\right)  = \left\{  {{y}_{1},{y}_{4},{y}_{5}}\right\}\) 和 \(B\left( {T}_{2}\right)  = \left\{  {{x}_{2},{x}_{5}}\right\}\) 特性。当图 \(F \mathrel{\text{ := }} G - V\left( {{T}_{1} \cup  {T}_{2}}\right)\) (由顶点 \({x}_{6}\) 、 \({y}_{6}\) 及边 \({x}_{6}{y}_{6}\) 构成)的所有顶点均被 \(M\) 覆盖时，流程终止。算法最终输出为:
+\end{tcolorbox}
+
+\[
+\mathcal{T} = \left\{  {{T}_{1},{T}_{2}}\right\}  ,\;R = \left\{  {{x}_{1},{x}_{3},{x}_{4},{y}_{1},{y}_{4},{y}_{5}}\right\}  ,\;B = \left\{  {{y}_{2},{y}_{3},{x}_{2},{x}_{5}}\right\}
+\]
+
+\[
+V\left( F\right)  = \left\{  {{x}_{6},{y}_{6}}\right\}  ,\;E\left( F\right)  = \left\{  {{x}_{6}{y}_{6}}\right\}
+\]
+
+\[
+{M}^{ * } = \left\{  {{x}_{1}{y}_{2},{x}_{2}{y}_{1},{x}_{3}{y}_{3},{x}_{5}{y}_{5},{x}_{6}{y}_{6}}\right\}  ,\;U = \left\{  {{x}_{4},{y}_{4}}\right\}
+\]
+\end{proposition}
+
+\begin{center}
+\includegraphics[width=1.0\textwidth]{images/bo_d31e24n7aajc738tfcjg_343_186_777_1183_1077_0.jpg}
+\end{center}
+\hspace*{3em} 
+
+Fig. 16.12. Egerváry's Algorithm: finding a maximum matching in a bipartite graph
+
+\begin{tcolorbox}
+图16.12 埃格瓦里算法:在二分图中寻找最大匹配
+\end{tcolorbox}
+
+We now verify the correctness of Egerváry's Algorithm.
+
+\begin{tcolorbox}
+我们现在验证埃格瓦里算法的正确性。
+\end{tcolorbox}
+
+\begin{theorem}
+Theorem 16.21 The matching \({M}^{ * }\) returned by Egerváry’s Algorithm is a maximum matching.
+
+\begin{tcolorbox}
+定理16.21 埃格瓦里算法返回的匹配 \({M}^{ * }\) 是最大匹配。
+\end{tcolorbox}
+\end{theorem}
+
+Proof Let \(\mathcal{T},R,B\) , and \(U\) be the sets of trees, red vertices, blue vertices, and uncovered vertices returned by Egerváry’s Algorithm. Because each tree \(T \in  \mathcal{T}\) contains exactly one uncovered vertex, namely its root \(u\left( T\right)\) , we have \(\left| U\right|  = \left| \mathcal{T}\right|\) . Also, by \(\left( {16.5}\right) ,\left| {B\left( T\right) }\right|  = \left| {R\left( T\right) }\right|  - 1\) for each tree \(T \in  \mathcal{T}\) . Summing this identity over all \(T \in  \mathcal{T}\) gives
+
+\begin{tcolorbox}
+证明 设 \(\mathcal{T},R,B\) 、 \(U\) 分别为埃格瓦里算法返回的树集、红色顶点集、蓝色顶点集及未覆盖顶点集。由于每棵树 \(T \in  \mathcal{T}\) 恰好包含一个未覆盖顶点(即其根节点 \(u\left( T\right)\) )，故有 \(\left| U\right|  = \left| \mathcal{T}\right|\) 。又由 \(\left( {16.5}\right) ,\left| {B\left( T\right) }\right|  = \left| {R\left( T\right) }\right|  - 1\) 可知，对每棵树 \(T \in  \mathcal{T}\) 成立。对所有 \(T \in  \mathcal{T}\) 求和得
+\end{tcolorbox}
+
+\[
+\left| B\right|  = \left| R\right|  - \left| \mathcal{T}\right|
+\]
+
+Therefore
+
+\begin{tcolorbox}
+因此
+\end{tcolorbox}
+
+\[
+\left| U\right|  = \left| R\right|  - \left| B\right|  \tag{16.9}
+\]
+
+Because red vertices are adjacent in \(G\) only to blue vertices, in any matching \(M\) of \(G\) , red vertices can only be matched with blue vertices. There are therefore at least \(\left| R\right|  - \left| B\right|\) red vertices not covered by \(M\) . Thus, by (16.9), there are at least \(\left| U\right|\) such vertices, no matter what the matching \(M\) . Because there are exactly this number of vertices not covered by \({M}^{ * }\) , we conclude that \({M}^{ * }\) is a maximum matching.
+
+\begin{tcolorbox}
+由于红色顶点在 \(G\) 中仅与蓝色顶点相邻，在任何匹配 \(M\) 中，红色顶点只能与蓝色顶点匹配。因此至少有 \(\left| R\right|  - \left| B\right|\) 个红色顶点未被 \(M\) 覆盖。根据式(16.9)，无论匹配 \(M\) 如何，至少有 \(\left| U\right|\) 个此类顶点。由于 \({M}^{ * }\) 恰好有这么多顶点未被覆盖，故可判定 \({M}^{ * }\) 是最大匹配。
+\end{tcolorbox}
+
+Egerváry’s Algorithm returns not only a maximum matching \({M}^{ * }\) but also a covering \({K}^{ * }\) of the same size, which is consequently a minimum covering. To see this, let \(G\left\lbrack  {X,Y}\right\rbrack\) be a bipartite graph, and let \({M}^{ * }\) be a maximum matching of \(G\) . Consider the sets \(R\) and \(B\) of red and blue vertices output by Egerváry’s Algorithm when applied to \(G\) with input matching \({M}^{ * }\) . Set \(F \mathrel{\text{ := }} G - \left( {R \cup  B}\right)\) .
+
+\begin{tcolorbox}
+埃格瓦里算法不仅返回最大匹配 \({M}^{ * }\) ，还返回同规模覆盖 \({K}^{ * }\) ，该覆盖即为最小覆盖。具体而言，设 \(G\left\lbrack  {X,Y}\right\rbrack\) 为二分图， \({M}^{ * }\) 是 \(G\) 的最大匹配。考虑对 \(G\) 输入匹配 \({M}^{ * }\) 时，埃格瓦里算法输出的红色顶点集 \(R\) 与蓝色顶点集 \(B\) 。令 \(F \mathrel{\text{ := }} G - \left( {R \cup  B}\right)\) 。
+\end{tcolorbox}
+
+By (16.6) and (16.7), \(N\left( R\right)  = B\) . Thus \(B\) covers all edges of \(G\) except those of \(F\) . Because \(X \cap  V\left( F\right)\) clearly covers \(E\left( F\right)\) , the union \(B \cup  \left( {X \cap  V\left( F\right) }\right)\) of these two sets is a covering \({K}^{ * }\) of \(G\) . Moreover, there is a bijection between \({M}^{ * }\) and \({K}^{ * }\) because each vertex of \({K}^{ * }\) is covered by \({M}^{ * }\) and each edge of \({M}^{ * }\) is incident with just one vertex of \({K}^{ * }\) . Hence \(\left| {M}^{ * }\right|  = \left| {K}^{ * }\right|\) . It follows from Proposition 16.7 that the covering \({K}^{ * }\) is a minimum covering.
+
+\begin{tcolorbox}
+由式(16.6)和(16.7)得 \(N\left( R\right)  = B\) 。因此 \(B\) 覆盖了 \(G\) 中除 \(F\) 外的所有边。由于 \(X \cap  V\left( F\right)\) 显然覆盖 \(E\left( F\right)\) ，这两个集合的并集 \(B \cup  \left( {X \cap  V\left( F\right) }\right)\) 构成 \(G\) 的覆盖 \({K}^{ * }\) 。此外， \({M}^{ * }\) 与 \({K}^{ * }\) 之间存在双射关系，因为 \({K}^{ * }\) 的每个顶点被 \({M}^{ * }\) 覆盖，且 \({M}^{ * }\) 的每条边仅关联 \({K}^{ * }\) 的一个顶点。故 \(\left| {M}^{ * }\right|  = \left| {K}^{ * }\right|\) 。根据命题16.7可知，覆盖 \({K}^{ * }\) 是最小覆盖。
+\end{tcolorbox}
+
+In view of the relationship between matchings in bipartite graphs and families of internally disjoint directed paths in digraphs (as described in Exercise 8.6.7), Egerváry's Algorithm may be viewed as a special case of the Max-Flow Min-Cut Algorithm presented in Chapter 7.
+
+\begin{tcolorbox}
+鉴于二分图匹配与有向图中内部不相交有向路径族之间的关系(如练习8.6.7所述)，埃格瓦里算法可视为第7章所述最大流最小割算法的特例。
+\end{tcolorbox}
+
+\section*{BLOSSOMS}
+
+\begin{tcolorbox}
+\section*{花簇}
+\end{tcolorbox}
+
+As the example in Figure 16.11b illustrates, Augmenting Path Search is not guaranteed to find an \(M\) -augmenting \(u\) -path, even if there is one, should there be two red vertices in the APS-tree that are adjacent in \(G\) . However, if we look more closely at this example, we see that the cycle rvxyzr contains two alternating \({rv}\) -paths, namely, the edge \({rv}\) and the path \({rzyxv}\) . Because the latter path ends with a matching edge, it may be extended by the edge \({vw}\) , thereby yielding a \({uw}\) -alternating path.
+
+\begin{tcolorbox}
+如图16.11b示例所示，即使图中存在 \(M\) -增广 \(u\) -路径，若APS树中存在两个在 \(G\) 中相邻的红色顶点，增广路径搜索(APS)也不能保证找到该路径。但仔细观察此例可发现，循环rvxyzr包含两条交替 \({rv}\) -路径:即边 \({rv}\) 与路径 \({rzyxv}\) 。由于后者以匹配边结尾，可通过边 \({vw}\) 延伸，从而形成 \({uw}\) -交替路径。
+\end{tcolorbox}
+
+In general, suppose that \(T\) is an APS-tree of \(G\) rooted at \(u\) , and that \(x\) and \(y\) are two red vertices of \(T\) which are adjacent in \(G\) . The cycle contained in \(T + {xy}\) is then called a blossom. A blossom \(C\) is necessarily of odd length, because each blue vertex is matched with a red vertex and there is one additional red vertex, which we call the root of \(C\) and denote by \(r \mathrel{\text{ := }} r\left( C\right)\) (see Figure 16.13a). Note that \(M \cap  E\left( C\right)\) is a perfect matching of \(C - r\) . Note, also, that the path \({uTr}\) is \(M\) -alternating, and terminates with a matching edge (unless \(r = u\) ). Moreover, this path is internally disjoint from \(C\) .
+
+\begin{tcolorbox}
+一般而言，设 \(T\) 是以 \(u\) 为根的 \(G\) 的APS树，且 \(x\) 和 \(y\) 是该树中两个在 \(G\) 内相邻的红色顶点。此时 \(T + {xy}\) 包含的循环称为花(blossom)。花 \(C\) 必为奇数长度，因每个蓝色顶点都与红色顶点匹配，且多出一个红色顶点——我们称其为该花的根，记作 \(r \mathrel{\text{ := }} r\left( C\right)\) (见图16.13a)。注意 \(M \cap  E\left( C\right)\) 是 \(C - r\) 的完美匹配。还需注意路径 \({uTr}\) 是 \(M\) -交替的，并以匹配边终止(除非 \(r = u\) )。此外，该路径与花 \(C\) 内部不相交。
+\end{tcolorbox}
+
+\begin{center}
+\includegraphics[width=1.0\textwidth]{images/bo_d31e24n7aajc738tfcjg_345_158_449_1221_501_0.jpg}
+\end{center}
+\hspace*{3em} 
+
+Fig. 16.13. (a) A blossom \(C\) ,(b) an \(M\) -alternating \(u\) -path \({P}^{\prime }\) in \({G}^{\prime } \mathrel{\text{ := }} G/C\) ,(c) an \(M\) -alternating \(u\) -path \(P\) in \(G\)
+
+\begin{tcolorbox}
+图16.13.(a)花结构 \(C\) ，(b) \({G}^{\prime } \mathrel{\text{ := }} G/C\) 中的 \(M\) -交替 \(u\) -路径 \({P}^{\prime }\) ，(c) \(G\) 中的 \(M\) -交替 \(u\) -路径 \(P\)
+\end{tcolorbox}
+
+The key to finding a maximum matching in an arbitrary graph is to shrink blossoms (that is, contract them to single vertices) whenever they are encountered during APS. By shrinking a blossom and continuing to apply APS to the resulting graph, one might be able to reach vertices by \(M\) -alternating \(u\) -paths which could not have been reached before. For example, if \(T\) is an APS-tree with a blossom \(C\) , and if there happens to be an edge \({vw}\) with \(v \in  V\left( C\right)\) and \(w \in  V\left( G\right)  \smallsetminus  V\left( T\right)\) , as in Figure 16.13a), then \(w\) is reachable from \(u\) by an \(M\) -alternating path \({P}^{\prime }\) in \({G}^{\prime } \mathrel{\text{ := }} G/C\) (see Figure \({16.13}\mathrm{\;b}\) , where the shrunken blossom \(C = {rvxyzr}\) is indicated by a large solid dot), and this path \({P}^{\prime }\) can be modified to an \(M\) - alternating path \(P\) in \(G\) by inserting the \({rv}\) -segment of \(C\) that ends with a matching edge (Figure 16.13c). In particular, if \({P}^{\prime }\) is an \(M\) -augmenting path in \(G/C\) , then the modified path \(P\) is an \(M\) -augmenting path of \(G\) . We refer to this process of obtaining an \(M\) -alternating path of \(G\) from an \(M\) -alternating path of \(G/C\) as unshrinking \(C\) .
+
+\begin{tcolorbox}
+在任意图中寻找最大匹配的关键，是在APS过程中遇到花时立即收缩(即将花收缩为单个顶点)。通过收缩花并继续对结果图应用APS，可能经由 \(M\) -交替 \(u\) -路径到达原先无法抵达的顶点。例如，若 \(T\) 是包含花 \(C\) 的APS树，且存在 \(v \in  V\left( C\right)\) 与 \(w \in  V\left( G\right)  \smallsetminus  V\left( T\right)\) 相连的边 \({vw}\) (如图16.13a)，则通过 \({G}^{\prime } \mathrel{\text{ := }} G/C\) 中的 \(M\) -交替路径 \({P}^{\prime }\) 可从 \(u\) 到达 \(w\) (见图 \({16.13}\mathrm{\;b}\) ，收缩后的花 \(C = {rvxyzr}\) 以大实心点表示)。该路径 \({P}^{\prime }\) 可通过插入以匹配边结尾的 \(C\) 的 \({rv}\) 段，修改为 \(G\) 中的 \(M\) -交替路径 \(P\) (图16.13c)。特别地，若 \({P}^{\prime }\) 是 \(G/C\) 中的 \(M\) -增广路径，则修改后的路径 \(P\) 即为 \(G\) 的 \(M\) -增广路径。我们将这种从 \(G/C\) 的交替路径获得 \(G\) 交替路径的过程称为解缩花(unshrinking) \(C\) 。
+\end{tcolorbox}
+
+If \(C\) is a blossom with root \(r\) , we denote the vertex resulting from shrinking \(C\) by \(r\) also (and keep a record of the blossom \(C\) ). The effect of shrinking a blossom \(C\) is to replace the graph \(G\) by \(G/C\) , the tree \(T\) by \(\left( {T + {xy}}\right) /C\) , where \(x\) and \(y\) are the adjacent red vertices of \(C\) , and the matching \(M\) by \(M \smallsetminus  E\left( C\right)\) . When we incorporate this blossom-shrinking operation into APS, we obtain a modified search procedure, \({\mathrm{{APS}}}^{ + }\) .
+
+\begin{tcolorbox}
+若 \(C\) 是以 \(r\) 为根的花(blossom)，我们将收缩 \(C\) 后由 \(r\) 代表的顶点仍记为 \(r\) (同时保留对花 \(C\) 的记录)。收缩花 \(C\) 的效果是将图 \(G\) 替换为 \(G/C\) ，将树 \(T\) 替换为 \(\left( {T + {xy}}\right) /C\) (其中 \(x\) 和 \(y\) 是 \(C\) 相邻的红色顶点)，并将匹配 \(M\) 替换为 \(M \smallsetminus  E\left( C\right)\) 。将此花收缩操作融入APS算法后，我们得到改进的搜索过程 \({\mathrm{{APS}}}^{ + }\) 。
+\end{tcolorbox}
+
+By way of illustration, consider the graph \(G\) and the matching \(M\) shown in Figure 16.14a.
+
+\begin{tcolorbox}
+举例说明，考虑图16.14a所示的图 \(G\) 及其匹配 \(M\) 。
+\end{tcolorbox}
+
+\begin{center}
+\includegraphics[width=1.0\textwidth]{images/bo_d31e24n7aajc738tfcjg_346_189_173_1159_1000_0.jpg}
+\end{center}
+\hspace*{3em} 
+
+Fig. 16.14. Finding an \(M\) -augmenting path
+
+\begin{tcolorbox}
+图16.14 寻找 \(M\) 增广路径
+\end{tcolorbox}
+
+We grow an \(M\) -alternating tree \(T\) rooted at the uncovered vertex \(u\) . A blossom \(C = {uvwu}\) is found (Figure 16.14b) and shrunk to its root \(u\) . In Figure 16.14c, the contracted tree (now a single vertex) is grown further, and an \(M\) -augmenting path \({uxyz}\) is found in the contracted graph \(G/C\) , giving rise (after unshrinking the blossom \(C\) ) to the \(M\) -augmenting path \({uvwxyz}\) in \(G\) , as shown in Figure 16.14d. The augmented matching is indicated in Figure 16.14e.
+
+\begin{tcolorbox}
+我们从未被覆盖的顶点 \(u\) 开始生长 \(M\) 交错树 \(T\) 。发现花 \(C = {uvwu}\) (图16.14b)并将其收缩至根节点 \(u\) 。在图16.14c中，收缩后的树(现为单顶点)继续生长，在收缩图 \(G/C\) 中找到 \(M\) 增广路径 \({uxyz}\) 。解除花 \(C\) 收缩后，得到原图 \(G\) 中的 \(M\) 增广路径 \({uvwxyz}\) (如图16.14d所示)。增广后的匹配见图16.14e。
+\end{tcolorbox}
+
+Starting with this new matching \(M\) and the vertex \(a\) not covered by it, the above procedure is now repeated, and evolves as illustrated in Figure 16.15, terminating with the APS-tree depicted in Figure 16.15g. Note that, because the vertex \(a\) of Figure \({16.15}\mathrm{c}\) was obtained by shrinking the blossom abca, the blossom adea is, in fact, a 'compound' blossom. We now examine the structure of such compound blossoms.
+
+\begin{tcolorbox}
+从新匹配 \(M\) 及其未覆盖的顶点 \(a\) 开始重复上述流程，演变过程如图16.15所示，最终生成图16.15g的APS树。需注意，由于图 \({16.15}\mathrm{c}\) 中的顶点 \(a\) 是通过收缩花abca得到的，花adea实际上是"复合花"。接下来我们分析此类复合花的结构。
+\end{tcolorbox}
+
+\section*{FLOWERS}
+
+\begin{tcolorbox}
+\section*{花簇}
+\end{tcolorbox}
+
+As the above example illustrates, during the execution of \({\mathrm{{APS}}}^{ + }\) , the graph \(G\) is repeatedly modified by the operation of shrinking blossoms. Suppose that \(\left( {{C}_{0},{C}_{1},\ldots ,{C}_{k - 1}}\right)\) is the sequence of blossoms shrunk, in that order, during the execution of \({\mathrm{{APS}}}^{ + }\) . The original graph \(G\) is thus progressively modified, yielding a sequence of graphs \(\left( {{G}_{0},{G}_{1},\ldots ,{G}_{k}}\right)\) , where \({G}_{0} \mathrel{\text{ := }} G\) and, for \(0 \leq  i \leq  k - 1\) , \({G}_{i + 1} \mathrel{\text{ := }} {G}_{i}/{C}_{i}\) . If \({\mathrm{{APS}}}^{ + }\) fails to find an \(M\) -augmenting \(u\) -path, it terminates with an APS-tree \({T}_{k}\) in \({G}_{k}\) , no two red vertices of which are adjacent in \({G}_{k}\) . Let us suppose that \({\mathrm{{APS}}}^{ + }\) returns such a tree.
+
+\begin{tcolorbox}
+如示例所示，执行 \({\mathrm{{APS}}}^{ + }\) 过程中，图 \(G\) 会因花收缩操作不断被修改。设 \(\left( {{C}_{0},{C}_{1},\ldots ,{C}_{k - 1}}\right)\) 是执行过程中按序收缩的花序列。原图 \(G\) 经逐步修改产生图序列 \(\left( {{G}_{0},{G}_{1},\ldots ,{G}_{k}}\right)\) ，其中 \({G}_{0} \mathrel{\text{ := }} G\) 且对于 \(0 \leq  i \leq  k - 1\) 有 \({G}_{i + 1} \mathrel{\text{ := }} {G}_{i}/{C}_{i}\) 。若 \({\mathrm{{APS}}}^{ + }\) 未能找到 \(M\) 增广 \(u\) 路径，则终止于图 \({G}_{k}\) 中的APS树 \({T}_{k}\) ，且该树中无红色顶点在 \({G}_{k}\) 中相邻。假设 \({\mathrm{{APS}}}^{ + }\) 返回了这样的树。
+\end{tcolorbox}
+
+\begin{center}
+\includegraphics[width=1.0\textwidth]{images/bo_d31e24n7aajc738tfcjg_347_189_176_1163_1350_0.jpg}
+\end{center}
+\hspace*{3em} 
+
+Fig. 16.15. Growing an APS-tree
+
+\begin{tcolorbox}
+图16.15 生长APS树
+\end{tcolorbox}
+
+Because a blossom \({C}_{i}\) is always shrunk to its root, a red vertex, the blue vertices in each of the graphs \({G}_{i}\) are simply vertices of the original input graph. However, the red vertices might well correspond to nontrivial induced subgraphs of the input graph. The subgraphs of \(G\) corresponding to the red vertices of \({G}_{i}\) are called the flowers of \(G\) associated with \({T}_{i}\) . For instance, the three flowers of the graph \(G\) of Figure 16.14a associated with the APS-tree shown in Figure 16.15g are the subgraphs of \(G\) induced by \(\{ a,b,c,d,e\} ,\{ g,h,i\}\) , and \(\{ u,v,w\}\) .
+
+\begin{tcolorbox}
+由于花 \({C}_{i}\) 总是收缩至其根节点(红色顶点)，各图 \({G}_{i}\) 中的蓝色顶点即为原始输入图的顶点。但红色顶点可能对应输入图的非平凡诱导子图。与图 \({G}_{i}\) 红色顶点对应的 \(G\) 子图称为与 \({T}_{i}\) 关联的 \(G\) 花簇。例如，图16.14a中与图16.15g的APS树关联的三个花簇，是由 \(\{ a,b,c,d,e\} ,\{ g,h,i\}\) 和 \(\{ u,v,w\}\) 诱导的 \(G\) 子图。
+\end{tcolorbox}
+
+Flowers satisfy two basic properties, described in the following proposition.
+
+\begin{tcolorbox}
+花簇满足两个基本性质，如下述命题所述。
+\end{tcolorbox}
+\begin{proposition}
+
+Proposition 16.22 Let \(F\) be a flower of \(G\) . Then:
+
+\begin{tcolorbox}
+命题16.22 设 \(F\) 为 \(G\) 的花，则:
+\end{tcolorbox}
+
+i) \(F\) is connected and of odd order,
+
+\begin{tcolorbox}
+i) \(F\) 连通且阶数为奇数
+\end{tcolorbox}
+
+ii) for any vertex \(v\) of \(F\) , there is an \(M\) -alternating \({uv}\) -path in \(G\) of even length (that is, one terminating in an edge of \(M\) ).
+
+\begin{tcolorbox}
+ii) 对于 \(F\) 的任意顶点 \(v\) ，存在长度为偶数的 \(M\) 交错 \({uv}\) 路径(即终止于 \(M\) 边的路径)
+\end{tcolorbox}
+\end{proposition}
+
+Proof The proof is by induction on \(i\) , where \(F\) is a flower associated with \({T}_{i}\) . We leave the details to the reader (Exercise 16.5.8).
+
+\begin{tcolorbox}
+证明 对与 \({T}_{i}\) 关联的花 \(F\) 进行归纳。细节留予读者(习题16.5.8)
+\end{tcolorbox}
+
+We are now ready to prove the validity of Algorithm \({\mathrm{{APS}}}^{ + }\) .
+
+\begin{tcolorbox}
+现可验证算法 \({\mathrm{{APS}}}^{ + }\) 的正确性
+\end{tcolorbox}
+
+\begin{corollary}
+Corollary 16.23 Let \({T}_{k}\) be an APS-tree of \({G}_{k}\) no two red vertices of which are adjacent in \({G}_{k}\) . Then the red vertices of \({T}_{k}\) are adjacent in \({G}_{k}\) only to blue vertices of \({T}_{k}\) . Equivalently, the flowers of \(G\) associated with \({T}_{k}\) are adjacent only to the blue vertices of \(G\) in \({T}_{k}\) .
+
+\begin{tcolorbox}
+推论16.23 设 \({T}_{k}\) 为 \({G}_{k}\) 的APS树，其红色顶点在 \({G}_{k}\) 中互不相邻，则 \({T}_{k}\) 的红顶点仅与 \({T}_{k}\) 的蓝顶点相邻。等价地，与 \({T}_{k}\) 关联的 \(G\) 的花仅与 \({T}_{k}\) 中 \(G\) 的蓝顶点相邻
+\end{tcolorbox}
+\end{corollary}
+
+Proof It follows from Proposition 16.22(ii) that if \({G}_{k}\) has an \(M\) -augmenting \(u\) - path, then so has \(G\) . Thus if \(G\) has no \(M\) -augmenting \(u\) -path, no red vertex of \({T}_{k}\) can be adjacent in \({G}_{k}\) to any vertex in \(V\left( {G}_{k}\right)  \smallsetminus  V\left( {T}_{k}\right)\) that is not covered by \(M\) . On the other hand, by the maximality of the APS-tree \({T}_{k}\) , no red vertex of \({T}_{k}\) is adjacent in \({G}_{k}\) to any vertex in \(V\left( {G}_{k}\right)  \smallsetminus  V\left( {T}_{k}\right)\) that is covered by \(M\) . Because no two red vertices of \({T}_{k}\) are adjacent in \({G}_{k}\) , we deduce that the red vertices of \({T}_{k}\) are adjacent only to the blue vertices of \({T}_{k}\) .
+
+\begin{tcolorbox}
+证明 由命题16.22(ii)可知，若 \({G}_{k}\) 存在 \(M\) 增广 \(u\) 路径，则 \(G\) 亦然。因此若 \(G\) 无 \(M\) 增广 \(u\) 路径， \({T}_{k}\) 的红顶点在 \({G}_{k}\) 中不会与 \(V\left( {G}_{k}\right)  \smallsetminus  V\left( {T}_{k}\right)\) 中未被 \(M\) 覆盖的顶点相邻。另一方面，根据APS树 \({T}_{k}\) 的极大性，其红顶点在 \({G}_{k}\) 中也不会与 \(V\left( {G}_{k}\right)  \smallsetminus  V\left( {T}_{k}\right)\) 中已被 \(M\) 覆盖的顶点相邻。由于 \({T}_{k}\) 的红顶点在 \({G}_{k}\) 中互不相邻，故其仅与 \({T}_{k}\) 的蓝顶点相邻
+\end{tcolorbox}
+
+Recall that when \(G\) is a bipartite graph, \(\operatorname{APS}\left( {G,M,u}\right)\) finds all vertices that can be reached by \(M\) -alternating \(u\) -paths. Algorithm \({\operatorname{APS}}^{ + }\left( {G,M,u}\right)\) achieves the same objective in an arbitrary graph \(G\) . This follows from the fact that if \({\operatorname{APS}}^{ + }\left( {G,M,u}\right)\) terminates with an APS-tree \({T}_{k}\) , every \(M\) -alternating \(u\) -path in \(G\) that terminates in a blue vertex is of odd length (Exercise 16.5.10).
+
+\begin{tcolorbox}
+注意当 \(G\) 为二分图时， \(\operatorname{APS}\left( {G,M,u}\right)\) 可找出所有可通过 \(M\) 交错 \(u\) 路径到达的顶点。算法 \({\operatorname{APS}}^{ + }\left( {G,M,u}\right)\) 在任意图 \(G\) 中实现相同目标，这是因为若 \({\operatorname{APS}}^{ + }\left( {G,M,u}\right)\) 终止于APS树 \({T}_{k}\) ，则 \(G\) 中终止于蓝顶点的所有 \(M\) 交错 \(u\) 路径均为奇数长度(习题16.5.10)
+\end{tcolorbox}
+
+\section*{EDMONDS’ALGORITHM}
+
+\begin{tcolorbox}
+\section*{埃德蒙兹算法}
+\end{tcolorbox}
+
+The idea of combining Augmenting Path Search with blossom-shrinking is due to Edmonds (1965d). It leads to a polynomial-time algorithm for finding a maximum matching in an arbitrary graph, in much the same way as Augmenting Path Search leads to Egerváry's Algorithm for finding a maximum matching in a bipartite graph.
+
+\begin{tcolorbox}
+将增广路径搜索与花收缩相结合的思想由Edmonds(1965d)提出。该算法能在任意图中寻找最大匹配，其多项式时间复杂度与增广路径搜索在二分图中实现Egerváry算法的情形高度相似
+\end{tcolorbox}
+
+In searching for a maximum matching of a graph \(G\) , we start with an arbitrary matching \(M\) of \(G\) , and apply \({\mathrm{{APS}}}^{ + }\) to search for an \(M\) -augmenting \(u\) -path in \(G\) , where \(u\) is an uncovered vertex. If such a path \(P\) is found, \({\mathrm{{APS}}}^{ + }\) returns the larger matching \(M\bigtriangleup E\left( P\right)\) ; if not, AP \({\mathrm{S}}^{ + }\) returns an APS-tree \(T\) rooted at \(u\) . In the former case, we apply \({\mathrm{{APS}}}^{ + }\) starting with an uncovered vertex of \(G\) with respect to the new matching \(M\) , if there is one. In the latter eventuality, in continuing our search for an \(M\) -augmenting path, we restrict our attention to the subgraph \(G - V\left( T\right)\) (where, by \(V\left( T\right)\) , we mean the set of blue vertices of \(T\) together with the set of vertices of \(G\) included in the flowers of \(T\) ). In this case, we record the set \(M\left( T\right)  \mathrel{\text{ := }} M \cap  E\left( T\right)\) (this set will be part of our maximum matching), replace the matching \(M\) by the residual matching \(M \smallsetminus  E\left( T\right)\) and the graph \(G\) by the subgraph \(G - V\left( T\right)\) , and then apply \({\mathrm{{APS}}}^{ + }\) once more, starting with an uncovered vertex of \(G\) with respect to this new matching, if there is one. We proceed in this way until the graph \(F\) we are left with has no uncovered vertices (and thus has a perfect matching).
+
+\begin{tcolorbox}
+在寻找图 \(G\) 的最大匹配时，我们从 \(G\) 的任意匹配 \(M\) 出发，应用 \({\mathrm{{APS}}}^{ + }\) 算法搜索 \(G\) 中关于 \(M\) 的增广 \(u\) 路径，其中 \(u\) 是未覆盖顶点。若找到此路径 \(P\) ， \({\mathrm{{APS}}}^{ + }\) 将返回更大的匹配 \(M\bigtriangleup E\left( P\right)\) ；否则，AP \({\mathrm{S}}^{ + }\) 会返回以 \(u\) 为根的APS树 \(T\) 。在前一种情况下，若存在相对于新匹配 \(M\) 的未覆盖顶点，我们将再次应用 \({\mathrm{{APS}}}^{ + }\) 。后一种情况下，在继续搜索 \(M\) 增广路径时，我们将注意力限制在子图 \(G - V\left( T\right)\) 上(此处 \(V\left( T\right)\) 指 \(T\) 的蓝色顶点集与 \(G\) 中包含于 \(T\) 花结构的顶点集的并集)。此时，我们记录集合 \(M\left( T\right)  \mathrel{\text{ := }} M \cap  E\left( T\right)\) (该集合将成为最大匹配的组成部分)，用剩余匹配 \(M \smallsetminus  E\left( T\right)\) 替换原匹配 \(M\) ，用子图 \(G - V\left( T\right)\) 替换原图 \(G\) ，然后再次应用 \({\mathrm{{APS}}}^{ + }\) ——若存在相对于新匹配的未覆盖顶点。如此迭代，直到剩余图 \(F\) 不存在未覆盖顶点(此时具有完美匹配)。
+\end{tcolorbox}
+
+For example, after having found the APS-tree in Figure 16.15g, there remains one uncovered vertex, namely \(j\) . The APS-tree grown from this vertex is just the trivial APS-tree. The subgraph \(F\) consists of the vertices \(y\) and \(z\) , together with the edge linking them. The red and blue vertices in the two APS-trees are indicated in Figure 16.15h.
+
+\begin{tcolorbox}
+例如，在图16.15g中找到APS树后，仍存在一个未覆盖顶点即 \(j\) 。由此顶点生成的APS树仅为平凡APS树。子图 \(F\) 由顶点 \(y\) 和 \(z\) 及其连接边构成。两棵APS树中的红蓝顶点如图16.15h所示。
+\end{tcolorbox}
+
+The output of Edmonds' Algorithm is as follows.
+
+\begin{tcolorbox}
+Edmonds算法的输出如下。
+\end{tcolorbox}
+
+A set \(\mathcal{T}\) of pairwise disjoint APS-trees.
+
+\begin{tcolorbox}
+一个由两两不相交APS树组成的集合 \(\mathcal{T}\) 。
+\end{tcolorbox}
+
+A set \(R \mathrel{\text{ := }}  \cup  \{ R\left( T\right)  : T \in  \mathcal{T}\}\) of red vertices.
+
+\begin{tcolorbox}
+一个红色顶点集合 \(R \mathrel{\text{ := }}  \cup  \{ R\left( T\right)  : T \in  \mathcal{T}\}\) 。
+\end{tcolorbox}
+
+A set \(B \mathrel{\text{ := }}  \cup  \{ B\left( T\right)  : T \in  \mathcal{T}\}\) of blue vertices.
+
+\begin{tcolorbox}
+一个蓝色顶点集合 \(B \mathrel{\text{ := }}  \cup  \{ B\left( T\right)  : T \in  \mathcal{T}\}\) 。
+\end{tcolorbox}
+
+A subgraph \(F \mathrel{\text{ := }} G - \left( {R \cup  B}\right)\) of \(G\) with a perfect matching \(M\left( F\right)\) .
+
+\begin{tcolorbox}
+图 \(G\) 的一个具有完美匹配 \(M\left( F\right)\) 的子图 \(F \mathrel{\text{ := }} G - \left( {R \cup  B}\right)\) 。
+\end{tcolorbox}
+
+\(>\) A matching \({M}^{ * } \mathrel{\text{ := }}  \cup  \{ M\left( T\right)  : T \in  \mathcal{T}\}  \cup  M\left( F\right)\) of \(G\) .
+
+\begin{tcolorbox}
+\(>\) 图 \(G\) 的一个匹配 \({M}^{ * } \mathrel{\text{ := }}  \cup  \{ M\left( T\right)  : T \in  \mathcal{T}\}  \cup  M\left( F\right)\) 。
+\end{tcolorbox}
+
+A set \(U \mathrel{\text{ := }} \{ u\left( T\right)  : T \in  \mathcal{T}\}\) of vertices not covered by \({M}^{ * }\) .
+
+\begin{tcolorbox}
+未被 \({M}^{ * }\) 覆盖的顶点集合 \(U \mathrel{\text{ := }} \{ u\left( T\right)  : T \in  \mathcal{T}\}\) 。
+\end{tcolorbox}
+
+(As in Egerváry’s Algorithm, when the initial matching \(M\) is perfect, \(\mathcal{T} = R =\)  \(B = \varnothing ,F = G,{M}^{ * } = M\) , and \(U = \varnothing\) .)
+
+\begin{tcolorbox}
+(如Egerváry算法中，当初始匹配 \(M\) 为完美匹配时， \(\mathcal{T} = R =\)  \(B = \varnothing ,F = G,{M}^{ * } = M\) 且 \(U = \varnothing\) 。)
+\end{tcolorbox}
+
+The proof that Edmonds' Algorithm does indeed return a maximum matching closely resembles the proof of Theorem 16.21. We leave it as an exercise (16.5.9).
+
+\begin{tcolorbox}
+证明Edmonds算法确实返回最大匹配的过程与定理16.21的证明高度相似。我们将其留作练习(16.5.9)。
+\end{tcolorbox}
+
+\begin{theorem}
+Theorem 16.24 The set \(B\) returned by Edmonds’ Algorithm is a barrier and the matching \({M}^{ * }\) returned by the algorithm is a maximum matching.
+
+\begin{tcolorbox}
+定理16.24 Edmonds算法返回的集合 \(B\) 是障碍集，算法返回的匹配 \({M}^{ * }\) 是最大匹配。
+\end{tcolorbox}
+\end{theorem}
+
+To conclude, we note that Edmonds' Algorithm, combined with the polynomial reduction of the \(f\) -factor problem to the 1-factor problem described in Section 16.4, yields a polynomial-time algorithm for solving the \(f\) -factor problem.
+
+\begin{tcolorbox}
+综上所述，我们注意到埃德蒙兹算法(Edmonds' Algorithm)结合第16.4节所述的 \(f\) -因子问题到1-因子问题的多项式归约，为求解 \(f\) -因子问题提供了一个多项式时间算法。
+\end{tcolorbox}
+
+\section*{Exercises}
+
+\begin{comment}
+    
+
+
+16.5.1 Apply Egerváry's Algorithm to find a maximum matching in the bipartite graph of Figure 16.16a.
+
+\begin{tcolorbox}
+16.5.1 应用埃杰沃里算法(Egerváry's Algorithm)求图16.16a所示二分图的最大匹配。
+\end{tcolorbox}
+
+16.5.2 Show that Egerváry's Algorithm is a polynomial-time algorithm.
+
+\begin{tcolorbox}
+16.5.2 证明埃杰沃里算法是一个多项式时间算法。
+\end{tcolorbox}
+
+\(\star  \mathbf{{16.5.3}}\) Prove Proposition 16.19.
+
+\begin{tcolorbox}
+\(\star  \mathbf{{16.5.3}}\) 证明命题16.19。
+\end{tcolorbox}
+
+\begin{center}
+\includegraphics[width=1.0\textwidth]{images/bo_d31e24n7aajc738tfcjg_350_138_181_1257_310_0.jpg}
+\end{center}
+\hspace*{3em} 
+
+Fig. 16.16. Find maximum matchings in these graphs (Exercises 16.5.1 and 16.5.7)
+
+\begin{tcolorbox}
+图16.16. 求这些图中的最大匹配(习题16.5.1和16.5.7)
+\end{tcolorbox}
+
+16.5.4 Describe how the output of Egerváry's Algorithm can be used to find a minimum edge covering of an input bipartite graph without isolated vertices.
+
+\begin{tcolorbox}
+16.5.4 说明如何利用埃杰沃里算法的输出来寻找无孤立顶点输入二分图的最小边覆盖。
+\end{tcolorbox}
+
+16.5.5 Find minimum coverings, maximum stable sets, and minimum edge coverings in the graphs of Figures 16.12 and 16.16a.
+
+\begin{tcolorbox}
+16.5.5 求图16.12和图16.16a所示图中的最小覆盖、最大独立集和最小边覆盖。
+\end{tcolorbox}
+
+16.5.6 For any positive integer \(k\) , show that the complete \(k\) -partite graph \(G \mathrel{\text{ := }}\)  \({K}_{2,2,\ldots ,2}\) is \(k\) -choosable. (P. ERDÖs, A.L. Rubin, and H. Taylor)
+
+\begin{tcolorbox}
+16.5.6 对任意正整数 \(k\) ，证明完全 \(k\) -部图 \(G \mathrel{\text{ := }}\)  \({K}_{2,2,\ldots ,2}\) 是 \(k\) -可选色的。(P·埃尔德什、A·L·鲁宾和H·泰勒)
+\end{tcolorbox}
+
+16.5.7 Apply Edmonds' Algorithm to find a maximum matching in the graph of Figure 16.16b, starting with the matching \(M\) indicated. Determine the barrier output by the algorithm.
+
+\begin{tcolorbox}
+16.5.7 以标明的匹配 \(M\) 为初始条件，应用埃德蒙兹算法求图16.16b所示图的最大匹配，并确定算法输出的障碍集。
+\end{tcolorbox}
+
+\(\star  \mathbf{{16.5.8}}\) Prove Proposition 16.22.
+
+\begin{tcolorbox}
+\(\star  \mathbf{{16.5.8}}\) 证明命题16.22。
+\end{tcolorbox}
+
+\(\star  {16.5.9}\)
+
+a) Show that the set \(B\) of blue vertices returned by Edmonds’ Algorithm constitutes a barrier of \(G\) .
+
+\begin{tcolorbox}
+a) 证明埃德蒙兹算法返回的蓝色顶点集 \(B\) 构成 \(G\) 的障碍。
+\end{tcolorbox}
+
+b) Give a proof of Theorem 16.24.
+
+\begin{tcolorbox}
+b) 给出定理16.24的证明。
+\end{tcolorbox}
+
+\(* {16.5.10}\)
+
+a) Let \(T\) be an APS-tree returned by \({\operatorname{APS}}^{ + }\left( {G,M,u}\right)\) . Show that every \(M\) - alternating \(u\) -path in \(G\) that terminates in a blue vertex is of odd length.
+
+\begin{tcolorbox}
+a) 设 \(T\) 是由 \({\operatorname{APS}}^{ + }\left( {G,M,u}\right)\) 返回的APS树。证明 \(G\) 中每个终止于蓝色顶点的 \(M\) -交错 \(u\) -路径都具有奇数长度。
+\end{tcolorbox}
+
+b) Deduce that \({\operatorname{APS}}^{ + }\left( {G,M,u}\right)\) finds all vertices of \(G\) that can be reached by \(M\) -alternating \(u\) -paths.
+
+\begin{tcolorbox}
+b) 推导出 \({\operatorname{APS}}^{ + }\left( {G,M,u}\right)\) 能找到所有可通过 \(M\) -交错 \(u\) -路径到达的 \(G\) 顶点。
+\end{tcolorbox}
+
+16.5.11 Show that Edmonds' Algorithm is a polynomial-time algorithm.
+
+\begin{tcolorbox}
+16.5.11 证明埃德蒙兹算法是一个多项式时间算法。
+\end{tcolorbox}
+
+\[
+\text{ \_\_\_\_\_22\_\_\_\_\_ }
+\]
+
+16.5.12 Deduce from Exercise 16.3.10 that the flowers created during the execution of \({\mathrm{{APS}}}^{ + }\) are hypomatchable.
+
+\begin{tcolorbox}
+根据习题16.3.10可推知，在 \({\mathrm{{APS}}}^{ + }\) 执行过程中生成的花朵都是欠可匹配的。
+\end{tcolorbox}
+
+16.5.13 Let \(B\) be the barrier obtained by applying Edmonds’ Algorithm to an input graph \(G\) . Show that:
+
+\begin{tcolorbox}
+16.5.13 设 \(B\) 为将Edmonds算法应用于输入图 \(G\) 后得到的障碍集，证明:
+\end{tcolorbox}
+
+a) every even component of \(G - B\) has a perfect matching,
+
+\begin{tcolorbox}
+a) \(G - B\) 的每个偶分量都存在完美匹配，
+\end{tcolorbox}
+
+b) every odd component of \(G - B\) is hypomatchable,
+
+\begin{tcolorbox}
+b) \(G - B\) 的每个奇分量都是欠可匹配的，
+\end{tcolorbox}
+
+c) a vertex \(v\) of \(G\) is inessential if and only if it belongs to an odd component of \(G - B,\)
+
+\begin{tcolorbox}
+c) 当且仅当顶点 \(v\) 属于 \(G - B,\) 的奇分量时，该顶点是 \(G\) 的非本质顶点
+\end{tcolorbox}
+
+d) \(B\) is the set of all essential vertices that have some inessential neighbour.
+
+\begin{tcolorbox}
+d) \(B\) 是所有拥有非本质邻接顶点的本质顶点构成的集合
+\end{tcolorbox}
+
+(Gallai (1964a) was the first to show that every graph has a barrier satisfying the above conditions.)
+
+\begin{tcolorbox}
+(Gallai (1964a) 最先证明了每个图都存在满足上述条件的障碍集。)
+\end{tcolorbox}
+\end{comment}
+\section{Related Reading【延伸阅读】}
+
+
+Stable Sets in Claw-Free Graphs
+
+\begin{tcolorbox}
+无爪图中的稳定集
+\end{tcolorbox}
+
+Maximum stable sets in line graphs can be determined in polynomial time, by virtue of Edmonds' Algorithm (described in Section 16.5), because a stable set in a line graph \(L\left( G\right)\) corresponds to a matching in \(G\) . More generally, there exist polynomial-time algorithms for finding maximum stable sets in claw-free graphs, a class which includes all line graphs (see Minty (1980), Sbihi (1980), or Lovász and Plummer (1986)).
+
+\begin{tcolorbox}
+借助Edmonds算法(见第16.5节)，可以在多项式时间内确定线图中的最大稳定集，因为线图 \(L\left( G\right)\) 中的稳定集对应于 \(G\) 中的匹配。更广泛地说，存在多项式时间算法可用于在无爪图(包含所有线图的图类)中寻找最大稳定集(参见Minty (1980)、Sbihi (1980)或Lovász与Plummer (1986))。
+\end{tcolorbox}
+
+\section*{TRANSVERSAL MATROIDS}
+
+\begin{tcolorbox}
+\section*{横贯拟阵}
+\end{tcolorbox}
+
+Let \(G \mathrel{\text{ := }} G\left\lbrack  {X,Y}\right\rbrack\) be a bipartite graph. A subset \(S\) of \(X\) is matchable with a subset of \(T\) of \(Y\) if there is a matching in \(G\) which covers \(S \cup  T\) and no other vertices. A subset of \(X\) is matchable if it is matchable with some subset of \(Y\) . Edmonds and Fulkerson (1965) showed that the matchable subsets of \(X\) are the independent sets of a matroid on \(X\) ; matroids that arise in this manner are called transversal matroids. Various results described in Section 16.2 may be seen as properties of transversal matroids. For example, the König-Ore Formula (Exercise 16.2.8) is an expression for the rank of this matroid.
+
+\begin{tcolorbox}
+设 \(G \mathrel{\text{ := }} G\left\lbrack  {X,Y}\right\rbrack\) 为二分图。若存在 \(G\) 中的匹配能覆盖 \(S \cup  T\) 而不覆盖其他顶点，则称 \(X\) 的子集 \(S\) 可与 \(Y\) 的某个子集匹配。Edmonds和Fulkerson (1965)证明了 \(X\) 的可匹配子集构成了 \(X\) 上拟阵的独立集，这类拟阵称为横贯拟阵。第16.2节所述的多个结论可视为横贯拟阵的性质，例如König-Ore公式(习题16.2.8)即为该拟阵秩的表达式。
+\end{tcolorbox}
+
+\section*{RADO's THEOREM}
+
+\begin{tcolorbox}
+\section*{Rado定理}
+\end{tcolorbox}
+
+Let \(G \mathrel{\text{ := }} G\left\lbrack  {X,Y}\right\rbrack\) be a bipartite graph, and let \(M\) be a matroid defined on \(Y\) with rank function \(r\) . As a far-reaching generalization of Hall’s Theorem (16.4), Rado (1942) showed that \(X\) is matchable with a subset of \(Y\) which is independent in the matroid \(M\) if and only if \(r\left( {N\left( S\right) }\right)  \geq  \left| S\right|\) , for all \(S \subseteq  X\) . Many variants and applications of Rado's Theorem can be found in Welsh (1976).
+
+\begin{tcolorbox}
+设 \(G \mathrel{\text{ := }} G\left\lbrack  {X,Y}\right\rbrack\) 为二分图， \(M\) 是定义在 \(Y\) 上具有秩函数 \(r\) 的拟阵。作为Hall定理(16.4)的深远推广，Rado (1942)证明了:当且仅当对所有 \(S \subseteq  X\) 满足 \(r\left( {N\left( S\right) }\right)  \geq  \left| S\right|\) 时， \(X\) 可与拟阵 \(M\) 中独立的 \(Y\) 子集匹配。Welsh (1976)中记载了Rado定理的多种变体及应用。
+\end{tcolorbox}
+
+\section*{Pfaffians}
+
+\begin{tcolorbox}
+\section*{普法夫式}
+\end{tcolorbox}
+
+Let \(D \mathrel{\text{ := }} \left( {V,A}\right)\) be a strict digraph, and let \(\left\{  {{x}_{a} : a \in  A}\right\}\) be a set of variables associated with the arcs of \(D\) . The Tutte matrix of \(D\) is the \(n \times  n\) skew-symmetric matrix \(\mathbf{T} = \left( {t}_{uv}\right)\) defined by:
+
+\begin{tcolorbox}
+设 \(D \mathrel{\text{ := }} \left( {V,A}\right)\) 为严格有向图， \(\left\{  {{x}_{a} : a \in  A}\right\}\) 是与 \(D\) 的弧相关联的变量集。 \(D\) 的Tutte矩阵是由以下定义的 \(n \times  n\) 阶斜对称矩阵 \(\mathbf{T} = \left( {t}_{uv}\right)\) :
+\end{tcolorbox}
+
+\[
+{t}_{uv} \mathrel{\text{ := }} \begin{cases} 0 & \text{ if }u\text{ and }v\text{ are not adjacent in }D, \\  {x}_{a} & \text{ if }a = \left( {u,v}\right) , \\   - {x}_{a} & \text{ if }a = \left( {v,u}\right) . \end{cases}
+\]
+
+Because \(\mathbf{T}\) is skew-symmetric, its determinant is zero when \(n\) is odd. But when \(n\) is even, say \(n = {2k}\) , the determinant of \(\mathbf{T}\) is the square of a certain polynomial, called the Pfaffian of \(\mathbf{T}\) , which may be defined as follows.
+
+\begin{tcolorbox}
+由于 \(\mathbf{T}\) 是斜对称矩阵，当 \(n\) 为奇数时其行列式为零。但当 \(n\) 为偶数时(例如 \(n = {2k}\) )， \(\mathbf{T}\) 的行列式可表示为某个多项式的平方，该多项式称为 \(\mathbf{T}\) 的普法夫行列式(Pfaffian)，其定义如下。
+\end{tcolorbox}
+
+For any perfect matching \(M \mathrel{\text{ := }} \left\{  {{a}_{1},{a}_{2},\ldots ,{a}_{k}}\right\}\) of \(D\) , where \({a}_{i} \mathrel{\text{ := }} \left( {{u}_{i},{v}_{i}}\right)\) , \(1 \leq  i \leq  k\) , let \(\pi \left( M\right)\) denote the product \({t}_{{u}_{1}{v}_{1}}{t}_{{u}_{2}{v}_{2}}\ldots {t}_{{u}_{k}{v}_{k}}\) and let \(\operatorname{sgn}\left( M\right)\) denote the sign of the permutation \(\left( {{u}_{1}{v}_{1}{u}_{2}{v}_{2}\ldots {u}_{k}{v}_{k}}\right)\) . (Observe that \(\operatorname{sgn}\left( M\right)\) does not depend on the order in which the elements of \(M\) are listed.) The Pfaffian of \(\mathbf{T}\) is the sum of \(\operatorname{sgn}\left( M\right) \pi \left( M\right)\) taken over all perfect matchings \(M\) of \(D\) .
+
+\begin{tcolorbox}
+对于 \(D\) 的任意完美匹配 \(M \mathrel{\text{ := }} \left\{  {{a}_{1},{a}_{2},\ldots ,{a}_{k}}\right\}\) (其中 \({a}_{i} \mathrel{\text{ := }} \left( {{u}_{i},{v}_{i}}\right)\) 、 \(1 \leq  i \leq  k\) )，令 \(\pi \left( M\right)\) 表示乘积 \({t}_{{u}_{1}{v}_{1}}{t}_{{u}_{2}{v}_{2}}\ldots {t}_{{u}_{k}{v}_{k}}\) ， \(\operatorname{sgn}\left( M\right)\) 表示置换 \(\left( {{u}_{1}{v}_{1}{u}_{2}{v}_{2}\ldots {u}_{k}{v}_{k}}\right)\) 的符号。(注意 \(\operatorname{sgn}\left( M\right)\) 的值不依赖于 \(M\) 中元素的排列顺序。) \(\mathbf{T}\) 的普法夫行列式即对所有完美匹配 \(M\) 的 \(\operatorname{sgn}\left( M\right) \pi \left( M\right)\) 求和。
+\end{tcolorbox}
+
+Now, a polynomial in indeterminates is zero if and only if it is identically zero. Thus the digraph \(D\) has a perfect matching if and only if the Pfaffian of \(\mathbf{T}\) is nonzero. Because the determinant of \(\mathbf{T}\) is the square of its Pfaffian, it follows that \(D\) has a perfect matching if and only if \(\det \mathbf{T} \neq  0\) . Tutte’s original proof of Theorem 16.13 was based on an ingenious exploitation of this fact (see Tutte (1998) for a delightful account of how he was led to this discovery). In more recent times, properties of the Tutte matrix have played surprisingly useful roles both in the theory of graphs and in its algorithmic applications; see, for example, Lovász and Plummer (1986), McCuaig (2000), and Robertson et al. (1999).
+
+\begin{tcolorbox}
+由于不定元多项式为零当且仅当它恒等于零，因此有向图 \(D\) 存在完美匹配当且仅当其普法夫行列式 \(\mathbf{T}\) 非零。又因 \(\mathbf{T}\) 的行列式是其普法夫行列式的平方，故 \(D\) 存在完美匹配等价于 \(\det \mathbf{T} \neq  0\) 。Tutte在定理16.13的原始证明中巧妙运用了这一性质(参见Tutte(1998)关于该发现过程的精彩论述)。近年来，Tutte矩阵的性质在图论及其算法应用中展现出惊人的实用性，相关研究可参阅Lovász与Plummer(1986)、McCuaig(2000)及Robertson等人(1999)的著作。
+\end{tcolorbox}

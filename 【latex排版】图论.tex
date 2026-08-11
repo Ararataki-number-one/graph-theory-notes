@@ -1,0 +1,232 @@
+%\documentclass[color=black,thmcnt=section,mode=simple,lang=cn,11pt]{elegantbook}%简单黑
+%\documentclass[thmcnt=section,mode=simple,lang=cn,12pt]{elegantbook}%简单炫彩
+%% <latex-workbench:begin id="class" version="1">
+\documentclass[pad,thmcnt=section,lang=en,12pt]{elegantbook}
+%% <latex-workbench:end id="class">%炫彩
+\usepackage{ctex}
+\usepackage{etoc}
+\usepackage[normalem]{ulem}  % 允许自动换行的下划线
+\renewcommand{\ULthickness}{0.8pt} % 粗细（越大越粗）
+\renewcommand{\ULdepth}{5pt}     % 下划线位置
+
+\title{图论}
+%\subtitle{第三章——向量组}
+\bioinfo{重排}{暗恋Strenry}
+
+\extrainfo{不要以为抹消过去，重新来过，即可发生什么改变。—— 比企谷八幡}
+
+\date{\today}
+
+\setcounter{tocdepth}{3}
+
+\usepackage{bm} % 提供 \bm
+
+%\cover{cover.jpg}
+\usepackage{sudoku}
+\usepackage{rotating}
+\usepackage{float}
+% 本文档命令
+\usepackage{array}
+\newcommand{\ccr}[1]{\makecell{{\color{#1}\rule{1cm}{1cm}}}}
+
+\usepackage{fontspec}
+\setCJKmainfont[
+  Path = {./},                % 字体文件放在当前目录
+  BoldFont = {FZXBSJW.TTF},   % 项目里的文件
+  ItalicFont = {simsun.ttc}   % 项目里的文件
+]{simsun.ttc}
+% 修改标题页的橙色带
+%\definecolor{customcolor}{RGB}{32,178,170}
+%\colorlet{coverlinecolor}{customcolor}
+
+% \setlength{\abovedisplayskip}{10pt}
+% \setlength{\belowdisplayskip}{10pt}
+
+
+\usepackage[many]{tcolorbox}
+\newtcolorbox{hlbox}{colback=yellow!30,boxrule=0pt,arc=2pt,auto outer arc,
+breakable,enhanced}
+
+
+\usepackage{algorithm}
+\usepackage{algpseudocode} % algorithmicx 的伪代码宏
+% 可选：把 Require/Ensure 改成中文
+\algrenewcommand\algorithmicrequire{\textbf{Input:}}
+\algrenewcommand\algorithmicensure{\textbf{Output:}}
+
+
+\begin{document}
+\setcounter{tocdepth}{1} % 0=chapter, 1=section, 2=subsection, 3=subsubsection, ...
+%\maketitle
+\frontmatter
+
+\tableofcontents
+
+\mainmatter
+
+
+%\input{output.tex}
+%\chapter*{Preface【前言】}
+
+\chapter{Graphs【图】}
+\input{【第1章】Graphs.tex}
+
+\setcounter{chapter}{1}
+\chapter{Subgraphs【子图】}
+\input{【第2章】subgraph.tex}
+
+\setcounter{chapter}{2}
+\chapter{Connected Graphs连通图}
+\input{【第3章】Connected Graphs连通图.tex}
+
+\setcounter{chapter}{3}
+\chapter{Tree【树】}
+\input{【第4章】Tree.tex}
+
+\setcounter{chapter}{4}
+\chapter{Nonseparable Graphs【不可分图】}
+%\input{【第5章】Nonseparable_Graphs.tex}
+
+\setcounter{chapter}{5}
+\chapter{Tree-Search Algorithms【树搜索算法】}
+%\input{【第6章】树搜索算法}
+
+\setcounter{chapter}{6}
+\chapter{Flows in Networks【网络流】}
+%\input{【第7章】网络流.tex}
+
+\setcounter{chapter}{8}
+\chapter{Connectivity【连通性】}
+% 生成当前层级（Chapter）下的局部目录
+\localtableofcontents
+\input{【第9章】Connectivity.tex}
+
+\setcounter{chapter}{9}
+\chapter{Planar Graphs【平面图】}
+\localtableofcontents
+\input{【第10章】平面图.tex}
+
+\setcounter{chapter}{10}
+\chapter{The Four-Colour Problem【四色问题】}
+%\input{【第11章】四色定理.tex}
+
+\setcounter{chapter}{11}
+\chapter{ Stable Sets and Cliques【稳定集与团】}
+\input{【第12章】Stable_sets_and_cliques.tex}
+
+\setcounter{chapter}{12}
+\chapter{ The Probabilistic Method【概率方法】}
+%\input{【第13章】The Probabilistic Method.tex}
+
+\setcounter{chapter}{13}
+\chapter{ Vertex Colourings【顶点着色】}
+\input{【第14章】Vertex Colourings.tex}
+
+\setcounter{chapter}{14}
+\chapter{ Colourings of Maps【地图着色】}
+%\input{【第15章】Colourings of Maps.tex}
+
+\setcounter{chapter}{15}
+\chapter{ Matchings【匹配】}
+%\input{【第16章】Matchings.tex}
+
+\setcounter{chapter}{16}
+\chapter{ Edge Colourings【边着色】}
+%\input{【第17章】Edge Colourings.tex}
+
+\setcounter{chapter}{17}
+\chapter{ Hamilton Cycles【哈密顿圈】}
+%\input{【第18章】Hamilton Cycles.tex}
+
+\setcounter{chapter}{18}
+\chapter{ Coverings and Packings in Directed Graphs}
+
+\setcounter{chapter}{19}
+\chapter{ Electrical Networks}
+
+\setcounter{chapter}{20}
+\chapter{ Integer Flows and Coverings}
+
+
+
+\chapter{Homework}
+
+
+\textbf{Homework2:}
+\begin{enumerate}
+  \item Show that if \( G \) is simple and connected,but not complete,then
+  \( G \) contains an induced path of length two.
+  
+  \item Let \( G \) be an acyclic graph of order \( n \) . Show that
+  \( e\left( G\right)  = n - c\left( G\right) . \)
+  
+  \item Let \( G \) be a graph of order \( n \) and size \( m \) . Prove that \( m \leq  \frac{{n}^{2}}{4} \) if \( G \)
+  is triangle-free. (A graph is triangle-free if it contains no
+  triangles.)
+\end{enumerate}
+
+
+\begin{enumerate}
+  \item 设 \(G\) 为简单连通图，且 \(G\) 非完全。取最大度顶点 \(v_0\)，令 \(d(v_0)=d\)，其邻点为 \(v_1,v_2,\dots,v_d\)。
+  
+  \begin{itemize}
+    \item 若 \(d(v_0)=n-1\)，则 \(v_0\) 与其余所有顶点相邻。因 \(G\) 非完全，存在两点 \(v_i,v_j\)（\(i\ne j\)）彼此不相邻，于是三点 \(v_i,v_0,v_j\) 构成一条长度为 \(2\) 的诱导路（因为 \(v_iv_j\notin E(G)\)）。
+    \item 若 \(d(v_0)<n-1\)，则存在 \(v_k\in V\setminus\{v_0,v_1,\dots,v_d\}\) 使得 \(v_0v_k\notin E(G)\)。由连通性，取一条从 \(v_k\) 到 \(v_0\) 的路，设其倒数第二个顶点为 \(v_j\),倒数第三个是$v_m$。则 \(v_j\in\{v_1,\dots,v_d\}\) 且 \(v_jv_m\in E(G)\)。于是 \(v_0,v_j,v_m\) 构成长度为 \(2\) 的诱导路（因为 \(v_0v_m\notin E(G)\)）。
+  \end{itemize}
+  故 \(G\) 含有长度为 \(2\) 的诱导路。
+
+  \item 设 \(G\) 为无环图。记其连通分支个数为 \(k=c(G)\)，各分支为 \(G[V_1],G[V_2],\dots,G[V_k]\)。由于无环，每个连通分支都是树，故
+  \[
+    e\bigl(G[V_i]\bigr)=|V_i|-1\quad (i=1,\dots,k).
+  \]
+  因此
+  \[
+    e(G)=\sum_{i=1}^k e\bigl(G[V_i]\bigr)
+    =\sum_{i=1}^k (|V_i|-1)
+    =\Bigl(\sum_{i=1}^k |V_i|\Bigr)-k
+    = n-c(G).
+  \]
+
+  \item 设 \(\Delta(G)=d\)，取最大度顶点 \(v_0\)，其邻居为 \(v_1,\dots,v_d\)。因为 \(G\) 无三角形，集合 \(\{v_1,\dots,v_d\}\) 内两两不相邻（否则与 \(v_0\) 形成三角形）。对任意 \(v\in V\setminus\{v_0,v_1,\dots,v_d\}\)，若 \(d(v)\le d\)，进行如下操作：删除 \(v\) 原有的所有边，再把 \(v\) 与 \(v_1,\dots,v_d\) 全部连接。该操作不产生三角形，且不减少边数。重复此过程，得到一张图 \(\widehat G\)，其边均位于二分集 \(\{v_1,\dots,v_d\}\) 与 \(V\setminus\{v_1,\dots,v_d\}\) 之间，故
+  \[
+    m(\widehat G)\le d\,(n-d).
+  \]
+  因每步操作不减边，\(m(G)\le m(\widehat G)\le d(n-d)\)。又 \(1\le d\le n-1\)，于是
+  \[
+    m(G)\le \max_{1\le d\le n-1} d(n-d)=\frac{n^2}{4}.
+  \]
+\end{enumerate}
+
+\begin{enumerate}
+  \item Let \(G\) be a simple connected graph that is not complete. Choose a vertex \(v_0\) of maximum degree, write \(d(v_0)=d\), and denote its neighbors by \(v_1,v_2,\dots,v_d\).
+  
+  \begin{itemize}
+    \item If \(d(v_0)=n-1\), then \(v_0\) is adjacent to every other vertex. Since \(G\) is not complete, there exist two vertices \(v_i,v_j\) (\(i\ne j\)) that are not adjacent to each other. Hence the three vertices \(v_i,v_0,v_j\) form an induced path of length \(2\) (because \(v_iv_j\notin E(G)\)).
+    \item If \(d(v_0)<n-1\), then there exists \(v_k\in V\setminus\{v_0,v_1,\dots,v_d\}\) with \(v_0v_k\notin E(G)\). By connectivity, take a path from \(v_k\) to \(v_0\), and let its penultimate vertex be \(v_j\). let its third-to-last vertex be \(v_m\)，Then \(v_j\in\{v_1,\dots,v_d\}\) and \(v_jv_m\in E(G)\). Thus \(v_0,v_j,v_m\) form an induced path of length \(2\) (since \(v_0v_m\notin E(G)\)).
+  \end{itemize}
+  Therefore \(G\) contains an induced path of length \(2\).
+
+  \item Let \(G\) be acyclic. Denote the number of connected components by \(k=c(G)\), and write them as \(G[V_1],G[V_2],\dots,G[V_k]\). Since \(G\) is acyclic, each component is a tree, hence
+  \[
+    e\bigl(G[V_i]\bigr)=|V_i|-1\quad (i=1,\dots,k).
+  \]
+  Therefore
+  \[
+    e(G)=\sum_{i=1}^k e\bigl(G[V_i]\bigr)
+    =\sum_{i=1}^k (|V_i|-1)
+    =\Bigl(\sum_{i=1}^k |V_i|\Bigr)-k
+    = n-c(G).
+  \]
+
+  \item Let \(\Delta(G)=d\), and choose a vertex \(v_0\) of maximum degree with neighbors \(v_1,\dots,v_d\). Because \(G\) is triangle-free, the set \(\{v_1,\dots,v_d\}\) is independent (otherwise any edge among them would create a triangle with \(v_0\)). For any \(v\in V\setminus\{v_0,v_1,\dots,v_d\}\), if \(d(v)\le d\), perform the following operation: delete all edges incident to \(v\), and then join \(v\) to each of \(v_1,\dots,v_d\). This operation creates no triangles and does not decrease the number of edges. Repeating this process yields a graph \(\widehat G\) whose edges all lie between the bipartition \(\{v_1,\dots,v_d\}\) and \(V\setminus\{v_1,\dots,v_d\}\). Hence
+  \[
+    m(\widehat G)\le d\,(n-d).
+  \]
+  Since each step does not reduce the number of edges, \(m(G)\le m(\widehat G)\le d(n-d)\). As \(1\le d\le n-1\), we obtain
+  \[
+    m(G)\le \max_{1\le d\le n-1} d(n-d)=\frac{n^2}{4}.
+  \]
+\end{enumerate}
+
+
+\end{document}

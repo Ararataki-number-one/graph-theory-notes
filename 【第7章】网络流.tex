@@ -1,0 +1,1116 @@
+
+\section{Transportation Networks【运输网络】}
+
+
+
+Transportation networks that are used to ship commodities from their production centres to their markets can be most effectively analysed when viewed as digraphs that possess additional structure. The resulting theory has a wide range of interesting applications and ramifications. We present here the basic elements of this important topic.
+
+\begin{tcolorbox}
+将商品从生产中心运输至市场的交通网络，若视为具有附加结构的有向图进行分析最为有效。该理论衍生出大量有趣的应用与分支。本文阐述这一重要主题的基础要素。
+\end{tcolorbox}
+
+A network \(N \mathrel{\text{ := }} N\left( {x,y}\right)\) is a digraph \(D\) (the underlying digraph of \(N\) ) with two distinguished vertices, a source \(x\) and a sink \(y\) , together with a nonnegative real-valued function \(c\) defined on its arc set \(A\) . The vertex \(x\) corresponds to a production centre, and the vertex \(y\) to a market. The remaining vertices are called intermediate vertices, and the set of these vertices is denoted by \(I\) . The function \(c\) is the capacity function of \(N\) and its value on an arc \(a\) the capacity of \(a\) . The capacity of an arc may be thought of as representing the maximum rate at which a commodity can be transported along it. It is convenient to allow arcs of infinite capacity, along which commodities can be transported at any desired rate. Of course, in practice, one is likely to encounter transportation networks with several production centres and markets, rather than just one. However, this more general situation can be reduced to the case of networks that have just one source and one sink by means of a simple device (see Exercise 7.1.3).
+
+\begin{tcolorbox}
+网络 \(N \mathrel{\text{ := }} N\left( {x,y}\right)\) 是由基础有向图 \(D\) (即 \(N\) 的底层有向图)构成的系统，包含两个特殊顶点——源点 \(x\) 与汇点 \(y\) ，以及定义在弧集 \(A\) 上的非负实值函数 \(c\) 。顶点 \(x\) 对应生产中心，顶点 \(y\) 对应市场。其余顶点称为中间顶点，其集合记作 \(I\) 。函数 \(c\) 是 \(N\) 的容量函数，其在弧 \(a\) 上的值称为 \(a\) 的容量。弧容量可理解为该弧能承载的商品最大传输速率。允许存在无限容量的弧将带来便利，此类弧可支持任意速率的商品传输。实际场景中常会遇到多生产中心与多市场的运输网络，但通过简单方法(参见练习7.1.3)可将其规约为单源点单汇点网络。
+\end{tcolorbox}
+
+We find the following notation useful. If \(f\) is a real-valued function defined on a set \(A\) , and if \(S \subseteq  A\) , we denote the sum \(\mathop{\sum }\limits_{{a \in  S}}f\left( a\right)\) by \(f\left( S\right)\) . Furthermore, when \(A\) is the arc set of a digraph \(D\) , and \(X \subseteq  V\) , we set
+
+\begin{tcolorbox}
+我们采用以下实用记号:若 \(f\) 是定义在集合 \(A\) 上的实值函数，且 \(S \subseteq  A\) 时，用 \(f\left( S\right)\) 表示求和式 \(\mathop{\sum }\limits_{{a \in  S}}f\left( a\right)\) 。当 \(A\) 为有向图 \(D\) 的弧集且 \(X \subseteq  V\) 时，我们设定
+\end{tcolorbox}
+
+\[
+{f}^{ + }\left( X\right)  \mathrel{\text{ := }} f\left( {{\partial }^{ + }\left( X\right) }\right) \text{ and }{f}^{ - }\left( X\right)  \mathrel{\text{ := }} f\left( {{\partial }^{ - }\left( X\right) }\right)
+\]
+
+\section*{FLOWS【流理论】}
+
+
+An$(x, y)$-flow (or simply a flow) in \(N\) is a real-valued function \(f\) defined on \(A\) satisfying the condition:
+
+\begin{tcolorbox}
+\(N\) 中的$(x, y)$-流(简称流)是定义在 \(A\) 上满足条件的实值函数 \(f\) :
+\end{tcolorbox}
+
+\[
+{f}^{ + }\left( v\right)  = {f}^{ - }\left( v\right) \;\text{ for all }\;v \in  I \tag{7.1}
+\]
+
+The value \(f\left( a\right)\) of \(f\) on an arc \(a\) can be likened to the rate at which material is transported along \(a\) by the flow \(f\) . Condition (7.1) requires that, for any intermediate vertex \(v\) , the rate at which material is transported into \(v\) is equal to the rate at which it is transported out of \(v\) . For this reason, it is known as the conservation condition.
+
+\begin{tcolorbox}
+流 \(f\) 在弧 \(a\) 上的值 \(f\left( a\right)\) 可类比为物质沿 \(a\) 的传输速率。守恒条件(7.1)要求:对任意中间顶点 \(v\) ，物质流入 \(v\) 的速率必须等于流出 \(v\) 的速率。
+\end{tcolorbox}
+
+A flow \(f\) is feasible if it satisfies, in addition, the capacity constraint:
+
+\begin{tcolorbox}
+若流 \(f\) 额外满足容量约束则称为可行流:
+\end{tcolorbox}
+
+\[
+0 \leq  f\left( a\right)  \leq  c\left( a\right) \text{ for all }a \in  A \tag{7.2}
+\]
+
+The upper bound in condition (7.2) imposes the natural restriction that the rate of flow along an arc cannot exceed the capacity of the arc. Throughout this chapter, the term flow always refers to one that is feasible.
+
+\begin{tcolorbox}
+条件(7.2)中的上界规定:弧的流量速率不得超过其容量。本章所述"流"均指可行流。
+\end{tcolorbox}
+
+Every network has at least one flow, because the function \(f\) defined by \(f\left( a\right)  \mathrel{\text{ := }}\) 0, for all \(a \in  A\) , clearly satisfies both (7.1) and (7.2); it is called the zero flow. A less trivial example of a flow is given in Figure 7.1. The flow along each arc is indicated in bold face, along with the capacity of the arc.
+
+\begin{tcolorbox}
+所有网络至少存在零流，即对所有 \(a \in  A\) 定义 \(f\left( a\right)  \mathrel{\text{ := }}\) 0的函数 \(f\) ，显然满足(7.1)与(7.2)。图7.1展示了非平凡流示例，各弧上的流量(粗体)与容量并列标注。
+\end{tcolorbox}
+
+\begin{center}
+\includegraphics[width=0.8\textwidth]{images/bo_d31e24n7aajc738tfcjg_64_323_1541_899_423_0.jpg}
+\end{center}
+\hspace*{3em} 
+
+Fig. 7.1. A flow in a network
+
+\begin{tcolorbox}
+图7.1 网络中的流
+\end{tcolorbox}
+
+If \(X\) is a set of vertices in a network \(N\) and \(f\) is a flow in \(N\) , then \({f}^{ + }\left( X\right)  - {f}^{ - }\left( X\right)\) is called the net flow out of \(X\) , and \({f}^{ - }\left( X\right)  - {f}^{ + }\left( X\right)\) the net flow into \(X\) , relative to \(f\) . The conservation condition (7.1) requires that the net flow \({f}^{ + }\left( v\right)  - {f}^{ - }\left( v\right)\) out of any intermediate vertex be zero, thus it is intuitively clear and not difficult to show that, relative to any(x, y)-flow \(f\) , the net flow \({f}^{ + }\left( x\right)  - {f}^{ - }\left( x\right)\) out of \(x\) is equal to the net flow \({f}^{ - }\left( y\right)  - {f}^{ + }\left( y\right)\) into \(y\) (Exercise 7.1.1b). This common quantity is called the value of \(f\) , denoted \(\operatorname{val}\left( f\right)\) . For example, the value of the flow indicated in Figure 7.1 is \(2 + 4 = 6\) . The value of a flow \(f\) may, in fact, be expressed as the net flow out of any subset \(X\) of \(V\) such that \(x \in  X\) and \(y \in  V \smallsetminus  X\) , as we now show.
+
+\begin{tcolorbox}
+若 \(X\) 是网络 \(N\) 中的顶点集， \(f\) 是 \(N\) 中的流，则称 \({f}^{ + }\left( X\right)  - {f}^{ - }\left( X\right)\) 为相对于 \(f\) 从 \(X\) 流出的净流量， \({f}^{ - }\left( X\right)  - {f}^{ + }\left( X\right)\) 为流入 \(X\) 的净流量。守恒条件(7.1)要求任何中间顶点的净流出量 \({f}^{ + }\left( v\right)  - {f}^{ - }\left( v\right)\) 为零，因此直观上易见且不难证明:对于任意(x, y)-流 \(f\) ，从 \(x\) 流出的净流量 \({f}^{ + }\left( x\right)  - {f}^{ - }\left( x\right)\) 等于流入 \(y\) 的净流量 \({f}^{ - }\left( y\right)  - {f}^{ + }\left( y\right)\) (习题7.1.1b)。该共同值称为流 \(f\) 的流量，记作 \(\operatorname{val}\left( f\right)\) 。例如图7.1所示流的流量为 \(2 + 4 = 6\) 。实际上，流 \(f\) 的流量可表示为从 \(V\) 的任意子集 \(X\) (满足 \(x \in  X\) 且 \(y \in  V \smallsetminus  X\) )流出的净流量，如下所示。
+\end{tcolorbox}
+
+\begin{proposition}
+ For any flow \(f\) in a network \(N\left( {x,y}\right)\) and any subset \(X\) of \(V\) such that \(x \in  X\) and \(y \in  V \smallsetminus  X\) ,
+
+\begin{tcolorbox}
+命题7.1 对于网络 \(N\left( {x,y}\right)\) 中的任意流 \(f\) ，以及 \(V\) 的任意子集 \(X\) (满足 \(x \in  X\) 且 \(y \in  V \smallsetminus  X\) )，
+\end{tcolorbox}
+
+\[
+\operatorname{val}\left( f\right)  = {f}^{ + }\left( X\right)  - {f}^{ - }\left( X\right)  \tag{7.3}
+\]
+
+\end{proposition}
+\begin{proof}
+From the definition of a flow and its value, we have
+
+\begin{tcolorbox}
+证明 根据流及其流量的定义可得
+\end{tcolorbox}
+
+\[
+{f}^{ + }\left( v\right)  - {f}^{ - }\left( v\right)  = \left\{  \begin{matrix} \operatorname{val}\left( f\right) & \text{ if }v = x \\  0 & \text{ if }v \in  X \smallsetminus  \{ x\}  \end{matrix}\right.
+\]
+
+Summing these equations over \(X\) and simplifying (Exercise 7.1.2), we obtain
+
+\begin{tcolorbox}
+将这些方程对 \(X\) 求和并简化(习题7.1.2)，可得
+\end{tcolorbox}
+
+\[
+\operatorname{val}\left( f\right)  = \mathop{\sum }\limits_{{v \in  X}}\left( {{f}^{ + }\left( v\right)  - {f}^{ - }\left( v\right) }\right)  = {f}^{ + }\left( X\right)  - {f}^{ - }\left( X\right)
+\]
+\end{proof}
+A flow in a network \(N\) is a maximum flow if there is no flow in \(N\) of greater value. Maximum flows are of obvious importance in the context of transportation networks. A network \(N\left( {x,y}\right)\) which has a directed(x, y)-path all of whose arcs are of infinite capacity evidently admits flows of arbitrarily large value. However, such networks do not arise in practice, and we assume that all the networks discussed here have maximum flows. We study the problem of finding such flows efficiently.
+
+\begin{tcolorbox}
+若网络 \(N\) 中不存在流量更大的流，则称该流为最大流。在运输网络背景下，最大流显然具有重要意义。若网络 \(N\left( {x,y}\right)\) 中存在所有弧均为无限容量的有向(x, y)-路径，则该网络显然允许任意大流量的流。然而实际应用中不会出现此类网络，我们假定本文讨论的所有网络均存在最大流。我们将研究如何高效求解最大流的问题。
+\end{tcolorbox}
+
+\begin{proposition}{MAXIMUM FLOW}
+Problem ： MAXIMUM FLOW
+
+\begin{tcolorbox}
+问题7.2 最大流问题
+\end{tcolorbox}
+
+GIVEN: a network \(N\left( {x,y}\right)\) ,
+
+\begin{tcolorbox}
+给定:网络 \(N\left( {x,y}\right)\) ，
+\end{tcolorbox}
+
+FIND: a maximum flow from \(x\) to \(y\) in \(N\) .
+
+\begin{tcolorbox}
+求解: \(N\) 中从 \(x\) 到 \(y\) 的最大流。
+\end{tcolorbox}
+\end{proposition}
+
+\section*{Cuts【割】}
+
+It is convenient to denote a digraph \(D\) with two distinguished vertices \(x\) and \(y\) by \(D\left( {x,y}\right)\) . An(x, y)-cut in a digraph \(D\left( {x,y}\right)\) is an outcut \({\partial }^{ + }\left( X\right)\) such that \(x \in  X\) and \(y \in  V \smallsetminus  X\) , and a cut in a network \(N\left( {x,y}\right)\) is an(x, y)-cut in its underlying digraph. We also say that such a cut separates \(y\) from \(x\) . In the network of Figure 7.2, the heavy lines indicate a cut \({\partial }^{ + }\left( X\right)\) , where \(X\) is the set of solid vertices. The capacity of a cut \(K \mathrel{\text{ := }} {\partial }^{ + }\left( X\right)\) is the sum of the capacities of its arcs, \({c}^{ + }\left( X\right)\) . We denote the capacity of \(K\) by \(\operatorname{cap}\left( K\right)\) . The cut indicated in Figure 7.2 has capacity \(3 + 7 + 1 + 5 = {16}.\)
+
+\begin{tcolorbox}
+用 \(D\left( {x,y}\right)\) 表示含两个特定顶点 \(x\) 和 \(y\) 的有向图较为便利。有向图 \(D\left( {x,y}\right)\) 中的(x, y)-割是指满足 \(x \in  X\) 且 \(y \in  V \smallsetminus  X\) 的外割 \({\partial }^{ + }\left( X\right)\) ，而网络 \(N\left( {x,y}\right)\) 中的割是指其基础有向图中的(x, y)-割。我们也称该割将 \(y\) 与 \(x\) 分离。图7.2网络中，粗线表示割 \({\partial }^{ + }\left( X\right)\) ，其中 \(X\) 为实心顶点集。割 \(K \mathrel{\text{ := }} {\partial }^{ + }\left( X\right)\) 的容量是其各弧容量之和 \({c}^{ + }\left( X\right)\) ，记作 \(\operatorname{cap}\left( K\right)\) 。图7.2所示割的容量为 \(3 + 7 + 1 + 5 = {16}.\)
+\end{tcolorbox}
+
+\begin{center}
+\includegraphics[width=0.8\textwidth]{images/bo_d31e24n7aajc738tfcjg_66_325_179_897_427_0.jpg}
+\end{center}
+\hspace*{3em} 
+
+Fig. 7.2. A cut in a network
+
+\begin{tcolorbox}
+图7.2. 网络中的割
+\end{tcolorbox}
+
+Flows and cuts are related in a simple fashion: the value of any(x, y)-flow is bounded above by the capacity of any cut separating \(y\) from \(x\) . In proving this inequality, it is convenient to call an arc \(af\) -zero if \(f\left( a\right)  = 0,f\) -positive if \(f\left( a\right)  > 0\) , \(f\) -unsaturated if \(f\left( a\right)  < c\left( a\right)\) , and \(f\) -saturated if \(f\left( a\right)  = c\left( a\right)\) .
+
+\begin{tcolorbox}
+流与割以一种简单方式相关联:任何(x, y)-流的值都受限于将 \(y\) 与 \(x\) 分离的任何割的容量。在证明这一不等式时，可方便地将弧 \(af\) 称为:若 \(f\left( a\right)  = 0,f\) 则为正，若 \(f\left( a\right)  > 0\) 则为非饱和，若 \(f\) 则为非饱和，若 \(f\left( a\right)  < c\left( a\right)\) 则为饱和。
+\end{tcolorbox}
+
+\begin{theorem}
+ For any flow \(f\) and any cut \(K \mathrel{\text{ := }} {\partial }^{ + }\left( X\right)\) in a network \(N\) ,
+
+\begin{tcolorbox}
+定理7.3 对于网络 \(N\) 中的任意流 \(f\) 和任意割 \(K \mathrel{\text{ := }} {\partial }^{ + }\left( X\right)\) ，
+\end{tcolorbox}
+
+\[
+\operatorname{val}\left( f\right)  \leq  \operatorname{cap}\left( K\right)
+\]
+
+Furthermore, equality holds in this inequality if and only if each arc in \({\partial }^{ + }\left( X\right)\) is \(f\) -saturated and each arc in \({\partial }^{ - }\left( X\right)\) is \(f\) -zero.
+
+\begin{tcolorbox}
+此外，当且仅当 \({\partial }^{ + }\left( X\right)\) 中的每条弧均为 \(f\) -饱和且 \({\partial }^{ - }\left( X\right)\) 中的每条弧均为 \(f\) -零时，该不等式取等号。
+\end{tcolorbox}
+
+
+\end{theorem}
+\begin{proof}
+ By (7.2),
+
+\begin{tcolorbox}
+证明 根据(7.2)，
+\end{tcolorbox}
+
+\[
+{f}^{ + }\left( X\right)  \leq  {c}^{ + }\left( X\right) \text{ and }{f}^{ - }\left( X\right)  \geq  0 \tag{7.4}
+\]
+
+Thus, applying Proposition 7.1,
+
+\begin{tcolorbox}
+因此，应用命题7.1，
+\end{tcolorbox}
+
+\[
+\operatorname{val}\left( f\right)  = {f}^{ + }\left( X\right)  - {f}^{ - }\left( X\right)  \leq  {c}^{ + }\left( X\right)  = \operatorname{cap}\left( K\right)
+\]
+
+We have \(\operatorname{val}\left( f\right)  = \operatorname{cap}\left( K\right)\) if and only if equality holds in (7.4), that is, if and only if each arc of \({\partial }^{ + }\left( X\right)\) is \(f\) -saturated and each arc of \({\partial }^{ - }\left( X\right)\) is \(f\) -zero.
+
+\begin{tcolorbox}
+当且仅当(7.4)式取等号时，我们有 \(\operatorname{val}\left( f\right)  = \operatorname{cap}\left( K\right)\) ，即当且仅当 \({\partial }^{ + }\left( X\right)\) 的每条弧均为 \(f\) -饱和且 \({\partial }^{ - }\left( X\right)\) 的每条弧均为 \(f\) -零。
+\end{tcolorbox}
+\end{proof}
+
+A cut \(K\) in a network \(N\) is a minimum cut if no cut in \(N\) has a smaller capacity.
+
+\begin{tcolorbox}
+若网络 \(N\) 中不存在容量更小的割，则称割 \(K\) 为最小割。
+\end{tcolorbox}
+
+\begin{corollary}
+ Let \(f\) be a flow and \(K\) a cut. If \(\operatorname{val}\left( f\right)  = \operatorname{cap}\left( K\right)\) , then \(f\) is a maximum flow and \(K\) is a minimum cut.
+
+\begin{tcolorbox}
+推论7.4 设 \(f\) 为流， \(K\) 为割。若 \(\operatorname{val}\left( f\right)  = \operatorname{cap}\left( K\right)\) ，则 \(f\) 是最大流且 \(K\) 是最小割。
+\end{tcolorbox}
+\end{corollary}
+
+\begin{proof}
+Let \({f}^{ * }\) be a maximum flow and \({K}^{ * }\) a minimum cut. By Theorem 7.3,
+
+\begin{tcolorbox}
+证明 设 \({f}^{ * }\) 为最大流， \({K}^{ * }\) 为最小割。根据定理7.3，
+\end{tcolorbox}
+
+\[
+\operatorname{val}\left( f\right)  \leq  \operatorname{val}\left( {f}^{ * }\right)  \leq  \operatorname{cap}\left( {K}^{ * }\right)  \leq  \operatorname{cap}\left( K\right)
+\]
+
+But, by hypothesis, \(\operatorname{val}\left( f\right)  = \operatorname{cap}\left( K\right)\) . It follows that \(\operatorname{val}\left( f\right)  = \operatorname{val}\left( {f}^{ * }\right)\) and \(\operatorname{cap}\left( {K}^{ * }\right)  = \operatorname{cap}\left( K\right)\) . Thus \(f\) is a maximum flow and \(K\) is a minimum cut.
+
+\begin{tcolorbox}
+但根据假设， \(\operatorname{val}\left( f\right)  = \operatorname{cap}\left( K\right)\) 。由此可得 \(\operatorname{val}\left( f\right)  = \operatorname{val}\left( {f}^{ * }\right)\) 且 \(\operatorname{cap}\left( {K}^{ * }\right)  = \operatorname{cap}\left( K\right)\) 。因此 \(f\) 是最大流， \(K\) 是最小割。
+\end{tcolorbox}
+\end{proof}
+
+
+\vspace{1cm}
+\phantomsection
+\addcontentsline{toc}{section}{习题 7.1}
+{\centering\LARGE\bfseries 习题 7.1\par}
+\vspace{0.3cm}
+
+
+\begin{comment}
+
+\(\star\) 7.1.1 Let \(D = \left( {V,A}\right)\) be a digraph and \(f\) a real-valued function on \(A\) . Show that:
+
+\begin{tcolorbox}
+\(\star\) 7.1.1 设 \(D = \left( {V,A}\right)\) 为有向图， \(f\) 为 \(A\) 上的实值函数。证明:
+\end{tcolorbox}
+
+a) \(\sum \left\{  {{f}^{ + }\left( v\right)  : v \in  V}\right\}   = \sum \left\{  {{f}^{ - }\left( v\right)  : v \in  V}\right\}\) ,
+
+b) if \(f\) is an(x, y)-flow, the net flow \({f}^{ + }\left( x\right)  - {f}^{ - }\left( x\right)\) out of \(x\) is equal to the net flow \({f}^{ - }\left( y\right)  - {f}^{ + }\left( y\right)\) into \(y\) . \(\star  {7.1.2}\)
+
+\begin{tcolorbox}
+b) 若 \(f\) 是(x, y)-流，则从 \(x\) 流出的净流量 \({f}^{ + }\left( x\right)  - {f}^{ - }\left( x\right)\) 等于流入 \(y\) 的净流量 \({f}^{ - }\left( y\right)  - {f}^{ + }\left( y\right)\) 。 \(\star  {7.1.2}\)
+\end{tcolorbox}
+
+a) Show that, for any flow \(f\) in a network \(N\) and any set \(X \subseteq  V\) ,
+
+\begin{tcolorbox}
+a) 证明对于网络 \(N\) 中的任意流 \(f\) 和任意集合 \(X \subseteq  V\) ，
+\end{tcolorbox}
+
+\[
+\mathop{\sum }\limits_{{v \in  X}}\left( {{f}^{ + }\left( v\right)  - {f}^{ - }\left( v\right) }\right)  = {f}^{ + }\left( X\right)  - {f}^{ - }\left( X\right)
+\]
+
+b) Give an example of a flow \(f\) in a network such that \(\mathop{\sum }\limits_{{v \in  X}}{f}^{ + }\left( v\right)  \neq  {f}^{ + }\left( X\right)\) and \(\mathop{\sum }\limits_{{v \in  X}}{f}^{ - }\left( v\right)  \neq  {f}^{ - }\left( X\right)\) .
+
+\begin{tcolorbox}
+b) 举例说明网络中存在流 \(f\) 使得 \(\mathop{\sum }\limits_{{v \in  X}}{f}^{ + }\left( v\right)  \neq  {f}^{ + }\left( X\right)\) 且 \(\mathop{\sum }\limits_{{v \in  X}}{f}^{ - }\left( v\right)  \neq  {f}^{ - }\left( X\right)\) 。
+\end{tcolorbox}
+
+\(\star\) 7.1.3 Let \(N \mathrel{\text{ := }} N\left( {X,Y}\right)\) be a network with source set \(X\) and sink set \(Y\) . Construct a new network \({N}^{\prime } \mathrel{\text{ := }} {N}^{\prime }\left( {x,y}\right)\) as follows.
+
+\begin{tcolorbox}
+\(\star\) 7.1.3 设 \(N \mathrel{\text{ := }} N\left( {X,Y}\right)\) 为一个具有源点集 \(X\) 和汇点集 \(Y\) 的网络。按如下方式构造新网络 \({N}^{\prime } \mathrel{\text{ := }} {N}^{\prime }\left( {x,y}\right)\) 。
+\end{tcolorbox}
+
+Adjoin two new vertices \(x\) and \(y\) .
+
+\begin{tcolorbox}
+添加两个新顶点 \(x\) 和 \(y\) 。
+\end{tcolorbox}
+
+\(\vartriangleright\) Join \(x\) to each source by an arc of infinite capacity.
+
+\begin{tcolorbox}
+\(\vartriangleright\) 通过无限容量弧将 \(x\) 连接到每个源点。
+\end{tcolorbox}
+
+Join each sink to \(y\) by an arc of infinite capacity.
+
+\begin{tcolorbox}
+通过无限容量弧将每个汇点连接到 \(y\) 。
+\end{tcolorbox}
+
+For any flow \(f\) in \(N\) , consider the function \({f}^{\prime }\) defined on the arc set of \({N}^{\prime }\) by:
+
+\begin{tcolorbox}
+对于 \(N\) 中的任意流 \(f\) ，考虑由下式定义在 \({N}^{\prime }\) 弧集上的函数 \({f}^{\prime }\) :
+\end{tcolorbox}
+
+\[
+{f}^{\prime }\left( a\right)  \mathrel{\text{ := }} \left\{  \begin{array}{ll} f\left( a\right) & \text{ if }a\text{ is an arc of }N \\  {f}^{ + }\left( v\right) & \text{ if }a = \left( {x,v}\right) \\  {f}^{ - }\left( v\right) & \text{ if }a = \left( {v,y}\right)  \end{array}\right.
+\]
+
+a) Show that \({f}^{\prime }\) is a flow in \({N}^{\prime }\) with the same value as \(f\) .
+
+\begin{tcolorbox}
+a) 证明 \({f}^{\prime }\) 是 \({N}^{\prime }\) 中与 \(f\) 同值的流。
+\end{tcolorbox}
+
+b) Show, conversely, that the restriction of a flow in \({N}^{\prime }\) to the arc set of \(N\) is a flow in \(N\) of the same value.
+
+\begin{tcolorbox}
+b) 反之证明:将 \({N}^{\prime }\) 中流限制到 \(N\) 弧集上时，仍是 \(N\) 中同值的流。
+\end{tcolorbox}
+
+7.1.4 Let \(N\left( {x,y}\right)\) be a network which contains no directed(x, y)-path. Show that the value of a maximum flow and the capacity of a minimum cut in \(N\) are both zero.
+
+\begin{tcolorbox}
+7.1.4 设 \(N\left( {x,y}\right)\) 为不含定向(x, y)-路径的网络。证明 \(N\) 中最大流的值与最小割的容量均为零。
+\end{tcolorbox}
+
+    
+\end{comment}
+
+\section{The Max-Flow Min-Cut Theorem【最大流-最小割定理】}
+
+
+
+We establish here the converse of Corollary 7.4, namely that the value of a maximum flow is always equal to the capacity of a minimum cut.
+
+\begin{tcolorbox}
+本节将建立推论7.4的逆命题:最大流的值恒等于最小割的容量。
+\end{tcolorbox}
+
+Let \(f\) be a flow in a network \(N \mathrel{\text{ := }} N\left( {x,y}\right)\) . With each \(x\) -path \(P\) in \(N\) (not necessarily a directed path), we associate a nonnegative integer \(\epsilon \left( P\right)\) defined by:
+
+\begin{tcolorbox}
+设 \(f\) 为网络 \(N \mathrel{\text{ := }} N\left( {x,y}\right)\) 中的流。对于 \(N\) 中每条 \(x\) -路径 \(P\) (不必是定向路径)，我们关联一个由下式定义的非负整数 \(\epsilon \left( P\right)\) :
+\end{tcolorbox}
+
+\[
+\epsilon \left( P\right)  \mathrel{\text{ := }} \min \{ \epsilon \left( a\right)  : a \in  A\left( P\right) \}
+\]
+
+where
+
+\begin{tcolorbox}
+其中
+\end{tcolorbox}
+
+\[
+\epsilon \left( a\right)  \mathrel{\text{ := }} \left\{  \begin{matrix} c\left( a\right)  - f\left( a\right) & \text{ if }a\text{ is a forward arc of }P \\  f\left( a\right) & \text{ if }a\text{ is a reverse arc of }P \end{matrix}\right.
+\]
+
+As we now explain, \(\epsilon \left( P\right)\) is the largest amount by which the flow \(f\) can be increased along \(P\) without violating the constraints (7.2). The path \(P\) is said to be \(f\) -saturated if \(\epsilon \left( P\right)  = 0\) and \(f\) -unsaturated if \(\epsilon \left( P\right)  > 0\) (that is, if each forward arc of \(P\) is \(f\) -unsaturated and each reverse arc of \(P\) is \(f\) -positive). Put simply, an \(f\) -unsaturated path is one that is not being used to its full capacity. An \(f\) - incrementing path is an \(f\) -unsaturated(x, y)-path. For example, in the network of Figure 7.3a, the path \(P \mathrel{\text{ := }} x{v}_{1}{v}_{2}{v}_{3}y\) is such a path. The forward arcs of \(P\) are \(\left( {x,{v}_{1}}\right)\) and \(\left( {{v}_{3},y}\right)\) , and \(\epsilon \left( P\right)  = \min \{ 5,2,5,4\}  = 2\) .
+
+\begin{tcolorbox}
+如我们现解释的， \(\epsilon \left( P\right)\) 是在不违反约束条件(7.2)的情况下，流 \(f\) 沿路径 \(P\) 可增加的最大量。若 \(\epsilon \left( P\right)  = 0\) 则称路径 \(P\) 为 \(f\) -饱和的；若 \(\epsilon \left( P\right)  > 0\) (即 \(P\) 的每条前向弧都是 \(f\) -非饱和的且每条反向弧都是 \(f\) -正向的)，则称其为 \(f\) -非饱和的。简言之， \(f\) -非饱和路径即未达到其最大容量的路径。 \(f\) -增量路径是指 \(f\) -非饱和的(x, y)路径。例如，在图7.3a的网络中，路径 \(P \mathrel{\text{ := }} x{v}_{1}{v}_{2}{v}_{3}y\) 即为此类路径。 \(P\) 的前向弧为 \(\left( {x,{v}_{1}}\right)\) 、 \(\left( {{v}_{3},y}\right)\) 和 \(\epsilon \left( P\right)  = \min \{ 5,2,5,4\}  = 2\) 。
+\end{tcolorbox}
+
+The existence of an \(f\) -incrementing path \(P\) is significant because it implies that \(f\) is not a maximum flow. By sending an additional flow of \(\epsilon \left( P\right)\) along \(P\) , one obtains a new flow \({f}^{\prime }\) of greater value. More precisely, define \({f}^{\prime } : A \rightarrow  \mathbb{R}\) by:
+
+\begin{tcolorbox}
+存在 \(f\) -增量路径 \(P\) 具有重要意义，因其意味着 \(f\) 并非最大流。通过沿 \(P\) 发送 \(\epsilon \left( P\right)\) 的附加流量，可获得值更大的新流 \({f}^{\prime }\) 。更准确地说，由下式定义 \({f}^{\prime } : A \rightarrow  \mathbb{R}\) :
+\end{tcolorbox}
+
+\[
+{f}^{\prime }\left( a\right)  \mathrel{\text{ := }} \left\{  \begin{array}{ll} f\left( a\right)  + \epsilon \left( P\right) & \text{ if }a\text{ is a forward arc of }P \\  f\left( a\right)  - \epsilon \left( P\right) & \text{ if }a\text{ is a reverse arc of }P \\  f\left( a\right) & \text{ otherwise } \end{array}\right.  \tag{7.5}
+\]
+
+We then have the following proposition, whose proof is left as an exercise (7.2.1).
+
+\begin{tcolorbox}
+于是我们得到以下命题，其证明留作练习(7.2.1)。
+\end{tcolorbox}
+
+\begin{proposition}
+Let \(f\) be a flow in a network \(N\) . If there is an \(f\) -incrementing path \(P\) , then \(f\) is not a maximum flow. More precisely, the function \({f}^{\prime }\) defined by (7.5) is a flow in \(N\) of value \(\operatorname{val}\left( {f}^{\prime }\right)  = \operatorname{val}\left( f\right)  + \epsilon \left( P\right)\) .
+
+\begin{tcolorbox}
+命题7.5 设 \(f\) 为网络 \(N\) 中的流。若存在 \(f\) -增量路径 \(P\) ，则 \(f\) 非最大流。更准确地说，由(7.5)定义的函数 \({f}^{\prime }\) 是 \(N\) 中值为 \(\operatorname{val}\left( {f}^{\prime }\right)  = \operatorname{val}\left( f\right)  + \epsilon \left( P\right)\) 的流。
+\end{tcolorbox}
+
+We refer to the flow \({f}^{\prime }\) defined by (7.5) as the incremented flow based on \(P\) . Figure 7.3b shows the incremented flow in the network of Figure 7.3a based on the \(f\) -incrementing path \(x{v}_{1}{v}_{2}{v}_{3}y\) .
+\end{proposition}
+\begin{tcolorbox}
+我们将由(7.5)定义的流 \({f}^{\prime }\) 称为基于 \(P\) 的增量流。图7.3b展示了基于 \(f\) -增量路径 \(x{v}_{1}{v}_{2}{v}_{3}y\) 的图7.3a网络中的增量流。
+\end{tcolorbox}
+
+What if there is no \(f\) -incrementing path? The following proposition addresses this eventuality.
+
+\begin{tcolorbox}
+若不存在 \(f\) -增量路径会怎样？下述命题阐述了这种可能性。
+\end{tcolorbox}
+
+
+\begin{proposition}
+Let \(f\) be a flow in a network \(N \mathrel{\text{ := }} N\left( {x,y}\right)\) . Suppose that there is no \(f\) -incrementing path in \(N\) . Let \(X\) be the set of all vertices reachable from \(x\) by \(f\) -unsaturated paths, and set \(K \mathrel{\text{ := }} {\partial }^{ + }\left( X\right)\) . Then \(f\) is a maximum flow in \(N\) and \(K\) is a minimum cut.
+
+\begin{tcolorbox}
+命题7.6 设 \(f\) 为网络 \(N \mathrel{\text{ := }} N\left( {x,y}\right)\) 中的流。假设 \(N\) 中不存在 \(f\) -增量路径。令 \(X\) 为通过 \(f\) -非饱和路径从 \(x\) 可达的所有顶点集合，并设 \(K \mathrel{\text{ := }} {\partial }^{ + }\left( X\right)\) 。则 \(f\) 是 \(N\) 中的最大流，且 \(K\) 为最小割。
+\end{tcolorbox}
+
+\end{proposition}
+\begin{proof}
+Clearly \(x \in  X\) . Also, \(y \in  V \smallsetminus  X\) because there is no \(f\) -incrementing path. Therefore \(K\) is a cut in \(N\) .
+
+\begin{tcolorbox}
+证明 显然 \(x \in  X\) 。又因不存在 \(f\) -增量路径，故 \(y \in  V \smallsetminus  X\) 。因此 \(K\) 是 \(N\) 中的一个割。
+\end{tcolorbox}
+
+Consider an arc \(a \in  {\partial }^{ + }\left( X\right)\) , with tail \(u\) and head \(v\) . Because \(u \in  X\) , there exists an \(f\) -unsaturated(x, u)-path \(Q\) . If \(a\) were \(f\) -unsaturated, \(Q\) could be extended by the arc \(a\) to yield an \(f\) -unsaturated(x, v)-path. But \(v \in  V \smallsetminus  X\) , so there is no such path. Therefore \(a\) must be \(f\) -saturated. Similar reasoning shows that if \(a \in  {\partial }^{ - }\left( X\right)\) ,
+
+\begin{tcolorbox}
+考虑一条弧 \(a \in  {\partial }^{ + }\left( X\right)\) ，其尾端为 \(u\) 而首端为 \(v\) 。由于 \(u \in  X\) ，存在一条 \(f\) -非饱和(x, u)路径 \(Q\) 。若 \(a\) 是 \(f\) -非饱和的，则可通过弧 \(a\) 延伸 \(Q\) 得到 \(f\) -非饱和(x, v)路径。但 \(v \in  V \smallsetminus  X\) ，故不存在此路径。因此 \(a\) 必为 \(f\) -饱和的。类似推理表明，若 \(a \in  {\partial }^{ - }\left( X\right)\) ，
+\end{tcolorbox}
+
+\begin{center}
+\includegraphics[width=1.0\textwidth]{images/bo_d31e24n7aajc738tfcjg_69_136_173_1271_476_0.jpg}
+\end{center}
+\hspace*{3em} 
+
+Fig. 7.3. (a) An \(f\) -incrementing path \(P\) , and (b) the incremented flow based on \(P\)
+
+\begin{tcolorbox}
+图7.3 (a)一条 \(f\) -增量路径 \(P\) ，(b)基于 \(P\) 的增量流
+\end{tcolorbox}
+
+then \(a\) must be \(f\) -zero. By Theorem 7.3, we have \(\operatorname{val}\left( f\right)  = \operatorname{cap}\left( K\right)\) . Corollary 7.4 now implies that \(f\) is a maximum flow in \(N\) and that \(K\) is a minimum cut.
+
+\begin{tcolorbox}
+则 \(a\) 必为 \(f\) -零。根据定理7.3，可得 \(\operatorname{val}\left( f\right)  = \operatorname{cap}\left( K\right)\) 。推论7.4表明 \(f\) 是 \(N\) 中的最大流，且 \(K\) 是最小割。
+\end{tcolorbox}
+\end{proof}
+A far-reaching consequence of Propositions 7.5 and 7.6 is the following theorem, due independently to Elias et al. (1956) and Ford and Fulkerson (1956).
+
+\begin{tcolorbox}
+命题7.5和7.6带来的深远影响体现在以下定理中，该定理由Elias等人(1956)与Ford和Fulkerson(1956)分别独立提出。
+\end{tcolorbox}
+
+\begin{theorem}{The Max-Flow Min-Cut Theorem}
+
+In any network, the value of a maximum flow is equal to the capacity of a minimum cut.
+
+\begin{tcolorbox}
+在任何网络中，最大流的值等于最小割的容量。
+\end{tcolorbox}
+
+\end{theorem}
+\begin{proof}
+Let \(f\) be a maximum flow. By Proposition 7.5, there can be no \(f\) - incrementing path. The theorem now follows from Proposition 7.6.
+
+\begin{tcolorbox}
+证明 设 \(f\) 为最大流。根据命题7.5，不存在 \(f\) -增量路径。本定理现由命题7.6直接得证。
+\end{tcolorbox}
+\end{proof}
+The Max-Flow Min-Cut Theorem (7.7) shows that one can always demonstrate the optimality of a maximum flow simply by exhibiting a cut whose capacity is equal to the value of the flow. Many results in graph theory are straightforward consequences of this theorem, as applied to suitably chosen networks. Among these are two fundamental theorems due to K. Menger, discussed at the end of this chapter (Theorems 7.16 and 7.17). Other important applications of network flows are given in Chapter 16.
+
+\begin{tcolorbox}
+最大流-最小割定理(7.7)表明，只需展示一个割使其容量等于流值，即可证明最大流的最优性。图论中许多结论都是该定理应用于适当选择网络后的直接推论，其中包括本章末尾将讨论的K. Menger提出的两个基本定理(定理7.16和7.17)。网络流的其他重要应用见第16章。
+\end{tcolorbox}
+
+\section*{THE FORD-FULKERSON ALGORITHM【福特-富尔克森算法】}
+
+
+The following theorem is a direct consequence of Propositions 7.5 and 7.6.
+
+\begin{tcolorbox}
+以下定理是命题7.5和7.6的直接推论。
+\end{tcolorbox}
+
+\begin{theorem}
+A flow \(f\) in a network is a maximum flow if and only if there is no \(f\) -incrementing path.
+
+\begin{tcolorbox}
+定理7.8 网络中的流 \(f\) 是最大流，当且仅当不存在 \(f\) -增量路径。
+\end{tcolorbox}
+\end{theorem}
+
+This theorem is the basis of an algorithm for finding a maximum flow in a network. Starting with a known flow \(f\) , for instance the zero flow, we search for an \(f\) -incrementing path by means of a tree-search algorithm. An \(x\) -tree \(T\) is \(f\) - unsaturated if, for every vertex \(v\) of \(T\) , the path \({xTv}\) is \(f\) -unsaturated. An example is shown in the network of Figure 7.4. It is a tree \(T\) of this type that we grow in searching for an \(f\) -incrementing path.
+
+\begin{tcolorbox}
+该定理构成了网络最大流算法的基础。从已知流 \(f\) (如零流)出发，通过树搜索算法寻找 \(f\) -增量路径。若树 \(T\) 中每个顶点 \(v\) 对应的路径 \({xTv}\) 都是 \(f\) -非饱和的，则称 \(x\) -树 \(T\) 为 \(f\) -非饱和树。图7.4网络展示了实例。我们正是通过培育此类树来搜索 \(f\) -增量路径。
+\end{tcolorbox}
+
+\begin{center}
+\includegraphics[width=0.5\textwidth]{images/bo_d31e24n7aajc738tfcjg_70_448_175_645_433_0.jpg}
+\end{center}
+\hspace*{3em} 
+
+Fig. 7.4. An \(f\) -unsaturated tree
+
+\begin{tcolorbox}
+图7.4 \(f\) -非饱和树
+\end{tcolorbox}
+
+Initially, the tree \(T\) consists of just the source \(x\) . At any stage, there are two ways in which the tree may be grown. If there exists an \(f\) -unsaturated arc \(a\) in \({\partial }^{ + }\left( X\right)\) , where \(X = V\left( T\right)\) , both \(a\) and its head are adjoined to \(T\) . Similarly, if there exists an \(f\) -positive arc \(a\) in \({\partial }^{ - }\left( X\right)\) , both \(a\) and its tail are adjoined to \(T\) . If the tree \(T\) reaches the sink \(y\) , the path \({xTy}\) is an \(f\) -incrementing path, and we replace \(f\) by the flow \({f}^{\prime }\) defined in (7.5). If \(T\) fails to reach the sink, and is a maximal \(f\) -unsaturated tree, each arc in \({\partial }^{ + }\left( X\right)\) is \(f\) -saturated and each arc in \({\partial }^{ - }\left( X\right)\) is \(f\) -zero. We may then conclude, by virtue of Theorem 7.3, that the flow \(f\) is a maximum flow and the cut \({\partial }^{ + }\left( X\right)\) a minimum cut. We refer to this tree-search algorithm as Incrementing Path Search (IPS) and to a maximal \(f\) -unsaturated tree which does not include the sink as an IPS-tree.
+
+\begin{tcolorbox}
+初始时，树 \(T\) 仅包含源点 \(x\) 。在任何阶段，可通过两种方式扩展该树:若 \({\partial }^{ + }\left( X\right)\) 中存在 \(f\) 非饱和弧 \(a\) (其中 \(X = V\left( T\right)\) )，则将 \(a\) 及其头节点并入 \(T\) ；同理，若 \({\partial }^{ - }\left( X\right)\) 中存在 \(f\) 正向弧 \(a\) ，则将 \(a\) 及其尾节点并入 \(T\) 。当树 \(T\) 抵达汇点 \(y\) 时，路径 \({xTy}\) 即为 \(f\) 增量路径，此时用公式(7.5)定义的流 \({f}^{\prime }\) 替换 \(f\) 。若 \(T\) 未能抵达汇点且构成极大 \(f\) 非饱和树，则 \({\partial }^{ + }\left( X\right)\) 中每条弧均为 \(f\) 饱和弧， \({\partial }^{ - }\left( X\right)\) 中每条弧均为 \(f\) 零流弧。根据定理7.3可判定此时流 \(f\) 为最大流，割集 \({\partial }^{ + }\left( X\right)\) 为最小割。该树搜索算法称为增量路径搜索(IPS)，不包含汇点的极大 \(f\) 非饱和树称为IPS树。
+\end{tcolorbox}
+
+\begin{proposition}[MAX-FLOW MIN-CUT (MFMC)【最大流最小割】]
+\begin{algorithmic}[1]
+  \Require a network $N := N(x,y)$ and a feasible flow $f$ in $N$
+  \Ensure a maximum flow $f$ and a minimum cut $\partial^{+}(X)$ in $N$
+  \State set $X \mathrel{:=} \{x\}$ and $p(v) \mathrel{:=} \varnothing$ for all $v \in V$
+  \While{there is either an $f$-unsaturated arc $a := (u,v)$ or an $f$-positive arc $a := (v,u)$ with $u \in X$ and $v \in V \smallsetminus X$}
+    \State replace $X$ by $X \cup \{v\}$
+    \State replace $p(v)$ by $u$
+  \EndWhile
+  \If{$y \in X$}
+    \State let $P$ be the $xy$-path in the tree whose predecessor function is $p$
+    \State compute $\epsilon(P) \mathrel{:=} \min\{\,\epsilon(a): a \in A(P)\,\}$
+    \For{each forward arc $a$ of $P$}
+      \State replace $f(a)$ by $f(a) + \epsilon(P)$
+    \EndFor
+    \For{each reverse arc $a$ of $P$}
+      \State replace $f(a)$ by $f(a) - \epsilon(P)$
+    \EndFor
+    \State \textbf{return to} 1
+  \EndIf
+  \State \Return $\bigl(f,\ \partial^{+}(X)\bigr)$
+\end{algorithmic}
+\end{proposition}
+
+\begin{center}
+\includegraphics[width=1.0\textwidth]{images/bo_d31e24n7aajc738tfcjg_71_126_170_1293_1478_0.jpg}
+\end{center}
+
+Fig. 7.5. (a) A flow \(f\) ,(b) an \(f\) -unsaturated tree,(c) the \(f\) -incrementing path,(d) the \(f\) -incremented flow,(e) an IPS-tree, and (f) a minimum cut
+
+\begin{tcolorbox}
+图7.5 (a)流 \(f\) ，(b) \(f\) 非饱和树，(c) \(f\) 增量路径，(d) \(f\) 增量流，(e)IPS树，(f)最小割
+\end{tcolorbox}
+
+As an example, consider the network shown in Figure 7.5a, with the indicated flow. Applying IPS, we obtain the \(f\) -unsaturated tree shown in Figure 7.5b. Because this tree includes the sink \(y\) , the \({xy}\) -path contained in it, namely \(x{v}_{1}{v}_{2}{v}_{3}y\) , is an \(f\) -incrementing path (see Figure 7.5c). By incrementing \(f\) along this path, we obtain the incremented flow shown in Figure 7.5d.
+
+\begin{tcolorbox}
+以图7.5a所示网络为例，应用IPS算法得到如图7.5b所示的 \(f\) 非饱和树。因该树包含汇点 \(y\) ，其中 \({xy}\) 路径(即 \(x{v}_{1}{v}_{2}{v}_{3}y\) )构成 \(f\) 增量路径(见图7.5c)。沿此路径增量后得到如图7.5d所示的增量流。
+\end{tcolorbox}
+
+Now, an application of IPS to the network with this new flow results in the IPS-tree shown in Figure 7.5e. We conclude that the flow shown in Figure 7.5d is a maximum flow. The minimum cut \({\partial }^{ + }\left( X\right)\) , where \(X\) is the set of vertices reached by the IPS-tree, is indicated in Figure 7.5f.
+
+\begin{tcolorbox}
+对新流网络再次应用IPS算法，得到图7.5e所示IPS树。由此判定图7.5d所示流为最大流。最小割 \({\partial }^{ + }\left( X\right)\) (其中 \(X\) 为IPS树可达顶点集)如图7.5f所示。
+\end{tcolorbox}
+
+When all the capacities are integers, the value of the flow increases by at least one at each iteration of the Max-Flow Min-Cut Algorithm, so the algorithm will certainly terminate after a finite number of iterations. A similar conclusion applies to the case in which all capacities are rational numbers (Exercise 7.2.3). On the other hand, the algorithm will not necessarily terminate if irrational capacities are allowed. An example of such a network was constructed by Ford and Fulkerson (1962).
+
+\begin{tcolorbox}
+当所有容量为整数时，最大流最小割算法每次迭代至少使流值增加1，故算法必在有限次迭代后终止。该结论同样适用于所有容量为有理数的情况(习题7.2.3)。但若允许无理数容量，算法可能不终止。Ford和Fulkerson(1962)已构造此类网络实例。
+\end{tcolorbox}
+
+In applications of the theory of network flows, one is often required to find flows that satisfy additional restrictions, such as supply and demand constraints at the sources and sinks, respectively, or specified positive lower bounds on flows in individual arcs. Most such problems can be reduced to the problem of finding maximum flows in associated networks. Examples may be found in the books by Bondy and Murty (1976), Chvátal (1983), Ford and Fulkerson (1962), Lovász and Plummer (1986), and Schrijver (2003).
+
+\begin{tcolorbox}
+网络流理论应用中，常需寻找满足额外约束的流，如源汇点的供需约束，或特定弧上的流量下界限制。此类问题大多可转化为关联网络中的最大流求解。具体案例可参阅Bondy与Murty(1976)、Chvátal(1983)、Ford与Fulkerson(1962)、Lovász与Plummer(1986)及Schrijver(2003)的著作。
+\end{tcolorbox}
+
+
+
+\vspace{1cm}
+\phantomsection
+\addcontentsline{toc}{section}{习题 7.2}
+{\centering\LARGE\bfseries 习题 7.2\par}
+\vspace{0.3cm}
+
+
+\begin{comment}
+    
+
+
+\(\star  \mathbf{{7.2.1}}\) Give a proof of Proposition 7.5.
+
+\begin{tcolorbox}
+\(\star  \mathbf{{7.2.1}}\) 证明命题7.5
+\end{tcolorbox}
+
+7.2.2 If all the capacities in a network are integer-valued, show that the maximum flow returned by the Max-Flow Min-Cut Algorithm is integer-valued.
+
+\begin{tcolorbox}
+7.2.2 若网络所有容量为整数值，证明最大流最小割算法返回的最大流为整数值
+\end{tcolorbox}
+
+\(\star  \mathbf{{7.2.3}}\) Show that the Max-Flow Min-Cut Algorithm terminates after a finite number of incrementing path iterations when all the capacities are rational numbers.
+
+\begin{tcolorbox}
+\(\star  \mathbf{{7.2.3}}\) 证明当所有容量为有理数时，最大流最小割算法在有限次增量路径迭代后终止
+\end{tcolorbox}
+
+7.2.4 Let \(f\) be a function on the arc set \(A\) of a network \(N \mathrel{\text{ := }} N\left( {x,y}\right)\) such that \(0 \leq  f\left( a\right)  \leq  c\left( a\right)\) for all \(a \in  A\) . Show that \(f\) is a flow in \(N\) if and only if \(f\) is a nonnegative linear combination of incidence vectors of directed(x, y)-paths.
+
+\begin{tcolorbox}
+7.2.4 设 \(f\) 为网络 \(N \mathrel{\text{ := }} N\left( {x,y}\right)\) 的弧集 \(A\) 上的函数，使得对所有 \(a \in  A\) 满足 \(0 \leq  f\left( a\right)  \leq  c\left( a\right)\) 。证明 \(f\) 是 \(N\) 中的流当且仅当 \(f\) 是有向(x, y)-路径关联向量的非负线性组合。
+\end{tcolorbox}
+
+\[
+\text{ \_\_\_\_\_22\_\_\_\_\_ }
+\]
+
+
+Let \(\mathbf{p} \mathrel{\text{ := }} \left( {{p}_{1},{p}_{2},\ldots ,{p}_{m}}\right)\) and \(\mathbf{q} \mathrel{\text{ := }} \left( {{q}_{1},{q}_{2},\ldots ,{q}_{n}}\right)\) be two sequences of nonnegative integers. The pair(p, q)is said to be realizable by a simple bipartite graph if there exists a simple bipartite graph \(G\) with bipartition \(\left( {\left\{  {{x}_{1},{x}_{2},\ldots ,{x}_{m}}\right\}  ,\left\{  {{y}_{1},{y}_{2},\ldots ,{y}_{n}}\right\}  }\right)\) , such that \(d\left( {x}_{i}\right)  = {p}_{i}\) , for \(1 \leq  i \leq  m\) , and \(d\left( {y}_{j}\right)  = {q}_{j}\) , for \(1 \leq  j \leq  n\) .
+
+\begin{tcolorbox}
+设 \(\mathbf{p} \mathrel{\text{ := }} \left( {{p}_{1},{p}_{2},\ldots ,{p}_{m}}\right)\) 和 \(\mathbf{q} \mathrel{\text{ := }} \left( {{q}_{1},{q}_{2},\ldots ,{q}_{n}}\right)\) 是两个非负整数序列。若存在简单二分图 \(G\) 其二分划为 \(\left( {\left\{  {{x}_{1},{x}_{2},\ldots ,{x}_{m}}\right\}  ,\left\{  {{y}_{1},{y}_{2},\ldots ,{y}_{n}}\right\}  }\right)\) ，使得对于 \(1 \leq  i \leq  m\) 有 \(d\left( {x}_{i}\right)  = {p}_{i}\) ，对于 \(1 \leq  j \leq  n\) 有 \(d\left( {y}_{j}\right)  = {q}_{j}\) ，则称数对(p, q)可由该简单二分图实现。
+\end{tcolorbox}
+
+a) Formulate as a network flow problem the problem of determining whether a given pair(p, q)is realizable by a simple bipartite graph.
+
+\begin{tcolorbox}
+a) 将判定给定数对(p, q)能否由简单二分图实现的问题表述为网络流问题。
+\end{tcolorbox}
+
+b) Suppose that \({q}_{1} \geq  {q}_{2} \geq  \cdots  \geq  {q}_{n}\) . Deduce from the Max-Flow Min-Cut Theorem that(p, q)is realizable by a simple bipartite graph if and only if:
+
+\begin{tcolorbox}
+b) 假设 \({q}_{1} \geq  {q}_{2} \geq  \cdots  \geq  {q}_{n}\) 。根据最大流-最小割定理推导得出:(p, q)可由简单二分图实现当且仅当:
+\end{tcolorbox}
+
+\[
+\mathop{\sum }\limits_{{i = 1}}^{m}{p}_{i} = \mathop{\sum }\limits_{{j = 1}}^{n}{q}_{j}\;\text{ and }\;\mathop{\sum }\limits_{{i = 1}}^{m}\min \left\{  {{p}_{i},k}\right\}   \geq  \mathop{\sum }\limits_{{j = 1}}^{k}{q}_{j}\text{ for }1 \leq  k \leq  n
+\]
+
+(D. Gale and H.J. Ryser)
+
+\begin{tcolorbox}
+(D. 盖尔与H.J. 赖瑟)
+\end{tcolorbox}
+
+7.2.6 DEGREE SEQUENCES OF DIRECTED GRAPHS
+
+\begin{tcolorbox}
+7.2.6 有向图的度序列
+\end{tcolorbox}
+
+Let \(D\) be a strict digraph and let \(p\) and \(q\) be two nonnegative integer-valued functions on \(V\) .
+
+\begin{tcolorbox}
+设 \(D\) 为严格有向图， \(p\) 和 \(q\) 是定义在 \(V\) 上的两个非负整数值函数。
+\end{tcolorbox}
+
+a) Consider the problem of determining whether \(D\) has a spanning subdigraph \(H\) such that:
+
+\begin{tcolorbox}
+a) 考虑判定 \(D\) 是否存在满足以下条件的支撑子有向图 \(H\) 的问题:
+\end{tcolorbox}
+
+\[
+{d}_{H}^{ - }\left( v\right)  = p\left( v\right) \text{ and }{d}_{H}^{ + }\left( v\right)  = q\left( v\right) \text{ for all }v \in  V
+\]
+
+Formulate this as a network flow problem.
+
+\begin{tcolorbox}
+将此问题表述为网络流问题。
+\end{tcolorbox}
+
+b) Deduce from the Max-Flow Min-Cut Theorem that \(D\) has a subdigraph \(H\) satisfying the condition in (a) if and only if:
+
+\begin{tcolorbox}
+b) 根据最大流-最小割定理推导得出: \(D\) 存在满足(a)中条件的子有向图 \(H\) 当且仅当:
+\end{tcolorbox}
+
+\[
+\text{ i) }\mathop{\sum }\limits_{{v \in  V}}p\left( v\right)  = \mathop{\sum }\limits_{{v \in  V}}q\left( v\right) \text{ , }
+\]
+
+ii) \(\mathop{\sum }\limits_{{v \in  S}}q\left( v\right)  \leq  \mathop{\sum }\limits_{{v \in  T}}p\left( v\right)  + a\left( {S,V \smallsetminus  T}\right)\) for all \(S,T \subseteq  V\) .
+
+\begin{tcolorbox}
+ii) 对所有 \(S,T \subseteq  V\) 有 \(\mathop{\sum }\limits_{{v \in  S}}q\left( v\right)  \leq  \mathop{\sum }\limits_{{v \in  T}}p\left( v\right)  + a\left( {S,V \smallsetminus  T}\right)\) 。
+\end{tcolorbox}
+
+c) Taking \(D\) to be the complete directed graph on \(n\) vertices and applying (b), find necessary and sufficient conditions for two sequences \(\mathbf{p} \mathrel{\text{ := }} \left( {{p}_{1},{p}_{2},\ldots ,{p}_{n}}\right)\) and \(\mathbf{q} \mathrel{\text{ := }} \left( {{q}_{1},{q}_{2},\ldots ,{q}_{n}}\right)\) to be realizable as the in- and outdegree sequences of a strict digraph on \(n\) vertices.
+
+\begin{tcolorbox}
+c) 令 \(D\) 为 \(n\) 个顶点上的完全有向图，应用(b)推导出两个序列 \(\mathbf{p} \mathrel{\text{ := }} \left( {{p}_{1},{p}_{2},\ldots ,{p}_{n}}\right)\) 和 \(\mathbf{q} \mathrel{\text{ := }} \left( {{q}_{1},{q}_{2},\ldots ,{q}_{n}}\right)\) 可作为 \(n\) 顶点严格有向图的入度与出度序列的充要条件。
+\end{tcolorbox}
+\end{comment}
+\section{Arc-Disjoint Directed Paths【弧不相交有向路径】}
+
+
+A communications network \(N\) with one-way communication links may be modelled by a directed graph \(D\) whose vertices correspond to the stations of \(N\) and whose arcs correspond to its links. In order to be able to relay information in \(N\) from station \(x\) to station \(y\) , the digraph \(D\) must clearly contain a directed(x, y)-path. In practice, however, the possible failure of communication links (either by accident or by sabotage) must also be taken into account. For example, if all the directed(x, y)- paths in \(D\) should happen to contain one particular arc, and if the communication link corresponding to that arc should fail or be destroyed, it would no longer be possible to relay information from \(x\) to \(y\) . This situation would not arise if \(D\) contained two arc-disjoint directed(x, y)-paths. More generally, if \(D\) had \(k\) arc-disjoint directed(x, y)-paths, \(x\) would still be able to send messages to \(y\) even if \(k - 1\) links should fail. The maximum number of arc-disjoint directed(x, y)-paths is therefore a relevant parameter in this context, and we are led to the following problem.
+
+\begin{tcolorbox}
+具有单向通信链路的通信网络 \(N\) 可用有向图 \(D\) 建模，其顶点对应站点 \(N\) ，弧对应链路。若要从站点 \(x\) 向站点 \(y\) 中继信息，该有向图 \(D\) 必须包含一条有向(x, y)路径。但实践中还需考虑通信链路可能故障(意外或蓄意破坏)的情况。例如，若 \(D\) 中所有有向(x, y)路径都经过某特定弧，且该弧对应链路失效，则 \(x\) 到 \(y\) 的信息传递将中断。若 \(D\) 存在两条弧不交的有向(x, y)路径则可避免此情况。更一般地，若 \(D\) 存在 \(k\) 条弧不交的有向(x, y)路径，即使 \(k - 1\) 条链路失效， \(x\) 仍能向 \(y\) 发送消息。因此最大弧不交有向(x, y)路径数是关键参数，由此引出以下问题。
+\end{tcolorbox}
+
+\begin{proposition}
+Problem 7.10 ARC-DISJOINT DIRECTED PATHS (ADDP)
+
+\begin{tcolorbox}
+问题7.10 弧不交有向路径(ADDP)
+\end{tcolorbox}
+
+GIVEN: \(a\) digraph \(D \mathrel{\text{ := }} D\left( {x,y}\right)\) ,
+
+\begin{tcolorbox}
+给定: \(a\) 有向图 \(D \mathrel{\text{ := }} D\left( {x,y}\right)\) ，
+\end{tcolorbox}
+
+FIND: a maximum family of arc-disjoint directed(x, y)-paths in \(D\) .
+
+\begin{tcolorbox}
+求解: \(D\) 中最大弧不交有向(x, y)路径族
+\end{tcolorbox}
+\end{proposition}
+
+Let us now look at the network from the viewpoint of a saboteur who wishes to disrupt communications from \(x\) to \(y\) . The saboteur will seek to eliminate all directed(x, y)-paths in \(D\) by destroying arcs, preferably as few as possible. Now, a minimal set of arcs whose deletion destroys all directed(x, y)-paths is nothing but an(x, y)-cut. The saboteur’s problem can thus be stated as follows.
+
+\begin{tcolorbox}
+现在从破坏者视角审视网络，其试图阻断 \(x\) 到 \(y\) 的通信。破坏者希望通过删除最少弧来消除 \(D\) 中所有有向(x, y)路径。而删除后能破坏所有有向(x, y)路径的最小弧集，正是(x, y)割集。故破坏者问题可表述为:
+\end{tcolorbox}
+
+\begin{proposition}
+Problem 7.11 Minimum ARC CUT
+
+\begin{tcolorbox}
+问题7.11 最小弧割
+\end{tcolorbox}
+
+GIVEN: \(a\) digraph \(D \mathrel{\text{ := }} D\left( {x,y}\right)\) ,
+
+\begin{tcolorbox}
+给定: \(a\) 有向图 \(D \mathrel{\text{ := }} D\left( {x,y}\right)\) ，
+\end{tcolorbox}
+
+FIND: \(a\) minimum(x, y)-cut in \(D\) .
+
+\begin{tcolorbox}
+求解: \(D\) 中最小(x, y)割集
+\end{tcolorbox}
+\end{proposition}
+
+As the reader might have guessed, these problems can be solved by applying network flow theory. The concept of a circulation provides the essential link.
+
+\begin{tcolorbox}
+读者或已猜到，这些问题可通过网络流理论解决。循环流概念提供了关键纽带。
+\end{tcolorbox}
+
+\section*{CIRCULATIONS【循环流】}
+
+
+A circulation in a digraph \(D\) is a function \(f : A \rightarrow  \mathbb{R}\) which satisfies the conservation condition at every vertex:
+
+\begin{tcolorbox}
+有向图 \(D\) 中的循环流是满足各顶点守恒条件的函数 \(f : A \rightarrow  \mathbb{R}\) :
+\end{tcolorbox}
+
+\[
+{f}^{ + }\left( v\right)  = {f}^{ - }\left( v\right) \text{ , for all }v \in  V \tag{7.6}
+\]
+
+Figure 7.6a shows a circulation in a digraph.
+
+\begin{tcolorbox}
+图7.6a展示有向图中的循环流
+\end{tcolorbox}
+
+\begin{center}
+\includegraphics[width=0.6\textwidth]{images/bo_d31e24n7aajc738tfcjg_74_413_1074_734_331_0.jpg}
+\end{center}
+\hspace*{3em} 
+
+Fig. 7.6. (a) A circulation in a digraph, and (b) a circulation associated with a cycle
+
+\begin{tcolorbox}
+图7.6 (a)有向图中的循环流 (b)与环路关联的循环流
+\end{tcolorbox}
+
+Circulations in a digraph \(D\) can be expressed very simply in terms of the incidence matrix of \(D\) . Recall that this is the matrix \(\mathbf{M} = \left( {m}_{va}\right)\) whose rows and columns are indexed by the vertices and arcs of \(D\) , respectively, where, for a vertex \(v\) and arc \(a\) ,
+
+\begin{tcolorbox}
+有向图 \(D\) 的循环流可通过其关联矩阵简洁表示。该矩阵 \(\mathbf{M} = \left( {m}_{va}\right)\) 的行列分别对应 \(D\) 的顶点与弧，对于顶点 \(v\) 和弧 \(a\) 满足:
+\end{tcolorbox}
+
+\[
+{m}_{va} \mathrel{\text{ := }} \begin{cases} 1 & \text{ if }a\text{ is a link and }v\text{ is the tail of }a \\   - 1 & \text{ if }a\text{ is a link and }v\text{ is the head of }a \\  0 & \text{ otherwise } \end{cases}
+\]
+
+The incidence matrix of a digraph is shown in Figure 7.7.
+
+\begin{tcolorbox}
+图7.7展示有向图的关联矩阵
+\end{tcolorbox}
+
+We frequently identify a real-valued function \(f\) defined on a set \(S\) with the vector \(\mathbf{f} \mathrel{\text{ := }} \left( {f\left( a\right)  : a \in  S}\right)\) . With this convention, the conservation condition (7.6) for a function \(f\) to be a circulation in \(D\) may be expressed in matrix notation as:
+
+\begin{tcolorbox}
+我们常将定义在集合 \(S\) 上的实值函数 \(f\) 与向量 \(\mathbf{f} \mathrel{\text{ := }} \left( {f\left( a\right)  : a \in  S}\right)\) 等同。依此约定，函数 \(f\) 作为 \(D\) 中循环流的守恒条件(7.6)可用矩阵表示为:
+\end{tcolorbox}
+
+\[
+\mathbf{{Mf}} = \mathbf{0} \tag{7.7}
+\]
+
+\begin{center}
+\includegraphics[width=0.8\textwidth]{images/bo_d31e24n7aajc738tfcjg_75_323_179_876_336_0.jpg}
+\end{center}
+\hspace*{3em} 
+
+Fig. 7.7. A digraph and its incidence matrix
+
+\begin{tcolorbox}
+图7.7 有向图及其关联矩阵
+\end{tcolorbox}
+
+where \(\mathbf{M}\) is the \(n \times  m\) incidence matrix of \(D\) and0the \(n \times  1\) zero-vector.
+
+\begin{tcolorbox}
+其中 \(\mathbf{M}\) 是 \(D\) 的 \(n \times  m\) 关联矩阵，0表示 \(n \times  1\) 零向量。
+\end{tcolorbox}
+
+Circulations and flows can be readily transformed into one another. If \(f\) is a circulation in a digraph \(D \mathrel{\text{ := }} \left( {V,A}\right)\) , and if \(a = \left( {y,x}\right)\) is an arc of \(D\) , the restriction \({f}^{\prime }\) of \(f\) to \(A \smallsetminus  a\) is an(x, y)-flow of value \(f\left( a\right)\) in the digraph \({D}^{\prime } \mathrel{\text{ := }} D \smallsetminus  a\) (Exercise 7.3.2). Conversely, if \(f\) is an(x, y)-flow in a digraph \(D \mathrel{\text{ := }} \left( {V,A}\right)\) , and if \({D}^{\prime }\) is the digraph obtained from \(D\) by adding a new arc \({a}^{\prime }\) from \(y\) to \(x\) , the extension \({f}^{\prime }\) of \(f\) to \(A \cup  \left\{  {a}^{\prime }\right\}\) defined by \({f}^{\prime }\left( {a}^{\prime }\right)  \mathrel{\text{ := }} \operatorname{val}\left( f\right)\) is a circulation in \({D}^{\prime }\) . By virtue of these transformations, results on flows and circulations go hand in hand. Often, it is more convenient to study circulations rather than flows because the conservation condition (7.6) is then satisfied uniformly, at all vertices.
+
+\begin{tcolorbox}
+环流与网络流可相互转化。若 \(f\) 是有向图 \(D \mathrel{\text{ := }} \left( {V,A}\right)\) 中的环流，且 \(a = \left( {y,x}\right)\) 是 \(D\) 的一条弧，则 \(f\) 在 \(A \smallsetminus  a\) 上的限制 \({f}^{\prime }\) 构成有向图 \({D}^{\prime } \mathrel{\text{ := }} D \smallsetminus  a\) 中值为 \(f\left( a\right)\) 的(x, y)-流(习题7.3.2)。反之，若 \(f\) 是有向图 \(D \mathrel{\text{ := }} \left( {V,A}\right)\) 中的(x, y)-流，通过在 \(D\) 上添加从 \(y\) 指向 \(x\) 的新弧 \({a}^{\prime }\) 得到 \({D}^{\prime }\) ，则根据 \({f}^{\prime }\left( {a}^{\prime }\right)  \mathrel{\text{ := }} \operatorname{val}\left( f\right)\) 定义的 \(f\) 在 \(A \cup  \left\{  {a}^{\prime }\right\}\) 上的扩展 \({f}^{\prime }\) 构成 \({D}^{\prime }\) 中的环流。基于这种转换关系，流与环流的研究相辅相成。由于守恒条件(7.6)在所有顶点处均满足，研究环流往往比网络流更为便利。
+\end{tcolorbox}
+
+The support of a real-valued function is the set of elements at which its value is nonzero.
+
+\begin{tcolorbox}
+实值函数的支撑集是其取值非零的元素集合。
+\end{tcolorbox}
+
+\begin{lemma}
+Let \(f\) be a nonzero circulation in a digraph. Then the support of \(f\) contains a cycle. Moreover, if \(f\) is nonnegative, then the support of \(f\) contains a directed cycle.
+
+\begin{tcolorbox}
+引理7.12 设 \(f\) 为有向图中的非零环流，则 \(f\) 的支撑集必包含环路。若 \(f\) 非负，其支撑集必包含有向环路。
+\end{tcolorbox}
+
+\end{lemma}
+\begin{proof}
+The first assertion follows directly from Theorem 2.1, because the support of a nonzero circulation can contain no vertex of degree less than two. Likewise, the second assertion follows from Exercise 2.1.11a.
+
+\begin{tcolorbox}
+证明 第一论断直接源于定理2.1，因为非零环流的支撑集不可能包含度数小于2的顶点。同理，第二论断可由习题2.1.11a推得。
+\end{tcolorbox}
+
+Certain circulations are of particular interest, namely those associated with cycles. Let \(C\) be a cycle, together with a given sense of traversal. An arc of \(C\) is a forward arc if its direction agrees with the sense of traversal of \(C\) , and a reverse arc otherwise. We denote the sets of forward and reverse arcs of \(C\) by \({C}^{ + }\) and \({C}^{ - }\) , respectively, and associate with \(C\) the circulation \({f}_{C}\) defined by:
+
+\begin{tcolorbox}
+特定环流具有特殊意义，即与环路关联的环流。设 \(C\) 为带有给定遍历方向的环路，若弧方向与 \(C\) 遍历方向一致则称正向弧，否则为反向弧。分别用 \({C}^{ + }\) 和 \({C}^{ - }\) 表示 \(C\) 的正向弧与反向弧集合，并定义与 \(C\) 关联的环流 \({f}_{C}\) 如下:
+\end{tcolorbox}
+
+\[
+{f}_{C}\left( a\right)  \mathrel{\text{ := }} \begin{cases} 1 & \text{ if }a \in  {C}^{ + } \\   - 1 & \text{ if }a \in  {C}^{ - } \\  0 & \text{ if }a \notin  C \end{cases}
+\]
+
+It can be seen that \({f}_{C}\) is indeed a circulation. Figure 7.6b depicts a circulation associated with a cycle (the sense of traversal being counterclockwise).
+
+\begin{tcolorbox}
+易证 \({f}_{C}\) 确为环流。图7.6b展示了与环路关联的环流(遍历方向为逆时针)。
+\end{tcolorbox}
+\end{proof}
+\begin{proposition}
+Every circulation in a digraph is a linear combination of the circulations associated with its cycles.
+
+\begin{tcolorbox}
+命题7.13 有向图中任何环流都是其环路关联环流的线性组合。
+\end{tcolorbox}
+
+\end{proposition}
+\begin{proof}
+Let \(f\) be a circulation, with support \(S\) . We proceed by induction on \(\left| S\right|\) . There is nothing to prove if \(S = \varnothing\) . If \(S\) is nonempty, then \(S\) contains a cycle \(C\) by Lemma 7.12. Let \(a\) be any arc of \(C\) , and choose the sense of traversal of \(C\) so that \({f}_{C}\left( a\right)  = 1\) . Then \({f}^{\prime } \mathrel{\text{ := }} f - f\left( a\right) {f}_{C}\) is a circulation whose support is a proper subset of \(S\) . By induction, \({f}^{\prime }\) is a linear combination of circulations associated with cycles, so \(f = {f}^{\prime } + f\left( a\right) {f}_{C}\) is too.
+
+\begin{tcolorbox}
+证明 设 \(f\) 为支撑集 \(S\) 的环流，对 \(\left| S\right|\) 进行归纳。当 \(S = \varnothing\) 时命题显然成立。若 \(S\) 非空，根据引理7.12存在环路 \(C\) 。取 \(C\) 的任意弧 \(a\) ，选择满足 \({f}_{C}\left( a\right)  = 1\) 的遍历方向，则 \({f}^{\prime } \mathrel{\text{ := }} f - f\left( a\right) {f}_{C}\) 是支撑集严格小于 \(S\) 的环流。由归纳假设， \({f}^{\prime }\) 可表为环路关联环流的线性组合，故 \(f = {f}^{\prime } + f\left( a\right) {f}_{C}\) 亦然。
+\end{tcolorbox}
+
+There is an analogous statement to Proposition 7.13 in the case where the circulation is nonnegative. The proof is essentially the same (Exercise 7.3.4).
+
+\begin{tcolorbox}
+对于非负环流情形，存在与命题7.13类同的结论，其证明方法基本相同(习题7.3.4)。
+\end{tcolorbox}
+\end{proof}
+\begin{proposition}
+Every nonnegative circulation in a digraph is a nonnegative linear combination of the circulations associated with its directed cycles. Moreover, if the circulation is integer-valued, the coefficients of the linear combination may be chosen to be nonnegative integers.
+
+\begin{tcolorbox}
+命题7.14 有向图中每个非负环流都是其有向环关联环流的非负线性组合。此外，若该环流为整数值，则可选择线性组合的系数为非负整数。
+\end{tcolorbox}
+\end{proposition}
+The relationship between circulations and flows described above implies the following corollary.
+
+\begin{tcolorbox}
+上述环流与流的关系可推出以下推论。
+\end{tcolorbox}
+
+
+\begin{corollary}
+Let \(N \mathrel{\text{ := }} N\left( {x,y}\right)\) be a network in which each arc is of unit capacity. Then \(N\) has an(x, y)-flow of value \(k\) if and only if its underlying digraph \(D\left( {x,y}\right)\) has \(k\) arc-disjoint directed(x, y)-paths.
+
+\begin{tcolorbox}
+推论7.15 设 \(N \mathrel{\text{ := }} N\left( {x,y}\right)\) 为各弧单位容量的网络，则 \(N\) 存在值为 \(k\) 的(x, y)-流当且仅当其基础有向图 \(D\left( {x,y}\right)\) 存在 \(k\) 条弧不交的有向(x, y)-路径。
+\end{tcolorbox}
+\end{corollary}
+
+In view of Corollary 7.15, Problems 7.10 and 7.11 can both be solved by the Max-Flow Min-Cut Algorithm. Moreover, the Max-Flow Min-Cut Theorem in this special context becomes a fundamental min-max theorem on digraphs, due to Menger (1927).
+
+\begin{tcolorbox}
+根据推论7.15，问题7.10和7.11均可通过最大流-最小割算法求解。在此特殊情形下，最大流-最小割定理转化为门格尔(1927)提出的有向图基本最小最大定理。
+\end{tcolorbox}
+
+
+\begin{theorem}{Menger's Theorem (Arc Version)【门格尔定理(弧版本)】}
+
+In any digraph \(D\left( {x,y}\right)\) , the maximum number of pairwise arc-disjoint directed (x, y)-paths is equal to the minimum number of arcs in an(x, y)-cut.
+
+\begin{tcolorbox}
+对任意有向图 \(D\left( {x,y}\right)\) ，两两弧不交的有向(x, y)-路径最大数量等于(x, y)-割中弧的最小数量。
+\end{tcolorbox}
+\end{theorem}
+There is a corresponding version of Menger's Theorem for undirected graphs. As with networks and digraphs, it is convenient to adopt the notation \(G\left( {x,y}\right)\) to signify a graph \(G\) with two distinguished vertices \(x\) and \(y\) . By an \({xy}\) -cut in a graph \(G\left( {x,y}\right)\) , we mean an edge cut \(\partial \left( X\right)\) such that \(x \in  X\) and \(y \in  V \smallsetminus  X\) . We say that such an edge cut separates \(x\) and \(y\) .
+
+\begin{tcolorbox}
+门格尔定理有无向图的对应版本。如同网络与有向图，采用记号 \(G\left( {x,y}\right)\) 表示含两个特定顶点 \(x\) 和 \(y\) 的图 \(G\) 。图 \(G\left( {x,y}\right)\) 中的 \({xy}\) -割指使得 \(x \in  X\) 和 \(y \in  V \smallsetminus  X\) 的边割 \(\partial \left( X\right)\) ，称该边割分离了 \(x\) 与 \(y\) 。
+\end{tcolorbox}
+
+
+\begin{theorem}{Menger's Theorem (Edge Version)【门格尔定理(边版本)】}
+
+In any graph \(G\left( {x,y}\right)\) , the maximum number of pairwise edge-disjoint xy-paths is equal to the minimum number of edges in an xy-cut.
+
+\begin{tcolorbox}
+对任意图 \(G\left( {x,y}\right)\) ，两两边不交的xy-路径最大数量等于xy-割中边的最小数量。
+\end{tcolorbox}
+\end{theorem}
+
+Theorem 7.17 can be derived quite easily from Theorem 7.16. Likewise, the undirected version of Problem 7.10 can be solved by applying the Max-Flow Min-Cut Algorithm to an appropriate network (Exercise 7.3.5). In Chapter 8, we explain how vertex versions of Menger's Theorems (7.16 and 7.17) can be derived from Theorem 7.16. These theorems play a central role in graph theory, as is shown in Chapter 9.
+
+\begin{tcolorbox}
+定理7.17可由定理7.16简单导出。类似地，问题7.10的无向版本可通过将最大流-最小割算法应用于适当网络求解(习题7.3.5)。第八章将说明如何从定理7.16导出门格尔定理的顶点版本(7.16与7.17)，这些定理在图论中具有核心地位，第九章将予以展示。
+\end{tcolorbox}
+
+
+
+\vspace{1cm}
+\phantomsection
+\addcontentsline{toc}{section}{习题 7.3}
+{\centering\LARGE\bfseries 习题 7.3\par}
+\vspace{0.3cm}
+
+
+
+\begin{comment}
+    
+
+
+
+\vspace{1cm}
+\begin{exercise}
+\section*{\(\star  \mathbf{{7.3.1}}\)}
+
+a) Let \(D = \left( {V,A}\right)\) be a digraph, and let \(f\) be a real-valued function on \(A\) . Show that \(f\) is a circulation in \(D\) if and only if \({f}^{ + }\left( X\right)  = {f}^{ - }\left( X\right)\) for all \(X \subseteq  V\) .
+
+\begin{tcolorbox}
+a) 设 \(D = \left( {V,A}\right)\) 为有向图， \(f\) 为 \(A\) 上的实值函数。证明 \(f\) 是 \(D\) 中的环流当且仅当对所有 \(X \subseteq  V\) 满足 \({f}^{ + }\left( X\right)  = {f}^{ - }\left( X\right)\) 。
+\end{tcolorbox}
+
+b) Let \(f\) be a circulation in a digraph \(D\) , with support \(S\) . Deduce that:
+
+\begin{tcolorbox}
+b) 设 \(f\) 为有向图 \(D\) 中的环流，支撑集为 \(S\) 。推导:
+\end{tcolorbox}
+
+i) \(D\left\lbrack  S\right\rbrack\) has no cut edges,
+
+\begin{tcolorbox}
+i) \(D\left\lbrack  S\right\rbrack\) 无割边，
+\end{tcolorbox}
+
+ii) if \(f\) is nonnegative, then \(D\left\lbrack  S\right\rbrack\) has no directed bonds.
+
+\begin{tcolorbox}
+ii) 若 \(f\) 非负，则 \(D\left\lbrack  S\right\rbrack\) 无有向键。
+\end{tcolorbox}
+
+\(\star\) 7.3.2 Let \(f\) be a circulation in a digraph \(D \mathrel{\text{ := }} \left( {V,A}\right)\) , and let \(a = \left( {y,x}\right)\) be an arc of \(D\) . Show that the restriction \({f}^{\prime }\) of \(f\) to \({A}^{\prime } \mathrel{\text{ := }} A \smallsetminus  a\) is an(x, y)-flow in \({D}^{\prime } \mathrel{\text{ := }} \left( {V,{A}^{\prime }}\right)\) of value \(f\left( a\right)\) .
+
+\begin{tcolorbox}
+\(\star\) 7.3.2 设 \(f\) 为有向图 \(D \mathrel{\text{ := }} \left( {V,A}\right)\) 中的环流，且 \(a = \left( {y,x}\right)\) 是 \(D\) 的一条弧。证明 \(f\) 在 \({A}^{\prime } \mathrel{\text{ := }} A \smallsetminus  a\) 上的限制 \({f}^{\prime }\) 构成 \({D}^{\prime } \mathrel{\text{ := }} \left( {V,{A}^{\prime }}\right)\) 中值为 \(f\left( a\right)\) 的(x, y)-流。
+\end{tcolorbox}
+
+7.3.3 Let \(f\) and \({f}^{\prime }\) be two flows of equal value in a network \(N\) . Show that \(f - {f}^{\prime }\) is a circulation in \(N\) .
+
+\begin{tcolorbox}
+7.3.3 设 \(f\) 和 \({f}^{\prime }\) 为网络 \(N\) 中两个等值的流。证明 \(f - {f}^{\prime }\) 是 \(N\) 中的环流。
+\end{tcolorbox}
+
+\(\star  \mathbf{{7.3}.4}\) Prove Proposition 7.14.
+
+\begin{tcolorbox}
+\(\star  \mathbf{{7.3}.4}\) 证明命题7.14。
+\end{tcolorbox}
+
+
+\end{exercise}
+
+\vspace{1cm}
+\begin{exercise}
+\section*{\(\star  {7.3.5}\)}
+
+a) Deduce Theorem 7.17 from Theorem 7.16.
+
+\begin{tcolorbox}
+a) 从定理7.16推导出定理7.17。
+\end{tcolorbox}
+
+b) The undirected version of Problem 7.10 may be expressed as follows.
+
+\begin{tcolorbox}
+b) 问题7.10的无向版本可表述如下。
+\end{tcolorbox}
+
+Problem 7.18 Edge-Disjoint Paths (EDP)
+
+\begin{tcolorbox}
+问题7.18 边不相交通路(EDP)
+\end{tcolorbox}
+
+GIVEN: \(a\) graph \(G \mathrel{\text{ := }} G\left( {x,y}\right)\) ,
+
+\begin{tcolorbox}
+给定: \(a\) 图 \(G \mathrel{\text{ := }} G\left( {x,y}\right)\) ，
+\end{tcolorbox}
+
+FIND: a maximum family of edge-disjoint xy-paths in \(G\) .
+
+\begin{tcolorbox}
+寻找:在 \(G\) 中边不相交xy路径的最大族。
+\end{tcolorbox}
+
+Explain how this problem can be solved by applying the Max-Flow Min-Cut Algorithm to an appropriate network.
+
+\begin{tcolorbox}
+解释如何通过将最大流最小割算法应用于适当网络来解决此问题。
+\end{tcolorbox}
+
+\begin{center}
+\includegraphics[width=0.3\textwidth]{images/bo_d31e24n7aajc738tfcjg_77_571_1699_395_51_0.jpg}
+\end{center}
+\hspace*{3em} 
+\end{comment}
+\section{Related Reading【延伸阅读】}
+
+
+
+MULTICOMMODITY FLOWS
+
+\begin{tcolorbox}
+多商品流问题
+\end{tcolorbox}
+
+In this chapter, we have dealt with the problem of transporting a single commodity along the arcs of a network. In practice, transportation networks are generally shared by many users, each wishing to transport a different commodity from one location to another. This gives rise to the notion of a multicommodity flow. Let \(N\) be a network with \(k\) source-sink pairs \(\left( {{x}_{i},{y}_{i}}\right) ,1 \leq  i \leq  k\) , and let \({d}_{i}\) denote the demand at \({y}_{i}\) for commodity \(i,1 \leq  i \leq  k\) . The \(k\) -commodity flow problem consists of finding functions \({f}_{i} : A \rightarrow  \mathbb{R},1 \leq  i \leq  k\) , such that:
+
+\begin{tcolorbox}
+本章我们处理了沿网络弧线运输单一商品的问题。实践中，运输网络通常由多个用户共享，每个用户希望将不同商品从一地运至另一地，由此产生多商品流概念。设 \(N\) 为具有 \(k\) 个源汇对 \(\left( {{x}_{i},{y}_{i}}\right) ,1 \leq  i \leq  k\) 的网络， \({d}_{i}\) 表示商品 \(i,1 \leq  i \leq  k\) 在 \({y}_{i}\) 处的需求量。 \(k\) 商品流问题在于寻找函数 \({f}_{i} : A \rightarrow  \mathbb{R},1 \leq  i \leq  k\) 满足:
+\end{tcolorbox}
+
+(i) \({f}_{i}\) is a flow in \(N\) of value \({d}_{i}\) from \({x}_{i}\) to \({y}_{i},1 \leq  i \leq  k\) ,
+
+\begin{tcolorbox}
+(i) \({f}_{i}\) 是 \(N\) 中从 \({x}_{i}\) 到 \({y}_{i},1 \leq  i \leq  k\) 值为 \({d}_{i}\) 的流
+\end{tcolorbox}
+
+(ii) for each arc \(a\) of \(D,\mathop{\sum }\limits_{{i = 1}}^{k}{f}_{i}\left( a\right)  \leq  c\left( a\right)\) .
+
+\begin{tcolorbox}
+(ii) 对 \(D,\mathop{\sum }\limits_{{i = 1}}^{k}{f}_{i}\left( a\right)  \leq  c\left( a\right)\) 的每条弧 \(a\)
+\end{tcolorbox}
+
+For a subset \(X\) of \(V\) , let \(d\left( X\right)\) denote the quantity \(\sum \left\{  {{d}_{i} : {x}_{i} \in  X,{y}_{i} \in  V \smallsetminus  X}\right\}\) . If there is a solution to the \(k\) -commodity flow problem, the inequality \(d\left( X\right)  \leq  {c}^{ + }\left( X\right)\) , known as the cut condition, must hold for all subsets \(X\) of \(V\) . For \(k = 1\) , this cut condition is equivalent to the condition \(\operatorname{val}\left( f\right)  \leq  \operatorname{cap}\left( K\right)\) of Theorem 7.3. By the Max-Flow Min-Cut Theorem (7.7), this condition is sufficient for the existence of a flow of value \({d}_{1}\) . However, even for \(k = 2\) , the cut condition is not sufficient for the 2-commodity flow problem to have a solution, as is shown by the network with unit capacities and demands depicted in Figure 7.8a.
+
+\begin{tcolorbox}
+对于 \(V\) 的子集 \(X\) ，令 \(d\left( X\right)\) 表示量 \(\sum \left\{  {{d}_{i} : {x}_{i} \in  X,{y}_{i} \in  V \smallsetminus  X}\right\}\) 。若 \(k\) 商品流问题有解，则被称为割条件的不等式 \(d\left( X\right)  \leq  {c}^{ + }\left( X\right)\) 必须对 \(V\) 的所有子集 \(X\) 成立。当 \(k = 1\) 时，该割条件等价于定理7.3的条件 \(\operatorname{val}\left( f\right)  \leq  \operatorname{cap}\left( K\right)\) 。根据最大流最小割定理(7.7)，该条件足以保证值为 \({d}_{1}\) 的流存在。然而即使 \(k = 2\) 时，如图7.8a所示单位容量和需求的网络，割条件也不足以保证2-商品流问题有解。
+\end{tcolorbox}
+
+There is another noteworthy distinction between the single commodity and the multicommodity flow problems. Suppose that all capacities and demands are integers and that there is a \(k\) -commodity flow meeting all the requirements. When \(k = 1\) , this implies the existence of such a flow which is integer-valued (Exercise 7.2.2). The same is not true for \(k \geq  2\) . Consider, for example, the network in Figure 7.8b, again with unit capacities and demands. This network has the 2- commodity flow \(\left( {{f}_{1},{f}_{2}}\right)\) , where \({f}_{1}\left( a\right)  = {f}_{2}\left( a\right)  = 1/2\) for all \(a \in  A\) , but it has no 2-commodity flow which takes on only integer values.
+
+\begin{tcolorbox}
+单商品流与多商品流问题还存在另一显著差异。假设所有容量和需求为整数，且存在满足所有要求的 \(k\) 商品流。当 \(k = 1\) 时，这意味着存在整数值流(习题7.2.2)。但对 \(k \geq  2\) 情况不成立。例如图7.8b网络，同样具有单位容量和需求，存在2-商品流 \(\left( {{f}_{1},{f}_{2}}\right)\) (其中对所有 \(a \in  A\) 有 \({f}_{1}\left( a\right)  = {f}_{2}\left( a\right)  = 1/2\) )，但不存在仅取整数值的2-商品流。
+\end{tcolorbox}
+
+\begin{center}
+\includegraphics[width=1.0\textwidth]{images/bo_d31e24n7aajc738tfcjg_78_190_1250_1160_515_0.jpg}
+\end{center}
+\hspace*{3em} 
+
+Fig. 7.8. Examples of networks: (a) satisfies the cut condition but has no 2-commodity flow, (b) has a fractional 2-commodity flow, but not one which is integral
+
+\begin{tcolorbox}
+图7.8. 网络示例:(a)满足割条件但无2-商品流，(b)存在分数2-商品流但无整数流
+\end{tcolorbox}
+

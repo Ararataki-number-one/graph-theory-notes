@@ -1,0 +1,1342 @@
+\section{Edge Chromatic Number【边色数】}
+
+In Chapter 14 we studied vertex colourings of graphs. We now turn our attention to the analogous concept of edge colouring.
+
+\begin{tcolorbox}
+第十四章我们研究了图的顶点着色问题，现在将注意力转向边着色的相关概念。
+\end{tcolorbox}
+
+Recall that a \(k\) -edge-colouring of a graph \(G = \left( {V,E}\right)\) is a mapping \(c : E \rightarrow  S\) , where \(S\) is a set of \(k\) colours, in other words, an assignment of \(k\) colours to the edges of \(G\) . Usually, the set of colours \(S\) is taken to be \(\{ 1,2,\ldots ,k\}\) . A \(k\) -edge-colouring can then be thought of as a partition \(\left\{  {{E}_{1},{E}_{2},\ldots ,{E}_{k}}\right\}\) of \(E\) , where \({E}_{i}\) denotes the (possibly empty) set of edges assigned colour \(i\) .
+
+\begin{tcolorbox}
+图的 \(k\) 边着色是指映射 \(c : E \rightarrow  S\) (其中 \(S\) 是 \(k\) 种颜色的集合)，即对 \(G\) 的边进行 \(k\) 种颜色的分配。通常颜色集 \(S\) 取为 \(\{ 1,2,\ldots ,k\}\) ，此时 \(k\) 边着色可视为边集 \(E\) 的划分 \(\left\{  {{E}_{1},{E}_{2},\ldots ,{E}_{k}}\right\}\) ，其中 \({E}_{i}\) 表示被分配颜色 \(i\) 的边集(可能为空)。
+\end{tcolorbox}
+
+An edge colouring is proper if adjacent edges receive distinct colours. Thus a proper \(k\) -edge-colouring is a \(k\) -edge-colouring \(\left\{  {{M}_{1},{M}_{2},\ldots ,{M}_{k}}\right\}\) in which each subset \({M}_{i}\) is a matching. (Because loops are self-adjacent, only loopless graphs admit proper edge colourings.) As we are concerned here only with proper edge colourings, all graphs are assumed to be loopless, and we refer to a proper edge colouring simply as an 'edge colouring'. The graph of Figure 17.1 has the 4-edge-colouring \(\{ \{ a,g\} ,\{ b,e\} ,\{ c,f\} ,\{ d\} \}\) .
+
+\begin{tcolorbox}
+若相邻边被赋予不同颜色，则称该边着色为正常着色。因此正常 \(k\) 边着色是指每个子集 \({M}_{i}\) 都是匹配的 \(k\) 边着色 \(\left\{  {{M}_{1},{M}_{2},\ldots ,{M}_{k}}\right\}\) (由于自环边相邻，仅无环图允许正常边着色)。因本文仅讨论正常边着色，故假定所有图均无自环，并将正常边着色简称为"边着色"。图17.1展示了4边着色 \(\{ \{ a,g\} ,\{ b,e\} ,\{ c,f\} ,\{ d\} \}\) 。
+\end{tcolorbox}
+
+\begin{center}
+\includegraphics[width=0.4\textwidth]{images/bo_d31e24n7aajc738tfcjg_354_540_176_454_314_0.jpg}
+\end{center}
+\hspace*{3em} 
+
+Fig. 17.1. A 4-edge-chromatic graph
+
+\begin{tcolorbox}
+图17.1. 4边色图
+\end{tcolorbox}
+
+A graph is \(k\) -edge-colourable if it has a \(k\) -edge-colouring. Clearly, if \(G\) is \(k\) - edge-colourable, \(G\) is also \(\ell\) -edge colourable for every \(\ell  > k\) ; moreover, every graph \(G\) is \(m\) -edge-colourable. The edge chromatic number, \({\chi }^{\prime }\left( G\right)\) , of a graph \(G\) is the minimum \(k\) for which \(G\) is \(k\) -edge colourable, and \(G\) is \(k\) -edge-chromatic if \({\chi }^{\prime }\left( G\right)  =\)  \(k\) . It is straightforward to verify that the graph in Figure 17.1 is not 3-edge-colourable (see Exercise 17.1.3). This graph is therefore 4-edge-chromatic.
+
+\begin{tcolorbox}
+若图存在 \(k\) 边着色，则称其为 \(k\) 边可着色。显然，若 \(G\) 是 \(k\) 边可着色的，则对任意 \(\ell  > k\) ， \(G\) 也是 \(\ell\) 边可着色的；且任何图 \(G\) 都是 \(m\) 边可着色的。图的边色数 \({\chi }^{\prime }\left( G\right)\) 是指使 \(G\) 具有 \(k\) 边着色的最小 \(k\) 值，当 \({\chi }^{\prime }\left( G\right)  =\)  \(k\) 时称 \(G\) 为 \(k\) 边色图。易验证图17.1非3边可着色(见习题17.1.3)，故该图为4边色图。
+\end{tcolorbox}
+
+In an edge colouring, the edges incident with any one vertex must evidently be assigned different colours. This observation yields the lower bound
+
+\begin{tcolorbox}
+在边着色中，显然关联于同一顶点的边必须分配不同颜色。这一观察引出了下界
+\end{tcolorbox}
+
+\[
+{\chi }^{\prime } \geq  \Delta  \tag{17.1}
+\]
+
+Edge colouring problems arise in practice in much the same way as do vertex colouring problems. Here is a typical example.
+
+\begin{tcolorbox}
+边着色问题在实际中的产生方式与顶点着色问题类似。以下是典型示例。
+\end{tcolorbox}
+
+\begin{proposition}{Example 17.1 THE TIMETABLING PROBLEM【课程表问题】}
+
+In a school, there are \(m\) teachers \({x}_{1},{x}_{2},\ldots ,{x}_{m}\) , and \(n\) classes \({y}_{1},{y}_{2},\ldots ,{y}_{n}\) . Given that teacher \({x}_{i}\) is required to teach class \({y}_{j}\) for \({p}_{ij}\) periods, schedule a complete timetable in the minimum number of periods.
+
+\begin{tcolorbox}
+在一所学校中，有 \(m\) 名教师 \({x}_{1},{x}_{2},\ldots ,{x}_{m}\) 和 \(n\) 个班级 \({y}_{1},{y}_{2},\ldots ,{y}_{n}\) 。已知教师 \({x}_{i}\) 需要为班级 \({y}_{j}\) 教授 \({p}_{ij}\) 节课，请制定一个完整课程表，要求使用最少的课时数。
+\end{tcolorbox}
+\end{proposition}
+
+To solve this problem, we represent the teaching requirements by a bipartite graph \(H\left\lbrack  {X,Y}\right\rbrack\) , where \(X = \left\{  {{x}_{1},{x}_{2},\ldots ,{x}_{m}}\right\}  ,Y = \left\{  {{y}_{1},{y}_{2},\ldots ,{y}_{n}}\right\}\) , and vertices \({x}_{i}\) and \({y}_{j}\) are joined by \({p}_{ij}\) edges. It is easy to see (Exercise 17.1.9a) that the problem posed amounts to finding an edge colouring of \(H\) in as few colours as possible. This can be solved by means of a polynomial-time algorithm, as indicated below. For a more detailed discussion of this Timetabling Problem, see Bondy and Murty (1976).
+
+\begin{tcolorbox}
+为解决此问题，我们用二分图 \(H\left\lbrack  {X,Y}\right\rbrack\) 表示教学需求，其中 \(X = \left\{  {{x}_{1},{x}_{2},\ldots ,{x}_{m}}\right\}  ,Y = \left\{  {{y}_{1},{y}_{2},\ldots ,{y}_{n}}\right\}\) ，顶点 \({x}_{i}\) 与 \({y}_{j}\) 通过 \({p}_{ij}\) 条边相连。显然(参见习题17.1.9a)，该问题等价于用尽可能少的颜色对 \(H\) 进行边着色。如后文所示，可通过多项式时间算法解决。关于该排课问题的详细讨论，请参阅Bondy与Murty的著作(1976)。
+\end{tcolorbox}
+
+\section*{Edge Colourings of Bipartite Graphs}
+
+\begin{tcolorbox}
+\section*{二分图的边着色}
+\end{tcolorbox}
+
+Referring to the example of Figure 17.1, we see that inequality (17.1) can be strict. However, as we prove shortly, equality always holds in (17.1) when \(G\) is bipartite. In Section 17.2, we derive upper bounds on \({\chi }^{\prime }\) for other classes of graphs. We show, in particular, that if \(G\) is any simple graph, then \({\chi }^{\prime } \leq  \Delta  + 1\) . The proofs we present are constructive, and demonstrate how, under suitable conditions, a \(k\) -edge-colouring of a graph \(G\) may be obtained by colouring the edges one by one, adjusting the colouring along the way if necessary. We assume that we have already obtained a \(k\) -edge-colouring of a certain subgraph \(H\) of \(G\) and describe how to extend it to a \(k\) -edge-colouring of \(G\) . The following notions are basic to our approach.
+
+\begin{tcolorbox}
+参考图17.1的示例，我们发现不等式(17.1)可能严格成立。但稍后将证明，当 \(G\) 为二分图时，(17.1)式恒取等号。在第17.2节中，我们将推导其他图类的 \({\chi }^{\prime }\) 上界。特别地，若 \(G\) 是简单图，则 \({\chi }^{\prime } \leq  \Delta  + 1\) 。所给出的证明具有构造性，展示了在适当条件下，如何通过逐条边着色(必要时调整着色方案)获得图 \(G\) 的 \(k\) -边着色。假设已获得 \(G\) 某子图 \(H\) 的 \(k\) -边着色，我们将阐述如何将其扩展为 \(G\) 的 \(k\) -边着色。以下概念是我们的方法论基础。
+\end{tcolorbox}
+
+Let \(H\) be a spanning subgraph of a graph \(G\) and let \(\mathcal{C} \mathrel{\text{ := }} \left\{  {{M}_{1},{M}_{2},\ldots ,{M}_{k}}\right\}\) be a \(k\) -edge-colouring of \(H\) . A colour \(i\) is represented at a vertex \(v\) if it is assigned to some edge of \(H\) incident with \(v\) ; otherwise it is available at \(v\) . A colour is available for an edge of \(E\left( G\right)  \smallsetminus  E\left( H\right)\) if it is available at both ends of the edge. Thus, if an edge \(e\) is uncoloured, any colour available for \(e\) may be assigned to it to extend \(\mathcal{C}\) to a \(k\) -edge-colouring of \(H + e\) .
+
+\begin{tcolorbox}
+设 \(H\) 是图 \(G\) 的生成子图， \(\mathcal{C} \mathrel{\text{ := }} \left\{  {{M}_{1},{M}_{2},\ldots ,{M}_{k}}\right\}\) 是 \(H\) 的 \(k\) -边着色方案。若颜色 \(i\) 被赋予与顶点 \(v\) 关联的某条边，则称该颜色在 \(v\) 处已呈现；否则称为可用色。对于 \(E\left( G\right)  \smallsetminus  E\left( H\right)\) 的某条边，若其两端点均存在该可用色，则该颜色可用于该边。因此，若边 \(e\) 未着色，可将任意其可用色赋予该边，从而将 \(\mathcal{C}\) 扩展为 \(H + e\) 的 \(k\) -边着色方案。
+\end{tcolorbox}
+
+Let \(i\) and \(j\) be any two distinct colours, and set \({H}_{ij} \mathrel{\text{ := }} H\left\lbrack  {{M}_{i} \cup  {M}_{j}}\right\rbrack\) . Because \({M}_{i}\) and \({M}_{j}\) are disjoint matchings, each component of \({H}_{ij}\) is either an even cycle or a path (see the proof of Theorem 16.3); we refer to the path-components of \({H}_{ij}\) as \({ij}\) -paths. These are akin to Kempe chains (see Section 15.2), and one of the main tools used in our proofs consists of selecting suitable colours \(i\) and \(j\) and swapping the colours on an appropriately chosen \({ij}\) -path so as to obtain a new \(k\) -edge-colouring with respect to which there is an available colour for some edge of \(E\left( G\right)  \smallsetminus  E\left( H\right)\) . The proof of the following theorem provides a simple illustration of this technique.
+
+\begin{tcolorbox}
+设 \(i\) 和 \(j\) 为任意两种不同颜色，并令 \({H}_{ij} \mathrel{\text{ := }} H\left\lbrack  {{M}_{i} \cup  {M}_{j}}\right\rbrack\) 。由于 \({M}_{i}\) 与 \({M}_{j}\) 是不相交匹配， \({H}_{ij}\) 的每个分量要么是偶环要么是路径(参见定理16.3的证明)；我们将 \({H}_{ij}\) 的路径分量称为 \({ij}\) -路径。这些类似于Kempe链(见第15.2节)，证明中的主要技巧在于选择合适的颜色 \(i\) 和 \(j\) ，并在选定的 \({ij}\) -路径上交换颜色，从而得到新的 \(k\) -边着色方案，使得 \(E\left( G\right)  \smallsetminus  E\left( H\right)\) 的某条边存在可用颜色。下述定理的证明即为该技术的简单示例。
+\end{tcolorbox}
+
+\begin{theorem}
+Theorem 17.2 If \(G\) is bipartite, then \({\chi }^{\prime } = \Delta\) .
+
+\begin{tcolorbox}
+定理17.2 若 \(G\) 是二分图，则 \({\chi }^{\prime } = \Delta\) 。
+\end{tcolorbox}
+\end{theorem}
+
+\begin{proof}
+Proof By induction on \(m\) . Let \(e = {uv}\) be an edge of \(G\) . We assume that \(H = G \smallsetminus  e\) has a \(\Delta\) -edge-colouring \(\left\{  {{M}_{1},{M}_{2},\ldots ,{M}_{\Delta }}\right\}\) . If some colour is available for \(e\) , that colour can be assigned to \(e\) to yield a \(\Delta\) -edge-colouring of \(G\) . So we may assume that each of the \(\Delta\) colours is represented either at \(u\) or at \(v\) . Because the degree of \(u\) in \(G \smallsetminus  e\) is at most \(\Delta  - 1\) , at least one colour \(i\) is available at \(u\) , hence represented at \(v\) . Likewise, at least one colour \(j\) is available at \(v\) and represented at \(u\) . Consider the subgraph \({H}_{ij}\) . Because \(u\) has degree one in this subgraph, the component containing \(u\) is an \({ij}\) -path \(P\) . This path does not terminate at \(v\) . For if it did, it would be of even length, starting with an edge coloured \(i\) and ending with an edge coloured \(j\) , and \(P + e\) would be a cycle of odd length in \(G\) , contradicting the hypothesis that \(G\) is bipartite. Interchanging the colours on \(P\) , we obtain a new \(\Delta\) -edge-colouring of \(H\) with respect to which the colour \(i\) is available at both \(u\) and \(v\) . Assigning colour \(i\) to \(e\) , we obtain a \(\Delta\) -edge-colouring of \(G\) .
+
+\begin{tcolorbox}
+证明 对 \(m\) 进行归纳。设 \(e = {uv}\) 为 \(G\) 的一条边。假定 \(H = G \smallsetminus  e\) 具有 \(\Delta\) -边着色 \(\left\{  {{M}_{1},{M}_{2},\ldots ,{M}_{\Delta }}\right\}\) 。若存在对 \(e\) 可用的颜色，将该颜色赋予 \(e\) 即可得到 \(G\) 的 \(\Delta\) -边着色。故可设 \(\Delta\) 种颜色均在 \(u\) 或 \(v\) 处出现。由于 \(u\) 在 \(G \smallsetminus  e\) 中的度数至多为 \(\Delta  - 1\) ，至少有一种颜色 \(i\) 在 \(u\) 处可用，因而必在 \(v\) 处出现。同理，至少有一种颜色 \(j\) 在 \(v\) 处可用而在 \(u\) 处出现。考虑子图 \({H}_{ij}\) 。因 \(u\) 在该子图中度数为1，包含 \(u\) 的分量是一条 \({ij}\) -路径 \(P\) 。此路径不会终止于 \(v\) ——否则其长度将为偶数，起始边为 \(i\) 色而终止边为 \(j\) 色，此时 \(P + e\) 将成为 \(G\) 中的奇环，与 \(G\) 是二分图的假设矛盾。交换 \(P\) 上的颜色后，我们得到 \(H\) 的新 \(\Delta\) -边着色方案，其中颜色 \(i\) 在 \(u\) 和 \(v\) 处均可用。将颜色 \(i\) 赋予 \(e\) ，即得 \(G\) 的 \(\Delta\) -边着色。
+\end{tcolorbox}
+\end{proof}
+
+One may easily extract from the above proof a polynomial-time algorithm for finding a \(\Delta\) -edge-colouring of a bipartite graph \(G\) . An alternative proof of Theorem 17.2, using Exercise 16.4.16, is outlined in Exercise 17.1.10.
+
+\begin{tcolorbox}
+从上述证明可提炼出多项式时间算法，用于求二分图 \(G\) 的 \(\Delta\) -边着色。定理17.2的另一种证明(利用习题16.4.16)概述于习题17.1.10中。
+\end{tcolorbox}
+
+\section*{Exercises}
+
+\begin{comment}
+    
+
+
+17.1.1 Show that a \(d\) -regular graph \(G\) is \(d\) -edge-colourable if and only if its edge set can be partitioned into perfect matchings.
+
+\begin{tcolorbox}
+17.1.1 证明 \(d\) -正则图 \(G\) 是 \(d\) -边可着色的，当且仅当其边集可划分为完美匹配。
+\end{tcolorbox}
+
+17.1.2 By exhibiting an appropriate edge colouring, show that \({\chi }^{\prime }\left( {K}_{m,n}\right)  =\)  \(\Delta \left( {K}_{m,n}\right) \left( { = \max \{ m,n\} }\right)\) .
+
+\begin{tcolorbox}
+17.1.2 通过构造适当的边着色，证明 \({\chi }^{\prime }\left( {K}_{m,n}\right)  =\)  \(\Delta \left( {K}_{m,n}\right) \left( { = \max \{ m,n\} }\right)\) 。
+\end{tcolorbox}
+
+\(* {17.1.3}\)
+
+a) Show that every graph \(G\) satisfies the inequality \({\chi }^{\prime } \geq  m/\lceil n/2\rceil\) .
+
+\begin{tcolorbox}
+a) 证明所有图 \(G\) 满足不等式 \({\chi }^{\prime } \geq  m/\lceil n/2\rceil\) 。
+\end{tcolorbox}
+
+b) Deduce that the graph in Figure 17.1 is not 3-edge-colourable.
+
+\begin{tcolorbox}
+b) 推导图17.1中的图不是3-边可着色的。
+\end{tcolorbox}
+
+17.1.4 Deduce from Exercise 16.1.7 that a cubic graph with a cut edge is not 3-edge-colourable.
+
+\begin{tcolorbox}
+17.1.4 由习题16.1.7推导:含割边的三次图不是3-边可着色的。
+\end{tcolorbox}
+
+17.1.5 Let \(G\) be a 2-edge-connected cubic graph with a 2-edge cut \(\left\{  {{e}_{1},{e}_{2}}\right\}\) . For \(i = 1,2\) , let \({e}_{i} \mathrel{\text{ := }} {u}_{i}{v}_{i}\) , where \({u}_{i}\) and \({v}_{i}\) belong to the component \({H}_{i}\) of \(G \smallsetminus  \left\{  {{e}_{1},{e}_{2}}\right\}\) . Show that:
+
+\begin{tcolorbox}
+17.1.5 设 \(G\) 为具有2边割集 \(\left\{  {{e}_{1},{e}_{2}}\right\}\) 的2边连通三次图。对于 \(i = 1,2\) ，令 \({e}_{i} \mathrel{\text{ := }} {u}_{i}{v}_{i}\) ，其中 \({u}_{i}\) 和 \({v}_{i}\) 属于 \(G \smallsetminus  \left\{  {{e}_{1},{e}_{2}}\right\}\) 的分支 \({H}_{i}\) 。证明:
+\end{tcolorbox}
+
+a) the graph \({G}_{i}\) obtained from \({H}_{i}\) by joining \({u}_{i}\) and \({v}_{i}\) by a new edge \({f}_{i}\) is a 2-edge-connected cubic graph, \(i = 1,2\) ,
+
+\begin{tcolorbox}
+a) 通过用新边 \({f}_{i}\) 连接 \({u}_{i}\) 和 \({v}_{i}\) 从 \({H}_{i}\) 得到的图 \({G}_{i}\) 是2边连通三次图， \(i = 1,2\) ；
+\end{tcolorbox}
+
+b) \(G\) is 3-edge-colourable if and only if both \({G}_{1}\) and \({G}_{2}\) are 3-edge-colourable.
+
+\begin{tcolorbox}
+b) \(G\) 可3边着色当且仅当 \({G}_{1}\) 和 \({G}_{2}\) 均可3边着色。
+\end{tcolorbox}
+
+17.1.6 Let \(\partial \left( X\right)\) be a 3-edge cut of a cubic graph \(G\) . Show that \(G\) is 3-edge-colourable if and only if both \(G/X\) and \(G/\bar{X}\) are 3-edge-colourable, where \(\bar{X} \mathrel{\text{ := }}\)  \(V \smallsetminus  X\) .
+
+\begin{tcolorbox}
+17.1.6 设 \(\partial \left( X\right)\) 是三次图 \(G\) 的3边割集。证明 \(G\) 可3边着色当且仅当 \(G/X\) 和 \(G/\bar{X}\) 均可3边着色，其中 \(\bar{X} \mathrel{\text{ := }}\)  \(V \smallsetminus  X\) 。
+\end{tcolorbox}
+
+17.1.7
+
+a) Show that the Petersen graph is not 3-edge-colourable (either directly, by considering a hypothetical 3-edge-colouring of one of its 5-cycles, or by appealing to Exercises 16.1.7 and 17.1.1).
+
+\begin{tcolorbox}
+a) 证明Petersen图不可3边着色(可直接通过假设其5圈的3边着色进行论证，或参考习题16.1.7和17.1.1)。
+\end{tcolorbox}
+
+b) Deduce that the Petersen graph is 4-edge-chromatic.
+
+\begin{tcolorbox}
+b) 推导出Petersen图是4边色数的。
+\end{tcolorbox}
+
+\section*{17.1.8}
+
+a) Show that every hamiltonian cubic graph is 3-edge-colourable.
+
+\begin{tcolorbox}
+a) 证明所有哈密尔顿三次图都可3边着色。
+\end{tcolorbox}
+
+b) Deduce from Exercise 17.1.7b that the Petersen graph is not hamiltonian.
+
+\begin{tcolorbox}
+b) 由习题17.1.7b推导出Petersen图不是哈密尔顿图。
+\end{tcolorbox}
+
+\(\star  {17.1.9}\)
+
+a) Show that the Timetabling Problem (Example 17.1) amounts to finding an edge colouring of a bipartite graph in the minimum possible number of colours.
+
+\begin{tcolorbox}
+a) 证明时间表问题(例17.1)等价于在二分图中用尽可能少的颜色寻找边着色方案。
+\end{tcolorbox}
+
+b) Let \(p\) denote the minimum possible number of periods and \(\ell\) the total number of lessons to be given. Show that there exists a timetable in which no more than \(\lceil \ell /p\rceil\) classrooms are required in any one period.
+
+\begin{tcolorbox}
+b) 设 \(p\) 表示最少需要的时间段数， \(\ell\) 表示总课程数。证明存在一种时间表安排，使得任意时间段所需教室数不超过 \(\lceil \ell /p\rceil\) 。
+\end{tcolorbox}
+
+\section*{17.1.10}
+
+a) Show that if \(G\) is bipartite, then \(G\) has a \(\Delta\) -regular bipartite supergraph.
+
+\begin{tcolorbox}
+a) 证明若 \(G\) 是二分图，则 \(G\) 存在 \(\Delta\) 正则二分母图。
+\end{tcolorbox}
+
+b) Using (a) and Exercise 16.4.16, give an alternative proof of Theorem 17.2.
+
+\begin{tcolorbox}
+b) 运用(a)和习题16.4.16，给出定理17.2的替代证明。
+\end{tcolorbox}
+
+17.1.11 Let \(G\) be a graph with \(\Delta  \leq  3\) . Show that \(G\) is 4-edge-colourable a) by appealing to Exercise 2.2.2 and Theorem 17.2,
+
+\begin{tcolorbox}
+17.1.11 设 \(G\) 是满足 \(\Delta  \leq  3\) 的图。证明 \(G\) 可4边着色:a) 通过引用习题2.2.2和定理17.2，
+\end{tcolorbox}
+
+b) by applying Brooks' Theorem (14.4).
+
+\begin{tcolorbox}
+b) 应用布鲁克斯定理(14.4)。
+\end{tcolorbox}
+
+17.1.12 Describe a polynomial-time algorithm for finding a proper \(\Delta\) -edge-colouring of a bipartite graph \(G\) .
+
+\begin{tcolorbox}
+17.1.12 描述一个多项式时间算法，用于寻找二分图 \(G\) 的真 \(\Delta\) 边着色方案。
+\end{tcolorbox}
+
+17.1.13 Eight schoolgirls go for a walk in pairs every day. Show how they can arrange their outings so that each girl has different companions on different days of the week?
+
+\begin{tcolorbox}
+17.1.13 八名女学生每天两人一组散步。如何安排一周的出行计划，使得每位女生在不同日子有不同的同伴？
+\end{tcolorbox}
+
+\[
+\text{ \_\_\_\_\_22\_\_\_\_\_ }
+\]
+
+\section*{17.1.14 Kirkhan's Schoolfirl Problem}
+
+\begin{tcolorbox}
+\section*{17.1.14 柯克曼女生问题}
+\end{tcolorbox}
+
+A k-edge-colouring of a hypergraph(V, F)is a partition \(\left\{  {{\mathcal{F}}_{1},{\mathcal{F}}_{2},\ldots ,{\mathcal{F}}_{k}}\right\}\) of \(\mathcal{F}\) such that, for \(1 \leq  i \leq  k\) , no two edges in \({\mathcal{F}}_{i}\) have a vertex in common. Formulate as a hypergraph edge colouring problem, and solve, the following puzzle, posed by the Reverend T. P. Kirkman in 1847. Fifteen schoolgirls in an English boarding school go for a walk every day in groups of three abreast. Can their walks be arranged so that no two shall walk abreast more than once during a week?
+
+\begin{tcolorbox}
+超图(V, F)的k边着色是指将边集 \(\mathcal{F}\) 划分为 \(\left\{  {{\mathcal{F}}_{1},{\mathcal{F}}_{2},\ldots ,{\mathcal{F}}_{k}}\right\}\) ，使得对于 \(1 \leq  i \leq  k\) 中的任意两个边，它们没有公共顶点。请将以下由T.P.柯克曼牧师于1847年提出的谜题表述为超图边着色问题并求解:一所英国寄宿学校的15名女生每天三人一排结伴散步。能否安排她们一周的散步路线，使得任意两人在一周内不会多次同排行走？
+\end{tcolorbox}
+
+17.1.15
+
+a) By exhibiting an appropriate edge colouring, show that \({\chi }^{\prime }\left( {K}_{2n}\right)  = {2n} - 1\) , \(n \geq  1\) .
+
+\begin{tcolorbox}
+a) 通过展示恰当的边着色方案，证明 \({\chi }^{\prime }\left( {K}_{2n}\right)  = {2n} - 1\) ， \(n \geq  1\) 。
+\end{tcolorbox}
+
+b) Deduce that \({\chi }^{\prime }\left( {K}_{{2n} - 1}\right)  = {2n} - 1,n \geq  2\) .
+
+\begin{tcolorbox}
+b) 由此推导出 \({\chi }^{\prime }\left( {K}_{{2n} - 1}\right)  = {2n} - 1,n \geq  2\) 。
+\end{tcolorbox}
+
+*17.1.16 Gupta's Theorem
+
+\begin{tcolorbox}
+*17.1.16 古普塔定理
+\end{tcolorbox}
+
+Let \(G\) be a bipartite graph with no isolated vertices. Show that \(G\) has a (not necessarily proper) \(\delta\) -edge-colouring in which all \(\delta\) colours are represented at each vertex. (R. P. Gupta)
+
+\begin{tcolorbox}
+设 \(G\) 为无孤立顶点的二分图。证明 \(G\) 存在一种(不必是严格) \(\delta\) 边着色方案，使得每个顶点都包含所有 \(\delta\) 种颜色。(R.P.古普塔)
+\end{tcolorbox}
+
+17.1.17 Deduce from Theorem 17.2 that line graphs of bipartite graphs are perfect.
+
+\begin{tcolorbox}
+17.1.17 根据定理17.2推导:二分图的线图都是完美图。
+\end{tcolorbox}
+
+17.1.18 Consider a (not necessarily proper) 3-edge colouring of a complete graph in which each colour class induces a connected spanning subgraph. Show that there is a triangle which has an edge of each colour. (T. GALLAI)
+
+\begin{tcolorbox}
+17.1.18 考虑完全图的(不必是严格)3边着色方案，其中每种颜色类都导出连通的支撑子图。证明存在一个包含三种颜色边的三角形。(T.加莱)
+\end{tcolorbox}
+\end{comment}
+\section{Vizing's Theorem【维津定理】}
+
+
+As has already been noted, if \(G\) is not bipartite one cannot necessarily conclude that \({\chi }^{\prime } = \Delta\) . An important theorem due to Vizing (1964), and independently Gupta (1966), asserts that for any simple graph \(G\) , either \({\chi }^{\prime } = \Delta\) or \({\chi }^{\prime } = \Delta  + 1\) .
+
+\begin{tcolorbox}
+如前所述，若 \(G\) 不是二分图，则不能直接得出 \({\chi }^{\prime } = \Delta\) 的结论。维津(1964)与古普塔(1966)各自独立证明的重要定理断言:对于任何简单图 \(G\) ，要么 \({\chi }^{\prime } = \Delta\) ，要么 \({\chi }^{\prime } = \Delta  + 1\) 。
+\end{tcolorbox}
+
+In proving Vizing’s Theorem by induction on \(m\) , one may assume (as in the proof of Theorem 17.2) that there is a \(\left( {\Delta  + 1}\right)\) -edge-colouring of \(G \smallsetminus  e\) , where \(e \in  E\) . To complete the proof it suffices to show how a \(\left( {\Delta  + 1}\right)\) -edge-colouring of \(G\) itself can be obtained from this \(\left( {\Delta  + 1}\right)\) -edge-colouring of \(G \smallsetminus  e\) . With further applications in mind (see, for example, Exercise 17.2.9), we consider the more general problem of deriving a \(k\) -edge-colouring of \(G\) from a \(k\) -edge-colouring of \(G \smallsetminus  e\) , where \(k\) is any integer greater than or equal to \(\Delta\) .
+
+\begin{tcolorbox}
+在通过 \(m\) 归纳法证明维津定理时，可以(如定理17.2的证明)假设存在 \(G \smallsetminus  e\) 的 \(\left( {\Delta  + 1}\right)\) 边着色方案，其中 \(e \in  E\) 。要完成证明，只需说明如何从 \(G \smallsetminus  e\) 的 \(\left( {\Delta  + 1}\right)\) 边着色方案导出 \(G\) 本身的 \(\left( {\Delta  + 1}\right)\) 边着色方案。考虑到更广泛应用(例如练习17.2.9)，我们研究更一般性问题:当 \(k\) 是大于等于 \(\Delta\) 的任意整数时，如何从 \(G \smallsetminus  e\) 的 \(k\) 边着色方案推导出 \(G\) 的 \(k\) 边着色方案。
+\end{tcolorbox}
+
+\begin{lemma}
+Lemma 17.3 Let \(G\) be a simple graph, \(v\) a vertex of \(G,e\) an edge of \(G\) incident to \(v\) , and \(k\) an integer, \(k \geq  \Delta\) . Suppose that \(G \smallsetminus  e\) has a \(k\) -edge-colouring \(c\) with respect to which every neighbour of \(v\) in \(G\) has at least one available colour. Then \(G\) is k-edge-colourable.
+
+\begin{tcolorbox}
+引理17.3 设 \(G\) 为简单图， \(v\) 是 \(G\) 的顶点， \(G,e\) 是与 \(v\) 关联的边， \(k\) 为满足 \(k \geq  \Delta\) 的整数。若 \(G \smallsetminus  e\) 存在 \(k\) 边着色方案 \(c\) ，使得 \(G\) 中 \(v\) 的每个邻点至少有一种可用颜色，则 \(G\) 具有k边可着色性。
+\end{tcolorbox}
+\end{lemma}
+
+Proof Consider the \(k\) -edge-colouring \(c\) of \(G \smallsetminus  e\) . In seeking a \(k\) -edge-colouring of \(G\) , it is convenient to study the bipartite graph \(H\left\lbrack  {X,Y}\right\rbrack\) , where \(X \mathrel{\text{ := }} {N}_{G}\left( v\right)\) and \(Y \mathrel{\text{ := }} \{ 1,2,\ldots ,k\}\) , vertices \(x \in  X\) and \(i \in  Y\) being adjacent if colour \(i\) is available at vertex \(x\) in the restriction \(\widetilde{c}\) of \(c\) to \(G - v\) . In particular, for all \(x \in  X \smallsetminus  \{ u\}\) , where \(u\) denotes the other end of \(e\) , the colour of the edge \({xv}\) is available at \(x\) in \(G - v\) , so \(H\) contains the matching
+
+\begin{tcolorbox}
+证明 考虑 \(k\) 的 \(c\) 边着色。在寻求 \(G\) 的 \(k\) 边着色时，研究二分图 \(H\left\lbrack  {X,Y}\right\rbrack\) 是便利的，其中 \(X \mathrel{\text{ := }} {N}_{G}\left( v\right)\) 且 \(Y \mathrel{\text{ := }} \{ 1,2,\ldots ,k\}\) ，当颜色 \(i\) 在顶点 \(x\) 处可用于 \(c\) 限制到 \(G - v\) 时，顶点 \(x \in  X\) 与 \(i \in  Y\) 相邻。特别地，对所有 \(x \in  X \smallsetminus  \{ u\}\) 而言(其中 \(u\) 表示 \(e\) 的另一端点)，边 \({xv}\) 的颜色在 \(G - v\) 的 \(x\) 处可用，因此 \(H\) 包含该匹配
+\end{tcolorbox}
+
+\[
+M \mathrel{\text{ := }} \{ \left( {x,c\left( {xv}\right) }\right)  : x \in  X \smallsetminus  \{ u\} \}
+\]
+
+Conversely, every matching in \(H\) corresponds to a partial colouring of \(\partial \left( v\right)\) that is compatible with \(\widetilde{c}\) . In particular, any matching in \(H\) which saturates \(X\) corresponds to a full colouring of \(\partial \left( v\right)\) and thus yields, together with \(\widetilde{c}\) , a \(k\) -edge-colouring of \(G\) . We may suppose that \(H\) has no such colouring. Our goal is to modify the colouring \(c\) to a colouring \({c}^{\prime }\) so that the corresponding bipartite graph \({H}^{\prime }\) does contain a matching saturating \(X\) .
+
+\begin{tcolorbox}
+反之， \(H\) 中的每个匹配都对应 \(\partial \left( v\right)\) 的一个与 \(\widetilde{c}\) 兼容的部分着色。特别地，任何饱和 \(X\) 的匹配都对应 \(\partial \left( v\right)\) 的完全着色，从而与 \(\widetilde{c}\) 共同构成 \(G\) 的 \(k\) 边着色。可设 \(H\) 无此类着色。我们的目标是将着色 \(c\) 修改为 \({c}^{\prime }\) ，使得对应的二分图 \({H}^{\prime }\) 确实包含饱和 \(X\) 的匹配。
+\end{tcolorbox}
+
+By hypothesis, each vertex of \(X \smallsetminus  \{ u\}\) is incident with at least one edge of \(H \smallsetminus  M\) , and the vertex \(u\) is incident with at least one such edge as well, because
+
+\begin{tcolorbox}
+根据假设， \(X \smallsetminus  \{ u\}\) 的每个顶点至少与 \(H \smallsetminus  M\) 的一条边关联，且顶点 \(u\) 也至少与一条这样的边关联，因为
+\end{tcolorbox}
+
+\[
+{d}_{G \smallsetminus  e}\left( u\right)  = {d}_{G}\left( u\right)  - 1 \leq  \Delta \left( G\right)  - 1 \leq  k - 1
+\]
+
+Therefore each vertex of \(X\) is incident with at least one edge of \(H \smallsetminus  M\) .
+
+\begin{tcolorbox}
+因此 \(X\) 的每个顶点至少与 \(H \smallsetminus  M\) 的一条边关联。
+\end{tcolorbox}
+
+Denote by \(Z\) the set of all vertices of \(H\) reachable from \(u\) by \(M\) -alternating paths, and set \(R \mathrel{\text{ := }} X \cap  Z\) and \(B \mathrel{\text{ := }} Y \cap  Z\) . As in the proof of Hall’s Theorem (16.4), \({N}_{H}\left( R\right)  = B\) and \(B\) is matched under \(M\) with \(R \smallsetminus  \{ u\}\) , so \(\left| B\right|  = \left| R\right|  - 1\) . Because at least one colour is available at each vertex of \(R\) and \(\left| B\right|  = \left| R\right|  - 1\) , some colour \(i \in  B\) is available at two vertices \(x,y\) of \(R\) , by the pigeonhole principle. Note that every colour in \(B\) is represented at \(v\) , because \(B\) is matched under \(M\) with \(R \smallsetminus  \{ u\}\) . In particular, colour \(i\) is represented at \(v\) . On the other hand, because the degree of \(v\) in \(G \smallsetminus  e\) is at most \(k - 1\) , some colour \(j\) is available at \(v\) . Observe that \(j \notin  B\) because every colour in \(B\) is represented at \(v\) . Thus \(j\) is represented at every vertex of \(R\) , in particular at both \(x\) and \(y\) .
+
+\begin{tcolorbox}
+记 \(Z\) 为 \(H\) 中通过 \(M\) 交错路径从 \(u\) 可达的所有顶点集合，设 \(R \mathrel{\text{ := }} X \cap  Z\) 且 \(B \mathrel{\text{ := }} Y \cap  Z\) 。如霍尔定理(16.4)证明所示， \({N}_{H}\left( R\right)  = B\) 且 \(B\) 在 \(M\) 下与 \(R \smallsetminus  \{ u\}\) 匹配，故 \(\left| B\right|  = \left| R\right|  - 1\) 。由于 \(R\) 每个顶点至少有一种可用颜色且 \(\left| B\right|  = \left| R\right|  - 1\) ，根据鸽巢原理，某颜色 \(i \in  B\) 在 \(R\) 的两个顶点 \(x,y\) 处可用。注意 \(B\) 中每种颜色都在 \(v\) 处出现，因 \(B\) 在 \(M\) 下与 \(R \smallsetminus  \{ u\}\) 匹配。特别地，颜色 \(i\) 在 \(v\) 处出现。另一方面，由于 \(v\) 在 \(G \smallsetminus  e\) 中的度数至多为 \(k - 1\) ，某颜色 \(j\) 在 \(v\) 处可用。观察到 \(j \notin  B\) (因 \(B\) 中每种颜色都在 \(v\) 处出现)，故 \(j\) 在 \(R\) 每个顶点处出现，特别是在 \(x\) 与 \(y\) 两处。
+\end{tcolorbox}
+
+Let us return now to the graph \(G \smallsetminus  e\) . By the above observations, each of the vertices \(v,x\) , and \(y\) is an end of an \({ij}\) -path in \(G \smallsetminus  e\) . Consider the \({ij}\) -path starting at \(v\) . Evidently, this path cannot terminate at both \(x\) and \(y\) . We may suppose that the path starting at \(v\) does not terminate at \(y\) , and let \(z\) be the terminal vertex of the \({ij}\) -path \(P\) starting at \(y\) . Interchanging the colours \(i\) and \(j\) on \(P\) , we obtain a new colouring \({c}^{\prime }\) of \(G \smallsetminus  e\) .
+
+\begin{tcolorbox}
+现在让我们回到图 \(G \smallsetminus  e\) 。根据上述观察，顶点 \(v,x\) 和 \(y\) 都是 \(G \smallsetminus  e\) 中 \({ij}\) -路径的端点。考虑从 \(v\) 起始的 \({ij}\) -路径，显然该路径不可能同时在 \(x\) 和 \(y\) 处终止。我们可以假设从 \(v\) 起始的路径不在 \(y\) 终止，并设 \(z\) 为从 \(y\) 起始的 \({ij}\) -路径 \(P\) 的终止顶点。通过交换 \(P\) 上的颜色 \(i\) 和 \(j\) ，我们得到 \(G \smallsetminus  e\) 的新着色 \({c}^{\prime }\) 。
+\end{tcolorbox}
+
+Let \({H}^{\prime }\left\lbrack  {X,Y}\right\rbrack\) be the bipartite graph corresponding to \({c}^{\prime }\) . The only differences in the edge sets of \(H\) and \({H}^{\prime }\) occur at \(y\) and possibly \(z\) (if \(z \in  X\) ). Moreover, because \(v\) does not lie on \(P\) , the matching \(M\) is still a matching in \({H}^{\prime }\) . Consider the alternating \({uy}\) -path \(Q\) in \(H\) . If \(z\) lies on \(Q\) , then \(z \in  R\) and the alternating path \({uQz}\) is still an \(M\) -alternating path in \({H}^{\prime }\) , as it terminates with an edge of \(M\) . Also, because \(j \notin  B\) , the path \(P\) must have originally terminated at \(z\) in an edge of colour \(j\) , and now terminates in an edge of colour \(i\) . With respect to the colouring \({c}^{\prime }\) , the colour \(j\) is therefore available at \(z\) , and \({Q}^{\prime } \mathrel{\text{ := }} {uQzj}\) is an \(M\) -augmenting path in \({H}^{\prime }\) . On the other hand, if \(z\) does not lie on \(Q\) , then \({Q}^{\prime } \mathrel{\text{ := }} {uQyj}\) is an \(M\) -augmenting path in \({H}^{\prime }\) .
+
+\begin{tcolorbox}
+设 \({H}^{\prime }\left\lbrack  {X,Y}\right\rbrack\) 为对应 \({c}^{\prime }\) 的二部图。 \(H\) 与 \({H}^{\prime }\) 的边集差异仅出现在 \(y\) 及可能存在的 \(z\) (若 \(z \in  X\) 成立时)。此外，由于 \(v\) 不在 \(P\) 上，匹配 \(M\) 在 \({H}^{\prime }\) 中仍构成匹配。考察 \(H\) 中的交错 \({uy}\) -路径 \(Q\) 。若 \(z\) 位于 \(Q\) 上，则 \(z \in  R\) 且交错路径 \({uQz}\) 在 \({H}^{\prime }\) 中仍是 \(M\) -交错路径，因其以 \(M\) 的边终止。同时，由于 \(j \notin  B\) ，路径 \(P\) 原本必定终止于 \(z\) 处颜色为 \(j\) 的边，现在则终止于颜色为 \(i\) 的边。相对于着色 \({c}^{\prime }\) ，颜色 \(j\) 因此在 \(z\) 处可用，且 \({Q}^{\prime } \mathrel{\text{ := }} {uQzj}\) 构成 \({H}^{\prime }\) 中的 \(M\) -增广路径。反之，若 \(z\) 不在 \(Q\) 上，则 \({Q}^{\prime } \mathrel{\text{ := }} {uQyj}\) 是 \({H}^{\prime }\) 中的 \(M\) -增广路径。
+\end{tcolorbox}
+
+Set \({M}^{\prime } \mathrel{\text{ := }} M\bigtriangleup E\left( {Q}^{\prime }\right)\) . Then \({M}^{\prime }\) is a matching in \({H}^{\prime }\) which covers every vertex in \(X\) , and this matching corresponds to a full colouring of \(\partial \left( v\right)\) . Combining this colouring with the restriction of \({c}^{\prime }\) to \(G - v\) , we obtain a proper \(k\) -edge-colouring of \(G\) .
+
+\begin{tcolorbox}
+令 \({M}^{\prime } \mathrel{\text{ := }} M\bigtriangleup E\left( {Q}^{\prime }\right)\) 。则 \({M}^{\prime }\) 是 \({H}^{\prime }\) 中覆盖 \(X\) 所有顶点的匹配，该匹配对应于 \(\partial \left( v\right)\) 的完全着色。将此着色与 \({c}^{\prime }\) 限制到 \(G - v\) 的部分相结合，我们得到 \(G\) 的一个恰当 \(k\) -边着色。
+\end{tcolorbox}
+
+Figure 17.2 illustrates the steps in this proof as applied to the Petersen graph, with the initial 4-edge-colouring \(c\) shown in Figure 17.2a. The bipartite graph \(H\) is shown in Figure 17.2b, with \(X \mathrel{\text{ := }} \{ s,t,u\} ,Y \mathrel{\text{ := }} \{ 1,2,3,4\}\) , and the matching \(M\) indicated by heavy lines. We may take \(i = 1,j = 3,u = x\) , and \(t = y\) . The \({ij}\) -path from \(v\) (to \(u\) ) and the \({ij}\) -path \(P\) from \(t\) to \(z\) are shown in Figure 17.2c, and the 4-edge-colouring \({c}^{\prime }\) in Figure 17.2d. The corresponding bipartite graph \({H}^{\prime }\) is shown in Figure 17.2e, with an \(M\) -augmenting \(u\) -path \(Q\) indicated. Figure 17.2f shows the augmented matching \({M}^{\prime }\) , and Figure 17.2g the resulting 4-edge-colouring of the Petersen graph.
+
+\begin{tcolorbox}
+图17.2展示了将该证明步骤应用于Petersen图的过程，初始的4边着色 \(c\) 如图17.2a所示。二分图 \(H\) 展示于图17.2b，其中 \(X \mathrel{\text{ := }} \{ s,t,u\} ,Y \mathrel{\text{ := }} \{ 1,2,3,4\}\) ，粗线标示了匹配 \(M\) 。我们可取 \(i = 1,j = 3,u = x\) 和 \(t = y\) 。从 \(v\) 出发的 \({ij}\) 路径(至 \(u\) )以及从 \(t\) 到 \(z\) 的 \({ij}\) 路径 \(P\) 如图17.2c所示，图17.2d则呈现了4边着色 \({c}^{\prime }\) 。对应的二分图 \({H}^{\prime }\) 展示于图17.2e，其中标出了 \(M\) 增广 \(u\) 路径 \(Q\) 。图17.2f显示了增广后的匹配 \({M}^{\prime }\) ，而图17.2g最终呈现了Petersen图的4边着色结果。
+\end{tcolorbox}
+
+The above proof yields a polynomial-time algorithm for finding a \(k\) -edge-colouring of a simple graph \(G\) , given a \(k\) -edge-colouring of \(G \smallsetminus  e\) satisfying the hypothesis of Lemma 17.3. Because the hypothesis of Lemma 17.3 is satisfied when \(k = \Delta  + 1\) , Vizing’s Theorem follows directly by induction on \(m\) . Moreover, a \(\left( {\Delta  + 1}\right)\) -edge-colouring of any simple graph \(G\) can be found, by adding one edge at a time, in polynomial time.
+
+\begin{tcolorbox}
+上述证明给出了一个多项式时间算法，用于在给定满足引理17.3条件的 \(G \smallsetminus  e\) 的 \(k\) 边着色基础上，寻找简单图 \(G\) 的 \(k\) 边着色。由于当 \(k = \Delta  + 1\) 时引理17.3的条件成立，维津定理(Vizing’s Theorem)可直接通过对 \(m\) 的归纳得出。此外，通过逐边添加的方式，可在多项式时间内找到任何简单图 \(G\) 的 \(\left( {\Delta  + 1}\right)\) 边着色。
+\end{tcolorbox}
+
+
+\begin{theorem}{PVIZING's THEOREM}
+For any simple graph \(G,{\chi }^{\prime } \leq  \Delta  + 1\) .
+
+\begin{tcolorbox}
+对于任何简单图 \(G,{\chi }^{\prime } \leq  \Delta  + 1\) 。
+\end{tcolorbox}
+\end{theorem}
+
+The observant reader will have noticed that the bound on the edge chromatic number in Vizing's Theorem (17.4) bears a striking formal resemblance to the bound (14.3) on the chromatic number.
+
+\begin{tcolorbox}
+细心的读者会注意到，维津定理(17.4)中边色数的界与(14.3)式色数的界在形式上具有惊人的相似性。
+\end{tcolorbox}
+
+There is a natural generalization of Theorem 17.4 to all loopless graphs. Consider such a graph \(G\) . For vertices \(u\) and \(v\) of \(G\) , we denote by \(\mu \left( {u,v}\right)\) the number of parallel edges joining \(u\) and \(v\) . The multiplicity of \(G\) , denoted by \(\mu \left( G\right)\) , is the maximum value of \(\mu\) , taken over all pairs of vertices of \(G\) . Vizing (1964) extended his theorem as follows.
+
+\begin{tcolorbox}
+定理17.4可自然推广至所有无自环图。考虑此类图 \(G\) ，对于其顶点 \(u\) 和 \(v\) ，用 \(\mu \left( {u,v}\right)\) 表示连接 \(u\) 与 \(v\) 的平行边数量。图 \(G\) 的重度记为 \(\mu \left( G\right)\) ，是取所有顶点对间 \(\mu\) 的最大值。维津(1964)将其定理扩展如下。
+\end{tcolorbox}
+
+\begin{theorem}
+Theorem 17.5 For any graph \(G,{\chi }^{\prime } \leq  \Delta  + \mu\) .
+
+\begin{tcolorbox}
+定理17.5 对于任意图 \(G,{\chi }^{\prime } \leq  \Delta  + \mu\) 。
+\end{tcolorbox}
+\end{theorem}
+
+This more general theorem can be established by adapting the proof of Theorem 17.4 (Exercise 17.2.6). The graph \(G\) depicted in Figure 17.3 shows that the theorem is best possible for any value of \(\mu\) . Here \(\Delta  = {2\mu }\) and, the edges being pairwise adjacent, \({\chi }^{\prime } = m = {3\mu } = \Delta  + \mu\) .
+
+\begin{tcolorbox}
+通过调整定理17.4的证明(习题17.2.6)可确立这一定理。图17.3所示的图 \(G\) 表明，对于任何 \(\mu\) 值，该定理都是最优的。此处 \(\Delta  = {2\mu }\) ，且由于边两两相邻， \({\chi }^{\prime } = m = {3\mu } = \Delta  + \mu\) 。
+\end{tcolorbox}
+
+\begin{center}
+\includegraphics[width=1.0\textwidth]{images/bo_d31e24n7aajc738tfcjg_360_216_149_1123_1845_0.jpg}
+\end{center}
+\hspace*{3em} 
+
+Fig. 17.2. Finding a 4-edge-colouring of the Petersen graph by means of Lemma 17.3
+
+\begin{tcolorbox}
+图17.2. 运用引理17.3为Petersen图寻找4边着色的过程
+\end{tcolorbox}
+
+\begin{center}
+\includegraphics[width=0.4\textwidth]{images/bo_d31e24n7aajc738tfcjg_361_542_177_451_413_0.jpg}
+\end{center}
+\hspace*{3em} 
+
+Fig. 17.3. A graph \(G\) with \({\chi }^{\prime } = \Delta  + \mu\)
+
+\begin{tcolorbox}
+图17.3. 满足 \({\chi }^{\prime } = \Delta  + \mu\) 的图 \(G\)
+\end{tcolorbox}
+
+Returning to simple graphs, Theorem 17.4 implies that the edge chromatic number of a simple graph \(G\) is equal to either \(\Delta\) or \(\Delta  + 1\) . Those simple graphs \(G\) for which \({\chi }^{\prime } = \Delta\) are said to belong to Class 1, and the others to Class 2. The problem of deciding to which class a graph belongs is \(\mathcal{N}\mathcal{P}\) -hard (Holyer (1981) and Leven and Galil (1983)). It is therefore useful to have simple criteria for a graph to belong to Class 1 or Class 2. For example, with the aid of Lemma 17.3 one can show that a graph \(G\) belongs to Class 1 if its vertices of degree \(\Delta\) induce a forest (Exercise 17.2.9). Also, by virtue of the Four-Colour Theorem (11.2), Tait's Theorem (11.4), and Exercise 17.1.5, every 2-edge-connected cubic planar graph belongs to Class 1. Moreover, the proof of the Four-Colour Theorem outlined in Chapter 15 yields (via Tait's Theorem) a polynomial-time algorithm for 3-edge-colouring such a graph. A simple condition for a graph to belong to Class 2 is described in Exercise 17.2.1.
+
+\begin{tcolorbox}
+回到简单图，定理17.4表明，简单图 \(G\) 的边色数等于 \(\Delta\) 或 \(\Delta  + 1\) 。满足 \({\chi }^{\prime } = \Delta\) 的简单图 \(G\) 被称为属于第一类，其余属于第二类。判定图类归属的问题是 \(\mathcal{N}\mathcal{P}\) 难解的(Holyer (1981) 和 Leven与Galil (1983))。因此，建立图属于第一类或第二类的简单判据很有价值。例如，借助引理17.3可证明:若图 \(G\) 中度为 \(\Delta\) 的顶点导出子图构成森林，则该图属于第一类(习题17.2.9)。此外，根据四色定理(11.2)、Tait定理(11.4)及习题17.1.5，所有2-边连通的立方平面图都属于第一类。第15章概述的四色定理证明(通过Tait定理)还给出了对此类图进行3-边着色的多项式时间算法。习题17.2.1描述了图属于第二类的一个简单条件。
+\end{tcolorbox}
+
+\section*{Exercises}
+
+\begin{comment}
+    
+
+
+17.2.1 OVERFULL GRAPH
+
+\begin{tcolorbox}
+17.2.1 过饱和图
+\end{tcolorbox}
+
+A simple graph \(G\) is overfull if \(m > \lfloor n/2\rfloor \Delta\) .
+
+\begin{tcolorbox}
+若 \(m > \lfloor n/2\rfloor \Delta\) ，则称简单图 \(G\) 为过饱和图。
+\end{tcolorbox}
+
+a) Show that every overfull graph:
+
+\begin{tcolorbox}
+a) 证明所有过饱和图:
+\end{tcolorbox}
+
+i) is of odd order,
+
+\begin{tcolorbox}
+i) 具有奇数阶，
+\end{tcolorbox}
+
+ii) belongs to Class 2.
+
+\begin{tcolorbox}
+ii) 属于第二类。
+\end{tcolorbox}
+
+b) Show that a nonempty simple graph is overfull if either:
+
+\begin{tcolorbox}
+b) 证明非空简单图在以下情形下为过饱和图:
+\end{tcolorbox}
+
+i) it is obtained from a regular graph of even order by subdividing one edge, or
+
+\begin{tcolorbox}
+i) 由偶数阶正则图细分一条边得到，或
+\end{tcolorbox}
+
+ii) it is obtained from a simple \(k\) -regular graph of odd order by deleting fewer than \(k/2\) edges. (L. W. Beineke and R. J. Wilson)
+
+\begin{tcolorbox}
+ii) 由奇数阶 \(k\) -正则简单图删除少于 \(k/2\) 条边得到。(L. W. Beineke 和 R. J. Wilson)
+\end{tcolorbox}
+
+17.2.2
+
+a) Show that, for every loopless graph \(G\) ,
+
+\begin{tcolorbox}
+a) 证明对每个无环图 \(G\) :
+\end{tcolorbox}
+
+\[
+{\chi }^{\prime } \geq  \max \left\{  {\left\lceil  \frac{{2e}\left( H\right) }{v\left( H\right)  - 1}\right\rceil   : H \subseteq  G,v\left( H\right) \text{ odd, }v\left( H\right)  \geq  3}\right\}   \tag{17.2}
+\]
+
+b) Find a graph \(G\) for which neither the bound \({\chi }^{\prime } \geq  \Delta\) nor the bound (17.2) is tight.
+
+\begin{tcolorbox}
+b) 找出一个图 \(G\) ，其既不满足界 \({\chi }^{\prime } \geq  \Delta\) 也不满足界(17.2)。
+\end{tcolorbox}
+
+(Goldberg (1974) and Seymour (1979a) have conjectured that if neither bound is tight, then \({\chi }^{\prime } = \Delta  + 1\) .)
+
+\begin{tcolorbox}
+(Goldberg (1974) 和 Seymour (1979a) 猜想:若两个界均不满足，则 \({\chi }^{\prime } = \Delta  + 1\) 。)
+\end{tcolorbox}
+
+17.2.3 Let \(G\) be a graph obtained from a cycle by replacing each edge by a set of one or more parallel edges. Show that \(G\) satisfies the Goldberg bound (17.2) with equality.
+
+\begin{tcolorbox}
+17.2.3 设 \(G\) 是通过将循环图的每条边替换为一组或多条平行边得到的图。证明 \(G\) 精确满足Goldberg界(17.2)。
+\end{tcolorbox}
+
+17.2.4
+
+a) Using Vizing’s Theorem (17.4), show that \({\chi }^{\prime }\left( {G\square {K}_{2}}\right)  = \Delta \left( {G\square {K}_{2}}\right)\) .
+
+\begin{tcolorbox}
+a) 运用Vizing定理(17.4)，证明 \({\chi }^{\prime }\left( {G\square {K}_{2}}\right)  = \Delta \left( {G\square {K}_{2}}\right)\) 。
+\end{tcolorbox}
+
+b) Deduce that if \(H\) is nontrivial with \({\chi }^{\prime }\left( H\right)  = \Delta \left( H\right)\) , then \({\chi }^{\prime }\left( {G\square H}\right)  =\)  \(\Delta \left( {G \square  H}\right)\) .
+
+\begin{tcolorbox}
+b) 推导若 \(H\) 是非平凡图且 \({\chi }^{\prime }\left( H\right)  = \Delta \left( H\right)\) ，则 \({\chi }^{\prime }\left( {G\square H}\right)  =\)  \(\Delta \left( {G \square  H}\right)\) 。
+\end{tcolorbox}
+
+17.2.5 Describe a polynomial-time algorithm for finding a proper \(\left( {\Delta  + 1}\right)\) -edge colouring of a simple graph \(G\) .
+
+\begin{tcolorbox}
+17.2.5 描述一种在简单图 \(G\) 中寻找合适 \(\left( {\Delta  + 1}\right)\) -边着色的多项式时间算法。
+\end{tcolorbox}
+
+17.2.6
+
+a) Let \(G\) be a graph, let \(e = {uv}\) be an edge of \(G\) , and let \(k \geq  \Delta  + \mu\) be an integer, where \(\mu  \mathrel{\text{ := }} \mu \left( G\right)\) . Suppose that \(G \smallsetminus  e\) has a \(k\) -edge-colouring with respect to which every neighbour of \(v\) has at least \(\mu\) available colours. Show that \(G\) is \(k\) -edge-colourable.
+
+\begin{tcolorbox}
+a) 设 \(G\) 为一个图， \(e = {uv}\) 为 \(G\) 的一条边， \(k \geq  \Delta  + \mu\) 为整数且满足 \(\mu  \mathrel{\text{ := }} \mu \left( G\right)\) 。假设 \(G \smallsetminus  e\) 具有 \(k\) -边着色方案，在该方案下 \(v\) 的每个邻点至少拥有 \(\mu\) 种可用颜色。证明 \(G\) 是 \(k\) -边可着色的。
+\end{tcolorbox}
+
+b) Deduce that \({\chi }^{\prime } \leq  \Delta  + \mu\) .
+
+\begin{tcolorbox}
+b) 由此推导出 \({\chi }^{\prime } \leq  \Delta  + \mu\) 。
+\end{tcolorbox}
+
+17.2.7 Using Exercise 16.4.16b, show that if \(\Delta\) is even, then \({\chi }^{\prime } \leq  {3\Delta }/2\) .
+
+\begin{tcolorbox}
+17.2.7 利用习题16.4.16b，证明若 \(\Delta\) 为偶数，则 \({\chi }^{\prime } \leq  {3\Delta }/2\) 。
+\end{tcolorbox}
+
+17.2.8
+
+a) Show that \({\chi }^{\prime } \leq  {2\Delta } - \mu\) .
+
+\begin{tcolorbox}
+a) 证明 \({\chi }^{\prime } \leq  {2\Delta } - \mu\) 。
+\end{tcolorbox}
+
+b) Deduce that \({\chi }^{\prime } \leq  {3\Delta }/2\) .
+
+\begin{tcolorbox}
+b) 推导出 \({\chi }^{\prime } \leq  {3\Delta }/2\) 。
+\end{tcolorbox}
+
+(C. Shannon)
+
+17.2.9 Let \(G\) be a simple graph whose vertices of maximum degree \(\Delta\) induce a forest. Show that \({\chi }^{\prime } = \Delta\) .
+
+\begin{tcolorbox}
+17.2.9 设 \(G\) 为简单图，其最大度数为 \(\Delta\) 的顶点集诱导出森林。证明 \({\chi }^{\prime } = \Delta\) 。
+\end{tcolorbox}
+
+17.2.10 Uniquely Edge-Colourable Graph
+
+\begin{tcolorbox}
+17.2.10 唯一边可着色图
+\end{tcolorbox}
+
+A \(k\) -edge-chromatic graph which has exactly one proper \(k\) -edge-colouring is said to be uniquely \(k\) -edge-colourable.
+
+\begin{tcolorbox}
+若 \(k\) 边染色图恰有一种真 \(k\) 边着色方案，则称该图是唯一 \(k\) 边可着色的。
+\end{tcolorbox}
+
+a) Let \(G\) be a uniquely \(k\) -edge-colourable \(k\) -regular graph with \(k\) -edge-colouring \(\left\{  {{M}_{1},{M}_{2},\ldots ,{M}_{k}}\right\}\) . Show that \(G\left\lbrack  {{M}_{i} \cup  {M}_{j}}\right\rbrack\) is hamiltonian, \(1 \leq  i < j \leq  k\) .
+
+\begin{tcolorbox}
+a) 设 \(G\) 是唯一 \(k\) 边可着色的 \(k\) 正则图，其 \(k\) 边着色方案为 \(\left\{  {{M}_{1},{M}_{2},\ldots ,{M}_{k}}\right\}\) 。证明 \(G\left\lbrack  {{M}_{i} \cup  {M}_{j}}\right\rbrack\) 是哈密顿图， \(1 \leq  i < j \leq  k\) 。
+\end{tcolorbox}
+
+(D. L. Greenwell and H. V. Kronk)
+
+\begin{tcolorbox}
+(D·L·格林威尔与H·V·克朗克)
+\end{tcolorbox}
+
+b) Let \(G\) be a cubic graph with a triangle \(T\) . Show that \(G\) is uniquely 3-edge-colourable if and only if \(H \mathrel{\text{ := }} G/T\) is uniquely 3-edge-colourable.
+
+\begin{tcolorbox}
+b) 设 \(G\) 为含三角形 \(T\) 的三次图。证明 \(G\) 是唯一3边可着色的当且仅当 \(H \mathrel{\text{ := }} G/T\) 是唯一3边可着色的。
+\end{tcolorbox}
+
+c) For every even \(n \geq  4\) , construct a uniquely 3-edge-colourable cubic graph on \(n\) vertices. (T. Fowler and R. Thomas have shown that every uniquely 3-edge-colourable cubic planar graph on four or more vertices contains a triangle, and thus can be obtained from \({K}_{4}\) by recursively expanding vertices into triangles.)
+
+\begin{tcolorbox}
+c) 对每个偶数 \(n \geq  4\) ，构造具有 \(n\) 个顶点的唯一3边可着色三次图。(T·福勒与R·托马斯已证明:所有含四个及以上顶点的唯一3边可着色三次平面图都包含三角形，因此可通过将 \({K}_{4}\) 的顶点递归扩展为三角形得到。)
+\end{tcolorbox}
+
+d) Show that the generalized Petersen graph \({P}_{2,9}\) is triangle-free and uniquely 3-edge-colourable. (S. Fiorini)
+
+\begin{tcolorbox}
+d) 证明广义彼得森图 \({P}_{2,9}\) 不含三角形且是唯一3边可着色的。(S·菲奥里尼)
+\end{tcolorbox}
+
+17.2.11 Show that every uniquely 3-edge-colourable cubic graph has exactly three Hamilton cycles.
+
+\begin{tcolorbox}
+17.2.11 证明每个唯一3边可着色三次图恰有三个哈密顿圈。
+\end{tcolorbox}
+
+17.2.12 Let \(P\) be the Petersen graph. Show that \(P\square {K}_{3}\) belongs to Class 1.
+
+\begin{tcolorbox}
+17.2.12 设 \(P\) 为彼得森图。证明 \(P\square {K}_{3}\) 属于第一类图。
+\end{tcolorbox}
+
+\[
+\text{ \_\_\_\_\_22\_\_\_\_\_ }
+\]
+
+17.2.13 Show that a self-complementary graph belongs to Class 2 if and only if it is regular. (A.P. Wojda)
+
+\begin{tcolorbox}
+17.2.13 证明自补图属于第二类图当且仅当它是正则图。(A·P·沃伊达)
+\end{tcolorbox}
+
+17.2.14
+
+a) Show that if \(G\) is simple with \(\delta  > 1\) , then \(G\) has a \(\left( {\delta  - 1}\right)\) -edge-colouring (necessarily improper) in which all \(\delta  - 1\) colours are represented at each vertex. (R. P. Gupta)
+
+\begin{tcolorbox}
+a) 证明若简单图 \(G\) 满足 \(\delta  > 1\) ，则 \(G\) 存在 \(\left( {\delta  - 1}\right)\) 边着色方案(必然非真着色)，使得每个顶点都呈现所有 \(\delta  - 1\) 种颜色。(R·P·古普塔)
+\end{tcolorbox}
+
+b) Describe a polynomial-time algorithm for finding such a colouring.
+
+\begin{tcolorbox}
+b) 描述寻找该着色方案的多项式时间算法。
+\end{tcolorbox}
+
+17.2.15 Vizing's Adjacency Lemma
+
+\begin{tcolorbox}
+17.2.15 维津邻接引理
+\end{tcolorbox}
+
+Let \(G\) be a minimal simple graph that is not \(\Delta\) -edge-colourable, and let \(u\) and \(v\) be adjacent vertices of \(G\) , where \(d\left( u\right)  = k\) .
+
+\begin{tcolorbox}
+设 \(G\) 为不可 \(\Delta\) 边着色的极小简单图，令 \(u\) 和 \(v\) 是 \(G\) 中相邻的顶点，其中 \(d\left( u\right)  = k\) 。
+\end{tcolorbox}
+
+a) Show that \(v\) is adjacent to at least \(\Delta  - k + 1\) vertices of degree \(\Delta\) different from \(u\) . (V.G. Vizing)
+
+\begin{tcolorbox}
+a) 证明 \(v\) 至少与 \(\Delta  - k + 1\) 个度数为 \(\Delta\) 且不同于 \(u\) 的顶点相邻。(V.G. 维津)
+\end{tcolorbox}
+
+b) Deduce that each vertex of \(G\) has at least two neighbours of degree \(\Delta\) .
+
+\begin{tcolorbox}
+b) 推导出 \(G\) 的每个顶点至少有两个度数为 \(\Delta\) 的邻点。
+\end{tcolorbox}
+\end{comment}
+\section{Snarks【斯纳克图】}
+
+
+The edge chromatic number of a cubic graph \(G\) (whether simple or not) always equals either three or four (Exercise 17.1.11). However, as was mentioned in Section 17.2, the problem of deciding between these two values is \(\mathcal{{NP}}\) -complete. Thus, unless \(\mathcal{P} = \operatorname{co-}\mathcal{N}\mathcal{P}\) , there is no hope of obtaining any useful characterization of the cubic graphs which are 3-edge-colourable. Nevertheless, edge colourings of cubic graphs have attracted much attention, mainly on account of their relevance to the Four-Colour Problem, discussed in Chapters 11 and 15, and the Cycle Double Cover Conjecture, introduced in Section 3.5.
+
+\begin{tcolorbox}
+三次图 \(G\) (无论是否简单图)的边色数总是等于三或四(习题17.1.11)。但如17.2节所述，判定这两个值的问题属于 \(\mathcal{{NP}}\) 完全问题。因此，除非 \(\mathcal{P} = \operatorname{co-}\mathcal{N}\mathcal{P}\) ，否则无法对三边可着色三次图进行有效表征。然而，三次图的边着色问题因其与四色问题(第11、15章讨论)及循环双覆盖猜想(3.5节引入)的关联而备受关注。
+\end{tcolorbox}
+
+We have seen that it suffices to prove the Cycle Double Cover Conjecture for essentially 4-edge-connected cubic graphs (Theorem 5.5, Exercises 9.3.9 and 9.4.2). Furthermore, if such a graph is 3-edge-colourable, then it admits a covering by two even subgraphs (Exercise 17.3.4a) and hence has a cycle double cover (Exercise 3.5.4a). Thus it suffices to establish the Cycle Double Cover Conjecture for essentially 4-edge-connected cubic graphs that are not 3-edge-colourable.
+
+\begin{tcolorbox}
+我们已证明只需对本质4边连通三次图验证循环双覆盖猜想(定理5.5，习题9.3.9和9.4.2)。此外，若该图三边可着色，则存在两个偶子图覆盖(习题17.3.4a)，从而具有循环双覆盖(习题3.5.4a)。因此只需对不可三边着色的本质4边连通三次图证明该猜想。
+\end{tcolorbox}
+
+The Petersen graph is the smallest such graph (Exercise 17.3.1). For a long time, apart from the Petersen graph, only a few sporadic examples of 4-edge-chromatic essentially 4-edge-connected cubic graphs were known. Because of the elusive nature of such graphs, they were named snarks by Descartes (1948), after the Lewis Carroll poem, 'The Hunting of the Snark'. A snark on eighteen vertices, discovered by Blanuša (1946), is shown in Figure 17.4b. That it is indeed a snark can be deduced from the fact the Petersen graph is one (see Exercise 17.1.6).
+
+\begin{tcolorbox}
+彼得森图是最小的此类图(习题17.3.1)。长期以来，除彼得森图外，仅知少数4边色本质4边连通三次图的孤立实例。因这类图难以捉摸，笛卡尔(1948)借用路易斯·卡罗尔诗歌《猎鲨记》将其命名为斯纳克。图17.4b展示的18顶点Blanuša(1946)斯纳克图，其性质可根据彼得森图推导(见习题17.1.6)。
+\end{tcolorbox}
+
+It can be seen that this Blanuša snark (one of two) has a Petersen graph minor. Tutte (1966b) conjectured that every snark has such a minor. Because the Petersen graph is nonplanar, Tutte's conjecture implies the Four-Colour Theorem, via Tait's Theorem (11.4). Tutte's conjecture was confirmed by N. Robertson, D. Sanders, P. D. Seymour, and R. Thomas (unpublished, see Robertson et al. (1997b)) using the same sorts of techniques as were successful in proving the Four-Colour Theorem.
+
+\begin{tcolorbox}
+可见该Blanuša斯纳克(两种之一)具有彼得森图子式。塔特(1966b)猜想所有斯纳克图皆含此子式。因彼得森图非平面，该猜想通过泰特定理(11.4)隐含四色定理。N.罗伯逊、D.桑德斯、P.D.西摩和R.托马斯(未发表，见Robertson等1997b)运用证明四色定理的技术证实了该猜想。
+\end{tcolorbox}
+
+Isaacs (1975) was the first to succeed in constructing infinite families of snarks (see Exercise 17.3.3). Examples with many interesting properties were found by Kochol (1996), but the general structure of snarks remains a mystery.
+
+\begin{tcolorbox}
+艾萨克斯(1975)首次成功构造无限族斯纳克图(见习题17.3.3)。科霍尔(1996)发现许多有趣特例，但斯纳克图的整体结构仍是谜团。
+\end{tcolorbox}
+
+\section*{Exercises}
+
+
+\begin{comment}
+    
+
+\section*{17.3.1 Verify that the Petersen graph is the smallest snark.}
+
+\begin{tcolorbox}
+\section*{17.3.1 验证彼得森图是最小斯纳克图}
+\end{tcolorbox}
+
+\section*{17.3.2 Blanuša Snark}
+
+\begin{tcolorbox}
+\section*{17.3.2 Blanuša斯纳克图}
+\end{tcolorbox}
+
+Let \({G}_{1}\) and \({G}_{2}\) be two disjoint snarks, and let \({u}_{i}{x}_{i}{y}_{i}{v}_{i}\) be a path of length three in \({G}_{i},i = 1,2\) . Delete the edges \({u}_{i}{x}_{i}\) and \({v}_{i}{y}_{i}\) from \({G}_{i},i = 1,2\) , and identify \({x}_{1}\) with \({x}_{2}\) and \({y}_{1}\) with \({y}_{2}\) (and the edge \({x}_{1}{x}_{2}\) with the edge \({y}_{1}{y}_{2}\) ). Now add edges joining \({u}_{1}\) and \({u}_{2}\) , and \({v}_{1}\) and \({v}_{2}\) . Show that the resulting graph is again a snark. (This construction is illustrated in Figure 17.4 when both \({G}_{1}\) and \({G}_{2}\) are Petersen graphs. The resulting snark, shown in Figure 17.4b is known as the Blanuša snark.)
+
+\begin{tcolorbox}
+设 \({G}_{1}\) 和 \({G}_{2}\) 为两个不相交的snark(双花图)，令 \({u}_{i}{x}_{i}{y}_{i}{v}_{i}\) 为 \({G}_{i},i = 1,2\) 中长度为3的路径。从 \({G}_{i},i = 1,2\) 中删除边 \({u}_{i}{x}_{i}\) 和 \({v}_{i}{y}_{i}\) ，并将 \({x}_{1}\) 与 \({x}_{2}\) 、 \({y}_{1}\) 与 \({y}_{2}\) (以及边 \({x}_{1}{x}_{2}\) 与边 \({y}_{1}{y}_{2}\) )进行等同处理。随后添加连接 \({u}_{1}\) 与 \({u}_{2}\) 、 \({v}_{1}\) 与 \({v}_{2}\) 的边。证明所得图仍为snark。(当 \({G}_{1}\) 和 \({G}_{2}\) 均为Petersen图时，该构造如图17.4所示。所得snark见图17.4b，称为Blanuša snark。)
+\end{tcolorbox}
+
+\[
+\text{ \_\_\_\_\_”“A”\_\_\_\_\_ }
+\]
+
+\section*{17.3.3 Flower Snark}
+
+\begin{tcolorbox}
+\section*{17.3.3 花式双花图}
+\end{tcolorbox}
+
+a) Show that the graph shown in Figure 17.5 is a snark.
+
+\begin{tcolorbox}
+a) 证明图17.5所示图形为snark。
+\end{tcolorbox}
+
+b) Find a Petersen graph minor of this snark.
+
+\begin{tcolorbox}
+b) 找出该snark的Petersen图子式。
+\end{tcolorbox}
+
+c) Explain how one may obtain an infinite sequence of snarks by generalizing the above construction. (These snarks are known as the flower snarks.)
+
+\begin{tcolorbox}
+c) 说明如何通过推广上述构造获得无限snark序列。(这类snark称为花式双花图。)
+\end{tcolorbox}
+
+(R. ISAACS)
+
+\begin{tcolorbox}
+(R·艾萨克斯)
+\end{tcolorbox}
+
+d) Show that all flower snarks have Petersen graph minors.
+
+\begin{tcolorbox}
+d) 证明所有花式双花图均含有Petersen图子式。
+\end{tcolorbox}
+
+\begin{center}
+\includegraphics[width=1.0\textwidth]{images/bo_d31e24n7aajc738tfcjg_365_163_172_1210_378_0.jpg}
+\end{center}
+\hspace*{3em} 
+
+Fig. 17.4. Construction of the Blanuša snark
+
+\begin{tcolorbox}
+图17.4. Blanuša双花图的构造
+\end{tcolorbox}
+
+\(* {17.3.4}\)
+
+a) Show that a cubic graph admits a covering by two even subgraphs if and only if it is 3-edge-colourable.
+
+\begin{tcolorbox}
+a) 证明三次图可被两个偶子图覆盖当且仅当其为3-边可着色的。
+\end{tcolorbox}
+
+b) Deduce that the problem of deciding whether a graph admits a covering by two even subgraphs is \(\mathcal{N}\mathcal{P}\) -complete.
+
+\begin{tcolorbox}
+b) 推导判定图是否可被两个偶子图覆盖的问题属于 \(\mathcal{N}\mathcal{P}\) 完全问题。
+\end{tcolorbox}
+
+\section*{17.3.5 Meredith Graph}
+
+\begin{tcolorbox}
+\section*{17.3.5 梅雷迪斯图}
+\end{tcolorbox}
+
+a) Let \(M\) be a perfect matching of the Petersen graph. For \(k \geq  3\) , let \({G}_{k}\) denote the graph obtained from the Petersen graph by replacing each edge of \(M\) by \(k - 2\) parallel edges. Show that:
+
+\begin{tcolorbox}
+a) 设 \(M\) 为Petersen图的完美匹配。对于 \(k \geq  3\) ，令 \({G}_{k}\) 表示将Petersen图中 \(M\) 的每条边替换为 \(k - 2\) 条平行边所得的图。证明:
+\end{tcolorbox}
+
+i) \({G}_{k}\) is \(k\) -edge-connected,
+
+\begin{tcolorbox}
+i) \({G}_{k}\) 是 \(k\) 边连通的，
+\end{tcolorbox}
+
+ii) \({G}_{k}\) is not \(k\) -edge-colourable.
+
+\begin{tcolorbox}
+ii) \({G}_{k}\) 不是 \(k\) 边可着色的。
+\end{tcolorbox}
+
+b) The simple 4-edge-connected 4-regular graph shown in Figure 17.6 is known as the Meredith graph. Deduce from (a) that this graph is not 4-edge-colourable.
+
+\begin{tcolorbox}
+b) 图17.6所示的简单4-边连通4-正则图称为梅雷迪斯图。由(a)推导该图不是4-边可着色的。
+\end{tcolorbox}
+
+c) Explain how to obtain a simple \(k\) -edge-connected non- \(k\) -edge-colourable \(k\) -regular graph for all \(k \geq  4\) . (G.H.J. Meredith)
+
+\begin{tcolorbox}
+c) 说明如何对所有 \(k \geq  4\) 构造简单的 \(k\) 边连通非 \(k\) 边可着色 \(k\) 正则图。(G·H·J·梅雷迪斯)
+\end{tcolorbox}
+
+\begin{center}
+\includegraphics[width=0.4\textwidth]{images/bo_d31e24n7aajc738tfcjg_365_508_1471_516_505_0.jpg}
+\end{center}
+\hspace*{3em} 
+
+Fig. 17.5. A flower snark on twenty vertices
+
+\begin{tcolorbox}
+图17.5 二十个顶点上的花蛇图
+\end{tcolorbox}
+
+\begin{center}
+\includegraphics[width=0.7\textwidth]{images/bo_d31e24n7aajc738tfcjg_366_383_175_768_723_0.jpg}
+\end{center}
+\hspace*{3em} 
+
+Fig. 17.6. The Meredith graph
+
+\begin{tcolorbox}
+图17.6 梅雷迪斯图
+\end{tcolorbox}
+
+17.3.6 Show that the Meredith graph (Figure 17.6) has two disjoint perfect matchings.
+
+\begin{tcolorbox}
+17.3.6 证明梅雷迪斯图(图17.6)具有两个不相交的完美匹配。
+\end{tcolorbox}
+
+(Examples of \(k\) -regular graphs in which any two perfect matchings intersect have been constructed by Rizzi (1999) for all \(k \geq  4\) .)
+
+\begin{tcolorbox}
+(Rizzi (1999) 已为所有 \(k \geq  4\) 构建了 \(k\) 正则图中任意两个完美匹配都会相交的实例。)
+\end{tcolorbox}
+\end{comment}
+\section{Coverings by Perfect Matchings【完美匹配覆盖】}
+
+A \(k\) -edge-colouring of a \(k\) -regular graph is a decomposition of the graph into \(k\) perfect matchings. Thus the only graphs that admit decompositions into perfect matchings are the regular graphs belonging to Class 1. A decomposition being a 1-covering, it is natural to ask which regular graphs admit uniform coverings by perfect matchings. According to Exercise 17.4.6b, every 2-connected cubic graph admits such a covering.
+
+\begin{tcolorbox}
+\(k\) 正则图的 \(k\) 边着色是将图分解为 \(k\) 个完美匹配。因此，允许分解为完美匹配的图仅属于第一类的正则图。由于分解是一种1-覆盖，自然要问哪些正则图允许用完美匹配进行均匀覆盖。根据练习17.4.6b，每个2-连通三次图都允许这样的覆盖。
+\end{tcolorbox}
+
+Motivated by certain questions concerning the polyhedra defined by the incidence vectors of perfect matchings, Fulkerson (1971) was led to formulate the following conjecture on uniform coverings by perfect matchings, a conjecture reminiscent of the Cycle Double Cover Conjecture (3.9).
+
+\begin{tcolorbox}
+受完美匹配关联向量定义的多面体相关问题的启发，Fulkerson (1971) 提出了以下关于完美匹配均匀覆盖的猜想，该猜想让人联想到循环双覆盖猜想(3.9)。
+\end{tcolorbox}
+
+FULKERSON'S CONJECTURE
+
+\begin{tcolorbox}
+富尔克森猜想
+\end{tcolorbox}
+
+\begin{proposition}
+Conjecture 17.6 Every 2-connected cubic graph admits a double cover by six perfect matchings.
+
+\begin{tcolorbox}
+猜想17.6 每个2-连通三次图都允许由六个完美匹配构成的双覆盖。
+\end{tcolorbox}
+\end{proposition}
+
+Fulkerson's Conjecture certainly holds for cubic graphs of Class 1: it suffices to consider a 3-edge-colouring \(\left\{  {{M}_{1},{M}_{2},{M}_{3}}\right\}\) and take two copies of each perfect matching \({M}_{i}\) . The conjecture also holds for the Petersen graph, whose six perfect matchings constitute a double cover (Exercise 17.4.1).
+
+\begin{tcolorbox}
+富尔克森猜想对于第一类三次图显然成立:只需考虑一个3-边着色 \(\left\{  {{M}_{1},{M}_{2},{M}_{3}}\right\}\) 并取每个完美匹配 \({M}_{i}\) 的两个副本。该猜想对于彼得森图也成立，其六个完美匹配构成了一个双覆盖(练习17.4.1)。
+\end{tcolorbox}
+
+If Fulkerson's Conjecture were true, then deleting one of the perfect matchings from the double cover would result in a covering of the graph by five perfect matchings. This weaker conjecture was proposed by C. Berge (see Seymour (1979a)).
+
+\begin{tcolorbox}
+如果富尔克森猜想成立，那么从双覆盖中删除一个完美匹配将导致由五个完美匹配构成的图覆盖。这个较弱的猜想由C. Berge提出(见Seymour (1979a))。
+\end{tcolorbox}
+
+\begin{proposition}
+Conjecture 17.7 Every 2-connected cubic graph admits a covering by five perfect matchings.
+
+\begin{tcolorbox}
+猜想17.7 每个2-连通三次图都允许由五个完美匹配构成的覆盖。
+\end{tcolorbox}
+\end{proposition}
+
+The bound of five in this conjecture cannot be reduced: the Petersen graph admits no covering by fewer than five perfect matchings; with four perfect matchings one may cover fourteen of its fifteen edges, but not all of them (Exercise 17.4.4a).
+
+\begin{tcolorbox}
+该猜想中的五这个界限无法降低:彼得森图不允许少于五个完美匹配的覆盖；用四个完美匹配可以覆盖其十五条边中的十四条，但无法覆盖全部(练习17.4.4a)。
+\end{tcolorbox}
+
+\section*{Exercises}
+
+\begin{comment}
+    
+
+
+17.4.1 Show that the six perfect matchings of the Petersen graph constitute a double cover of the graph.
+
+\begin{tcolorbox}
+17.4.1 证明彼得森图的六个完美匹配构成了该图的双覆盖。
+\end{tcolorbox}
+
+17.4.2 Let \(G\) be a graph obtained from a 2-connected cubic graph \(H\) by duplicating each edge. Show that \({\chi }^{\prime } \leq  7\) .
+
+\begin{tcolorbox}
+17.4.2 设 \(G\) 是通过复制2-连通三次图 \(H\) 的每条边得到的图。证明 \({\chi }^{\prime } \leq  7\) 。
+\end{tcolorbox}
+
+17.4.3 Find a double cover of the Blanuša snark (Figure 17.4b) by six perfect matchings.
+
+\begin{tcolorbox}
+17.4.3 找出布兰努萨蛇图(Blanuša snark)(图17.4b)的六个完美匹配构成的双重覆盖。
+\end{tcolorbox}
+
+\[
+\text{ \_\_\_\_\_22\_\_\_\_\_ }
+\]
+
+17.4.4 For a graph \(G\) and a positive integer \(k\) , denote by \({m}_{k}\left( G\right)\) the largest proportion of the edge set of \(G\) that can be covered by \(k\) perfect matchings.
+
+\begin{tcolorbox}
+17.4.4 对于图 \(G\) 和正整数 \(k\) ，用 \({m}_{k}\left( G\right)\) 表示 \(G\) 的边集中能被 \(k\) 个完美匹配覆盖的最大比例。
+\end{tcolorbox}
+
+a) Let \(P\) denote the Petersen graph. Show that \({m}_{k}\left( P\right)  = 1 - \left( \begin{array}{l} 4 \\  k \end{array}\right) /\left( \begin{array}{l} 6 \\  k \end{array}\right) ,1 \leq  k \leq  5\) .
+
+\begin{tcolorbox}
+a) 设 \(P\) 为彼得森图。证明 \({m}_{k}\left( P\right)  = 1 - \left( \begin{array}{l} 4 \\  k \end{array}\right) /\left( \begin{array}{l} 6 \\  k \end{array}\right) ,1 \leq  k \leq  5\) 。
+\end{tcolorbox}
+
+b) Let \(G\) be a 2-connected cubic graph which has a double cover by six perfect matchings, and let \(k\) be an integer, \(1 \leq  k \leq  5\) .
+
+\begin{tcolorbox}
+b) 设 \(G\) 是一个具有六个完美匹配双重覆盖的2-连通三次图， \(k\) 为整数， \(1 \leq  k \leq  5\) 。
+\end{tcolorbox}
+
+i) Show that if \(k\) of these six perfect matchings are selected uniformly at random, then any given edge of \(G\) belongs to at least one of the chosen matchings with probability \(1 - \left( \begin{array}{l} 4 \\  k \end{array}\right) /\left( \begin{array}{l} 6 \\  k \end{array}\right)\) .
+
+\begin{tcolorbox}
+i) 证明若从这六个完美匹配中均匀随机选取 \(k\) 个，则 \(G\) 的任意给定边至少属于其中一个被选匹配的概率为 \(1 - \left( \begin{array}{l} 4 \\  k \end{array}\right) /\left( \begin{array}{l} 6 \\  k \end{array}\right)\) 。
+\end{tcolorbox}
+
+ii) Deduce that \({m}_{k}\left( G\right)  \geq  {m}_{k}\left( P\right)\) .
+
+\begin{tcolorbox}
+ii) 推导出 \({m}_{k}\left( G\right)  \geq  {m}_{k}\left( P\right)\) 。
+\end{tcolorbox}
+
+(V. Patel)
+
+\section*{17.4.5 Perfect Matching Polytope}
+
+\begin{tcolorbox}
+\section*{17.4.5 完美匹配多面体}
+\end{tcolorbox}
+
+a) Let \(G\) be a graph with at least one perfect matching. The convex hull of the set of incidence vectors of the perfect matchings of \(G\) is called the perfect matching polytope of \(G\) , denoted \({PM}\left( G\right)\) . Let \(\mathbf{x} \mathrel{\text{ := }} \left( {x\left( e\right)  : e \in  E}\right)\) be an element of \({PM}\left( G\right)\) . Show that:
+
+\begin{tcolorbox}
+a) 设 \(G\) 是至少有一个完美匹配的图。其所有完美匹配关联向量的凸包称为 \(G\) 的完美匹配多面体，记作 \({PM}\left( G\right)\) 。设 \(\mathbf{x} \mathrel{\text{ := }} \left( {x\left( e\right)  : e \in  E}\right)\) 是 \({PM}\left( G\right)\) 中的元素。证明:
+\end{tcolorbox}
+
+i) \(x\left( e\right)  \geq  0\) for all \(e \in  E\) ,
+
+\begin{tcolorbox}
+i) 对所有 \(e \in  E\) ， \(x\left( e\right)  \geq  0\)
+\end{tcolorbox}
+
+ii) \(x\left( {\partial \left( v\right) }\right)  = 1\) for all \(v \in  V\) ,
+
+\begin{tcolorbox}
+ii) 对所有 \(v \in  V\) ， \(x\left( {\partial \left( v\right) }\right)  = 1\)
+\end{tcolorbox}
+
+iii) \(x\left( {\partial \left( S\right) }\right)  \geq  1\) for all odd subsets \(S\) of \(V\) .
+
+\begin{tcolorbox}
+iii) 对 \(V\) 的所有奇数子集 \(S\) ， \(x\left( {\partial \left( S\right) }\right)  \geq  1\)
+\end{tcolorbox}
+
+(Using the result of Exercise 8.6.8, Edmonds (1965b) showed that, conversely, every vector \(\mathbf{x} \in  {\mathbb{R}}^{E}\) which satisfies these constraints belongs to \({PM}\left( G\right)\) .)
+
+\begin{tcolorbox}
+(利用习题8.6.8的结果，Edmonds (1965b) 证明了反之亦然:每个满足这些约束的向量 \(\mathbf{x} \in  {\mathbb{R}}^{E}\) 都属于 \({PM}\left( G\right)\) 。)
+\end{tcolorbox}
+
+b) Show that when \(G\) is bipartite, a vector \(\mathbf{x} \in  {\mathbb{R}}^{E}\) belongs to \({PM}\left( G\right)\) if and only if it satisfies constraints (i) and (ii). (This assertion is equivalent to the Birkhoff-von Neumann Theorem, see Exercise 16.2.18.)
+
+\begin{tcolorbox}
+b) 证明当 \(G\) 是二分图时，向量 \(\mathbf{x} \in  {\mathbb{R}}^{E}\) 属于 \({PM}\left( G\right)\) 当且仅当满足约束(i)和(ii)。(该命题等价于Birkhoff-von Neumann定理，参见习题16.2.18。)
+\end{tcolorbox}
+
+c) By considering the triangular prism, show that when \(G\) is nonbipartite, a vector \(\mathbf{x}\) satisfying constraints (i) and (ii) does not necessarily satisfy constraint (iii).
+
+\begin{tcolorbox}
+c) 通过考虑三角棱柱，证明当 \(G\) 是非二分图时，满足约束(i)和(ii)的向量 \(\mathbf{x}\) 不一定满足约束(iii)。
+\end{tcolorbox}
+
+\(\star  \mathbf{{17}.{4.6}}\) Let \(G\) be a \(k\) -regular graph with \(k \geq  1\) , such that \(d\left( S\right)  \geq  k\) for every odd subset \(S\) of \(V\) .
+
+\begin{tcolorbox}
+\(\star  \mathbf{{17}.{4.6}}\) 设 \(G\) 是 \(k\) 正则图且 \(k \geq  1\) ，使得对 \(V\) 的每个奇数子集 \(S\) 都有 \(d\left( S\right)  \geq  k\) 。
+\end{tcolorbox}
+
+a) Using Exercise 16.4.7b, show that each edge of \(G\) belongs to a perfect matching.
+
+\begin{tcolorbox}
+a) 利用习题16.4.7b，证明 \(G\) 的每条边都属于某个完美匹配。
+\end{tcolorbox}
+
+b) Apply Edmonds’ characterization of the perfect matching polytope \({PM}\left( G\right)\) , as described in Exercise 17.4.5a, to show that the vector \(\left( {\frac{1}{k},\frac{1}{k},\ldots ,\frac{1}{k}}\right)\) belongs to \({PM}\left( G\right)\) .
+
+\begin{tcolorbox}
+b) 应用Edmonds关于完美匹配多面体 \({PM}\left( G\right)\) 的表征定理(如习题17.4.5a所述)，证明向量 \(\left( {\frac{1}{k},\frac{1}{k},\ldots ,\frac{1}{k}}\right)\) 属于 \({PM}\left( G\right)\) 。
+\end{tcolorbox}
+
+c) Deduce that \(G\) admits a uniform covering by perfect matchings.
+
+\begin{tcolorbox}
+c) 由此推导出 \(G\) 允许被完美匹配均匀覆盖。
+\end{tcolorbox}
+
+(J. Edmonds)
+
+\begin{tcolorbox}
+(J. Edmonds)
+\end{tcolorbox}
+
+\section*{17.4.7 Matching Polytope}
+
+\begin{tcolorbox}
+\section*{17.4.7 匹配多面体}
+\end{tcolorbox}
+
+The matching polytope \({MP}\left( G\right)\) of a graph \(G\) is the convex hull of the set of incidence vectors of the matchings of \(G\) . Let \(\mathbf{x} \mathrel{\text{ := }} \left( {x\left( e\right)  : e \in  E}\right)\) be an element of \({MP}\left( G\right)\) . Show that:
+
+\begin{tcolorbox}
+图 \(G\) 的匹配多面体 \({MP}\left( G\right)\) 是该图所有匹配关联向量的凸包。设 \(\mathbf{x} \mathrel{\text{ := }} \left( {x\left( e\right)  : e \in  E}\right)\) 为 \({MP}\left( G\right)\) 的元素，证明:
+\end{tcolorbox}
+
+i) \(x\left( e\right)  \geq  0\) for all \(e \in  E\) ,
+
+\begin{tcolorbox}
+i) 对所有 \(e \in  E\) 有 \(x\left( e\right)  \geq  0\) ，
+\end{tcolorbox}
+
+ii) \(x\left( {\partial \left( v\right) }\right)  \leq  1\) for all \(v \in  V\) ,
+
+\begin{tcolorbox}
+ii) 对所有 \(v \in  V\) 有 \(x\left( {\partial \left( v\right) }\right)  \leq  1\) ，
+\end{tcolorbox}
+
+iii) \(x\left( {E\left( S\right) }\right)  \leq  \left\lfloor  {\frac{1}{2}\left| S\right| }\right\rfloor\) for all odd subsets \(S\) of \(V\) .
+
+\begin{tcolorbox}
+iii) 对 \(V\) 的所有奇数子集 \(S\) 有 \(x\left( {E\left( S\right) }\right)  \leq  \left\lfloor  {\frac{1}{2}\left| S\right| }\right\rfloor\) 。
+\end{tcolorbox}
+
+(Edmonds (1965b) proved that, conversely, every vector \(\mathbf{x} \in  {\mathbb{R}}^{E}\) which satisfies the above constraints belongs to \({MP}\left( G\right)\) . This may be deduced from Edmonds’ characterization of \({PM}\left( G\right)\) , described in Exercise 17.4.5a.)
+
+\begin{tcolorbox}
+(Edmonds (1965b) 证明了其逆命题:满足上述约束的任意向量 \(\mathbf{x} \in  {\mathbb{R}}^{E}\) 都属于 \({MP}\left( G\right)\) 。这可以从Edmonds对 \({PM}\left( G\right)\) 的表征定理推导得出，如习题17.4.5a所述。)
+\end{tcolorbox}
+\end{comment}
+\section{List Edge Colourings【列表边着色】}
+
+The definitions concerning list colourings given in Section 14.5 have obvious analogues for edge colouring: list edge colouring, k-list-edge-colourable and list edge chromatic number, denoted \({\chi }_{L}^{\prime }\left( G\right)\) . As already observed, \({\chi }_{L}\left( G\right)  \geq  \chi \left( G\right)\) for any graph \(G\) . Likewise, \({\chi }_{L}^{\prime }\left( G\right)  \geq  {\chi }^{\prime }\left( G\right)\) . Although the former inequality is strict for some graphs, such as \({K}_{3,3}\) , it is conjectured that the latter inequality is always satisfied with equality.
+
+\begin{tcolorbox}
+14.5节给出的列表着色定义可直接类推至边着色:列表边着色、k-列表边可着色及列表边色数(记作 \({\chi }_{L}^{\prime }\left( G\right)\) )。如前所述，对任意图 \(G\) 都有 \({\chi }_{L}\left( G\right)  \geq  \chi \left( G\right)\) 。同理， \({\chi }_{L}^{\prime }\left( G\right)  \geq  {\chi }^{\prime }\left( G\right)\) 。虽然前者对某些图(如 \({K}_{3,3}\) )是严格不等式，但猜想后者总是取等号成立。
+\end{tcolorbox}
+
+The List Edge Colouring Conjecture
+
+\begin{tcolorbox}
+列表边着色猜想
+\end{tcolorbox}
+
+\begin{proposition}
+Conjecture 17.8 For every loopless graph \(G,{\chi }_{L}^{\prime }\left( G\right)  = {\chi }^{\prime }\left( G\right)\)
+
+\begin{tcolorbox}
+猜想17.8 对于每个无环图 \(G,{\chi }_{L}^{\prime }\left( G\right)  = {\chi }^{\prime }\left( G\right)\)
+\end{tcolorbox}
+\end{proposition}
+
+\section*{GALVIN'S THEOREM}
+
+\begin{tcolorbox}
+\section*{高尔文定理}
+\end{tcolorbox}
+
+Conjecture 17.8 was proposed independently by several authors, including V. G. Vizing, R. P. Gupta, and M. O. Albertson and K. L. Collins. It first appeared in print in an article by Bollobás and Harris (1985) (see Häggkvist and Chetwynd (1992) for a brief history). Galvin (1995) showed that the conjecture is true for bipartite graphs. His proof relies on the relationship between kernels and list colour-ings described in Theorem 14.19. Because colouring the edges of a graph amounts to colouring the vertices of its line graph, the key step in the proof is to show that line graphs of bipartite graphs can be oriented in such a way that (i) the maximum outdegree is not too high, and (ii) every induced subgraph has a kernel.
+
+\begin{tcolorbox}
+猜想17.8由多位学者独立提出，包括V.G.Vizing、R.P.Gupta以及M.O.Albertson与K.L.Collins。该猜想首次发表于Bollobás和Harris(1985)的论文中(历史沿革可参阅Häggkvist和Chetwynd(1992))。Galvin(1995)证明了该猜想对二分图成立，其证明基于定理14.19描述的核与列表着色关系。由于图的边着色等价于其线图的顶点着色，证明关键在于展示二分图的线图可被定向满足:(i)最大出度不过高；(ii)每个诱导子图均存在核。
+\end{tcolorbox}
+
+We present a proof of Galvin’s theorem for simple bipartite graphs. Let \(G \mathrel{\text{ := }}\)  \(G\left\lbrack  {X,Y}\right\rbrack\) be such a graph. In the line graph \(L\left( G\right)\) , there is a clique \({K}_{v}\) for each vertex \(v\) of \(G\) , the vertices of \({K}_{v}\) corresponding to the edges of \(G\) incident to \(v\) . Each edge \({xy}\) of \(G\) gives rise to a vertex of \(L\left( G\right)\) which lies in exactly two of these cliques, namely \({K}_{x}\) and \({K}_{y}\) . We refer to \({K}_{v}\) as an \(X\) -clique if \(v \in  X\) , and a \(Y\) -clique if \(v \in  Y\) .
+
+\begin{tcolorbox}
+我们给出了简单二分图的Galvin定理证明。设 \(G \mathrel{\text{ := }}\)  \(G\left\lbrack  {X,Y}\right\rbrack\) 为这样一个图。在线图 \(L\left( G\right)\) 中，对于 \(G\) 的每个顶点 \(v\) 都存在一个团 \({K}_{v}\) ，该团的顶点对应于与 \(v\) 关联的 \(G\) 的边。每条边 \({xy}\) 在 \(L\left( G\right)\) 中生成一个顶点，该顶点恰好位于两个这样的团中，即 \({K}_{x}\) 和 \({K}_{y}\) 。当 \(v \in  X\) 时，我们将 \({K}_{v}\) 称为 \(X\) -团；当 \(v \in  Y\) 时，则称为 \(Y\) -团。
+\end{tcolorbox}
+
+There is a convenient way of visualising this line graph \(L\left( G\right)\) . Because each edge of \(G\) is a pair \({xy}\) , the vertex set of \(L\left( G\right)\) is a subset of the cartesian product \(X \times  Y\) . Therefore, in a drawing of \(L\left( G\right)\) , we can place its vertices at appropriate lattice points of the \(m \times  n\) grid, where \(m = \left| X\right|\) and \(n = \left| Y\right|\) , the rows of the grid being indexed by \(X\) and the columns by \(Y\) . Any two vertices which lie in the same row or column of the grid are adjacent in \(L\left( G\right)\) , and so the sets of vertices in the same row or column are cliques of \(L\left( G\right)\) , namely its \(X\) -cliques and \(Y\) -cliques, respectively (see Figure 17.7).
+
+\begin{tcolorbox}
+存在一种可视化该线图 \(L\left( G\right)\) 的便捷方法。由于 \(G\) 的每条边都是二元组 \({xy}\) ， \(L\left( G\right)\) 的顶点集是笛卡尔积 \(X \times  Y\) 的子集。因此，在绘制 \(L\left( G\right)\) 时，我们可以将其顶点放置在 \(m \times  n\) 网格的适当格点上，其中 \(m = \left| X\right|\) 和 \(n = \left| Y\right|\) ，网格的行由 \(X\) 索引，列由 \(Y\) 索引。位于网格同一行或列的任意两个顶点在 \(L\left( G\right)\) 中相邻，因此同一行或列的顶点集合构成 \(L\left( G\right)\) 的团，分别是其 \(X\) -团和 \(Y\) -团(见图17.7)。
+\end{tcolorbox}
+
+\begin{theorem}
+Theorem 17.9 Let \(G\left\lbrack  {X,Y}\right\rbrack\) be a simple bipartite graph, and let \(D\) be an orientation of its line graph \(L\left( G\right)\) in which each \(X\) -clique and each \(Y\) -clique induces a transitive tournament. Then \(D\) has a kernel.
+
+\begin{tcolorbox}
+定理17.9 设 \(G\left\lbrack  {X,Y}\right\rbrack\) 为简单二分图， \(D\) 是其线图 \(L\left( G\right)\) 的一个定向，其中每个 \(X\) -团和每个 \(Y\) -团都诱导出传递竞赛图。则 \(D\) 存在核。
+\end{tcolorbox}
+\end{theorem}
+
+Proof By induction on \(e\left( G\right)\) , the case \(e\left( G\right)  = 1\) being trivial. For \(v \in  V\left( G\right)\) , denote by \({T}_{v}\) the transitive tournament in \(D\) corresponding to \(v\) , and for \(x \in  X\) , denote by \({t}_{x}\) the sink of \({T}_{x}\) . Set \(K \mathrel{\text{ := }} \left\{  {{t}_{x} : x \in  X}\right\}\) . Every vertex of \(D - K\) lies in some \({T}_{x}\) , and so dominates some vertex of \(K\) . Thus if the vertices of \(K\) lie in distinct \(Y\) -cliques, then \(K\) is a kernel of \(D\) .
+
+\begin{tcolorbox}
+证明 对 \(e\left( G\right)\) 进行归纳， \(e\left( G\right)  = 1\) 的情况显然成立。对于 \(v \in  V\left( G\right)\) ，用 \({T}_{v}\) 表示 \(D\) 中对应 \(v\) 的传递竞赛图；对于 \(x \in  X\) ，用 \({t}_{x}\) 表示 \({T}_{x}\) 的汇点。令 \(K \mathrel{\text{ := }} \left\{  {{t}_{x} : x \in  X}\right\}\) 。 \(D - K\) 的每个顶点都位于某个 \({T}_{x}\) 中，因此支配 \(K\) 的某个顶点。若 \(K\) 的顶点位于不同的 \(Y\) -团中，则 \(K\) 就是 \(D\) 的核。
+\end{tcolorbox}
+
+\begin{center}
+\includegraphics[width=0.9\textwidth]{images/bo_d31e24n7aajc738tfcjg_370_252_176_1031_441_0.jpg}
+\end{center}
+\hspace*{3em} 
+
+Fig. 17.7. Representing the line graph \(L\left( G\right)\) of a bipartite graph \(G\) on a grid
+
+\begin{tcolorbox}
+图17.7. 在网格上表示二分图 \(G\) 的线图 \(L\left( G\right)\)
+\end{tcolorbox}
+
+Suppose, then, that the \(Y\) -clique \({T}_{y}\) contains two vertices of \(K\) . One of these, say \({t}_{x}\) , is not the source \({s}_{y}\) of \({T}_{y}\) , so \({s}_{y} \rightarrow  {t}_{x}\) . Set \({D}^{\prime } \mathrel{\text{ := }} D - {s}_{y}\) . Then \({D}^{\prime }\) is an orientation of the line graph \(L\left( {G \smallsetminus  e}\right)\) , where \(e\) is the edge of \(G\) corresponding to the vertex \({s}_{y}\) of \(L\left( G\right)\) . Moreover, each clique of \({D}^{\prime }\) induces a transitive tournament. By induction, \({D}^{\prime }\) has a kernel \({K}^{\prime }\) . We show that \({K}^{\prime }\) is also a kernel of \(D\) . For this, it suffices to verify that \({s}_{y}\) dominates some vertex of \({K}^{\prime }\) .
+
+\begin{tcolorbox}
+假设 \(Y\) -团 \({T}_{y}\) 包含 \(K\) 的两个顶点。其中某个顶点(设为 \({t}_{x}\) )不是 \({T}_{y}\) 的源点 \({s}_{y}\) ，因此 \({s}_{y} \rightarrow  {t}_{x}\) 。令 \({D}^{\prime } \mathrel{\text{ := }} D - {s}_{y}\) ，则 \({D}^{\prime }\) 是线图 \(L\left( {G \smallsetminus  e}\right)\) 的一个定向，其中 \(e\) 对应于 \(L\left( G\right)\) 顶点 \({s}_{y}\) 的边。此外， \({D}^{\prime }\) 的每个团都导出一个传递竞赛图。根据归纳法， \({D}^{\prime }\) 存在核 \({K}^{\prime }\) 。我们证明 \({K}^{\prime }\) 也是 \(D\) 的核。为此只需验证 \({s}_{y}\) 支配了 \({K}^{\prime }\) 的某个顶点。
+\end{tcolorbox}
+
+If \({t}_{x} \in  {K}^{\prime }\) , then \({s}_{y} \rightarrow  {t}_{x}\) . On the other hand, if \({t}_{x} \notin  {K}^{\prime }\) , then \({t}_{x} \rightarrow  v\) , for some \(v \in  {K}^{\prime }\) . Because \({t}_{x}\) is the sink of its \(X\) -clique, \(v\) must lie in the \(Y\) -clique \({T}_{y} \smallsetminus  \left\{  {s}_{y}\right\}\) . But then \({s}_{y}\) , being the source of \({T}_{y}\) , dominates \(v\) . Thus \({K}^{\prime }\) is indeed a kernel of \(D\) .
+
+\begin{tcolorbox}
+若 \({t}_{x} \in  {K}^{\prime }\) ，则 \({s}_{y} \rightarrow  {t}_{x}\) 。另一方面，若 \({t}_{x} \notin  {K}^{\prime }\) ，则存在 \(v \in  {K}^{\prime }\) 使得 \({t}_{x} \rightarrow  v\) 。由于 \({t}_{x}\) 是其 \(X\) -团的汇点， \(v\) 必位于 \(Y\) -团 \({T}_{y} \smallsetminus  \left\{  {s}_{y}\right\}\) 中。而 \({T}_{y}\) 的源点 \({s}_{y}\) 支配了 \(v\) ，因此 \({K}^{\prime }\) 确实是 \(D\) 的核。
+\end{tcolorbox}
+
+\begin{theorem}
+Theorem 17.10 Every simple bipartite graph \(G\) is \(\Delta\) -list-edge-colourable.
+
+\begin{tcolorbox}
+定理17.10 每个简单二分图 \(G\) 都是 \(\Delta\) -列表边可着色的。
+\end{tcolorbox}
+\end{theorem}
+
+Proof Let \(G \mathrel{\text{ := }} G\left\lbrack  {X,Y}\right\rbrack\) be a simple bipartite graph with maximum degree \(k\) , and let \(c : E\left( G\right)  \rightarrow  \{ 1,2,\ldots ,k\}\) be a \(k\) -edge-colouring of \(G\) . The colouring \(c\) induces a \(k\) -colouring of \(L\left( G\right)\) . We orient each edge of \(L\left( G\right)\) joining two vertices of an \(X\) -clique from lower to higher colour, and each edge of \(L\left( G\right)\) joining two vertices of a \(Y\) -clique from higher to lower colour, as in Figure 17.8 (where the colour \(c\left( {{x}_{i}{y}_{j}}\right)\) of the edge \({x}_{i}{y}_{j}\) is indicated inside the corresponding vertex of \(L\left( G\right)\) ). This orientation \(D\) clearly satisfies the hypotheses of Theorem 17.9; indeed, every induced subgraph of \(D\) satisfies these hypotheses. Moreover, \({\Delta }^{ + }\left( D\right)  = k - 1\) . By Theorem 14.19, \(L\left( G\right)\) is \(k\) -list-colourable, so \(G\) is \(k\) -list-edge-colourable.
+
+\begin{tcolorbox}
+证明 设 \(G \mathrel{\text{ := }} G\left\lbrack  {X,Y}\right\rbrack\) 是最大度为 \(k\) 的简单二分图， \(c : E\left( G\right)  \rightarrow  \{ 1,2,\ldots ,k\}\) 为 \(G\) 的 \(k\) -边着色方案。该着色 \(c\) 诱导出 \(L\left( G\right)\) 的<b1></b1-着色。我们将 \(L\left( G\right)\) 中连接 \(X\) -团顶点的边按颜色从低到高定向，连接 \(Y\) -团顶点的边按颜色从高到低定向，如图17.8所示(其中边 \({x}_{i}{y}_{j}\) 的颜色 \(c\left( {{x}_{i}{y}_{j}}\right)\) 标注在 \(L\left( G\right)\) 对应顶点内部)。该定向 \(D\) 显然满足定理17.9的假设；事实上， \(D\) 的每个诱导子图都满足这些假设。此外， \({\Delta }^{ + }\left( D\right)  = k - 1\) 。根据定理14.19， \(L\left( G\right)\) 是 \(k\) -列表可着色的，故 \(G\) 是 \(k\) -列表边可着色的。
+\end{tcolorbox}
+
+As mentioned earlier, Galvin (1995) showed that if \(G\left\lbrack  {X,Y}\right\rbrack\) is any (not necessarily simple) bipartite graph, then it is \(\Delta\) -list-edge-colourable. We leave the proof of this more general theorem, which is essentially the same as that of the special case presented above, as Exercise 17.5.3.
+
+\begin{tcolorbox}
+如前所述，Galvin (1995)证明了对于任意(非简单)二分图 \(G\left\lbrack  {X,Y}\right\rbrack\) ，都是 \(\Delta\) -列表边可着色的。我们将这个更一般定理的证明——其本质与上述特例相同——留作习题17.5.3。
+\end{tcolorbox}
+
+\begin{center}
+\includegraphics[width=0.5\textwidth]{images/bo_d31e24n7aajc738tfcjg_371_473_182_586_436_0.jpg}
+\end{center}
+\hspace*{3em} 
+
+Fig. 17.8. Orienting the line graph of a bipartite graph
+
+\begin{tcolorbox}
+图17.8 二分图线图的定向
+\end{tcolorbox}
+
+\section*{Exercises}
+
+\begin{comment}
+    
+
+
+\section*{17.5.1}
+
+a) An \(n \times  n\) array \(\mathbf{A} = \left( {a}_{ij}\right)\) whose entries are taken from some set \(S\) of \(n\) symbols is called a Latin square of order \(n\) if each symbol appears precisely once in each row and precisely once in each column of \(\mathbf{A}\) . Show that there is a one-to-one-correspondence between \(n\) -edge-colourings of \({K}_{n,n}\) in colours \(1,2,\ldots ,n\) and Latin squares of order \(n\) in symbols \(1,2,\ldots ,n\) .
+
+\begin{tcolorbox}
+a) 若某 \(n \times  n\) 阵列 \(\mathbf{A} = \left( {a}_{ij}\right)\) 的每个元素取自 \(S\) 符号集 \(n\) ，且每个符号在 \(\mathbf{A}\) 的每行每列中恰好出现一次，则称该阵列为 \(n\) 阶拉丁方。证明:使用 \(1,2,\ldots ,n\) 种颜色对 \({K}_{n,n}\) 进行 \(n\) 边着色与使用 \(1,2,\ldots ,n\) 种符号构造 \(n\) 阶拉丁方之间存在一一对应关系。
+\end{tcolorbox}
+
+b) Deduce from Theorem 17.10 the following assertion, a special case of a conjecture due to J. Dinitz (see, for example Galvin (1995)).
+
+\begin{tcolorbox}
+b) 由定理17.10推导下列命题(该命题是J. Dinitz猜想的一个特例，参见Galvin(1995)等文献)。
+\end{tcolorbox}
+
+For \(1 \leq  i \leq  j \leq  n\) , let \({S}_{ij}\) be a set of \(n\) elements. Then there exists a Latin square \(\mathbf{A} = \left( {a}_{ij}\right)\) of order \(n\) using a set \(S\) of \(n\) symbols such that \({a}_{ij} \in  {S}_{ij} \cap  S\) , \(1 \leq  i \leq  j \leq  n\) .
+
+\begin{tcolorbox}
+对于 \(1 \leq  i \leq  j \leq  n\) ，令 \({S}_{ij}\) 为含 \(n\) 个元素的集合。则存在使用 \(n\) 个符号集 \(S\) 的 \(n\) 阶拉丁方 \(\mathbf{A} = \left( {a}_{ij}\right)\) ，使得 \({a}_{ij} \in  {S}_{ij} \cap  S\) ， \(1 \leq  i \leq  j \leq  n\) 。
+\end{tcolorbox}
+
+17.5.2 Consider the bipartite graph \(G\) shown in Figure 17.9, with the given 5- edge-colouring. Find an orientation of its line graph \(L\left( G\right)\) each of whose induced subdigraphs has a kernel.
+
+\begin{tcolorbox}
+17.5.2 考虑图17.9所示具有给定5边着色的二分图 \(G\) 。求其线图 \(L\left( G\right)\) 的一个定向，使得每个诱导子有向图均存在核。
+\end{tcolorbox}
+
+\begin{center}
+\includegraphics[width=0.4\textwidth]{images/bo_d31e24n7aajc738tfcjg_371_509_1552_522_365_0.jpg}
+\end{center}
+\hspace*{3em} 
+
+Fig. 17.9. Find an appropriate orientation of \(L\left( G\right)\) (Exercise 17.5.2)
+
+\begin{tcolorbox}
+图17.9 为 \(L\left( G\right)\) 寻找合适定向(习题17.5.2)
+\end{tcolorbox}
+
+17.5.3 Prove that a bipartite graph \(G\) (whether simple or not) is \(\Delta\) -list-edge-colourable. (F. GALVIN)
+
+\begin{tcolorbox}
+17.5.3 证明任意二分图 \(G\) (无论是否简单)都是 \(\Delta\) 列表边可着色的。(F. GALVIN)
+\end{tcolorbox}
+
+\begin{center}
+\includegraphics[width=0.3\textwidth]{images/bo_d31e24n7aajc738tfcjg_372_570_298_398_55_0.jpg}
+\end{center}
+\hspace*{3em} 
+\end{comment}
+\section{Related Reading【延伸阅读】}
+
+
+\section*{TOTAL COLOURINGS}
+
+\begin{tcolorbox}
+\section*{全着色}
+\end{tcolorbox}
+
+A total colouring of a graph \(G\) is a colouring \(c : V \cup  E \rightarrow  S\) , where \(S\) is a set of colours. The colouring \(c\) is proper if its restriction to \(V\) is a proper vertex colouring of \(G\) , its restriction to \(E\) is a proper edge colouring of \(G\) , and no edge receives the same colour as either of its ends. The total chromatic number of \(G\) , denoted by \({\chi }^{\prime \prime }\left( G\right)\) , is the minimum number of colours in a proper total colouring of \(G\) . Vizing (1964) and, independently, Behzad (1965) conjectured that the total chromatic number of a simple graph \(G\) never exceeds \(\Delta  + 2\) (and thus is equal to either \(\Delta  + 1\) or \(\Delta  + 2\) ). Using probabilistic methods, Molloy and Reed (1998) showed that the total chromatic number of a simple graph \(G\) is at most \(\Delta  + {10}^{26}\) , provided that \(\Delta\) is sufficiently large. Apart from this result, not much progress has been made on this conjecture, known as the Total Colouring Conjecture. A number of interesting problems involving list colouring variants of the total chromatic number have been studied; see, for example, Woodall (2001).
+
+\begin{tcolorbox}
+图 \(G\) 的全着色是指着色 \(c : V \cup  E \rightarrow  S\) ，其中 \(S\) 为颜色集合。若该着色满足:在 \(V\) 上的限制是 \(G\) 的正常顶点着色，在 \(E\) 上的限制是 \(G\) 的正常边着色，且任一边与其端点颜色均不相同，则称该全着色是正常的。图 \(G\) 的全色数记作 \({\chi }^{\prime \prime }\left( G\right)\) ，是 \(G\) 所有正常全着色所需的最小颜色数。Vizing(1964)与Behzad(1965)分别独立猜想:简单图 \(G\) 的全色数不超过 \(\Delta  + 2\) (因而等于 \(\Delta  + 1\) 或 \(\Delta  + 2\) )。Molloy和Reed(1998)运用概率方法证明:当 \(\Delta\) 足够大时，简单图 \(G\) 的全色数至多为 \(\Delta  + {10}^{26}\) 。除该结果外，这个被称为"全着色猜想"的命题进展甚微。关于全色数的列表着色变种已研究了许多有趣问题，参见Woodall(2001)。
+\end{tcolorbox}
+
+\section*{FRACTIONAL EDGE COLOURINGS}
+
+\begin{tcolorbox}
+\section*{分数边着色}
+\end{tcolorbox}
+
+Fractional edge colourings can be defined in an analogous manner to fractional vertex colourings, with matchings playing the role of stable sets. The analogue of the fractional chromatic number is called the fractional edge chromatic number, denoted \({\chi }^{\prime  * }\) .
+
+\begin{tcolorbox}
+分数边着色可类比分数顶点着色定义，其中匹配集扮演稳定集的角色。相应的分数色数称为分数边色数，记作 \({\chi }^{\prime  * }\) 。
+\end{tcolorbox}
+
+The Goldberg bound (17.2) on the edge chromatic number (without the ceiling function) is satisfied with equality by the fractional edge chromatic number:
+
+\begin{tcolorbox}
+边色数的Goldberg界(17.2)(去掉取整函数)对分数边色数严格成立:
+\end{tcolorbox}
+
+\[
+{\left( {\chi }^{\prime }\right) }^{ * } = \max \left\{  {\frac{{2e}\left( H\right) }{v\left( H\right)  - 1} : H \subseteq  G,v\left( H\right) \text{ odd }}\right\}
+\]
+
+This follows from the characterization by Edmonds (1965b) of the matching polytope (see Exercise 17.4.7).
+
+\begin{tcolorbox}
+此结论源于Edmonds(1965b)对匹配多面体的刻画(参见习题17.4.7)。
+\end{tcolorbox}

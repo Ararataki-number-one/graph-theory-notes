@@ -1,0 +1,329 @@
+
+\section{Colourings of Planar Maps【平面地图着色】}
+
+
+\section*{FACE COLOURINGS【面着色】}
+
+
+A \textbf{k -face colouring} of a plane graph is an assignment of \(k\) colours to its faces. The colouring is \textbf{proper} if no two adjacent faces are assigned the same colour. A plane graph is \textbf{\(k\) -face-colourable} if it has a proper \(k\) -face colouring. Figure 11.1a shows a proper 4-face-colouring of the triangular prism. Because every map may be regarded as a plane graph without cut edges, the Four-Colour Conjecture is equivalent to the statement:
+
+\begin{tcolorbox}
+为将四色问题转化为图论语言，需引入平面图的面着色概念。平面图的k-面着色指用 \(k\) 种颜色对其面部的分配。若相邻面不着同色，则称着色为真着色。若存在真 \(k\) -面着色，则称该平面图是 \(k\) -面可着色的。图11.1a展示三角棱柱的真4-面着色。因任何地图均可视为无割边的平面图，四色猜想等价于:
+\end{tcolorbox}
+
+\begin{proposition}{Conjecture:THE FOUR-COLOUR CONJECTURE (FACE VERSION) }
+
+Every plane graph without cut edges is 4-face-colourable.
+
+\begin{tcolorbox}
+猜想11.1 四色猜想(面着色版) 每个无割边的平面图都是4-面可着色的。
+\end{tcolorbox}
+\end{proposition}
+
+
+
+\begin{theorem}{The Four-Colour Theorem}
+
+Every plane graph without cut edges is 4-face-colourable.
+
+\end{theorem}
+
+
+\section{VERTEX COLOURINGS【顶点着色】}
+
+A \textbf{k-vertex-colouring} of a graph, or simply a k-colouring, is an assignment of \(k\) colours to its vertices. The colouring is \textbf{proper} if no two adjacent vertices are assigned the same colour. A graph is\textbf{ \(k\) -colourable} if it has a proper \(k\) -colouring. 
+
+Because adjacent pairs of vertices of a plane graph correspond to adjacent pairs of faces of its dual, \textbf{the Four-Colour Problem is equivalent to the statement that every loopless plane graph is 4-colourable.} 
+
+
+The advantage of this reformulation in terms of vertex colourings is that one may now restate the problem without reference to any particular embedding:
+
+\begin{tcolorbox}
+这种顶点着色表述的优势在于，现在可以脱离具体嵌入方式来重述问题:
+\end{tcolorbox}
+
+\begin{proposition}{\textbf{Conjecture 11.3} The Four-Colour Conjecture (Vertex Version)}
+ Every loopless planar graph is 4-colourable.
+
+\begin{tcolorbox}
+猜想11.3 四色猜想(顶点版本) 每个无环平面图都是4-可着色的。
+\end{tcolorbox}
+\end{proposition}
+
+\begin{center}
+\includegraphics[width=0.9\textwidth]{images/bo_d31e24n7aajc738tfcjg_193_252_179_1027_467_0.jpg}
+\end{center}
+\hspace*{3em} 
+
+Fig. 11.1. (a) A 4-face-colouring of the triangular prism, (b) a 4-vertex-colouring of its dual
+
+\begin{tcolorbox}
+图11.1 (a)三角棱柱的4-面着色，(b)其对偶图的4-顶点着色
+\end{tcolorbox}
+
+\textbf{In order to show that all loopless planar graphs are 4-colourable, it clearly suffices to show that all simple connected planar graphs are 4-colourable. In fact, it is not hard to reduce the Four-Colour Conjecture to simple 3-connected maximal planar graphs (Exercise 11.2.1). By Corollary 10.21, a planar embedding of such a graph is a 3-connected triangulation. Therefore the Four-Colour Conjecture is equivalent to the assertion that every 3-connected triangulation is 4-colourable, and, by duality, to the assertion that every 3-connected cubic plane graph is 4- face-colourable.
+}
+\begin{tcolorbox}
+要证明所有无环平面图都是4-可着色的，显然只需证明所有简单连通平面图都是4-可着色的。事实上，将四色猜想约化到简单3-连通极大平面图并不困难(习题11.2.1)。根据推论10.21，这类图的平面嵌入是3-连通三角剖分。因此四色猜想等价于断言每个3-连通三角剖分都是4-可着色的，通过对偶性，也等价于断言每个3-连通立方平面图都是4-面可着色的。
+\end{tcolorbox}
+
+\section*{Edge Colourings: Tait's Theorem}
+
+We are now in a position to relate face colourings and edge colourings of plane graphs. A \textbf{\(k\) -edge-colouring} of a graph is an assignment of \(k\) colours to its edges. The colouring is \textbf{proper} if no two adjacent edges are assigned the same colour. A graph is\textbf{ \(k\) -edge-colourable} if it has a proper \(k\) -edge-colouring. Tait (1880) found a surprising relationship between face colourings and edge colourings of 3-connected cubic plane graphs.
+
+\begin{tcolorbox}
+现在我们可以建立平面图的面着色与边着色之间的联系。图的 \(k\) -边着色是指将 \(k\) 种颜色分配给其边。若相邻边均不着同色，则称为正常边着色。若图存在正常 \(k\) -边着色，则称其为 \(k\) -边可着色的。泰特(1880)发现了3-连通立方平面图的面着色与边着色之间的惊人关联。
+\end{tcolorbox}
+
+\begin{theorem}{TAIT's THEOREM}
+A 3-connected cubic plane graph is 4-face-colourable if and only if it is 3-edge-colourable.
+\begin{tcolorbox}
+当且仅当3-连通立方平面图是3-边可着色时，它才是4-面可着色的。
+\end{tcolorbox}
+\end{theorem}
+
+\begin{proof}
+Let \(G\) be a 3-connected cubic plane graph. First, suppose that that \(G\) has a proper 4-face-colouring. It is of course immaterial which symbols are used as the 'colours'. For mathematical convenience, we denote them by the vectors \({\alpha }_{0} = \left( {0,0}\right) ,{\alpha }_{1} = \left( {1,0}\right) ,{\alpha }_{2} = \left( {0,1}\right)\) , and \({\alpha }_{3} = \left( {1,1}\right)\) in \({\mathbb{Z}}_{2} \times  {\mathbb{Z}}_{2}\) . We now obtain a 3-edge-colouring of \(G\) by assigning to each edge the sum of the colours of the two faces it separates; note that, because \(G\) has no cut edges, each edge separates two distinct faces, so no edge is assigned colour \({\alpha }_{0}\) under this scheme. If \({\alpha }_{i},{\alpha }_{j}\) , and \({\alpha }_{k}\) are the colours assigned to the three faces incident to a vertex \(v\) , then \({\alpha }_{i} + {\alpha }_{j},{\alpha }_{i} + {\alpha }_{k}\) , and \({\alpha }_{j} + {\alpha }_{k}\) are the colours assigned to the three edges incident with \(v\) (see Figure 11.2). These colours are all different. Thus we have a proper 3-edge-colouring of \(G\) (in colours \({\alpha }_{1},{\alpha }_{2},{\alpha }_{3}\) ).
+
+\begin{tcolorbox}
+证明 设 \(G\) 为3-连通三次平面图。首先假设 \(G\) 存在真4-面着色。采用何种符号作为"颜色"并不重要。为数学便利，我们使用 \({\mathbb{Z}}_{2} \times  {\mathbb{Z}}_{2}\) 中的向量 \({\alpha }_{0} = \left( {0,0}\right) ,{\alpha }_{1} = \left( {1,0}\right) ,{\alpha }_{2} = \left( {0,1}\right)\) 、 \({\alpha }_{3} = \left( {1,1}\right)\) 表示颜色。通过为每条边赋予其分隔的两个面颜色之和，得到 \(G\) 的3-边着色；注意由于 \(G\) 无割边，每条边分隔两个不同面，因此该方案下没有边会被赋予 \({\alpha }_{0}\) 颜色。若顶点 \(v\) 关联的三个面着色为 \({\alpha }_{i},{\alpha }_{j}\) 、 \({\alpha }_{k}\) ，则关联该顶点的三条边着色分别为 \({\alpha }_{i} + {\alpha }_{j},{\alpha }_{i} + {\alpha }_{k}\) 、 \({\alpha }_{j} + {\alpha }_{k}\) (见图11.2)。这些颜色互不相同，从而得到 \(G\) 的真3-边着色(使用 \({\alpha }_{1},{\alpha }_{2},{\alpha }_{3}\) 颜色)。
+\end{tcolorbox}
+
+\begin{center}
+\includegraphics[width=0.4\textwidth]{images/bo_d31e24n7aajc738tfcjg_194_504_369_530_455_0.jpg}
+\end{center}
+\hspace*{3em} 
+
+Fig. 11.2. The 3-edge-colouring of a cubic plane graph induced by a 4-face-colouring
+
+\begin{tcolorbox}
+图11.2 由4-面着色诱导的三次平面图3-边着色
+\end{tcolorbox}
+
+Conversely, suppose that \(G\) has a proper 3-edge-colouring, in colours1,2,3. Denote by \({E}_{i}\) the set of edges of \(G\) of colour \(i,1 \leq  i \leq  3\) . The subgraph \(G\left\lbrack  {E}_{i}\right\rbrack\) induced by \({E}_{i}\) is thus a spanning 1-regular subgraph of \(G\) . Set \({G}_{ij} \mathrel{\text{ := }} G\left\lbrack  {{E}_{i} \cup  {E}_{j}}\right\rbrack\) , \(1 \leq  i < j \leq  3\) . Then each \({G}_{ij}\) is a spanning 2-regular subgraph of \(G\) , and is therefore 2-face-colourable (Exercise 11.2.2). Also, each face of \(G\) is the intersection of a face of \({G}_{12}\) and a face of \({G}_{23}\) (see Figure 11.3).
+
+\begin{tcolorbox}
+反之，假设 \(G\) 存在使用颜色1,2,3的真3-边着色。令 \({E}_{i}\) 表示 \(G\) 中颜色为 \(i,1 \leq  i \leq  3\) 的边集。由 \({E}_{i}\) 生成的子图 \(G\left\lbrack  {E}_{i}\right\rbrack\) 是 \(G\) 的支撑1-正则子图。设 \({G}_{ij} \mathrel{\text{ := }} G\left\lbrack  {{E}_{i} \cup  {E}_{j}}\right\rbrack\) 、 \(1 \leq  i < j \leq  3\) ，则每个 \({G}_{ij}\) 都是 \(G\) 的支撑2-正则子图，因此可2-面着色(练习11.2.2)。且 \(G\) 的每个面都是 \({G}_{12}\) 与 \({G}_{23}\) 面集的交(见图11.3)。
+\end{tcolorbox}
+
+Consider 2-face-colourings of \({G}_{12}\) and \({G}_{23}\) , each using the colours 0 and 1 (unshaded and shaded, respectively, in Figure 11.3b). We can now obtain a 4-face-colouring of \(G\) (in the colours \({\alpha }_{0},{\alpha }_{1},{\alpha }_{2},{\alpha }_{3}\) defined above) by assigning to each face \(f\) the ordered pair of colours assigned respectively to the faces of \({G}_{12}\) and \({G}_{23}\) whose intersection is \(f\) . Because \(G = {G}_{12} \cup  {G}_{23}\) , this is a proper 4-face-colouring of \(G\) .
+
+\begin{tcolorbox}
+考虑 \({G}_{12}\) 和 \({G}_{23}\) 的2-面着色(图11.3b中分别用未着色和阴影表示颜色0与1)。通过为每个面 \(f\) 赋予构成该面的 \({G}_{12}\) 与 \({G}_{23}\) 面对应颜色有序对，可获得 \(G\) 的4-面着色(使用前述 \({\alpha }_{0},{\alpha }_{1},{\alpha }_{2},{\alpha }_{3}\) 颜色)。由于 \(G = {G}_{12} \cup  {G}_{23}\) ，这是 \(G\) 的真4-面着色。
+\end{tcolorbox}
+\end{proof}
+
+By virtue of Tait's Theorem (11.4), the Four-Colour Conjecture can be reformulated in terms of edge colourings as follows.
+
+\begin{tcolorbox}
+根据泰特定理(11.4)，四色猜想可用边着色表述如下:
+\end{tcolorbox}
+
+\begin{proposition}{Conjecture :The Four-Colour Conjecture (EDGE VERSION) }
+Every 3-connected cubic planar graph is 3-edge-colourable.
+
+\begin{tcolorbox}
+猜想11.5 四色猜想(边着色版) 每个3-连通三次平面图都是3-边可着色的。
+\end{tcolorbox}
+\end{proposition}
+
+Recall that a spanning cycle in a graph is referred to as a Hamilton cycle. A graph which contains such a cycle is said to be hamiltonian. If a cubic graph contains a Hamilton cycle, the edges of that cycle may be coloured alternately in two colours, and the remaining edges, which are mutually nonadjacent, may all be assigned a third colour. Thus every hamiltonian cubic graph is 3-edge-colourable.
+
+\begin{tcolorbox}
+需知图中生成环被称为哈密顿环。含有此环的图称为哈密顿图。若三次图中存在哈密顿环，可将该环的边交替着两种颜色，其余互不相邻的边则全部赋予第三种颜色。因此所有哈密顿三次图都是3-边可着色的。
+\end{tcolorbox}
+
+Now, if every 3-connected cubic planar graph could be shown to be hamiltonian, the edge-colouring version of the Four-Colour Conjecture would be established. Taking this 'fact' to be self-evident, Tait (1880) convinced himself (and others) that he had proved the Four-Colour Conjecture. It took over half a century to invalidate Tait's 'proof', when Tutte (1946) constructed a nonhamiltonian 3-connected cubic planar graph. Tutte's construction is described in Chapter 18.
+
+\begin{tcolorbox}
+当时若能证明所有3-连通三次平面图都是哈密顿图，则四色猜想的边着色版本将得证。泰特(1880)将这个"事实"视为不证自明，说服自己(及他人)已证明了四色猜想。直到半个多世纪后，塔特(1946)构造出非哈密顿的3-连通三次平面图，才推翻泰特的"证明"。塔特的构造方法详见第18章。
+\end{tcolorbox}
+
+\begin{center}
+\includegraphics[width=1.0\textwidth]{images/bo_d31e24n7aajc738tfcjg_195_190_171_1158_807_0.jpg}
+\end{center}
+\hspace*{3em} 
+
+Fig. 11.3. (a) A 3-edge-colouring of the cube, (b) 2-face-colourings of the spanning subgraphs \({G}_{12}\) and \({G}_{13}\) ,(c) the induced 4-face-colouring of the cube
+
+\begin{tcolorbox}
+图11.3 (a)立方体的3-边着色，(b)生成子图 \({G}_{12}\) 与 \({G}_{13}\) 的2-面着色，(c)立方体导出的4-面着色
+\end{tcolorbox}
+
+\section{The Five-Colour Theorem【五色定理】}
+
+\begin{theorem}{The FIVE COLOUR THEOREM}
+Every loopless planar graph is 5-colourable.
+
+\begin{tcolorbox}
+所有无环平面图都是5-可着色的。
+\end{tcolorbox}
+\end{theorem}
+
+\begin{proof}
+By induction on the number of vertices. As observed in our earlier discussion, it suffices to prove the theorem for 3-connected triangulations. So let \(G\) be such a triangulation. By Corollary \({10.22},G\) has a vertex \(v\) of degree at most five. Consider the plane graph \(H \mathrel{\text{ := }} G - v\) .
+
+\begin{tcolorbox}
+证明 对顶点数进行归纳。如先前讨论所述，只需证明定理对3-连通三角剖分成立。设 \(G\) 为这样的三角剖分图。根据推论 \({10.22},G\) ，该图存在度不超过五的顶点 \(v\) 。考察平面图 \(H \mathrel{\text{ := }} G - v\) 。
+\end{tcolorbox}
+
+By induction, \(H\) has a proper 5-colouring. If, in this colouring of \(H\) , one of the five colours is assigned to no neighbour of \(v\) , we may assign it to \(v\) , thereby extending the proper 5-colouring of \(H\) to a proper 5-colouring of \(G\) . We may assume, therefore, that the five neighbours of \(v\) together receive all five colours.
+
+\begin{tcolorbox}
+由归纳法， \(H\) 存在正常5-着色。若在该着色中，五种颜色有一种未被 \(v\) 的邻点使用，则可将其赋予 \(v\) ，从而将 \(H\) 的正常5-着色扩展为 \(G\) 的正常5-着色。因此可假定 \(v\) 的五个邻点已占用全部五色。
+\end{tcolorbox}
+
+To fix notation, let \(C \mathrel{\text{ := }} {v}_{1}{v}_{2}{v}_{3}{v}_{4}{v}_{5}{v}_{1}\) be the facial cycle of \(H\) whose vertices are the neighbours of \(v\) in \(G\) , where \({v}_{i}\) receives colour \(i,1 \leq  i \leq  5\) . We may suppose that the vertex \(v\) of \(G\) lies in \(\operatorname{int}\left( C\right)\) , so that all the bridges of \(C\) in \(H\) are outer bridges. If there is no bridge of \(C\) in \(H\) containing both \({v}_{1}\) and \({v}_{3}\) , then by swapping the colours of the vertices coloured 1 and 3 in all the bridges of \(C\) containing \({v}_{1}\) , we obtain a proper 5 -colouring of \(H\) in which no vertex of \(C\) has colour 1. This colour may now be assigned to \(v\) , resulting in a proper 5 -colouring of \(G\) . Thus we may assume that there is a bridge \({B}_{1}\) of \(C\) in \(H\) having \({v}_{1}\) and \({v}_{3}\) as vertices of attachment. Likewise, there is a bridge \({B}_{2}\) of \(C\) in \(H\) having \({v}_{2}\) and \({v}_{4}\) as vertices of attachment. But now the bridges \({B}_{1}\) and \({B}_{2}\) overlap, contradicting Theorem 10.26.
+
+\begin{tcolorbox}
+为明确符号表示，设 \(C \mathrel{\text{ := }} {v}_{1}{v}_{2}{v}_{3}{v}_{4}{v}_{5}{v}_{1}\) 为 \(H\) 的面部循环，其顶点是 \(G\) 中 \(v\) 的邻接点，其中 \({v}_{i}\) 被赋予颜色 \(i,1 \leq  i \leq  5\) 。我们可假设 \(G\) 的顶点 \(v\) 位于 \(\operatorname{int}\left( C\right)\) 内，因此 \(H\) 中 \(C\) 的所有桥均为外桥。若 \(H\) 中不存在同时包含 \({v}_{1}\) 和 \({v}_{3}\) 的 \(C\) 桥，则通过在所有含 \({v}_{1}\) 的 \(C\) 桥中交换颜色1和3的顶点着色，可获得 \(H\) 的一个真5-着色方案，其中 \(C\) 无顶点着色为1。此时可将颜色1赋予 \(v\) ，从而得到 \(G\) 的真5-着色。故我们可假定存在 \(H\) 中 \(C\) 的桥 \({B}_{1}\) ，其附着顶点为 \({v}_{1}\) 和 \({v}_{3}\) 。同理，存在 \(H\) 中 \(C\) 的桥 \({B}_{2}\) ，其附着顶点为 \({v}_{2}\) 和 \({v}_{4}\) 。但此时桥 \({B}_{1}\) 与 \({B}_{2}\) 重叠，这与定理10.26矛盾。
+\end{tcolorbox}
+\end{proof}
+There exist several proofs of the Five-Colour Theorem (11.6). One of these is outlined in Exercise 11.2.6, and another, based on the notion of list colouring, is given in Chapter 14. Colouring a planar graph with just four colours, rather than five, is quite a different story, even though Kempe's idea of interchanging colours turns out to be an important ingredient. The main ideas involved in the proof of the Four-Colour Theorem are presented in Chapter 15.
+
+\begin{tcolorbox}
+五色定理(11.6)存在多种证明方法。其中一种概述见于练习11.2.6，另一种基于列表着色概念的方法将在第14章给出。将平面图着色为仅四种颜色而非五种则截然不同，尽管肯普的颜色互换思想仍是关键要素。四色定理证明涉及的主要思想将在第15章阐述。
+\end{tcolorbox}
+
+\section*{Exercises}
+
+\begin{comment}
+    
+
+
+\(\star  \mathbf{{11.2.1}}\) Show that the Four-Colour Conjecture is true provided that it is true for all simple 3-connected maximal planar graphs.
+
+\begin{tcolorbox}
+\(\star  \mathbf{{11.2.1}}\) 证明若四色猜想对所有简单3连通极大平面图成立，则该猜想成立。
+\end{tcolorbox}
+
+\(\star  \mathbf{{11.2.2}}\) Show that every even plane graph is 2-face-colourable.
+
+\begin{tcolorbox}
+\(\star  \mathbf{{11.2.2}}\) 证明每个偶平面图都是2-面可着色的。
+\end{tcolorbox}
+
+11.2.3 Show that a plane graph is 4-face-colourable if and only if it is the union of two even subgraphs.
+
+\begin{tcolorbox}
+11.2.3 证明平面图是4-面可着色的当且仅当其为两个偶子图的并集。
+\end{tcolorbox}
+
+11.2.4 Show that a graph is 4-vertex-colourable if and only if it is the union of two bipartite subgraphs.
+
+\begin{tcolorbox}
+11.2.4 证明一个图是4-顶点可着色的，当且仅当它是两个二分子图的并集。
+\end{tcolorbox}
+
+\section*{11.2.5}
+
+a) Let \(G\) be a graph with a Hamilton bond. Show that \(G\) is 4-vertex-colourable.
+
+\begin{tcolorbox}
+a) 设 \(G\) 为具有哈密顿键的图。证明 \(G\) 是4-顶点可着色的。
+\end{tcolorbox}
+
+b) By applying Exercise 10.2.10c, deduce that every plane hamiltonian graph is 4-face-colourable.
+
+\begin{tcolorbox}
+b) 通过应用习题10.2.10c，推导出每个平面哈密顿图都是4-面可着色的。
+\end{tcolorbox}
+
+11.2.6 Prove the Five-Colour Theorem (11.6) by induction on \(n\) , proceeding as follows.
+
+\begin{tcolorbox}
+11.2.6 通过归纳法证明五色定理(11.6)，具体步骤如下。
+\end{tcolorbox}
+
+i) Define \(G,v,H\) , and \(C\) as in the proof of Theorem 11.6. Show that the subgraph \(H\left\lbrack  \left\{  {{v}_{1},{v}_{2},{v}_{3},{v}_{4},{v}_{5}}\right\}  \right\rbrack\) is not complete.
+
+\begin{tcolorbox}
+i) 如定理11.6证明中定义 \(G,v,H\) 和 \(C\) 。证明子图 \(H\left\lbrack  \left\{  {{v}_{1},{v}_{2},{v}_{3},{v}_{4},{v}_{5}}\right\}  \right\rbrack\) 不是完全图。
+\end{tcolorbox}
+
+ii) Let \({v}_{i}\) and \({v}_{j}\) be nonadjacent vertices of \(C\) . In \(H\) , identify \({v}_{i}\) and \({v}_{j}\) , so as to obtain a graph \({H}^{\prime }\) . Show that \({H}^{\prime }\) is planar.
+
+\begin{tcolorbox}
+ii) 设 \({v}_{i}\) 和 \({v}_{j}\) 是 \(C\) 中不相邻的顶点。在 \(H\) 中合并 \({v}_{i}\) 和 \({v}_{j}\) 得到图 \({H}^{\prime }\) 。证明 \({H}^{\prime }\) 是平面图。
+\end{tcolorbox}
+
+iii) Consider (by induction) a proper 5-colouring of \({H}^{\prime }\) . Deduce that \(G\) is 5- colourable.
+
+\begin{tcolorbox}
+iii) 通过归纳法考虑 \({H}^{\prime }\) 的恰当5-着色。推导出 \(G\) 是5-可着色的。
+\end{tcolorbox}
+
+11.2.7 A maximal outerplanar graph is a simple graph which is outerplanar (defined in Exercise 10.2.11) and edge-maximal with respect to this property. Let \(G\) be a maximal outerplanar graph with \(n \geq  3\) . Show that:
+
+\begin{tcolorbox}
+11.2.7 极大外平面图是指在外平面性(定义见习题10.2.11)方面达到边数最大的简单图。设 \(G\) 为具有 \(n \geq  3\) 的极大外平面图。证明:
+\end{tcolorbox}
+
+a) \(G\) has a planar embedding whose outer face is a Hamilton cycle, all other faces being triangles,
+
+\begin{tcolorbox}
+a) \(G\) 存在一个平面嵌入，其外部面为哈密顿圈，其余面均为三角形，
+\end{tcolorbox}
+
+b) \(G\) has a vertex \(v\) of degree two and \(G - v\) is maximal outerplanar,
+
+\begin{tcolorbox}
+b) \(G\) 存在一个度为2的顶点 \(v\) 且 \(G - v\) 是极大外平面图，
+\end{tcolorbox}
+
+c) \(m = {2n} - 3\) ,
+
+d) \(G\) is 3-vertex-colourable.
+
+\begin{tcolorbox}
+d) \(G\) 是3-顶点可着色的。
+\end{tcolorbox}
+
+\[
+\text{ \_\_\_\_\_22\_\_\_\_\_ }
+\]
+
+11.2.8 The walls of an art gallery form a polygon with \(n\) sides. It is desired to place staff at strategic points so that together they are able to survey the entire gallery.
+
+\begin{tcolorbox}
+11.2.8 美术馆的墙壁构成 \(n\) 边形多边形。需要在战略位置布置警卫，使其能共同监控整个美术馆。
+\end{tcolorbox}
+
+a) Show that \(\lfloor n/3\rfloor\) guards always suffice.
+
+\begin{tcolorbox}
+a) 证明 \(\lfloor n/3\rfloor\) 名警卫总是足够的。
+\end{tcolorbox}
+
+b) For each \(n \geq  3\) , construct a gallery which requires this number of guards. (V. Chvátal) *11.2.9 HEAWOOD'S THEOREM Show that: a) a plane triangulation is 3 -vertex-colourable if and only if it is even,
+
+\begin{tcolorbox}
+b) 对每个 \(n \geq  3\) ，构造需要该数量警卫的美术馆实例。(V. Chvátal) *11.2.9 希伍德定理 证明:a) 平面三角剖分图是3-顶点可着色的当且仅当它是偶图，
+\end{tcolorbox}
+
+\section*{(P.J. HEAWOOD)}
+
+\begin{tcolorbox}
+\section*{(P.J. 希伍德)}
+\end{tcolorbox}
+
+b) a plane graph is 3-vertex-colourable if and only if it it is a subgraph of an even plane triangulation. (M. KróL)
+
+\begin{tcolorbox}
+b) 平面图是3-顶点可着色的当且仅当它是某个偶平面三角剖分图的子图。(M. 克鲁尔)
+\end{tcolorbox}
+\end{comment}
+\section{Related Reading【相关阅读】}
+
+
+EQUIVALENT FORMS OF THE FOUR-COLOUR PROBLEM
+
+\begin{tcolorbox}
+四色问题的等价形式
+\end{tcolorbox}
+
+One of the reasons that the Four-Colour Problem has played and continues to play a central role in graph theory is its connection with a wide variety of interesting problems. Surprisingly, some of these questions seem to have nothing at all to do with colouring. For instance, as we show in Chapter 21, the Four-Colour Theorem is equivalent to the statement that every 2-edge-connected planar graph may be expressed as the union of two even subgraphs. Still more surprisingly, a number of other questions from other areas of mathematics have been shown to be equivalent to the Four-Colour Problem. For example, consider an expression of the form \({\mathbf{v}}_{1} \times  {\mathbf{v}}_{2} \times  \cdots  \times  {\mathbf{v}}_{k}\) , where \({\mathbf{v}}_{1},{\mathbf{v}}_{2},\ldots ,{\mathbf{v}}_{k}\) are arbitrary vectors in \({\mathbb{R}}^{3}\) and \(\times\) denotes the cross product. Because this operation is not associative, the terms of the given expression need to be bracketed appropriately for the expression to be well-defined. Suppose, now, that two different bracketings of \({\mathbf{v}}_{1} \times  {\mathbf{v}}_{2} \times  \cdots  \times  {\mathbf{v}}_{k}\) are given. Kauffman (1990) considered the problem of deciding whether it is possible to assign unit vectors \({\mathbf{e}}_{1},{\mathbf{e}}_{2},{\mathbf{e}}_{3}\) to \({\mathbf{v}}_{1},{\mathbf{v}}_{2},\ldots ,{\mathbf{v}}_{k}\) so that the two bracketings result in the same nonzero value for the expression. He showed that this problem can be reduced to one of 3-edge-colouring an associated cubic planar graph, and hence is equivalent to the Four-Colour Problem. An even more astonishing connection was discovered by Y. Matiyasevich, who established the existence of a diophantine equation involving thousands of variables, the solvability of which amounts to the validity of the Four-Colour Theorem (see Thomas (1998)). Further examples can be found in Thomas (1998) and Saaty (1972). Chapters 15 and 21 contain discussions of generalizations of the Four-Colour Problem.
+
+\begin{tcolorbox}
+四色问题在图论中始终占据核心地位的原因之一，是其与众多有趣问题的广泛关联。令人惊讶的是，其中某些问题看似与着色毫无关系。例如，第21章将证明:四色定理等价于"每个2-边连通平面图都可表示为两个偶子图的并集"。更惊人的是，数学其他领域的许多问题也被证明与四色问题等价。以形如 \({\mathbf{v}}_{1} \times  {\mathbf{v}}_{2} \times  \cdots  \times  {\mathbf{v}}_{k}\) 的表达式为例，其中 \({\mathbf{v}}_{1},{\mathbf{v}}_{2},\ldots ,{\mathbf{v}}_{k}\) 是 \({\mathbb{R}}^{3}\) 中的任意向量， \(\times\) 表示叉积。由于该运算不满足结合律，必须通过适当括号化使表达式明确定义。假设现给出 \({\mathbf{v}}_{1} \times  {\mathbf{v}}_{2} \times  \cdots  \times  {\mathbf{v}}_{k}\) 的两种不同括号化方案，Kauffman(1990)研究了如何为 \({\mathbf{v}}_{1},{\mathbf{v}}_{2},\ldots ,{\mathbf{v}}_{k}\) 分配单位向量 \({\mathbf{e}}_{1},{\mathbf{e}}_{2},{\mathbf{e}}_{3}\) ，使得两种括号化下表达式计算结果相同且非零。他证明该问题可转化为对关联三次平面图进行3-边着色，从而与四色问题等价。Y. Matiyasevich发现了更惊人的联系——他构建了一个含数千变量的丢番图方程，其可解性等价于四色定理的成立性(参见Thomas(1998))。更多例证见Thomas(1998)和Saaty(1972)。第15章与21章将讨论四色问题的推广形式。
+\end{tcolorbox}

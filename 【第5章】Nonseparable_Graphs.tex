@@ -1,0 +1,1137 @@
+\section{Cut Vertices【割点】}
+
+In Chapter 3, we introduced the notion of a cut edge and discussed various properties of connected graphs without cut edges. Here, we consider the analogous notion for vertices. There are, in fact, two closely related notions, that of a \textbf{cut vertex} and that of a \textbf{separating vertex}.
+
+\begin{tcolorbox}
+在第三章中，我们引入了割边的概念，并讨论了无割边连通图的各种性质。此处我们将探讨顶点层面的类似概念。实际上存在两个紧密关联的概念:\textbf{割点}与\textbf{分离顶点}。
+\end{tcolorbox}
+
+\begin{definition}{Cut Vertex}
+A \textbf{cut vertex} of a graph \(G\) is a vertex \(v\) such that \(c\left( {G - v}\right)  > c\left( G\right)\) .
+\end{definition}
+\begin{note}
+    对于$n$大于等于3的图，有割边一定有割点。但是有割点不一定有割边。
+\end{note}
+\begin{center}
+\includegraphics[width=0.4\textwidth]{images/bo_d31e24n7aajc738tfcjg_25_507_177_518_356_0.jpg}
+\end{center}
+\hspace*{3em} 
+
+Fig. 5.1. The cut vertices of a graph
+
+By Exercise 3.1.3, a graph is connected if any two of its vertices are connected by a path. Connected graphs without cut vertices have a stronger property, described in the theorem below. Two distinct paths are \textbf{internally disjoint} if they have no internal vertices in common.
+
+\begin{tcolorbox}
+根据练习3.1.3，若图中任意两顶点间都存在路径则该图连通。无割点的连通图具有更强性质，如下述定理所述:两条不同路径若没有共同内部顶点，则称为内部不相交。
+\end{tcolorbox}
+
+\begin{theorem}
+ A connected graph on three or more vertices has no cut vertices if and only if any two distinct vertices are connected by two internally disjoint paths.
+\end{theorem}
+
+\begin{tcolorbox}
+\textbf{定理5.1} 当且仅当任意两个不同顶点间存在两条内部不相交路径时，具有三个或更多顶点的连通图才没有割点。
+\end{tcolorbox}
+
+
+
+ \begin{proof}
+ Let \(G\) be a connected graph, and let \(v\) be a vertex of \(G\) . If any two vertices of \(G\) are connected by two internally disjoint paths, any two vertices of \(G - v\) are certainly connected by at least one path, so \(G - v\) is connected and \(v\) is not a cut vertex of \(G\) . This being so for each vertex \(v\) , the graph \(G\) has no cut vertices.
+
+\begin{tcolorbox}
+证明 设 \(G\) 为连通图， \(v\) 为其顶点。若任意两顶点间存在两条内部不相交路径，则 \(G - v\) 中任意两顶点至少存在一条连通路径，故 \(G - v\) 连通且 \(v\) 非 \(G\) 的割点。由此推得 \(G\) 不存在割点。
+\end{tcolorbox}
+
+Conversely, let \(G\) be a connected graph on at least three vertices, with no cut vertices. Consider any two vertices \(u\) and \(v\) of \(G\) . We prove, by induction on the distance \(d\left( {u,v}\right)\) between \(u\) and \(v\) , that these vertices are connected by two internally disjoint paths.
+
+\begin{tcolorbox}
+反之，设 \(G\) 为至少三个顶点的无割点连通图。任取两顶点 \(u\) 与 \(v\) ，通过对二者间距离 \(d\left( {u,v}\right)\) 进行归纳，可证存在两条内部不相交路径连接它们。
+\end{tcolorbox}
+
+Suppose, first, that \(u\) and \(v\) are adjacent, and let \(e\) be an edge joining them.\textbf{ Because neither \(u\) nor \(v\) is a cut vertex, \(e\) is not a cut edge }(Exercise 5.1.2) and therefore, by Proposition 3.2, lies in a cycle \(C\) of \(G\) . It follows that \(u\) and \(v\) are connected by the internally disjoint paths uev and \(C \smallsetminus  e\) .
+
+\begin{tcolorbox}
+先证相邻情形:设 \(u\) 与 \(v\) 邻接， \(e\) 为连接边。\textbf{因二者均非割点， \(e\) 不是割边}(练习5.1.2)，由命题3.2可知其属于 \(G\) 的某个环 \(C\) 。故 \(u\) 与 \(v\) 可通过内部不相交路径$uev$和 \(C \smallsetminus  e\) 连通。
+\end{tcolorbox}
+
+Suppose, now, that the theorem holds for any two vertices at distance less than \(k\) , where \(k \geq  2\) , and let \(d\left( {u,v}\right)  = k\) . Consider a \({uv}\) -path of length \(k\) , and let \({v}^{\prime }\) be the immediate predecessor of \(v\) on this path. Then \(d\left( {u,{v}^{\prime }}\right)  = k - 1\) . According to the induction hypothesis, \(u\) and \({v}^{\prime }\) are connected by two internally disjoint paths, \({P}^{\prime }\) and \({Q}^{\prime }\) (see Figure 5.2).
+
+\begin{tcolorbox}
+现设定理对距离小于 \(k\) 的顶点成立(其中 \(k \geq  2\) )，令 \(d\left( {u,v}\right)  = k\) 。取长度为 \(k\) 的 \({uv}\) -路径，设 \({v}^{\prime }\) 为 \(v\) 的前驱顶点，则 \(d\left( {u,{v}^{\prime }}\right)  = k - 1\) 。根据归纳假设， \(u\) 与 \({v}^{\prime }\) 间存在两条内部不相交路径 \({P}^{\prime }\) 和 \({Q}^{\prime }\) (见图5.2)。
+\end{tcolorbox}
+
+Because \(G\) has no cut vertices, \(G - {v}^{\prime }\) is connected and therefore contains a \({uv}\) -path \({R}^{\prime }\) . The path \({R}^{\prime }\) meets \({P}^{\prime } \cup  {Q}^{\prime }\) at \(u\) . Let \(x\) be the last vertex of \({R}^{\prime }\) at which \({R}^{\prime }\) meets \({P}^{\prime } \cup  {Q}^{\prime }\) ; without loss of generality, we may suppose that \(x\) lies on \({P}^{\prime }\) . Define \(P \mathrel{\text{ := }} u{P}^{\prime }x{R}^{\prime }v\) and \(Q \mathrel{\text{ := }} u{Q}^{\prime }{v}^{\prime }v\) . Then \(P\) and \(Q\) are internally disjoint \({uv}\) -paths in \(G\) .
+
+\begin{tcolorbox}
+由于 \(G\) 不含割点， \(G - {v}^{\prime }\) 是连通的，因此存在 \({uv}\) 路径 \({R}^{\prime }\) 。该路径 \({R}^{\prime }\) 在 \(u\) 处与 \({P}^{\prime } \cup  {Q}^{\prime }\) 相交。设 \(x\) 为 \({R}^{\prime }\) 与 \({P}^{\prime } \cup  {Q}^{\prime }\) 最后一个交点，不失一般性可假定 \(x\) 位于 \({P}^{\prime }\) 上。定义 \(P \mathrel{\text{ := }} u{P}^{\prime }x{R}^{\prime }v\) 和 \(Q \mathrel{\text{ := }} u{Q}^{\prime }{v}^{\prime }v\) ，则 \(P\) 与 \(Q\) 构成 \(G\) 中两条内部不相交的 \({uv}\) 路径。
+\end{tcolorbox}
+ \end{proof}
+
+\begin{center}
+\includegraphics[width=0.6\textwidth]{images/bo_d31e24n7aajc738tfcjg_25_417_1659_704_263_0.jpg}
+\end{center}
+\hspace*{3em} 
+
+Fig. 5.2. Proof of Theorem 5.1
+
+
+
+Generalizations and variants of Theorem 5.1 are discussed in Chapter 7 and Chapter 9.
+
+\begin{tcolorbox}
+定理5.1的推广与变体将在第七章和第九章讨论。
+\end{tcolorbox}
+
+\section*{Exercises}
+\begin{comment}
+
+5.1.1 Show that every nontrivial graph has at least two vertices that are not cut vertices.
+
+\begin{tcolorbox}
+5.1.1 证明每个非平凡图至少包含两个非割点顶点。
+\end{tcolorbox}
+
+\(\star  \mathbf{{5.1}.2}\) Let \(G\) be a connected graph on at least three vertices, and let \(e = {uv}\) be a cut edge of \(G\) . Show that either \(u\) or \(v\) is a cut vertex of \(G\) .
+
+\begin{tcolorbox}
+\(\star  \mathbf{{5.1}.2}\) 设 \(G\) 为至少含三个顶点的连通图， \(e = {uv}\) 是 \(G\) 的割边。证明 \(u\) 或 \(v\) 必为 \(G\) 的割点。
+\end{tcolorbox}
+
+5.1.3 Let \(G\) be a nontrivial connected graph without cut vertices, and let \(H\) be obtained from \(G\) by adding a new vertex and joining it to two vertices of \(G\) . Show that \(H\) has no cut vertices.
+
+\begin{tcolorbox}
+5.1.3 设 \(G\) 为无割点的非平凡连通图， \(H\) 是通过向 \(G\) 添加新顶点并连接原图两个顶点所得。证明 \(H\) 不含割点。
+\end{tcolorbox}
+
+5.1.4 Let \(G\) be a nontrivial connected graph without cut vertices, and let \(X\) and \(Y\) be two (not necessarily disjoint) sets of vertices of \(G\) , each of cardinality at least two. Show that there are two disjoint(X, Y)-paths in \(G\) .
+
+\begin{tcolorbox}
+5.1.4 设 \(G\) 为无割点的非平凡连通图， \(X\) 和 \(Y\) 是 \(G\) 的两个(未必不相交)顶点集，每个集合至少含两个顶点。证明 \(G\) 中存在两条不相交的(X, Y)路径。
+\end{tcolorbox}
+
+5.1.5 Show that any two longest cycles in a loopless connected graph without cut vertices have at least two vertices in common.
+
+\begin{tcolorbox}
+5.1.5 证明在无自环、无割点的连通图中，任意两个最长循环至少有两个公共顶点。
+\end{tcolorbox}
+
+\end{comment}
+\section{Separations and Blocks【分离与块】}
+
+
+Whilst the notion of a cut vertex, as defined in Section 5.1, is the most natural analogue for vertices of the notion of cut edge, a slightly more general concept is needed for \underline{graphs which may have loops}.
+
+\begin{tcolorbox}
+虽然5.1节定义的割点概念是割边在顶点层面的最自然类比，但对于可能\underline{含自环的图}，需要稍更广义的概念。
+\end{tcolorbox}
+
+\begin{definition}{separation,separating vertex}
+A \textbf{separation} of a connected graph is a decomposition of the graph into two nonempty connected subgraphs which have just one vertex in common.This common vertex is called a \textbf{separating vertex} of the graph.
+
+The separating vertices of a disconnected graph are defined to be those of its components. 
+\end{definition} 
+
+\begin{note}
+A cut vertex is clearly a separating vertex, but not conversely: a vertex incident with a loop and at least one other edge is a separating vertex but not necessarily a cut vertex. 
+\end{note}
+
+\begin{note}
+However, in a \underline{loopless graph}, \textbf{every separating vertex is indeed a cut vertex, so in this case the two concepts are identical. }
+\end{note}
+
+Whereas the graph shown in Figure 5.1 has four cut vertices, it has five separating vertices, as indicated in Figure 5.3.
+
+\begin{tcolorbox}
+连通图的\textbf{分离}是指将图分解为两个非空连通子图，且两者仅有一个公共顶点。该公共顶点称为图的\textbf{分离点}。非连通图的分离点定义为其各分量分离点的并集。\textbf{割点显然是分离点，但反之不成立}:\underline{与自环及至少一条其他边关联的顶点是分离点却不一定是割点}。\textbf{不过在无自环图中，每个分离点都是割点，此时两者等价}。图5.1所示图形有四个割点，但如图5.3所示，其实含五个分离点。
+\end{tcolorbox}
+
+\subsection{Nonsepararable Graphs【不可分离图】}
+
+\begin{definition}{nonseparable graph,separable graph}
+A graph is \textbf{nonseparable} if it is \underline{connected} and has \underline{no separating vertices}; otherwise, it is separable. 
+\end{definition}
+
+\begin{note}
+    Up to isomorphism, there are just two nonseparable graphs on one vertex, namely \({K}_{1}\) , and \({K}_{1}\) with a loop attached. \textbf{All nonseparable graphs on two or more vertices are loopless}. Multiple edges play no role here: \textbf{a loopless graph is nonseparable if and only if its underlying simple graph is nonseparable.} Apart from \({K}_{1}\) and \({K}_{2}\) , the \textbf{most basic nonseparable graphs are the cycles}. 
+\end{note}
+
+
+Whitney (1932c) showed that nonseparable connected graphs may be characterized in terms of their cycles, as follows.
+
+\begin{tcolorbox}
+若图连通且无分离点，则称其\textbf{不可分离}；否则称为\textbf{可分离}。在同构意义下，单顶点不可分离图仅有两种: \({K}_{1}\) 及带自环的 \({K}_{1}\) 。\textbf{所有含两个及以上顶点的不可分离图均无自环}。重边在此无影响:\textbf{无自环图不可分离当且仅当其基础简单图不可分离}。除 \({K}_{1}\) 和 \({K}_{2}\) 外，最基本的不可分离图是循环图。Whitney (1932c)证明了不可分离连通图可通过其循环特征化，如下所述。
+\end{tcolorbox}
+
+\begin{center}
+\includegraphics[width=0.4\textwidth]{images/bo_d31e24n7aajc738tfcjg_27_504_177_521_356_0.jpg}
+\end{center}
+\hspace*{3em} 
+
+Fig. 5.3. The separating vertices of a graph
+
+\begin{tcolorbox}
+图5.3 图的分离点示意
+\end{tcolorbox}
+
+ \begin{theorem}
+A connected graph is \underline{nonseparable} if and only if \underline{any two of its edges lie on a} \underline{common cycle}.
+\end{theorem}
+
+\begin{tcolorbox}
+\textbf{定理5.2} 连通图不可分离当且仅当其中任意两条边共属于某个循环。
+\end{tcolorbox}
+
+\begin{proof}
+If \(G\) is separable, it may be decomposed into two nonempty connected subgraphs, \({G}_{1}\) and \({G}_{2}\) , which have just one vertex \(v\) in common. Let \({e}_{i}\) be an edge of \({G}_{i}\) incident with \(v,i = 1,2\) . If either \({e}_{1}\) or \({e}_{2}\) is a loop, there is clearly no cycle including both \({e}_{1}\) and \({e}_{2}\) . If not, \(v\) is a cut vertex of \(G\) . Let \({v}_{i}\) be the other end of \({e}_{i},i = 1,2\) . Then there is no \({v}_{1}{v}_{2}\) -path in \(G - v\) , hence no cycle in \(G\) through both \({e}_{1}\) and \({e}_{2}\) .
+
+\begin{tcolorbox}
+证明 若 \(G\) 是可分离图，则可分解为两个非空连通子图 \({G}_{1}\) 和 \({G}_{2}\) ，这两个子图仅有一个公共顶点 \(v\) 。设 \({e}_{i}\) 为 \({G}_{i}\) 中与 \(v,i = 1,2\) 关联的边。若 \({e}_{1}\) 或 \({e}_{2}\) 是自环边，显然不存在同时包含 \({e}_{1}\) 和 \({e}_{2}\) 的环。否则， \(v\) 是 \(G\) 的割点。设 \({v}_{i}\) 为 \({e}_{i},i = 1,2\) 的另一端点，则 \(G - v\) 中不存在 \({v}_{1}{v}_{2}\) 路径，因此 \(G\) 中也不存在同时经过 \({e}_{1}\) 和 \({e}_{2}\) 的环。
+\end{tcolorbox}
+
+Conversely, suppose that \(G\) is nonseparable. Let \({e}_{1}\) and \({e}_{2}\) be two edges of \(G\) . Subdivide \({e}_{i}\) by a new vertex \({v}_{i},i = 1,2\) . The resulting graph \(H\) is also nonseparable (Exercise 5.2.1). By Theorem 5.1, there is a cycle in \(H\) through \({v}_{1}\) and \({v}_{2}\) , hence a cycle in \(G\) through \({e}_{1}\) and \({e}_{2}\) .
+
+\begin{tcolorbox}
+反之，假设 \(G\) 是不可分离图。设 \({e}_{1}\) 和 \({e}_{2}\) 为 \(G\) 的两条边。用新顶点 \({v}_{i},i = 1,2\) 细分 \({e}_{i}\) 后，所得图 \(H\) 仍不可分离(习题5.2.1)。根据定理5.1， \(H\) 中存在经过 \({v}_{1}\) 和 \({v}_{2}\) 的环，故 \(G\) 中也存在经过 \({e}_{1}\) 和 \({e}_{2}\) 的环。
+\end{tcolorbox}
+\end{proof}
+\subsection{Blocks【块】}
+
+
+\begin{definition}{block}
+A \textbf{block} of a graph is a subgraph which is nonseparable and is maximal with respect to this property. A nonseparable graph therefore has just one block, namely the graph itself. 
+\end{definition}
+
+The blocks of a nontrivial tree are the copies of \({K}_{2}\) induced by its edges; and, in general, the blocks of a connected graph fit together in a treelike structure, as illustrated in Figure 5.4. In order to prove this assertion, we note first a number of basic facts about blocks.
+
+\begin{tcolorbox}
+图的\textbf{块}是指满足不可分离性且具有极大性的子图。因此不可分离图仅有一个块，即其自身。非平凡树的块是由其边生成的 \({K}_{2}\) 副本；一般而言，连通图的块会以树状结构组合，如图5.4所示。为证明此论断，我们首先列出关于块的若干基本性质。
+\end{tcolorbox}
+
+\begin{proposition}
+Let \(G\) be a graph. Then:
+
+a) any two blocks of \(G\) have at most one vertex in common,
+
+\begin{tcolorbox}
+a) \(G\) 的任意两个块至多有一个公共顶点
+\end{tcolorbox}
+
+b) the blocks of \(G\) form a decomposition of \(G\) ,
+
+\begin{tcolorbox}
+b) \(G\) 的块构成该图的一个分解
+\end{tcolorbox}
+
+c) each cycle of \(G\) is contained in a block of \(G\) .
+
+\begin{tcolorbox}
+c) \(G\) 的每个环都包含于某个块中
+\end{tcolorbox}
+\end{proposition}
+
+\begin{center}
+\includegraphics[width=1.0\textwidth]{images/bo_d31e24n7aajc738tfcjg_28_196_176_1146_490_0.jpg}
+\end{center}
+\hspace*{3em} 
+
+Fig. 5.4. (a) The blocks of the graph of Figure 5.3, and (b) its block tree
+
+\begin{tcolorbox}
+图5.4. (a)图5.3所示图的块分解 (b)其块树
+\end{tcolorbox}
+
+ \begin{proof}
+ (a) We establish the claim by contradiction. Suppose that there are distinct blocks \({B}_{1}\) and \({B}_{2}\) with at least two common vertices. Note that \({B}_{1}\) and \({B}_{2}\) are necessarily loopless. Because they are maximal nonseparable subgraphs of \(G\) , neither one contains the other, so \(B \mathrel{\text{ := }} {B}_{1} \cup  {B}_{2}\) properly contains both of them. Let \(v \in  V\left( B\right)\) . Then \(B - v = \left( {{B}_{1} - v}\right)  \cup  \left( {{B}_{2} - v}\right)\) is connected, because \({B}_{1} - v\) and \({B}_{2} - v\) are both connected and have at least one common vertex. Thus \(B\) has no cut vertices, and so, being loopless, is nonseparable. But this contradicts the maximality of \({B}_{1}\) and \({B}_{2}\) .
+
+\begin{tcolorbox}
+证明 (a)用反证法。假设存在两个不同块 \({B}_{1}\) 和 \({B}_{2}\) 至少有两个公共顶点。注意到 \({B}_{1}\) 和 \({B}_{2}\) 必然无自环边。由于它们是 \(G\) 的极大不可分子图，彼此互不包含，故 \(B \mathrel{\text{ := }} {B}_{1} \cup  {B}_{2}\) 真包含二者。设 \(v \in  V\left( B\right)\) ，则 \(B - v = \left( {{B}_{1} - v}\right)  \cup  \left( {{B}_{2} - v}\right)\) 是连通的——因为 \({B}_{1} - v\) 和 \({B}_{2} - v\) 都连通且至少有一个公共顶点。因此 \(B\) 无割点，又因其无自环边，故不可分离。但这与 \({B}_{1}\) 和 \({B}_{2}\) 的极大性矛盾。
+\end{tcolorbox}
+
+(b) Each edge of \(G\) induces a nonseparable subgraph (on one or two vertices), hence is contained in a maximal nonseparable subgraph, or block, of \(G\) . On the other hand, no edge lies in two blocks, by (a). The blocks therefore constitute a decomposition of \(G\) .
+
+\begin{tcolorbox}
+(b) \(G\) 的每条边都生成一个不可分子图(含一或两个顶点)，故必包含于某个极大不可分子图(即块)中。根据(a)部分，任何边不会同时属于两个块。因此这些块构成 \(G\) 的分解。
+\end{tcolorbox}
+
+(c) As noted above, a cycle of \(G\) is a nonseparable subgraph, so is contained in a block of \(G\) .
+
+\begin{tcolorbox}
+(c) 如前所述，图的环是不可分子图，故必包含于某个块中。
+\end{tcolorbox}
+ \end{proof}
+
+We may associate with any graph \(G\) a bipartite graph \(B\left( G\right)\) with bipartition (B, S), where \(\mathcal{B}\) is the set of blocks of \(G\) and \(S\) the set of separating vertices of \(G\) , a block \(B\) and a separating vertex \(v\) being adjacent in \(B\left( G\right)\) if and only if \(B\) contains \(v\) . Each path in \(G\) connecting vertices in distinct blocks gives rise to a unique path in \(B\left( G\right)\) connecting these same blocks. It follows that if \(G\) is connected, so is \(B\left( G\right)\) . Furthermore, \(B\left( G\right)\) is acyclic, because a cycle in \(B\left( G\right)\) would correspond to a cycle in \(G\) passing through two or more blocks, contradicting Proposition 5.3c. The graph \(B\left( G\right)\) is therefore a tree, called the block tree of \(G\) (see Figure 5.4b). If \(G\) is separable, the blocks of \(G\) which correspond to leaves of its block tree are referred to as its end blocks. An internal vertex of a block of a graph \(G\) is a vertex which is not a separating vertex of \(G\) .
+
+\begin{tcolorbox}
+对于任意图 \(G\) ，我们可以关联一个二分图 \(B\left( G\right)\) ，其二分划分为$(B, S)$，其中 \(\mathcal{B}\) 表示 \(G\) 的块集合， \(S\) 表示 \(G\) 的割点集合。当且仅当块 \(B\) 包含割点 \(v\) 时，两者在 \(B\left( G\right)\) 中相邻。 \(G\) 中连接不同块顶点的每条路径，都对应 \(B\left( G\right)\) 中连接这些块的唯一路径。因此若 \(G\) 连通，则 \(B\left( G\right)\) 也连通。此外 \(B\left( G\right)\) 是无环的——因为 \(B\left( G\right)\) 中的环会对应 \(G\) 中穿过多个块的环，这与命题5.3c矛盾。故 \(B\left( G\right)\) 是树结构，称为 \(G\) 的块树(见图5.4b)。若 \(G\) 可分，其块树叶子对应的块称为端块。图 \(G\) 某块的内点是指非割点的顶点。
+\end{tcolorbox}
+
+By using this tree structure, one can deduce most properties of connected graphs from the properties of their blocks, just as one can deduce most properties of graphs from those of their components. In other words, one can usually reduce the study of all graphs to the study of their blocks. Examples are given in Exercises 5.2.5 and 5.2.8b. Another is provided by Proposition 5.3, which implies that a graph has a cycle double cover if and only if each of its blocks has one. It therefore suffices to prove the Cycle Double Cover Conjecture for nonseparable graphs. In fact, it suffices to prove the conjecture for nonseparable cubic graphs. This reduction is based on the operation of splitting off edges from a vertex (see inset).
+
+\begin{tcolorbox}
+借助这种树结构，连通图的性质大多可从其块的性质推导得出，正如图的性质可从其连通分量推导一样。换言之，通常可将所有图的研究简化为对其块的研究。练习5.2.5和5.2.8b给出了示例。命题5.3提供了另一例证:当且仅当每个块都有环双覆盖时，整个图才具有该性质。因此只需对不可分图证明环双覆盖猜想即可。事实上，仅需对不可分三次图证明该猜想。这种归约基于从顶点拆分边的操作(见插页)。
+\end{tcolorbox}
+
+In the next section, we describe how any nonseparable graph other than \({K}_{1}\) and \({K}_{2}\) can be built up in a very simple way by starting with a cycle and adding paths. We then make use of this structure to deduce several important properties of nonseparable graphs.
+
+\begin{tcolorbox}
+下一节将阐述如何从环出发，通过简单添加路径的方式，逐步构建除 \({K}_{1}\) 和 \({K}_{2}\) 外的任何不可分图。随后我们将利用此结构推导不可分图的若干重要性质。
+\end{tcolorbox}
+\subsection{Proof Technique: Splitting off Edges【证明技术:边拆分法】}
+
+
+Let \(v\) be a vertex of a graph \(G\) , and let \({e}_{1} \mathrel{\text{ := }} v{v}_{1}\) and \({e}_{2} \mathrel{\text{ := }} v{v}_{2}\) be two edges of \(G\) incident to \(v\) . The operation of splitting off the edges \({e}_{1}\) and \({e}_{2}\) from \(v\) consists of deleting \({e}_{1}\) and \({e}_{2}\) and then adding a new edge \(e\) joining \({v}_{1}\) and \({v}_{2}\) . This operation is illustrated in Figure 5.5b. (Note that if \({v}_{1} = {v}_{2}\) , then splitting off \({e}_{1}\) and \({e}_{2}\) from \(v\) amounts to replacing these edges by a loop at \({v}_{1} = {v}_{2}\) .) The following theorem, due to Fleischner (1992), shows that under certain conditions it can be performed without creating cut edges.
+
+\begin{tcolorbox}
+设 \(v\) 是图 \(G\) 的顶点， \({e}_{1} \mathrel{\text{ := }} v{v}_{1}\) 和 \({e}_{2} \mathrel{\text{ := }} v{v}_{2}\) 是关联于 \(v\) 的两条边。从 \(v\) 拆分边 \({e}_{1}\) 和 \({e}_{2}\) 的操作包括:删除这两条边，并添加连接 \({v}_{1}\) 与 \({v}_{2}\) 的新边 \(e\) (如图5.5b所示。若 \({v}_{1} = {v}_{2}\) ，则拆分操作等价于用 \({v}_{1} = {v}_{2}\) 处的环替代这两条边)。Fleischner(1992)的下述定理表明，在特定条件下执行此操作不会产生割边。
+\end{tcolorbox}
+
+\begin{theorem}{The Splitting Lemma拆分引理}
+
+Let \(G\) be a nonseparable graph and let \(v\) be a vertex of \(G\) of degree at least four with at least two distinct neighbours. Then some two nonparallel edges incident to \(v\) can be split off so that the resulting graph is connected and has no cut edges.
+
+\begin{tcolorbox}
+设 \(G\) 为不可分图， \(v\) 是 \(G\) 中度数至少为四且至少有两个不同邻点的顶点。则存在两条非平行关联边可被拆分，使得所得图保持连通且无割边。
+\end{tcolorbox}
+\end{theorem}
+ \begin{proof}
+ There are two graphs on three vertices and five edges which satisfy the hypotheses of the theorem, and it may be readily checked that the theorem holds for these two graphs. We proceed by induction on \(m\) . Let \(f\) be an edge of \(G\) not incident to \(v\) , and set \(H \mathrel{\text{ := }} G \smallsetminus  f\) . If \(v\) is an internal vertex of some block \(B\) of \(H\) , the theorem follows by induction applied to \(B\) and \(v\) . So we may assume that \(v\) is a cut vertex of \(H\) . Because \(G\) is nonseparable, the block tree of \(H\) is a path (Exercise 5.2.11), and the edge \(f\) links internal vertices of the two endblocks of \(H\) , as illustrated in Figure 5.5a.
+
+\begin{tcolorbox}
+证明 存在两个满足定理假设条件的三顶点五边图，经简单验证可知该定理对这两个图成立。现对 \(m\) 进行数学归纳。设 \(f\) 为 \(G\) 中不与 \(v\) 关联的边，令 \(H \mathrel{\text{ := }} G \smallsetminus  f\) 。若 \(v\) 是 \(H\) 某区块 \(B\) 的内点，通过对 \(B\) 和 \(v\) 应用归纳法即得定理成立。故可设 \(v\) 为 \(H\) 的割点。由于 \(G\) 不可分离，其区块树呈路径状(习题5.2.11)，且边 \(f\) 连接着 \(H\) 两端块的内点，如图5.5a所示。
+\end{tcolorbox}
+
+Let \({e}_{1}\) and \({e}_{2}\) be two edges incident with \(v\) and lying in distinct blocks of \(H\) . Consider the graph \({G}^{\prime }\) derived from \(G\) by splitting off \({e}_{1}\) and \({e}_{2}\) . It may be checked that \({G}^{\prime }\) is connected and that each edge of \({G}^{\prime }\) lies in a cycle (Exercise 5.2.9). By Proposition 3.2, \({G}^{\prime }\) has no cut edges.
+
+\begin{tcolorbox}
+设 \({e}_{1}\) 和 \({e}_{2}\) 是与 \(v\) 关联且位于 \(H\) 不同区块的两条边。考虑从 \(G\) 通过分割 \({e}_{1}\) 和 \({e}_{2}\) 得到的图 \({G}^{\prime }\) 。可验证 \({G}^{\prime }\) 是连通的，且其每条边均位于某环路上(习题5.2.9)。根据命题3.2， \({G}^{\prime }\) 不存在割边。
+\end{tcolorbox}
+ \end{proof}
+
+\begin{center}
+\includegraphics[width=0.7\textwidth]{images/bo_d31e24n7aajc738tfcjg_30_378_179_775_813_0.jpg}
+\end{center}
+\hspace*{3em} 
+
+Fig. 5.5. Proof of Theorem 5.4: (a) The block path \(H\) and the edge \(f\) ,(b) the graph \({G}^{\prime }\)
+
+\begin{tcolorbox}
+图5.4 定理5.5证明:(a)区块路径 \(H\) 与边 \(f\) ，(b)图 \({G}^{\prime }\)
+\end{tcolorbox}
+
+\section*{Splitting off Edges (continued)边分割(续)}
+
+Here is the promised application of the Splitting Lemma to cycle double covers.
+
+\begin{tcolorbox}
+以下是分割引理在环路双覆盖问题中的典型应用。
+\end{tcolorbox}
+
+\begin{theorem}
+ The Cycle Double Conjecture is true if and only if it is true for all nonseparable cubic graphs.
+
+\begin{tcolorbox}
+定理5.5 环路双覆盖猜想成立当且仅当对所有不可分离三次图成立。
+\end{tcolorbox}
+\end{theorem}
+
+\begin{proof}
+ We have already noted that it suffices to prove the Cycle Double Cover Conjecture for nonseparable graphs. Consider such a graph \(G\) . By Veblen’s Theorem, we may assume that \(G\) has at least one vertex of odd degree. If \(G\) has a vertex \(v\) of degree two, with neighbours \(u\) and \(w\) , let \({G}^{\prime }\) be the nonseparable graph obtained from \(G - v\) on adding a new edge joining \(u\) and \(w\) . If \(G\) has a vertex \(v\) of degree four or more, let \({G}^{\prime }\) be a nonseparable graph obtained from \(G\) by splitting off two edges incident to \(v\) . In both cases, it is easy to see that if \({G}^{\prime }\) has a cycle double cover, then so has \(G\) . Applying these two operations recursively results in a nonseparable cubic graph \(H\) , and if \(H\) has a cycle double cover, then so has \(G\) .
+
+\begin{tcolorbox}
+证明 前已述及只需对不可分离图证明该猜想。考虑此类图 \(G\) ，根据Veblen定理，可设 \(G\) 至少存在一个奇度顶点。若 \(G\) 有二度顶点 \(v\) (邻点为 \(u\) 和 \(w\) )，令 \({G}^{\prime }\) 为从 \(G - v\) 添加连接 \(u\) 与 \(w\) 的新边所得不可分离图；若 \(G\) 有四度及以上顶点 \(v\) ，则令 \({G}^{\prime }\) 为通过分割 \(v\) 关联的两条边所得不可分离图。两种情形下，显然若 \({G}^{\prime }\) 存在环路双覆盖，则 \(G\) 亦然。递归应用这两类操作最终得到不可分离三次图 \(H\) ，只要 \(H\) 有环路双覆盖，则 \(G\) 亦然。
+\end{tcolorbox}
+\end{proof}
+
+For another application of the Splitting Lemma, see Exercise 5.2.12.
+
+\begin{tcolorbox}
+分割引理的另一应用参见习题5.2.12。
+\end{tcolorbox}
+
+\section*{Exercises}
+
+\begin{comment}
+
+\(\star\) 5.2.1 Let \(G\) be a nonseparable graph, and let \(e\) be an edge of \(G\) . Show that the graph obtained from \(G\) by subdividing \(e\) is nonseparable.
+
+\begin{tcolorbox}
+\(\star\) 5.2.1 设 \(G\) 为不可分离图， \(e\) 为其边。证明通过对 \(e\) 细分所得之图仍不可分离。
+\end{tcolorbox}
+
+\(\star  \mathbf{{5.2.2}}\) Let \(G\) be a graph, and let \(e\) be an edge of \(G\) . Show that:
+
+\begin{tcolorbox}
+\(\star  \mathbf{{5.2.2}}\) 设 \(G\) 为图， \(e\) 为其边。证明:
+\end{tcolorbox}
+
+a) if \(G \smallsetminus  e\) is nonseparable and \(e\) is not a loop of \(G\) , then \(G\) is nonseparable,
+
+\begin{tcolorbox}
+a) 若 \(G \smallsetminus  e\) 不可分离且 \(e\) 非 \(G\) 的自环，则 \(G\) 不可分离；
+\end{tcolorbox}
+
+b) if \(G/e\) is nonseparable and \(e\) is neither a loop nor a cut edge of \(G\) , then \(G\) is nonseparable.
+
+\begin{tcolorbox}
+b) 若 \(G/e\) 不可分离且 \(e\) 既非自环也非 \(G\) 的割边，则 \(G\) 不可分离。
+\end{tcolorbox}
+
+5.2.3 Let \(G\) be a graph, and let \(\overset{C}{ \sim  }\) denote the binary relation on \(E\) defined by \(e\overset{C}{ \sim  }f\) if and only if either \(e = f\) or there is a cycle of \(G\) containing both \(e\) and \(f\) . Show that:
+
+\begin{tcolorbox}
+5.2.3 设 \(G\) 为图， \(\overset{C}{ \sim  }\) 为 \(E\) 上二元关系，定义 \(e\overset{C}{ \sim  }f\) 当且仅当 \(e = f\) 或存在同时包含 \(e\) 和 \(f\) 的环路。证明:
+\end{tcolorbox}
+
+a) the relation \(\overset{C}{ \sim  }\) is an equivalence relation on \(E\) ,
+
+\begin{tcolorbox}
+a) 关系 \(\overset{C}{ \sim  }\) 是 \(E\) 上的等价关系；
+\end{tcolorbox}
+
+b) the subgraphs of \(G\) induced by the equivalence classes under this relation are its nontrivial blocks.
+
+\begin{tcolorbox}
+b) 由该等价关系诱导的 \(G\) 的子图构成其非平凡块。
+\end{tcolorbox}
+
+5.2.4 Show that a connected separable graph has at least two end blocks.
+
+\begin{tcolorbox}
+5.2.4 证明连通可分图至少有两个末端块。
+\end{tcolorbox}
+
+\section*{5.2.5 Show that:}
+
+\begin{tcolorbox}
+\section*{5.2.5 证明:}
+\end{tcolorbox}
+
+a) a graph is even if and only if each of its blocks is even,
+
+\begin{tcolorbox}
+a) 图是偶图当且仅当其每个块都是偶图，
+\end{tcolorbox}
+
+b) a graph is bipartite if and only if each of its blocks is bipartite.
+
+\begin{tcolorbox}
+b) 图是二分图当且仅当其每个块都是二分图。
+\end{tcolorbox}
+
+5.2.6 We denote a graph \(G\) with two distinguished vertices \(x\) and \(y\) by \(G\left( {x,y}\right)\) . Prove the following edge analogue of Theorem 5.1.
+
+\begin{tcolorbox}
+5.2.6 我们用 \(G\left( {x,y}\right)\) 表示具有两个特定顶点 \(x\) 和 \(y\) 的图 \(G\) 。证明定理5.1的以下边对应形式。
+\end{tcolorbox}
+
+Let \(G\left( {x,y}\right)\) be a connected graph without cut edges. Then there exist two edge-disjoint \({xy}\) -paths in \(G\) .
+
+\begin{tcolorbox}
+设 \(G\left( {x,y}\right)\) 为无割边的连通图，则 \(G\) 中存在两条边不交的 \({xy}\) -路径。
+\end{tcolorbox}
+
+\section*{5.2.7}
+
+a) Let \(G\left( {x,y}\right)\) be a nonseparable graph. Show that all \({xy}\) -paths in \(G\) have the same parity if and only if \(G\) is bipartite.
+
+\begin{tcolorbox}
+a) 设 \(G\left( {x,y}\right)\) 为不可分图。证明 \(G\) 中所有 \({xy}\) -路径具有相同奇偶性当且仅当 \(G\) 是二分图。
+\end{tcolorbox}
+
+b) Deduce that each edge of a nonseparable nonbipartite graph lies in an odd cycle.
+
+\begin{tcolorbox}
+b) 推导出不可分非二分图的每条边都位于某个奇环中。
+\end{tcolorbox}
+
+\(\star  {5.2.8}\)
+
+a) Let \(B\) be a block of a graph \(G\) , and let \(P\) be a path in \(G\) connecting two vertices of \(B\) . Show that \(P\) is contained in \(B\) .
+
+\begin{tcolorbox}
+a) 设 \(B\) 是图 \(G\) 的一个块， \(P\) 是 \(G\) 中连接 \(B\) 两个顶点的路径。证明 \(P\) 包含于 \(B\) 中。
+\end{tcolorbox}
+
+b) Deduce that a spanning subgraph \(T\) of a connected graph \(G\) is a spanning tree of \(G\) if and only if \(T \cap  B\) is a spanning tree of \(B\) for every block \(B\) of \(G\) .
+
+\begin{tcolorbox}
+b) 推导出连通图 \(G\) 的生成子图 \(T\) 是 \(G\) 的生成树，当且仅当对 \(G\) 的每个块 \(B\) ， \(T \cap  B\) 都是 \(B\) 的生成树。
+\end{tcolorbox}
+
+\(\star  \mathbf{{5.2}.9}\) Consider the graph \({G}^{\prime }\) arising in the proof of Theorem 5.4. Show that:
+
+\begin{tcolorbox}
+\(\star  \mathbf{{5.2}.9}\) 考虑定理5.4证明中出现的图 \({G}^{\prime }\) 。证明:
+\end{tcolorbox}
+
+a) \({G}^{\prime }\) is connected,
+
+\begin{tcolorbox}
+a) \({G}^{\prime }\) 是连通的，
+\end{tcolorbox}
+
+b) each edge of \({G}^{\prime }\) lies in a cycle.
+
+\begin{tcolorbox}
+b) \({G}^{\prime }\) 的每条边都位于某个环中。
+\end{tcolorbox}
+
+5.2.10 Construct a nonseparable graph each vertex of which has degree at least four and at least two distinct neighbours, and in which splitting off any two adjacent edges results in a separable graph.
+
+\begin{tcolorbox}
+5.2.10 构造一个不可分图，其每个顶点的度数至少为四且至少有两个不同邻居，且任意两条相邻边分裂后都会产生可分图。
+\end{tcolorbox}
+
+\(\star  \mathbf{{5.2}.{11}}\) Let \(G\) be a nonseparable graph, and let \(e\) be an edge of \(G\) such that \(G \smallsetminus  e\) is separable. Show that the block tree of \(G \smallsetminus  e\) is a path. (G.A. Dirac; M.D. Plummer)
+
+\begin{tcolorbox}
+\(\star  \mathbf{{5.2}.{11}}\) 设 \(G\) 为不可分图， \(e\) 是 \(G\) 的一条边使得 \(G \smallsetminus  e\) 可分。证明 \(G \smallsetminus  e\) 的块树为一条路径。(G.A. Dirac；M.D. Plummer)
+\end{tcolorbox}
+
+\[
+\text{ \_\_\_\_\_22\_\_\_\_\_ }
+\]
+
+5.2.12
+
+a) By employing the splitting-off operation, show that every even graph has an odd number of cycle decompositions.
+
+\begin{tcolorbox}
+a) 运用分裂操作证明:每个偶图都具有奇数个圈分解。
+\end{tcolorbox}
+
+b) Deduce that each edge of an even graph lies in an odd number of cycles. (S. TOIDA)
+
+\begin{tcolorbox}
+b) 推导得出偶图中每条边都包含在奇数个圈内。(S. TOIDA)
+\end{tcolorbox}
+\end{comment}
+\section{Ear Decompositions【耳分解】}
+
+Apart from \({K}_{1}\) and \({K}_{2}\) , every nonseparable graph contains a cycle. We describe here a simple recursive procedure for generating any such graph starting with an arbitrary cycle of the graph.
+
+\begin{tcolorbox}
+除 \({K}_{1}\) 和 \({K}_{2}\) 外，每个不可分图都包含一个圈。这里我们描述一种简单的递归方法，用于从图的任意初始圈开始生成此类图。
+\end{tcolorbox}
+
+\begin{definition}
+Let \(F\) be a subgraph of a graph \(G\) . An ear of \(F\) in \(G\) is a nontrivial path in \(G\) whose ends lie in \(F\) but whose internal vertices do not.
+
+\begin{tcolorbox}
+设 \(F\) 是图 \(G\) 的子图。在 \(G\) 中， \(F\) 的耳是指 \(G\) 中的一条非平凡路径，其端点位于 \(F\) 但内部顶点不在此子图中。
+\end{tcolorbox}
+\end{definition}
+
+\begin{proposition}
+Let \(F\) be a nontrivial proper subgraph of a nonseparable graph \(G\) . Then \(F\) has an ear in \(G\) .
+
+\begin{tcolorbox}
+命题5.6 设 \(F\) 是不可分图 \(G\) 的非平凡真子图，则 \(F\) 在 \(G\) 中存在耳。
+\end{tcolorbox}
+\end{proposition}
+
+\begin{proof}
+If \(F\) is a spanning subgraph of \(G\) , the set \(E\left( G\right)  \smallsetminus  E\left( F\right)\) is nonempty because, by hypothesis, \(F\) is a proper subgraph of \(G\) . Any edge in \(E\left( G\right)  \smallsetminus  E\left( F\right)\) is then an ear of \(F\) in \(G\) . We may suppose, therefore, that \(F\) is not spanning.
+
+\begin{tcolorbox}
+证明 若 \(F\) 是 \(G\) 的生成子图，根据假设 \(F\) 是 \(G\) 的真子图，故边集 \(E\left( G\right)  \smallsetminus  E\left( F\right)\) 非空。此时 \(E\left( G\right)  \smallsetminus  E\left( F\right)\) 中任意边都是 \(F\) 在 \(G\) 中的耳。因此可假定 \(F\) 非生成子图。
+\end{tcolorbox}
+
+Since \(G\) is connected, there is an edge \({xy}\) of \(G\) with \(x \in  V\left( F\right)\) and \(y \in  V\left( G\right)  \smallsetminus\)  \(V\left( F\right)\) . Because \(G\) is nonseparable, \(G - x\) is connected, so there is a(y, F - x)-path \(Q\) in \(G - x\) . The path \(P \mathrel{\text{ := }} {xyQ}\) is an ear of \(F\) .
+
+\begin{tcolorbox}
+由于 \(G\) 连通，存在边 \({xy}\) 满足 \(x \in  V\left( F\right)\) 且 \(y \in  V\left( G\right)  \smallsetminus\)  \(V\left( F\right)\) 。因 \(G\) 不可分， \(G - x\) 连通，故 \(G - x\) 中存在(y, F - x)路径 \(Q\) 。路径 \(P \mathrel{\text{ := }} {xyQ}\) 即构成 \(F\) 的耳。
+\end{tcolorbox}
+\end{proof}
+
+The proofs of the following proposition is left to the reader (Exercise 5.3.1).
+
+\begin{tcolorbox}
+以下命题证明留给读者(习题5.3.1)。
+\end{tcolorbox}
+
+\begin{proposition}
+Let \(F\) be a nonseparable proper subgraph of a graph \(G\) , and let \(P\) be an ear of \(F\) . Then \(F \cup  P\) is nonseparable.
+
+\begin{tcolorbox}
+命题5.7 设 \(F\) 是图 \(G\) 的不可分真子图， \(P\) 为 \(F\) 的耳，则 \(F \cup  P\) 不可分。
+\end{tcolorbox}
+\end{proposition}
+
+A nested sequence of graphs is a sequence \(\left( {{G}_{0},{G}_{1},\ldots ,{G}_{k}}\right)\) of graphs such that \({G}_{i} \subset  {G}_{i + 1},0 \leq  i < k\) . An ear decomposition of a nonseparable graph \(G\) is a nested sequence \(\left( {{G}_{0},{G}_{1},\ldots ,{G}_{k}}\right)\) of nonseparable subgraphs of \(G\) such that:
+
+\begin{tcolorbox}
+图的嵌套序列是指满足 \({G}_{i} \subset  {G}_{i + 1},0 \leq  i < k\) 的图序列 \(\left( {{G}_{0},{G}_{1},\ldots ,{G}_{k}}\right)\) 。不可分图 \(G\) 的耳分解是指 \(G\) 的不可分子图嵌套序列 \(\left( {{G}_{0},{G}_{1},\ldots ,{G}_{k}}\right)\) 满足:
+\end{tcolorbox}
+
+\(\vartriangleright  {G}_{0}\) is a cycle,
+
+\begin{tcolorbox}
+\(\vartriangleright  {G}_{0}\) 是一个圈，
+\end{tcolorbox}
+
+\(\vartriangleright  \;{G}_{i + 1} = {G}_{i} \cup  {P}_{i}\) , where \({P}_{i}\) is an ear of \({G}_{i}\) in \(G,0 \leq  i < k\) ,
+
+\begin{tcolorbox}
+\(\vartriangleright  \;{G}_{i + 1} = {G}_{i} \cup  {P}_{i}\) (其中 \({P}_{i}\) 是 \({G}_{i}\) 在 \(G,0 \leq  i < k\) 中的耳)，
+\end{tcolorbox}
+
+\(\vartriangleright  {G}_{k} = G\) .
+
+\begin{center}
+\includegraphics[width=0.9\textwidth]{images/bo_d31e24n7aajc738tfcjg_33_254_175_1026_684_0.jpg}
+\end{center}
+\hspace*{3em} 
+
+Fig. 5.6. An ear decomposition of the Petersen graph
+
+\begin{tcolorbox}
+图5.6. Petersen图的耳分解
+\end{tcolorbox}
+
+An ear decomposition of the Petersen graph is shown in Figure 5.6, the initial cycle and the ear added at each stage being indicated by heavy lines.
+
+\begin{tcolorbox}
+图5.6展示了Petersen图的耳分解过程，初始圈及每阶段添加的耳均以粗线标示。
+\end{tcolorbox}
+
+Using the fact that every nonseparable graph other than \({K}_{1}\) and \({K}_{2}\) has a cycle, we may deduce the following theorem from Propositions 5.6 and 5.7.
+
+\begin{tcolorbox}
+基于除 \({K}_{1}\) 和 \({K}_{2}\) 外每个不可分图都包含圈的事实，可由命题5.6和5.7推导出以下定理。
+\end{tcolorbox}
+
+Theorem 5.8 Every nonseparable graph other than \({K}_{1}\) and \({K}_{2}\) has an ear decomposition.
+
+\begin{tcolorbox}
+定理5.8 除 \({K}_{1}\) 和 \({K}_{2}\) 外，每个不可分图都具有耳分解。
+\end{tcolorbox}
+
+This recursive description of nonseparable graphs can be used to establish many of their properties by induction. We describe below an interesting application of ear decompositions to a problem of traffic flow. Further applications may be found in the exercises at the end of this section.
+
+\begin{tcolorbox}
+这种对不可分图的递归描述可用于通过归纳法证明其诸多性质。下文将阐述耳分解在交通流问题中的一项有趣应用。更多应用案例可参阅本节末尾的习题部分。
+\end{tcolorbox}
+
+\subsection{STRONG ORIENTATIONS【强定向】}
+
+
+A road network in a city is to be converted into a one-way system, in order that traffic may flow as smoothly as possible. How can this be achieved in a satisfactory manner? This problem clearly involves finding a suitable orientation of the graph representing the road network. Consider, first, the graph shown in Figure 5.7a. No matter how this graph is oriented, the resulting digraph will not be strongly connected, so traffic will not be able to flow freely through the system, certain locations not being accessible from certain others. On the other hand, the graph of Figure 5.7b has the strong orientation shown in Figure 5.7c (one, moreover, in which each vertex is reachable from each other vertex in at most two steps).
+
+\begin{tcolorbox}
+为优化城市路网通行效率，需将双向道路系统改为单向。如何实现这一目标？该问题本质上涉及为路网图寻找合适的定向方案。以图5.7a为例，无论采用何种定向方式，所得有向图均非强连通，导致部分区域无法互通。而图5.7b的图则具有如图5.7c所示的强定向(且任意两顶点间最多两步可达)。
+\end{tcolorbox}
+
+Clearly, a necessary condition for a graph to have a strong orientation is that it be free of cut edges. Robbins (1939) showed that this condition is also sufficient. The proof makes use of the following easy proposition (Exercise 5.3.9).
+
+\begin{tcolorbox}
+显然，图具有强定向的必要条件是不含割边。罗宾斯(1939)证明该条件同时也是充分的，论证过程运用了下述简单命题(习题5.3.9)。
+\end{tcolorbox}
+
+\begin{center}
+\includegraphics[width=0.9\textwidth]{images/bo_d31e24n7aajc738tfcjg_34_252_176_1027_360_0.jpg}
+\end{center}
+\hspace*{3em} 
+
+Fig. 5.7. (a) A graph with no strong orientation, and (b) a graph with (c) a strong orientation
+
+\begin{tcolorbox}
+图5.7 (a)无强定向的图；(b)具有(c)强定向的图
+\end{tcolorbox}
+
+Proposition 5.9 A connected digraph is strongly connected if and only if each of its blocks is strongly connected.
+
+\begin{tcolorbox}
+命题5.9 连通有向图为强连通的充要条件是其每个块都是强连通的。
+\end{tcolorbox}
+
+Theorem 5.10 Every connected graph without cut edges has a strong orientation.
+
+\begin{tcolorbox}
+定理5.10 所有不含割边的连通图都具有强定向。
+\end{tcolorbox}
+
+Proof Let \(G\) be a connected graph without cut edges. By Proposition 5.9, it suffices to show that each block \(B\) of \(G\) has a strong orientation. We may assume that \(B \neq  {K}_{1}\) . Moreover, because \(G\) has no cut edges, \(B \neq  {K}_{2}\) . Thus \(B\) contains a cycle and, by Theorem 5.8, has an ear decomposition \(\left( {{G}_{0},{G}_{1},\ldots ,{G}_{k}}\right)\) . Consider the orientation of \(B\) obtained by orienting \({G}_{0}\) as a directed cycle and each ear as a directed path. It can be verified easily, by induction on \(i\) , that the resulting orientation of \({G}_{i}\) is strong for each \(i,0 \leq  i \leq  k\) . In particular, the orientation assigned to \(B = {G}_{k}\) is strong.
+
+\begin{tcolorbox}
+证明 设 \(G\) 为不含割边的连通图。根据命题5.9，只需证明 \(G\) 的每个块 \(B\) 都具有强定向。不妨设 \(B \neq  {K}_{1}\) 。由于 \(G\) 无割边， \(B \neq  {K}_{2}\) 。因此 \(B\) 包含环路，根据定理5.8具有耳分解 \(\left( {{G}_{0},{G}_{1},\ldots ,{G}_{k}}\right)\) 。通过将 \({G}_{0}\) 定向为有向环、各耳定向为有向路径，可验证所得 \({G}_{i}\) 的定向对每个 \(i,0 \leq  i \leq  k\) 都是强连通的。特别地， \(B = {G}_{k}\) 的定向也是强连通的。
+\end{tcolorbox}
+
+\section*{Exercises}
+
+\begin{comment}
+
+\(\star  \mathbf{{5.3}.1}\) Deduce Proposition 5.7 from Theorem 5.2.
+
+\begin{tcolorbox}
+\(\star  \mathbf{{5.3}.1}\) 由定理5.2推导命题5.7
+\end{tcolorbox}
+
+\(\star  \mathbf{{5.3}.2}\) An edge \(e\) of a nonseparable graph \(G\) is called deletable if \(G \smallsetminus  e\) is nonseparable, and contractible if \(G/e\) is nonseparable. Show that every edge of a nonseparable graph is either deletable or contractible.
+
+\begin{tcolorbox}
+\(\star  \mathbf{{5.3}.2}\) 不可分图 \(G\) 的边 \(e\) 若满足 \(G \smallsetminus  e\) 不可分则称可删除，若 \(G/e\) 不可分则称可收缩。证明不可分图的每条边要么可删除要么可收缩。
+\end{tcolorbox}
+
+5.3.3 Show that if \(G\) has no even cycles, then each block of \(G\) is either an odd cycle or a copy of \({K}_{1}\) or \({K}_{2}\) .
+
+\begin{tcolorbox}
+5.3.3 证明若 \(G\) 不含偶环，则其每个块要么是奇环，要么是 \({K}_{1}\) 或 \({K}_{2}\) 的副本。
+\end{tcolorbox}
+
+5.3.4 Let \(G\) be a nonseparable graph, and let \(x\) and \(y\) be two vertices of \(G\) . Show that there is a linear ordering \({v}_{1},{v}_{2},\ldots ,{v}_{n}\) of the vertices of \(G\) such that \({v}_{1} = x\) , \({v}_{n} = y\) , and each vertex \({v}_{j},2 \leq  j \leq  n - 1\) , is joined to some vertex \({v}_{i}\) with \(i < j\) and some vertex \({v}_{k}\) with \(k > j\) .
+
+\begin{tcolorbox}
+5.3.4 设 \(G\) 为不可分图， \(x\) 和 \(y\) 是其两个顶点。证明存在顶点序列 \({v}_{1},{v}_{2},\ldots ,{v}_{n}\) 满足 \({v}_{1} = x\) 、 \({v}_{n} = y\) ，且每个顶点 \({v}_{j},2 \leq  j \leq  n - 1\) 都与某个 \(i < j\) 的顶点 \({v}_{i}\) 及某个 \(k > j\) 的顶点 \({v}_{k}\) 相连。
+\end{tcolorbox}
+
+5.3.5 Prove the following dual version of Theorem 5.2: A connected graph is nonseparable if and only if any two of its edges are contained in a common bond.
+
+\begin{tcolorbox}
+5.3.5 证明定理5.2的对偶形式:连通图不可分的充要条件是任意两条边都包含在某个公共键中。
+\end{tcolorbox}
+
+5.3.6 Let \(G\) be a graph and let \(\overset{B}{ \sim  }\) denote the binary relation on \(E\) defined by \(e\overset{B}{ \sim  }f\) if and only if either \(e = f\) or there is a bond of \(G\) containing both \(e\) and \(f\) . Show that:
+
+\begin{tcolorbox}
+5.3.6 设 \(G\) 为一个图，定义 \(\overset{B}{ \sim  }\) 为 \(E\) 上的二元关系，当且仅当 \(e = f\) 或存在 \(G\) 的一个键同时包含 \(e\) 和 \(f\) 时， \(e\overset{B}{ \sim  }f\) 成立。证明:
+\end{tcolorbox}
+
+a) the relation \(\overset{B}{ \sim  }\) is an equivalence relation on \(E\) ,
+
+\begin{tcolorbox}
+a) 关系 \(\overset{B}{ \sim  }\) 是 \(E\) 上的等价关系，
+\end{tcolorbox}
+
+b) the subgraphs of \(G\) induced by the equivalence classes under this relation are its nontrivial blocks.
+
+\begin{tcolorbox}
+b) 由该等价类诱导的 \(G\) 的子图是其非平凡块。
+\end{tcolorbox}
+
+5.3.7 Deduce the result of Exercise 5.1.4 from Theorem 5.8.
+
+\begin{tcolorbox}
+5.3.7 从定理5.8推导出练习5.1.4的结论。
+\end{tcolorbox}
+
+5.3.8 Let \(G\) be a nonseparable graph different from \({K}_{1}\) and \({K}_{2}\) , and let \(\left( {{G}_{0},{G}_{1}}\right.\) , \(\left. {\ldots ,{G}_{k}}\right)\) be an ear decomposition of \(G\) .
+
+\begin{tcolorbox}
+5.3.8 设 \(G\) 是不同于 \({K}_{1}\) 和 \({K}_{2}\) 的非可分图，且 \(\left( {{G}_{0},{G}_{1}}\right.\) 、 \(\left. {\ldots ,{G}_{k}}\right)\) 构成 \(G\) 的耳分解。
+\end{tcolorbox}
+
+a) Show that \(k = m - n\) .
+
+\begin{tcolorbox}
+a) 证明 \(k = m - n\) 。
+\end{tcolorbox}
+
+b) Suppose that \({G}_{i + 1} = {G}_{i} \cup  {P}_{i}\) , where \({P}_{i}\) is an ear of \({G}_{i}\) in \({G}_{i + 1},0 \leq  i < k\) . Set \({C}_{0} \mathrel{\text{ := }} {G}_{0}\) and, for \(1 \leq  i \leq  k\) , let \({C}_{i}\) be a cycle in \({G}_{i}\) containing the ear \({P}_{i - 1}\) . Show that \(\left( {{C}_{0},{C}_{1},\ldots ,{C}_{k}}\right)\) is a basis for \(\mathcal{C}\left( G\right)\) , the cycle space of \(G\) .
+
+\begin{tcolorbox}
+b) 假设 \({G}_{i + 1} = {G}_{i} \cup  {P}_{i}\) ，其中 \({P}_{i}\) 是 \({G}_{i + 1},0 \leq  i < k\) 中 \({G}_{i}\) 的一个耳。令 \({C}_{0} \mathrel{\text{ := }} {G}_{0}\) ，对于 \(1 \leq  i \leq  k\) ，设 \({C}_{i}\) 为包含耳 \({P}_{i - 1}\) 的 \({G}_{i}\) 中的环。证明 \(\left( {{C}_{0},{C}_{1},\ldots ,{C}_{k}}\right)\) 构成 \(G\) 的环空间 \(\mathcal{C}\left( G\right)\) 的基。
+\end{tcolorbox}
+
+\(\star  \mathbf{{5.3}.9}\) Prove Proposition 5.9.
+
+\begin{tcolorbox}
+\(\star  \mathbf{{5.3}.9}\) 证明命题5.9。
+\end{tcolorbox}
+
+\begin{center}
+\includegraphics[width=0.3\textwidth]{images/bo_d31e24n7aajc738tfcjg_35_573_933_389_53_0.jpg}
+\end{center}
+\hspace*{3em} 
+
+5.3.10 Let \(G\) be a nonseparable nonbipartite graph.
+
+\begin{tcolorbox}
+5.3.10 设 \(G\) 为不可分非二分图。
+\end{tcolorbox}
+
+a) Show that the cycle space \(\mathcal{C}\left( G\right)\) of \(G\) has a basis consisting of \(m - n\) even cycles and one odd cycle.
+
+\begin{tcolorbox}
+a) 证明 \(G\) 的环空间 \(\mathcal{C}\left( G\right)\) 存在由 \(m - n\) 个偶环和一个奇环组成的基。
+\end{tcolorbox}
+
+b) Deduce that the dimension of the subspace of \(\mathcal{C}\left( G\right)\) generated by the even cycles of \(G\) is \(m - n\) . (M.A. HENNING AND C.H.C. LITTLE)
+
+\begin{tcolorbox}
+b) 推导出由 \(G\) 的偶环生成的 \(\mathcal{C}\left( G\right)\) 的子空间维度为 \(m - n\) 。(M.A.亨宁与C.H.C.利特尔)
+\end{tcolorbox}
+
+5.3.11 Call a family of subgraphs of a graph linearly independent if the incidence vectors of their edge sets are linearly independent over \({GF}\left( 2\right)\) . Let \(G\) be a nonseparable graph on at least two vertices.
+
+\begin{tcolorbox}
+5.3.11 若图子图族的边集关联向量在 \({GF}\left( 2\right)\) 上线性无关，则称该族线性无关。设 \(G\) 为至少含两个顶点的不可分图。
+\end{tcolorbox}
+
+a) If \(x\) and \(y\) are two vertices of \(G\) , show that there are \(m - n + 2\) linearly independent \({xy}\) -paths in \(G\) , and that this number is the greatest possible.
+
+\begin{tcolorbox}
+a) 若 \(x\) 和 \(y\) 是 \(G\) 的两个顶点，证明存在 \(m - n + 2\) 条线性无关的 \({xy}\) -路径，且此数量为最大可能值。
+\end{tcolorbox}
+
+b) Let \(e\) be an edge of \(G\) . Deduce that the cycle space \(\mathcal{C}\left( G\right)\) of \(G\) has a basis consisting entirely of cycles containing the edge \(e\) .
+
+\begin{tcolorbox}
+b) 设 \(e\) 为 \(G\) 的一条边。推导 \(G\) 的环空间 \(\mathcal{C}\left( G\right)\) 存在完全由包含边 \(e\) 的环组成的基。
+\end{tcolorbox}
+
+c) Deduce that \(G\) has at least \(\left( \begin{matrix} m - n + 2 \\  2 \end{matrix}\right)\) cycles.
+
+\begin{tcolorbox}
+c) 推导 \(G\) 至少有 \(\left( \begin{matrix} m - n + 2 \\  2 \end{matrix}\right)\) 个环。
+\end{tcolorbox}
+
+d) Which nonseparable graphs \(G\) have exactly \(\left( \begin{matrix} m - n + 2 \\  2 \end{matrix}\right)\) cycles?
+
+\begin{tcolorbox}
+d) 哪些不可分图 \(G\) 恰好有 \(\left( \begin{matrix} m - n + 2 \\  2 \end{matrix}\right)\) 个环？
+\end{tcolorbox}
+
+\section*{5.3.12 VINE}
+
+\begin{tcolorbox}
+\section*{5.3.12 藤蔓路径}
+\end{tcolorbox}
+
+A vine on a path \({xPy}\) in a graph \(G\) is a sequence \(\left( {{x}_{i}{Q}_{i}{y}_{i} : 1 \leq  i \leq  r}\right)\) of internally disjoint ears of \(P\) in \(G\) such that:
+
+\begin{tcolorbox}
+图 \(G\) 中路径 \({xPy}\) 上的藤蔓是指 \(G\) 中一系列 \(\left( {{x}_{i}{Q}_{i}{y}_{i} : 1 \leq  i \leq  r}\right)\) 内部不相交的耳 \(P\) ，满足:
+\end{tcolorbox}
+
+\[
+x = {x}_{1} \prec  {x}_{2} \prec  {y}_{1} \preccurlyeq  {x}_{3} \prec  {y}_{2} \preccurlyeq  {x}_{4} \prec  \cdots  \preccurlyeq  {x}_{r} \prec  {y}_{r - 1} \prec  {y}_{r} = y
+\]
+
+where \(\prec\) is the precedence relation on \(P\) (see Figure 5.8).
+
+\begin{tcolorbox}
+其中 \(\prec\) 表示 \(P\) 上的优先关系(见图5.8)。
+\end{tcolorbox}
+
+Let \({xPy}\) be a path in a nonseparable graph \(G\) .
+
+\begin{tcolorbox}
+设 \({xPy}\) 为不可分图 \(G\) 中的一条路径。
+\end{tcolorbox}
+
+a) Show that there is vine \(\left( {{x}_{i}{Q}_{i}{y}_{i} : 1 \leq  i \leq  r}\right)\) on \(P\) .
+
+\begin{tcolorbox}
+a) 证明存在 \(P\) 上的藤蔓 \(\left( {{x}_{i}{Q}_{i}{y}_{i} : 1 \leq  i \leq  r}\right)\) 。
+\end{tcolorbox}
+
+\begin{center}
+\includegraphics[width=0.9\textwidth]{images/bo_d31e24n7aajc738tfcjg_36_263_183_1013_223_0.jpg}
+\end{center}
+\hspace*{3em} 
+
+Fig. 5.8. A vine on a path
+
+\begin{tcolorbox}
+图5.8. 路径上的藤蔓
+\end{tcolorbox}
+
+b) Set \({P}_{i} \mathrel{\text{ := }} {x}_{i}P{y}_{i}\) and \({C}_{i} \mathrel{\text{ := }} {P}_{i} \cup  {Q}_{i},1 \leq  i \leq  r\) . Show that \({C}_{jk} \mathrel{\text{ := }} \bigtriangleup \left\{  {{C}_{i} : j \leq  }\right.\)  \(i \leq  k\}\) is a cycle of \(G,1 \leq  j \leq  k \leq  r\) .
+
+\begin{tcolorbox}
+b) 设 \({P}_{i} \mathrel{\text{ := }} {x}_{i}P{y}_{i}\) 和 \({C}_{i} \mathrel{\text{ := }} {P}_{i} \cup  {Q}_{i},1 \leq  i \leq  r\) 。证明 \({C}_{jk} \mathrel{\text{ := }} \bigtriangleup \left\{  {{C}_{i} : j \leq  }\right.\)  \(i \leq  k\}\) 构成 \(G,1 \leq  j \leq  k \leq  r\) 的环。
+\end{tcolorbox}
+
+c) Suppose that \(r = {2t} - 1\) is odd.
+
+\begin{tcolorbox}
+c) 假设 \(r = {2t} - 1\) 为奇数。
+\end{tcolorbox}
+
+i) Show that the \({t}^{2}\) cycles \({C}_{jk},1 \leq  j \leq  t \leq  k \leq  r\) , together cover the path \(P\) at least \(t\) times and each ear \({Q}_{i}\min \{ i,{2t} - i\} t\) times.
+
+\begin{tcolorbox}
+i) 证明 \({t}^{2}\) 个环 \({C}_{jk},1 \leq  j \leq  t \leq  k \leq  r\) 共同覆盖路径 \(P\) 至少 \(t\) 次，每个耳覆盖 \({Q}_{i}\min \{ i,{2t} - i\} t\) 次。
+\end{tcolorbox}
+
+ii) Deduce that if \(P\) has length \(\ell\) , then one of these cycles has length at least \(\left( {\ell /t}\right)  + t\) , and hence length at least \(2\sqrt{\ell }\) . (G.A. DIRAC)
+
+\begin{tcolorbox}
+ii) 推导若 \(P\) 长度为 \(\ell\) ，则这些环中至少有一个长度不小于 \(\left( {\ell /t}\right)  + t\) ，因此长度至少为 \(2\sqrt{\ell }\) 。(G.A.狄拉克)
+\end{tcolorbox}
+
+iii) Perform a similar computation in the case where \(r\) is even.
+
+\begin{tcolorbox}
+iii) 当 \(r\) 为偶数时进行类似计算。
+\end{tcolorbox}
+\end{comment}
+\section{Directed Ear Decompositions【有向耳分解】}
+
+There is an analogous theory of ear decompositions for nonseparable strong digraphs. Every strong digraph other than \({K}_{1}\) contains a directed cycle (Exercise 2.5.6). This is the starting point of the ear decomposition which we now describe.
+
+\begin{tcolorbox}
+对于不可分强有向图存在类似的耳分解理论。除 \({K}_{1}\) 外每个强有向图都包含有向环(习题2.5.6)。这是我们即将描述的耳分解的起点。
+\end{tcolorbox}
+
+Let \(F\) be a subdigraph of a digraph \(D\) . A directed ear of \(F\) in \(D\) is a directed path in \(D\) whose ends lie in \(F\) but whose internal vertices do not.
+
+\begin{tcolorbox}
+设 \(F\) 为有向图 \(D\) 的子图。 \(D\) 中 \(F\) 的有向耳是指 \(D\) 中的有向路径，其端点位于 \(F\) 但内部顶点不在其中。
+\end{tcolorbox}
+
+Proposition 5.11 Let \(F\) be a nontrivial proper nonseparable strong subdigraph of a nonseparable strong digraph \(D\) . Then \(F\) has a directed ear in \(D\) .
+
+\begin{tcolorbox}
+命题5.11 设 \(F\) 是不可分强有向图 \(D\) 的非平凡真不可分强子图。则 \(F\) 在 \(D\) 中存在有向耳。
+\end{tcolorbox}
+
+Proof Because \(D\) is nonseparable, \(F\) has an ear in \(D\) , by Proposition 5.6. Among all such ears, we choose one in which the number of reverse arcs (those directed towards its initial vertex) is as small as possible. We show that this path \({xPy}\) is in fact a directed ear.
+
+\begin{tcolorbox}
+证明 由于 \(D\) 不可分，根据命题5.6， \(F\) 在 \(D\) 中存在耳。在所有此类耳中，我们选择反向弧(指向起始顶点的弧)数量最少者。证明该路径 \({xPy}\) 实际上是有向耳。
+\end{tcolorbox}
+
+Assume the contrary, and let(u, v)be a reverse arc of \(P\) (see Figure 5.9a). Because \(D\) is strong, there exist in \(D\) a directed(F, u)-path \(Q\) and a directed (v, F)-path \(R\) (one of which might be of length zero). The tail of \(Q\) and the head of \(R\) must be one and the same vertex, for otherwise the directed walk \({QuvR}\) would contain a directed ear of \(F\) , contradicting the choice of \(P\) and our assumption that \(P\) is not a directed ear. Let this common vertex be \(z\) (see Figure 5.9b). We may suppose that \(z \neq  x\) (the case \(z \neq  y\) being analogous). Then the \({xz}\) -walk \({xPvRz}\) contains an \({xz}\) -path that contradicts the choice of \(P\) (see Figure 5.9c). Thus \(P\) is indeed a directed ear of \(F\) .
+
+\begin{tcolorbox}
+假设结论不成立，令(u, v)为 \(P\) 的反向弧(见图5.9a)。由于 \(D\) 是强连通的，在 \(D\) 中存在有向(F, u)-路径 \(Q\) 和有向(v, F)-路径 \(R\) (其中一条可能长度为零)。路径 \(Q\) 的尾顶点与路径 \(R\) 的首顶点必须重合，否则有向游走 \({QuvR}\) 将包含 \(F\) 的一个有向耳，这与 \(P\) 的选择及其非有向耳的假设矛盾。设该公共顶点为 \(z\) (见图5.9b)。可假定 \(z \neq  x\) (情形 \(z \neq  y\) 同理)，则 \({xz}\) -游走 \({xPvRz}\) 包含的 \({xz}\) -路径与 \(P\) 的选择矛盾(见图5.9c)。因此 \(P\) 确实是 \(F\) 的有向耳。
+\end{tcolorbox}
+
+The proof of the following proposition is similar to the proof of Proposition 5.7, and is left to the reader (Exercise 5.4.1).
+
+\begin{tcolorbox}
+该命题的证明与命题5.7类似，留给读者完成(习题5.4.1)。
+\end{tcolorbox}
+
+\begin{center}
+\includegraphics[width=1.0\textwidth]{images/bo_d31e24n7aajc738tfcjg_37_134_174_1277_468_0.jpg}
+\end{center}
+\hspace*{3em} 
+
+Fig. 5.9. Proof of Proposition 5.11: (a) The ear \(P\) of \(F\) ,(b) the directed paths \({zQu}\) and \({vRz}\) , and (c) the \({xz}\) -walk \({xPvRz}\)
+
+\begin{tcolorbox}
+图5.9 命题5.11的证明:(a) \(F\) 的耳 \(P\) ，(b)有向路径 \({zQu}\) 与 \({vRz}\) ，(c) \({xz}\) -游走 \({xPvRz}\)
+\end{tcolorbox}
+
+Proposition 5.12 Let \(C\) be a strong subdigraph of a digraph \(D\) , and let \(P\) be a directed ear of \(C\) in \(D\) . Then \(C \cup  P\) is strong.
+
+\begin{tcolorbox}
+命题5.12 设 \(C\) 为有向图 \(D\) 的强连通子图， \(P\) 是 \(C\) 在 \(D\) 中的有向耳，则 \(C \cup  P\) 是强连通的。
+\end{tcolorbox}
+
+A directed ear decomposition of a nonseparable strong digraph \(D\) is a nested sequence \(\left( {{D}_{0},{D}_{1},\ldots ,{D}_{k}}\right)\) of nonseparable strong subdigraphs of \(D\) such that:
+
+\begin{tcolorbox}
+不可分强有向图 \(D\) 的有向耳分解是指 \(D\) 的不可分强连通子图的嵌套序列 \(\left( {{D}_{0},{D}_{1},\ldots ,{D}_{k}}\right)\) ，满足:
+\end{tcolorbox}
+
+\(\vartriangleright  {D}_{0}\) is a directed cycle,
+
+\begin{tcolorbox}
+\(\vartriangleright  {D}_{0}\) 是有向环，
+\end{tcolorbox}
+
+\(\vartriangleright  \;{D}_{i + 1} = {D}_{i} \cup  {P}_{i}\) , where \({P}_{i}\) is a directed ear of \({D}_{i}\) in \(D,0 \leq  i < k\) ,
+
+\begin{tcolorbox}
+\(\vartriangleright  \;{D}_{i + 1} = {D}_{i} \cup  {P}_{i}\) ，其中 \({P}_{i}\) 是 \({D}_{i}\) 在 \(D,0 \leq  i < k\) 中的有向耳，
+\end{tcolorbox}
+
+D \({D}_{k} = D\) .
+
+A directed ear decomposition of a strong digraph \(D\) is shown in Figure 5.10, the initial directed cycle and the directed ear added at each stage being indicated by heavy lines.
+
+\begin{tcolorbox}
+图5.10展示了一个强有向图 \(D\) 的有向耳分解，其中初始有向环及各阶段添加的有向耳均用粗线标示。
+\end{tcolorbox}
+
+Propositions 5.11 and 5.12 imply the following theorem.
+
+\begin{tcolorbox}
+命题5.11与5.12可推出以下定理。
+\end{tcolorbox}
+
+\begin{center}
+\includegraphics[width=1.0\textwidth]{images/bo_d31e24n7aajc738tfcjg_37_196_1409_1146_586_0.jpg}
+\end{center}
+\hspace*{3em} 
+
+Fig. 5.10. A directed ear decomposition of a strong digraph
+
+\begin{tcolorbox}
+图5.10 强有向图的有向耳分解
+\end{tcolorbox}
+
+\begin{center}
+\includegraphics[width=0.3\textwidth]{images/bo_d31e24n7aajc738tfcjg_38_571_176_391_376_0.jpg}
+\end{center}
+\hspace*{3em} 
+
+Fig. 5.11. A coherent feedback arc set of a digraph
+
+\begin{tcolorbox}
+图5.11 有向图的相干反馈弧集
+\end{tcolorbox}
+
+Theorem 5.13 Every nonseparable strong digraph other than \({K}_{1}\) has a directed ear decomposition.
+
+\begin{tcolorbox}
+定理5.13 除 \({K}_{1}\) 外，每个不可分强有向图都存在有向耳分解。
+\end{tcolorbox}
+
+Recall that a feedback arc set of a digraph \(D\) is a set \(S\) of arcs such that \(D \smallsetminus  S\) is acyclic (see Exercise 2.5.8). Knuth (1974) proved that, when the digraph \(D\) is strongly connected, it has a feedback arc set with an important additional property.
+
+\begin{tcolorbox}
+回顾有向图 \(D\) 的反馈弧集是指使 \(D \smallsetminus  S\) 成为无环的弧集 \(S\) (见习题2.5.8)。Knuth(1974)证明当有向图 \(D\) 强连通时，必存在具有重要附加性质的反馈弧集。
+\end{tcolorbox}
+
+Consider a minimal feedback arc set \(S\) of a digraph \(D\) . Because \(S\) is minimal, for any arc \(a\) in \(S\) the subdigraph \(\left( {D \smallsetminus  S}\right)  + a\) contains at least one directed cycle. Each such cycle includes the arc \(a\) , but no other arc of \(S\) . Let us call the directed cycles arising in this way the fundamental cycles of \(D\) with respect to \(S\) . We shall say that \(S\) is coherent if each arc of \(D\) belongs to some fundamental cycle. An example of a coherent feedback arc set is shown in Figure 5.11.
+
+\begin{tcolorbox}
+考虑有向图 \(D\) 的极小反馈弧集 \(S\) 。由于极小性，对于 \(S\) 中任意弧 \(a\) ，子图 \(\left( {D \smallsetminus  S}\right)  + a\) 至少包含一个有向环。这些环必包含弧 \(a\) 但不含 \(S\) 的其他弧。称此类环为 \(D\) 关于 \(S\) 的基本环。若 \(D\) 中每条弧都属于某个基本环，则称 \(S\) 是相干的。图5.11展示了一个相干反馈弧集的实例。
+\end{tcolorbox}
+
+Observe that in order for a digraph to admit a coherent feedback arc set, every component of the digraph must be strong, because each arc should belong to a directed cycle. Knuth (1974) showed that, conversely, every strong digraph has a coherent feedback arc set. The proof makes use of directed ear decompositions.
+
+\begin{tcolorbox}
+注意有向图要存在相干反馈弧集，其每个分量都必须是强连通的，因为每条弧都应属于某个有向环。Knuth(1974)证明了其逆命题:每个强有向图都存在相干反馈弧集，该证明运用了有向耳分解技术。
+\end{tcolorbox}
+
+Theorem 5.14 Every strong digraph admits a coherent feedback arc set.
+
+\begin{tcolorbox}
+定理5.14 每个强有向图都存在相干反馈弧集。
+\end{tcolorbox}
+
+Proof By induction on the number of arcs. Let \(D\) be a strong digraph. If \(D\) is a directed cycle, the statement is obviously true. If not, then by Theorem 5.13 there exists a proper strong subdigraph \({D}^{\prime }\) and a directed ear \({yPx}\) of \({D}^{\prime }\) such that \(D = {D}^{\prime } \cup  P\) . By induction, \({D}^{\prime }\) has a coherent feedback arc set, and therefore a coherent feedback arc set \({S}^{\prime }\) such that \({D}^{\prime } \smallsetminus  {S}^{\prime }\) contains a spanning \(x\) -branching (Exercise 5.4.6). The set \(S \mathrel{\text{ := }} {S}^{\prime } \cup  \{ a\}\) , where \(a\) is an arbitrary arc of \(P\) , is clearly a feedback arc set of \(D\) . Because \({D}^{\prime } \smallsetminus  {S}^{\prime }\) contains a spanning \(x\) -branching, there is a directed path \({xQy}\) in \({D}^{\prime } \smallsetminus  {S}^{\prime }\) . Observe that \({yPxQy}\) is a fundamental cycle with respect to \(S\) in \(D\) . Because \({S}^{\prime }\) is a coherent feedback arc set of \({D}^{\prime }\) , it now follows that \(S\) is a coherent feedback arc set of \(D\) .
+
+\begin{tcolorbox}
+通过对弧数进行归纳证明。设 \(D\) 为强连通有向图。若 \(D\) 是定向环，则命题显然成立。否则，根据定理5.13，存在真强连通子图 \({D}^{\prime }\) 及其定向耳 \({yPx}\) 使得 \(D = {D}^{\prime } \cup  P\) 。由归纳法， \({D}^{\prime }\) 具有协调反馈弧集，故存在协调反馈弧集 \({S}^{\prime }\) 使得 \({D}^{\prime } \smallsetminus  {S}^{\prime }\) 包含生成 \(x\) -分支(习题5.4.6)。集合 \(S \mathrel{\text{ := }} {S}^{\prime } \cup  \{ a\}\) (其中 \(a\) 为 \(P\) 的任意弧)显然是 \(D\) 的反馈弧集。由于 \({D}^{\prime } \smallsetminus  {S}^{\prime }\) 包含生成 \(x\) -分支， \({D}^{\prime } \smallsetminus  {S}^{\prime }\) 中存在有向路径 \({xQy}\) 。注意到 \({yPxQy}\) 是 \(D\) 中相对于 \(S\) 的基本环。因 \({S}^{\prime }\) 是 \({D}^{\prime }\) 的协调反馈弧集，可推得 \(S\) 是 \(D\) 的协调反馈弧集。
+\end{tcolorbox}
+
+Theorem 5.14 was discovered independently by Bessy and Thomassé (2004), and in Chapter 19 we shall see an interesting application of this theorem obtained by them.
+
+\begin{tcolorbox}
+定理5.14由Bessy与Thomassé(2004年)独立发现，在第19章我们将看到他们基于该定理获得的有趣应用。
+\end{tcolorbox}
+
+We conclude with another application of Theorem 5.13.
+
+\begin{tcolorbox}
+我们以定理5.13的另一个应用作为结尾。
+\end{tcolorbox}
+
+Theorem 5.15 Every strong digraph \(D\) has a strong spanning subdigraph with at most \({2n} - 2\) arcs.
+
+\begin{tcolorbox}
+定理5.15 每个强连通有向图 \(D\) 都存在至多含 \({2n} - 2\) 条弧的强连通生成子图。
+\end{tcolorbox}
+
+Proof We may assume that \(D\) has no loops, deleting them if necessary. If \(D = {K}_{1}\) , the assertion is trivial. If not, we apply Theorem 5.13 to each block \(B\) of \(D\) . Consider a directed ear decomposition of \(B\) . Delete from \(B\) the arcs in directed ears of length one, thereby obtaining a strong spanning subdigraph \(F\) of \(B\) and a directed ear decomposition \(\left( {{D}_{0},{D}_{1},\ldots ,{D}_{k}}\right)\) of \(F\) in which each ear \({P}_{i}\) is of length at least two. Thus \(k \leq  v\left( F\right)  - v\left( {D}_{0}\right)  \leq  v\left( F\right)  - 2\) . Since \(e\left( {D}_{0}\right)  = v\left( {D}_{0}\right)\) and \(e\left( {P}_{i}\right)  = v\left( {P}_{i}\right)  - 1,1 \leq  i \leq  k\) , we have:
+
+\begin{tcolorbox}
+证明 可假设 \(D\) 无自环(必要时删除)。若 \(D = {K}_{1}\) ，结论平凡。否则对 \(D\) 的每个块 \(B\) 应用定理5.13。考虑 \(B\) 的定向耳分解，从中删除长度为1的定向耳所含弧，得到 \(B\) 的强连通生成子图 \(F\) 及其定向耳分解 \(\left( {{D}_{0},{D}_{1},\ldots ,{D}_{k}}\right)\) (其中每个耳 \({P}_{i}\) 长度至少为2)。因此 \(k \leq  v\left( F\right)  - v\left( {D}_{0}\right)  \leq  v\left( F\right)  - 2\) 。由 \(e\left( {D}_{0}\right)  = v\left( {D}_{0}\right)\) 及 \(e\left( {P}_{i}\right)  = v\left( {P}_{i}\right)  - 1,1 \leq  i \leq  k\) 可得:
+\end{tcolorbox}
+
+\[
+e\left( F\right)  = e\left( {D}_{0}\right)  + \mathop{\sum }\limits_{{i = 1}}^{k}e\left( {P}_{i}\right)  = v\left( {D}_{0}\right)  + \mathop{\sum }\limits_{{i = 1}}^{k}\left( {v\left( {P}_{i}\right)  - 1}\right)  = v\left( F\right)  + k \leq  {2v}\left( F\right)  - 2
+\]
+
+By Proposition 5.9, the union of the strong subdigraphs \(F\) (one in each block of \(D\) ) is a strong spanning subdigraph of \(D\) . Because each of the subdigraphs \(F\) has at most \({2v}\left( F\right)  - 2\) arcs, this spanning subdigraph of \(D\) has at most \({2n} - 2\) arcs.
+
+\begin{tcolorbox}
+根据命题5.9，各强连通子图 \(F\) (位于 \(D\) 的每个块中)的并集构成 \(D\) 的强连通生成子图。由于每个子图 \(F\) 至多含 \({2v}\left( F\right)  - 2\) 条弧，该生成子图的弧数不超过 \({2n} - 2\) 。
+\end{tcolorbox}
+
+\section*{Exercises}
+
+\begin{comment}
+\(\star  \mathbf{{5.4}.1}\) Prove Proposition 5.12.
+
+\begin{tcolorbox}
+\(\star  \mathbf{{5.4}.1}\) 证明命题5.12。
+\end{tcolorbox}
+
+5.4.2 Which strong digraphs \(D\) have no strong spanning subdigraphs with fewer than \({2n} - 2\) arcs?
+
+\begin{tcolorbox}
+5.4.2 哪些强连通有向图 \(D\) 不存在弧数少于 \({2n} - 2\) 的强连通生成子图？
+\end{tcolorbox}
+
+5.4.3 Let \(G\) be a strong digraph. Show that:
+
+\begin{tcolorbox}
+5.4.3 设 \(G\) 为强连通有向图。证明:
+\end{tcolorbox}
+
+a) \(G\) has at least \(m - n + 1\) directed cycles,
+
+\begin{tcolorbox}
+a) \(G\) 至少包含 \(m - n + 1\) 个有向环，
+\end{tcolorbox}
+
+b) \(G\) contains a spanning tree each of whose fundamental cycles is a directed cycle if and only if \(G\) has exactly \(m - n + 1\) directed cycles.
+
+\begin{tcolorbox}
+b) \(G\) 存在一个生成树，其所有基本环均为有向环，当且仅当 \(G\) 恰好有 \(m - n + 1\) 个有向环。
+\end{tcolorbox}
+
+5.4.4 The cycle space of a digraph is the cycle space of its underlying graph. Show that the cycle space of a strong digraph has a basis consisting of directed cycles.
+
+\begin{tcolorbox}
+5.4.4 有向图的循环空间是其基础图的循环空间。证明强连通有向图的循环空间存在一个由有向环构成的基础集。
+\end{tcolorbox}
+
+5.4.5 By considering the digraph of Figure 5.11, show that a minimal feedback arc set need not be coherent.
+
+\begin{tcolorbox}
+5.4.5 通过分析图5.11所示有向图，说明最小反馈弧集未必具有一致性。
+\end{tcolorbox}
+
+5.4.6 Let \(D\) be a strong digraph, and let \(x\) be a vertex of \(D\) . Suppose that \(D\) has a coherent feedback arc set \(S\) . Choose \(S\) so that the set \(X\) of vertices of \(D\) reachable from \(x\) in \(D \smallsetminus  S\) is as large as possible.
+
+\begin{tcolorbox}
+5.4.6 设 \(D\) 为强连通有向图， \(x\) 是 \(D\) 的顶点。假设 \(D\) 具有一致性反馈弧集 \(S\) 。选择 \(S\) 使得在 \(D \smallsetminus  S\) 中从 \(x\) 可达的 \(D\) 顶点集 \(X\) 尽可能大。
+\end{tcolorbox}
+
+a) Suppose that \(X \neq  V\) , and set \(T \mathrel{\text{ := }} \left( {S \smallsetminus  {\partial }^{ + }\left( X\right) }\right)  \cup  {\partial }^{ - }\left( X\right)\) . Show that:
+
+\begin{tcolorbox}
+a) 假设 \(X \neq  V\) ，并设 \(T \mathrel{\text{ := }} \left( {S \smallsetminus  {\partial }^{ + }\left( X\right) }\right)  \cup  {\partial }^{ - }\left( X\right)\) 。证明:
+\end{tcolorbox}
+
+i) \(T\) is a coherent feedback arc set of \(D\) ,
+
+\begin{tcolorbox}
+i) \(T\) 是 \(D\) 的一致性反馈弧集，
+\end{tcolorbox}
+
+ii) the set of vertices of \(D\) reachable from \(x\) in \(D \smallsetminus  T\) properly contains \(X\) . b) Deduce that \(D \smallsetminus  S\) contains a spanning \(x\) -branching. (D.E. Knuth)
+
+\begin{tcolorbox}
+ii) 在 \(D \smallsetminus  T\) 中从 \(x\) 可达的 \(D\) 顶点集真包含 \(X\) 。b) 由此可推知 \(D \smallsetminus  S\) 包含一个生成 \(x\) 分支。(D.E. Knuth)
+\end{tcolorbox}
+\end{comment}
+\section{Related Reading}
+
+\subsection{Even Cycle Decompositions【偶环分解】}
+
+
+Veblen's Theorem (2.7) gives a necessary and sufficient condition for a graph to admit a cycle decomposition. If one would like all the constituent cycles of the decomposition to be of even length, not only must the graph be even, but each block must be of even size (number of edges). However, this requirement is still not sufficient: \({K}_{5}\) meets all these conditions, but admits no decomposition into even cycles. On the other hand, Seymour (1981a) showed that a nonseparable even graph of even size does admit an even cycle decomposition if it is planar. Extending the example of \({K}_{5}\) , Rizzi (2001) described an infinite class of 4-connected even graphs of even size which do not have even cycle decompositions, and he conjectured that every simple 5-connected even graph of even size admits such a decomposition. (The notion of a \(k\) -connected graph is defined in Chapter 9.) For a survey on the topic, we refer the reader to Jackson (1993a), or to the books by Fleischner (1990, 1991).
+
+\begin{tcolorbox}
+维布伦定理(2.7)给出了图允许环分解的充要条件。若要求分解中的所有组成环均为偶长度，不仅图本身需为偶图，且每个块(block)的规模(边数)必须为偶数。然而这一条件仍不充分: \({K}_{5}\) 满足所有这些条件，却不允许任何偶环分解。另一方面，Seymour(1981a)证明了偶数规模的不可分偶图若是平面图，则确实允许偶环分解。基于 \({K}_{5}\) 的示例扩展，Rizzi(2001)描述了一类无限的四连通偶数规模偶图，它们不具有偶环分解，并猜想所有简单的五连通偶数规模偶图都允许此类分解。(关于 \(k\) 连通图的定义见第9章)。该主题综述可参阅Jackson(1993a)或Fleischner(1990,1991)的专著。
+\end{tcolorbox}
+
+\subsection{MATROIDS AND NONSEPARABILITY【拟阵与不可分性】}
+
+
+Although there is no matroidal analogue of a connected graph, the notion of nonseparability extends naturally to matroids. Let \(M\) be a matroid on a set \(E\) . A partition of \(E\) into two nonempty subsets \({E}_{1}\) and \({E}_{2}\) is called a separation of \(M\) if every basis of \(M\) is the union of a basis of \({E}_{1}\) and a basis of \({E}_{2}\) , where by a basis of \({E}_{i}\) we mean a maximal independent subset of \({E}_{i}\) . A matroid is nonseparable if it has no separation. Whitney (1935) showed that a matroid is nonseparable if and only if any two of its elements belong to a common circuit. This result, when applied to cycle matroids of graphs without isolated vertices, yields Theorem 5.2. Whitney also showed that a matroid is nonseparable if and only if its dual is nonseparable. In particular, the cycle matroid of a graph is nonseparable if and only if its bond matroid is nonseparable. Thus, from the point of view of matroids, the statements in Exercises 5.2.3 and 5.3.6 are formally equivalent.
+
+\begin{tcolorbox}
+虽然不存在连通图的拟阵类比，但不可分性概念可自然推广至拟阵。设 \(M\) 是集合 \(E\) 上的拟阵。将 \(E\) 划分为两个非空子集 \({E}_{1}\) 和 \({E}_{2}\) 的分割称为 \(M\) 的分离(separation)，若 \(M\) 的每个基都是 \({E}_{1}\) 的基与 \({E}_{2}\) 的基的并集，其中 \({E}_{i}\) 的基指 \({E}_{i}\) 的最大独立子集。无分离的拟阵称为不可分拟阵。Whitney(1935)证明拟阵不可分当且仅当其任意两个元素属于同一回路。将此结果应用于无孤立点图的环拟阵，即得定理5.2。Whitney还证明拟阵不可分当且仅当其对偶拟阵不可分。特别地，图的环拟阵不可分当且仅当其键拟阵不可分。因此从拟阵角度看，练习5.2.3与5.3.6的命题形式等价。
+\end{tcolorbox}

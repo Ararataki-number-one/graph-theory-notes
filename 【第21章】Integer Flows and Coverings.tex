@@ -1,0 +1,2087 @@
+
+\section*{Integer Flows and Coverings}
+
+\begin{tcolorbox}
+\section*{整数流与覆盖}
+\end{tcolorbox}
+
+\section*{Contents}
+
+\begin{tcolorbox}
+\section*{目录}
+\end{tcolorbox}
+
+21.1 Circulations and Colourings 557
+
+\begin{tcolorbox}
+21.1 环流与着色 557
+\end{tcolorbox}
+
+NOWHERE-ZERO CIRCULATIONS AND TENSIONS 558
+
+\begin{tcolorbox}
+无处零环流与张力 558
+\end{tcolorbox}
+
+21.2 Integer Flows 560
+
+\begin{tcolorbox}
+21.2 整数流 560
+\end{tcolorbox}
+
+K-FLOWS 560
+
+\begin{tcolorbox}
+K-流 560
+\end{tcolorbox}
+
+FLOW NUMBER 561
+
+\begin{tcolorbox}
+流数 561
+\end{tcolorbox}
+
+THE FLOW POLYNOMIAL 563
+
+\begin{tcolorbox}
+流多项式 563
+\end{tcolorbox}
+
+INTEGER FLOWS AND COVERS BY EVEN SUBGRAPHS 563
+
+\begin{tcolorbox}
+整数流与偶子图覆盖 563
+\end{tcolorbox}
+
+21.3 Tutte's Flow Conjectures 567
+
+\begin{tcolorbox}
+21.3 Tutte流猜想 567
+\end{tcolorbox}
+
+THE FIVE-FLOW CONJECTURE 567
+
+\begin{tcolorbox}
+五流猜想 567
+\end{tcolorbox}
+
+THE FOUR-FLOW CONJECTURE 567
+
+\begin{tcolorbox}
+四流猜想 567
+\end{tcolorbox}
+
+THE THREE-FLOW CONJECTURE 568
+
+\begin{tcolorbox}
+三流猜想 568
+\end{tcolorbox}
+
+21.4 Edge-Disjoint Spanning Trees 569
+
+\begin{tcolorbox}
+21.4 边不交支撑树 569
+\end{tcolorbox}
+
+The Nash-Williams-Tutte Theorem 570
+
+\begin{tcolorbox}
+Nash-Williams-Tutte定理 570
+\end{tcolorbox}
+
+21.5 The Four-Flow and Eight-Flow Theorems 573
+
+\begin{tcolorbox}
+21.5 四流与八流定理 573
+\end{tcolorbox}
+
+Uniform Covers by Even Subgraphs . 574
+
+\begin{tcolorbox}
+偶子图的均匀覆盖 574
+\end{tcolorbox}
+
+21.6 The Six-Flow Theorem 575
+
+\begin{tcolorbox}
+21.6 六流定理 575
+\end{tcolorbox}
+
+SEXTUPLE COVERS BY EVEN SUBGRAPHS 576
+
+\begin{tcolorbox}
+偶子图的六重覆盖 576
+\end{tcolorbox}
+
+JAEGER's CONJECTURE 577
+
+\begin{tcolorbox}
+雅格尔猜想 577
+\end{tcolorbox}
+
+21.7 The Tutte Polynomial 578
+
+\begin{tcolorbox}
+21.7 塔特多项式 578
+\end{tcolorbox}
+
+21.8 Related Reading 582
+
+\begin{tcolorbox}
+21.8 延伸阅读 582
+\end{tcolorbox}
+
+Packing Bases in Matroids 582
+
+\begin{tcolorbox}
+拟阵中的基填装 582
+\end{tcolorbox}
+
+The Tutte Polynomial for Matroids 582
+
+\begin{tcolorbox}
+拟阵的塔特多项式 582
+\end{tcolorbox}
+
+\section*{21.1 Circulations and Colourings}
+
+\begin{tcolorbox}
+\section*{21.1 环流与着色}
+\end{tcolorbox}
+
+In Chapter 20, we studied circulations and tensions over fields. In this concluding chapter, we return to the same notions, but regarded here as functions defined over arbitrary abelian groups. Studying them in this more general setting leads to interesting applications on colourings and coverings, and to some of the most intriguing unsolved problems of the subject.
+
+\begin{tcolorbox}
+在第二十章中，我们研究了域上的环流与张力。在这最后一章，我们将回归这些概念，但将其视为定义在任意阿贝尔群上的函数。在这种更一般的设定下研究它们，会引出色论与覆盖的有趣应用，以及该领域某些最引人入胜的未解难题。
+\end{tcolorbox}
+
+\section*{NOWHERE-ZERO CIRCULATIONS AND TENSIONS}
+
+\begin{tcolorbox}
+\section*{无处零环流与张力}
+\end{tcolorbox}
+
+A function \(f\) on the arc set \(A\) of a digraph \(D\) is nowhere-zero if \(f\left( a\right)  \neq  0\) for each arc \(a \in  A\) (that is, the support of \(f\) is the entire arc set \(A\) ). Here our interest is in nowhere-zero circulations and tensions. As circulations take value zero on cut edges and tensions take value zero on loops, we assume that all graphs and digraphs considered in this chapter are 2-edge-connected and loopless. We start by observing a simple correspondence between nowhere-zero tensions and vertex colourings.
+
+\begin{tcolorbox}
+若有向图 \(D\) 的弧集 \(A\) 上的函数 \(f\) 满足对每条弧 \(a \in  A\) 都有 \(f\left( a\right)  \neq  0\) (即 \(f\) 的支撑集是整个弧集 \(A\) )，则称该函数无处为零。此处我们关注的是无处零环流与张力。由于环流在割边取零值而张力在自环取零值，我们假定本章讨论的所有图与有向图都是2-边连通且无自环的。首先观察无处零张力与顶点着色之间的简单对应关系。
+\end{tcolorbox}
+
+Proposition 21.1 A digraph \(D\) is \(k\) -vertex-colourable if and only if it admits a nowhere-zero tension over \({\mathbb{Z}}_{k}\) .
+
+\begin{tcolorbox}
+命题21.1 有向图 \(D\) 具有 \(k\) 顶点着色当且仅当它存在 \({\mathbb{Z}}_{k}\) 上的无处零张力。
+\end{tcolorbox}
+
+Proof Firstly, suppose that \(D\) has a proper \(k\) -vertex-colouring \(c : V \rightarrow  {\mathbb{Z}}_{k}\) . Consider the tension \(g : A \rightarrow  {\mathbb{Z}}_{k}\) defined by \(g\left( a\right)  \mathrel{\text{ := }} c\left( u\right)  - c\left( v\right)\) for each arc \(a \mathrel{\text{ := }}\) (u, v). This tension is nowhere-zero because \(c\) is a proper colouring. Conversely, let \(g\) be a nowhere-zero tension in \(D\) over \({\mathbb{Z}}_{k}\) . Obtain a colouring \(c : V \rightarrow  {\mathbb{Z}}_{k}\) recursively, as follows.
+
+\begin{tcolorbox}
+证明 首先设 \(D\) 存在正常 \(k\) 顶点着色 \(c : V \rightarrow  {\mathbb{Z}}_{k}\) 。考虑由每条弧 \(a \mathrel{\text{ := }}\) (u, v)按 \(g\left( a\right)  \mathrel{\text{ := }} c\left( u\right)  - c\left( v\right)\) 定义的张力 \(g : A \rightarrow  {\mathbb{Z}}_{k}\) 。由于 \(c\) 是正常着色，该张力无处为零。反之，设 \(g\) 是 \(D\) 在 \({\mathbb{Z}}_{k}\) 上的无处零张力。通过如下递归方式获得着色 \(c : V \rightarrow  {\mathbb{Z}}_{k}\) 。
+\end{tcolorbox}
+
+Select an arbitrary vertex \(x\) and assign it the colour \(c\left( x\right)  \mathrel{\text{ := }} 0\) .
+
+\begin{tcolorbox}
+任选顶点 \(x\) 并赋予颜色 \(c\left( x\right)  \mathrel{\text{ := }} 0\) 。
+\end{tcolorbox}
+
+\(\vartriangleright\) Subsequently, if an arc \(a\) links a coloured vertex \(u\) and an uncoloured vertex \(v\) , assign to \(v\) the colour
+
+\begin{tcolorbox}
+\(\vartriangleright\) 随后，若弧 \(a\) 连接着色顶点 \(u\) 与未着色顶点 \(v\) ，则将 \(v\) 赋予该颜色
+\end{tcolorbox}
+
+\[
+c\left( v\right)  \mathrel{\text{ := }} \left\{  \begin{array}{ll} c\left( u\right)  - g\left( a\right) & \text{ if }a = \left( {u,v}\right) \\  c\left( u\right)  + g\left( a\right) & \text{ if }a = \left( {v,u}\right)  \end{array}\right.
+\]
+
+Using the fact that \(g\) is a tension, it can be shown that the resulting colouring \(c\) is well-defined (Exercise 21.1.1). Furthermore, this colouring is proper because \(g\) is nowhere-zero.
+
+\begin{tcolorbox}
+利用 \(g\) 为张力这一事实，可证明所得着色方案 \(c\) 是良定义的(习题21.1.1)。此外，由于 \(g\) 处处非零，该着色必为真着色。
+\end{tcolorbox}
+
+In the case of plane digraphs, as Tutte (1954a) observed, one has the following dual version of Proposition 21.1.
+
+\begin{tcolorbox}
+对于平面有向图，如Tutte(1954a)所述，可得到命题21.1的对偶版本如下。
+\end{tcolorbox}
+
+Theorem 21.2 A plane digraph \(D\) is \(k\) -face-colourable if and only if it admits a nowhere-zero circulation over \({\mathbb{Z}}_{k}\) .
+
+\begin{tcolorbox}
+定理21.2 当且仅当平面有向图 \(D\) 上存在 \({\mathbb{Z}}_{k}\) 的处处非零环流时，该图具有 \(k\) -面可着色性。
+\end{tcolorbox}
+
+Proof By the analogue of Theorem 20.5 for circulations and tensions over \({\mathbb{Z}}_{k}\) , a function \(f : A\left( D\right)  \rightarrow  {\mathbb{Z}}_{k}\) is a circulation in \(D\) over \({\mathbb{Z}}_{k}\) if and only if the corresponding function \({f}^{ * } : A\left( {D}^{ * }\right)  \rightarrow  {\mathbb{Z}}_{k}\) is a tension in \({D}^{ * }\) . Face colourings of \(D\) correspond to vertex colourings of \({D}^{ * }\) (and conversely), thus the assertion follows.
+
+\begin{tcolorbox}
+证明 根据环流与张力在 \({\mathbb{Z}}_{k}\) 上的定理20.5类比，函数 \(f : A\left( D\right)  \rightarrow  {\mathbb{Z}}_{k}\) 是 \(D\) 上 \({\mathbb{Z}}_{k}\) 的环流，当且仅当对应函数 \({f}^{ * } : A\left( {D}^{ * }\right)  \rightarrow  {\mathbb{Z}}_{k}\) 是 \({D}^{ * }\) 中的张力。而 \(D\) 的面着色对应于 \({D}^{ * }\) 的顶点着色(反之亦然)，故命题得证。
+\end{tcolorbox}
+
+Figure 21.1a shows a face colouring \(c\) of an oriented 3-prism by the elements of \({\mathbb{Z}}_{4}\) , and Figure 21.1b the resulting nowhere-zero circulation \(f\) over \({\mathbb{Z}}_{4}\) , where \(f\left( a\right)  \mathrel{\text{ := }} c\left( {l}_{a}\right)  - c\left( {r}_{a}\right)\) for each arc \(a\left( {l}_{a}\right.\) and \({r}_{a}\) being the faces to the left and right of \(a\) , respectively).
+
+\begin{tcolorbox}
+图21.1a展示了用 \({\mathbb{Z}}_{4}\) 元素对定向三棱柱进行的面着色 \(c\) ，图21.1b则呈现了由此生成的 \({\mathbb{Z}}_{4}\) 上处处非零环流 \(f\) (其中 \(f\left( a\right)  \mathrel{\text{ := }} c\left( {l}_{a}\right)  - c\left( {r}_{a}\right)\) 对应每条弧 \(a\left( {l}_{a}\right.\) ， \({r}_{a}\) 分别为 \(a\) 左右两侧的面)。
+\end{tcolorbox}
+
+Observe that whether a digraph has a nowhere-zero circulation over a given additive abelian group \(\Gamma\) depends only on its underlying graph (Exercise 21.1.4).
+
+\begin{tcolorbox}
+注意:有向图在给定加法阿贝尔群 \(\Gamma\) 上是否存在处处非零环流，仅取决于其基础图(习题21.1.4)。
+\end{tcolorbox}
+
+\begin{center}
+\includegraphics[width=0.8\textwidth]{images/bo_d31e24n7aajc738tfcjg_461_320_176_896_451_0.jpg}
+\end{center}
+\hspace*{3em} 
+
+Fig. 21.1. (a) a 4-face-colouring of the 3-prism, and (b) the resulting nowhere-zero circulation over \({\mathbb{Z}}_{4}\)
+
+\begin{tcolorbox}
+图21.1 (a)三棱柱的4-面着色；(b)由此生成的 \({\mathbb{Z}}_{4}\) 上处处非零环流
+\end{tcolorbox}
+
+Thus we may simply speak of nowhere-zero circulations in undirected graphs, without reference to a specific orientation. In the same vein, we often find it convenient to refer to arcs as 'edges'. For example, by virtue of Theorem 21.2, the Four-Colour Theorem may be restated as: every planar graph admits a nowhere-zero circulation over \({\mathbb{Z}}_{4}\) .
+
+\begin{tcolorbox}
+因此我们可直接讨论无向图中的处处非零环流，而无需特定定向。同理，为方便起见常将"弧"称为"边"。例如根据定理21.2，四色定理可重新表述为:所有平面图在 \({\mathbb{Z}}_{4}\) 上都存在处处非零环流。
+\end{tcolorbox}
+
+What can one say about circulations in graphs that are not planar? Not every graph has a nowhere-zero circulation over \({\mathbb{Z}}_{4}\) . For example, as we show in Theorem 21.11, the Petersen graph has no such circulation. It does, however, have nowhere-zero circulations over \({\mathbb{Z}}_{5}\) , for example, the ones shown in Figure 21.2. This leads one to ask whether every graph has a nowhere-zero circulation over \({\mathbb{Z}}_{k}\) for some \(k\) . We show that this is indeed so. In fact, all graphs have nowhere-zero circulations over \({\mathbb{Z}}_{6}\) . We prove this theorem by exploiting a close connection between circulations and coverings of graphs, as explained in the next section.
+
+\begin{tcolorbox}
+对于非平面图的环流有何结论？并非所有图在 \({\mathbb{Z}}_{4}\) 上都有处处非零环流。如定理21.11所示，Petersen图就不存在此类环流。但它确实在 \({\mathbb{Z}}_{5}\) 上存在处处非零环流，例如图21.2所示。这引出一个问题:是否所有图对于某个 \(k\) 都在 \({\mathbb{Z}}_{k}\) 上存在处处非零环流？我们将证明事实确实如此。更准确地说，所有图在 \({\mathbb{Z}}_{6}\) 上都存在此类环流。该定理的证明利用了环流与图覆盖间的深刻联系，详见下节。
+\end{tcolorbox}
+
+\begin{center}
+\includegraphics[width=0.9\textwidth]{images/bo_d31e24n7aajc738tfcjg_461_256_1408_1020_515_0.jpg}
+\end{center}
+\hspace*{3em} 
+
+Fig. 21.2. Two nowhere-zero circulations over \({\mathbb{Z}}_{5}\) in the Petersen graph
+
+\begin{tcolorbox}
+图21.2 Petersen图中 \({\mathbb{Z}}_{5}\) 上的两个处处非零环流
+\end{tcolorbox}
+
+\section*{Exercises}
+
+\begin{tcolorbox}
+\section*{习题}
+\end{tcolorbox}
+
+21.1.1 Using Exercise 20.2.5, show that the colouring \(c\) defined in the proof of Proposition 21.1 is well-defined.
+
+\begin{tcolorbox}
+21.1.1 运用习题20.2.5，证明命题21.1证明中定义的着色方案 \(c\) 是良定义的。
+\end{tcolorbox}
+
+21.1.2 For any digraph \(D\) , show that the number of proper \(k\) -colourings of \(D\) is \(k\) times the number of nowhere-zero tensions over \({\mathbb{Z}}_{k}\) .
+
+\begin{tcolorbox}
+21.1.2 对任意有向图 \(D\) ，证明其真 \(k\) -着色方案数量等于 \({\mathbb{Z}}_{k}\) 上处处非零张力数量的 \(k\) 倍。
+\end{tcolorbox}
+
+21.1.3 For each of the five platonic graphs, find a nowhere-zero circulation over \({\mathbb{Z}}_{k}\) with \(k\) as small as possible.
+
+\begin{tcolorbox}
+21.1.3 针对五种柏拉图图各求一个在 \({\mathbb{Z}}_{k}\) 上无零点的环流，且使 \(k\) 尽可能小。
+\end{tcolorbox}
+
+\(\star  {21.1.4}\)
+
+a) Let \(D\) be a digraph, and let \({D}^{\prime }\) be the digraph obtained by reversing an arc \(a\) . Show that there is a bijection between the nowhere-zero circulations in \(D\) and \({D}^{\prime }\) over any additive abelian group \(\Gamma\) .
+
+\begin{tcolorbox}
+a) 设 \(D\) 为有向图，将其中一条弧 \(a\) 反向得到有向图 \({D}^{\prime }\) 。证明:对于任意加法阿贝尔群 \(\Gamma\) ， \(D\) 与 \({D}^{\prime }\) 中的无零点环流存在双射关系。
+\end{tcolorbox}
+
+b) Deduce, more generally, that if \(D\) and \({D}^{\prime }\) are any two orientations of a graph \(G\) , there is a bijection between the nowhere-zero circulations in \(D\) and \({D}^{\prime }\) over any additive abelian group \(\Gamma\) .
+
+\begin{tcolorbox}
+b) 更一般地推导:若 \(D\) 和 \({D}^{\prime }\) 是图 \(G\) 的任意两种定向方式，则对于任意加法阿贝尔群 \(\Gamma\) ， \(D\) 与 \({D}^{\prime }\) 中的无零点环流存在双射关系。
+\end{tcolorbox}
+
+\begin{center}
+\includegraphics[width=0.3\textwidth]{images/bo_d31e24n7aajc738tfcjg_462_570_952_392_50_0.jpg}
+\end{center}
+\hspace*{3em} 
+
+\section*{21.1.5 Minty's Flow-Ratio Theorem}
+
+\begin{tcolorbox}
+\section*{21.1.5 明蒂流比定理}
+\end{tcolorbox}
+
+Using Ghouila-Houri’s Theorem (20.10), show that a graph \(G\) is \(k\) -colourable if and only if it has an orientation \(D\) such that \(\left| {C}^{ - }\right|  \leq  \left( {k - 1}\right) \left| {C}^{ + }\right|\) for each cycle \(C\) and both senses of traversal of \(C\) . (G.H. MinTY)
+
+\begin{tcolorbox}
+运用古拉-侯里定理(20.10)证明:图 \(G\) 具有 \(k\) 可着色性当且仅当存在定向方式 \(D\) ，使得对于每个环 \(C\) 及其两种遍历方向均有 \(\left| {C}^{ - }\right|  \leq  \left( {k - 1}\right) \left| {C}^{ + }\right|\) 。(G.H. 明蒂)
+\end{tcolorbox}
+
+\section*{21.2 Integer Flows}
+
+\begin{tcolorbox}
+\section*{21.2 整数流}
+\end{tcolorbox}
+
+\section*{K-FLOWS}
+
+\begin{tcolorbox}
+\section*{K-流}
+\end{tcolorbox}
+
+Observe that the circulation over \({\mathbb{Z}}_{5}\) shown in Figure 21.2b can also be regarded as a circulation over \(\mathbb{Z}\) ; that is, the inflow at any vertex is equal to the outflow at the vertex, not just equal to it modulo 5 . Furthermore, the values taken by the circulation all lie between one and four. Such a circulation is called a 5-flow. More generally, a nowhere-zero circulation \(f\) over \(\mathbb{Z}\) in a digraph \(D\) is a \(k\) -flow if
+
+\begin{tcolorbox}
+注意图21.2b所示 \({\mathbb{Z}}_{5}\) 上的环流也可视为 \(\mathbb{Z}\) 上的环流——即任意顶点处流入量严格等于流出量(不仅是模5相等)，且环流取值均在1至4之间。此类环流称为5-流。更广义地说，若有向图 \(D\) 中 \(\mathbb{Z}\) 上的无零点环流 \(f\) 满足以下条件，则称其为 \(k\) -流:
+\end{tcolorbox}
+
+\[
+- \left( {k - 1}\right)  \leq  f\left( a\right)  \leq  k - 1\text{ , for all }a \in  A
+\]
+
+(In this context, the term 'flow' is commonly used, rather than 'circulation'; we adopt this terminology.)
+
+\begin{tcolorbox}
+(在此语境下通常使用"流"而非"环流"的术语，本文沿用此惯例。)
+\end{tcolorbox}
+
+If a graph has a \(k\) -flow, it clearly also has a nowhere-zero circulation over \({\mathbb{Z}}_{k}\) ; one may simply regard the flow values as elements of \({\mathbb{Z}}_{k}\) . Surprisingly, the converse also holds, as was shown by Tutte (1954a). The proof that we give here closely resembles the constructive proof of Hoffman's Circulation Theorem (20.9) in Section 20.3.
+
+\begin{tcolorbox}
+若图具有 \(k\) -流，显然它也存在 \({\mathbb{Z}}_{k}\) 上的无零点环流——只需将流值视为 \({\mathbb{Z}}_{k}\) 的元素即可。令人惊讶的是，其逆命题亦成立(Tutte，1954a证明)。此处给出的证明与20.3节霍夫曼环流定理(20.9)的构造性证明高度相似。
+\end{tcolorbox}
+
+Theorem 21.3 A graph admits a nowhere-zero circulation over \({\mathbb{Z}}_{k}\) if and only if it admits a k -flow.
+
+\begin{tcolorbox}
+定理21.3 图在 \({\mathbb{Z}}_{k}\) 上存在无零点环流当且仅当其存在k-流。
+\end{tcolorbox}
+
+Proof As observed above, if a graph has a \(k\) -flow, then it has a nowhere-zero circulation over \({\mathbb{Z}}_{k}\) . It remains to prove the converse statement.
+
+\begin{tcolorbox}
+证明 如前所述，若图具有 \(k\) -流，则其在 \({\mathbb{Z}}_{k}\) 上必存在无零点环流。现只需证明逆命题。
+\end{tcolorbox}
+
+Let \(G\) be a graph which has a nowhere-zero circulation over \({\mathbb{Z}}_{k}\) . Consider an orientation \(D\) of \(G\) , and let \(f\) be a nowhere-zero circulation in \(D\) over \({\mathbb{Z}}_{k}\) . If we regard the elements of \({\mathbb{Z}}_{k}\) as elements of \(\mathbb{Z}\) , the function \(f\) , although not necessarily a flow, has the following properties.
+
+\begin{tcolorbox}
+设 \(G\) 为在 \({\mathbb{Z}}_{k}\) 上存在无零点环流的图。考虑 \(G\) 的定向方式 \(D\) ，令 \(f\) 为 \(D\) 在 \({\mathbb{Z}}_{k}\) 上的无零点环流。若将 \({\mathbb{Z}}_{k}\) 元素视为 \(\mathbb{Z}\) 元素，则函数 \(f\) 虽不一定是流，但具有以下特性:
+\end{tcolorbox}
+
+i) For all \(a \in  A,f\left( a\right)  \in  \{ 1,2,\ldots ,k - 1\}\) .
+
+\begin{tcolorbox}
+i) 对所有 \(a \in  A,f\left( a\right)  \in  \{ 1,2,\ldots ,k - 1\}\) 成立
+\end{tcolorbox}
+
+ii) For all \(v \in  V,{f}^{ + }\left( v\right)  - {f}^{ - }\left( v\right)  \equiv  0\left( {\;\operatorname{mod}\;k}\right)\) ,
+
+\begin{tcolorbox}
+ii) 对所有 \(v \in  V,{f}^{ + }\left( v\right)  - {f}^{ - }\left( v\right)  \equiv  0\left( {\;\operatorname{mod}\;k}\right)\) 成立
+\end{tcolorbox}
+
+where \({f}^{ + }\left( v\right)  - {f}^{ - }\left( v\right)\) is the net flow out of \(v\) . Define a vertex \(v\) to be positive, balanced, or negative according as this net flow is positive, zero, or negative. Because \(\mathop{\sum }\limits_{{v \in  V}}\left( {{f}^{ + }\left( v\right)  - {f}^{ - }\left( v\right) }\right)  = 0\) (Exercise 7.1.1a), either all vertices are balanced, in which case \(f\) is a \(k\) -flow, or there are both positive and negative vertices.
+
+\begin{tcolorbox}
+其中 \({f}^{ + }\left( v\right)  - {f}^{ - }\left( v\right)\) 表示从 \(v\) 流出的净流量。根据该净流量为正、零或负，将顶点 \(v\) 定义为正平衡、平衡或负平衡。由于 \(\mathop{\sum }\limits_{{v \in  V}}\left( {{f}^{ + }\left( v\right)  - {f}^{ - }\left( v\right) }\right)  = 0\) (习题7.1.1a)，要么所有顶点都处于平衡状态(此时 \(f\) 构成 \(k\) -流)，要么同时存在正负顶点。
+\end{tcolorbox}
+
+Let us call the quantity \(\mathop{\sum }\limits_{{v \in  V}}\left| {{f}^{ + }\left( v\right)  - {f}^{ - }\left( v\right) }\right|\) the excess of \(f\) . If not all vertices are balanced, the excess is positive. In this case, we show how \(f\) can be modified to a nowhere-zero circulation \({f}^{\prime }\) over \({\mathbb{Z}}_{k}\) which has a smaller excess. Repeating this procedure results in a \(k\) -flow.
+
+\begin{tcolorbox}
+我们将 \(\mathop{\sum }\limits_{{v \in  V}}\left| {{f}^{ + }\left( v\right)  - {f}^{ - }\left( v\right) }\right|\) 称为 \(f\) 的盈余量。若非所有顶点都平衡，则存在正盈余。此时，我们演示如何将 \(f\) 修正为 \({\mathbb{Z}}_{k}\) 上的非零环流 \({f}^{\prime }\) ，使其具有更小的盈余。重复此过程最终可得到 \(k\) -流。
+\end{tcolorbox}
+
+Consider a positive vertex \(x\) , and let \(X\) denote the set of all vertices of \(D\) reachable from \(x\) by directed paths. Then \({\partial }^{ + }\left( X\right)  = \varnothing\) , and so
+
+\begin{tcolorbox}
+考虑正平衡顶点 \(x\) ，令 \(X\) 表示 \(D\) 中所有可通过有向路径从 \(x\) 到达的顶点集合。则 \({\partial }^{ + }\left( X\right)  = \varnothing\) 成立，因此
+\end{tcolorbox}
+
+\[
+\mathop{\sum }\limits_{{v \in  X}}\left( {{f}^{ + }\left( v\right)  - {f}^{ - }\left( v\right) }\right)  = {f}^{ + }\left( X\right)  - {f}^{ - }\left( X\right)  \leq  0
+\]
+
+implying that there exists a negative vertex \(y\) in \(X\) . By the definition of \(X\) , there is a directed path \({xPy}\) in \(D\) . Let \({D}^{\prime }\) be the digraph obtained from \(D\) by reversing the direction of all arcs of \(P\) , replacing each arc \(a\) of \(P\) by \(\overleftarrow{a}\) , and let \({f}^{\prime }\) be the function derived from \(f\) by setting \({f}^{\prime }\left( \overleftarrow{a}\right)  \mathrel{\text{ := }} k - f\left( a\right)\) if \(a \in  A\left( P\right)\) , and \({f}^{\prime }\left( a\right)  \mathrel{\text{ := }} f\left( a\right)\) otherwise. Then \({f}^{\prime }\) also satisfies the properties (i) and (ii), but the excess of \({f}^{\prime }\) is \({2k}\) less than the excess of \(f\) . Iterating this procedure results in a \(k\) -flow in \(G\) .
+
+\begin{tcolorbox}
+这表明 \(X\) 中存在负平衡顶点 \(y\) 。根据 \(X\) 的定义， \(D\) 中存在有向路径 \({xPy}\) 。令 \({D}^{\prime }\) 为将 \(D\) 中 \(P\) 所有弧方向反转得到的图(即用 \(\overleftarrow{a}\) 替换 \(P\) 的每条弧 \(a\) )，并令 \({f}^{\prime }\) 为通过以下方式从 \(f\) 导出的函数:若 \(a \in  A\left( P\right)\) 则设 \({f}^{\prime }\left( \overleftarrow{a}\right)  \mathrel{\text{ := }} k - f\left( a\right)\) ，否则设 \({f}^{\prime }\left( a\right)  \mathrel{\text{ := }} f\left( a\right)\) 。此时 \({f}^{\prime }\) 仍满足性质(i)和(ii)，但其盈余量比 \(f\) 减少了 \({2k}\) 。迭代此过程最终可在 \(G\) 中得到 \(k\) -流。
+\end{tcolorbox}
+
+The technique of modifying a circulation \(f\) whose excess is positive to a circulation \({f}^{\prime }\) with smaller excess is illustrated in Figure 21.2. With respect to the nowhere-zero circulation over \({\mathbb{Z}}_{5}\) shown in Figure 21.2a, there is just one positive vertex, namely \(x\) , and just one negative vertex, namely \(y\) , the remaining vertices being balanced. The excess of this circulation is ten. Taking \(P\) to be the directed (x, y)-path of length two, we obtain the digraph \({D}^{\prime }\) and 5 -flow \({f}^{\prime }\) shown in Figure \({21.2}\mathrm{\;b}\) .
+
+\begin{tcolorbox}
+图21.2演示了将具有正盈余的环流 \(f\) 修正为盈余更小的环流 \({f}^{\prime }\) 的技术。对于图21.2a所示 \({\mathbb{Z}}_{5}\) 上的非零环流，仅存在一个正平衡顶点(即 \(x\) )和一个负平衡顶点(即 \(y\) )，其余顶点均平衡。该环流的盈余量为10。取 \(P\) 为长度为2的有向(x, y)-路径，得到如图 \({21.2}\mathrm{\;b}\) 所示的有向图 \({D}^{\prime }\) 及5-流 \({f}^{\prime }\) 。
+\end{tcolorbox}
+
+\section*{FLOW NUMBER}
+
+\begin{tcolorbox}
+\section*{流数}
+\end{tcolorbox}
+
+By definition, a \(k\) -flow in a graph is also a \({k}^{\prime }\) -flow for all \({k}^{\prime } \geq  k\) . Tutte (1954a) conjectured that there is a positive integer \(k\) such that every graph has a \(k\) -flow. This is true for planar graphs because, by virtue of Theorem 21.3, Theorem 21.2 asserts that a 2-edge-connected plane graph \(G\) has a \(k\) -flow if and only if its dual \({G}^{ * }\) is \(k\) -colourable, and every planar graph is 4 -colourable by the Four-Colour Theorem. Jaeger (1976) and Kilpatrick (1975) independently confirmed Tutte's conjecture by showing that every graph has an 8-flow. Shortly thereafter, Seymour (1981b) improved upon their bound by showing that every graph has a 6 -flow. We give proofs of these two theorems in Sections 21.4 and 21.6, respectively.
+
+\begin{tcolorbox}
+根据定义，图中的 \(k\) -流同时也是对所有 \({k}^{\prime } \geq  k\) 成立的 \({k}^{\prime }\) -流。Tutte(1954a)猜想存在一个正整数 \(k\) 使得每个图都具有 \(k\) -流。对于平面图这一猜想成立，因为根据定理21.3，定理21.2断言:2-边连通平面图 \(G\) 存在 \(k\) -流当且仅当其对偶图 \({G}^{ * }\) 是 \(k\) -可着色的，而根据四色定理所有平面图都是4-可着色的。Jaeger(1976)和Kilpatrick(1975)分别独立证明了Tutte猜想，他们发现每个图都存在8-流。不久后，Seymour(1981b)将这一界限改进为6-流。我们将在21.4节和21.6节分别给出这两个定理的证明。
+\end{tcolorbox}
+
+The flow number of a graph is defined to be the smallest positive integer \(k\) for which it has a \(k\) -flow. The flow number of a (2-edge-connected) planar graph lies between two and four. The Petersen graph has the 5-flow shown in Figure 21.2b, but (as already mentioned) no 4-flow, so its flow number is equal to five.
+
+\begin{tcolorbox}
+图的流数定义为使其具有 \(k\) -流的最小正整数 \(k\) 。(2-边连通的)平面图的流数介于2到4之间。Petersen图具有如图21.2b所示的5-流，但(如前所述)不存在4-流，因此其流数等于5。
+\end{tcolorbox}
+
+A \(k\) -flow \(f\) in a digraph \(D\) is positive if \(f\left( a\right)  > 0\) , for all \(a \in  A\) . If a graph has a \(k\) -flow, then it has a positive \(k\) -flow (Exercise 21.2.1). In particular, if \(G\) is an even graph and \(D\) is an even orientation of \(G\) , then the flow \(f\) in \(D\) with \(f\left( a\right)  = 1\) for all \(a \in  A\) is a positive 2-flow in \(D\) . Conversely, any graph which has a 2-flow is necessarily even (Exercise 21.2.2). We thus have:
+
+\begin{tcolorbox}
+若有向图 \(D\) 中的 \(k\) -流 \(f\) 满足对所有 \(a \in  A\) 都有 \(f\left( a\right)  > 0\) ，则称该流为正流。若图存在 \(k\) -流，则必存在正 \(k\) -流(习题21.2.1)。特别地，若 \(G\) 是偶图且 \(D\) 是 \(G\) 的偶定向，则 \(D\) 中满足对所有 \(a \in  A\) 都有 \(f\left( a\right)  = 1\) 的流 \(f\) 就是 \(D\) 中的正2-流。反之，任何具有2-流的图必定是偶图(习题21.2.2)。由此可得:
+\end{tcolorbox}
+
+Theorem 21.4 A graph admits a 2-flow if and only if it is even.
+
+\begin{tcolorbox}
+定理21.4 图允许存在2-流当且仅当它是偶图。
+\end{tcolorbox}
+
+For any \(k\) , the problem of deciding whether a graph \(G\) has a \(k\) -flow is clearly in \(\mathcal{N}\mathcal{P}\) . For \(k = 3\) , this problem is in fact \(\mathcal{N}\mathcal{P}\) -complete, even when \(G\) is planar. This follows from Theorem 21.3 and the fact, noted in Chapter 14, that the problem of deciding whether a given planar graph is 3-vertex-colourable is \(\mathcal{{NP}}\) -complete. The following theorem characterizes those cubic graphs which have 3-flows.
+
+\begin{tcolorbox}
+对于任意 \(k\) ，判定图 \(G\) 是否具有 \(k\) -流的问题显然属于 \(\mathcal{N}\mathcal{P}\) 。当 \(k = 3\) 时，该问题实际上是 \(\mathcal{N}\mathcal{P}\) -完全的，即使 \(G\) 是平面图。这源于定理21.3以及第14章指出的结论:判定给定平面图是否3-顶点可着色的问题是 \(\mathcal{{NP}}\) -完全的。以下定理刻画了具有3-流的三次图。
+\end{tcolorbox}
+
+Theorem 21.5 A 2-edge-connected cubic graph admits a 3-flow if and only if it is bipartite.
+
+\begin{tcolorbox}
+定理21.5 2-边连通三次图允许存在3-流当且仅当它是二部图。
+\end{tcolorbox}
+
+Proof Let \(G \mathrel{\text{ := }} G\left\lbrack  {X,Y}\right\rbrack\) be a bipartite cubic graph. By Theorem 17.2, \(G\) is 3- edge-colourable, so there exist three disjoint perfect matchings \({M}_{1},{M}_{2}\) , and \({M}_{3}\) in \(G\) such that \(E = {M}_{1} \cup  {M}_{2} \cup  {M}_{3}\) . Orient the edges of \({M}_{1}\) from \(X\) to \(Y\) and the edges of \({M}_{2} \cup  {M}_{3}\) from \(Y\) to \(X\) . The function \(f : A \rightarrow  \{ 1,2\}\) defined by
+
+\begin{tcolorbox}
+证明 设 \(G \mathrel{\text{ := }} G\left\lbrack  {X,Y}\right\rbrack\) 是二部三次图。根据定理17.2， \(G\) 是3-边可着色的，因此存在三个不相交的完美匹配 \({M}_{1},{M}_{2}\) 、 \({M}_{3}\) 使得 \(E = {M}_{1} \cup  {M}_{2} \cup  {M}_{3}\) 。将 \({M}_{1}\) 的边从 \(X\) 定向到 \(Y\) ， \({M}_{2} \cup  {M}_{3}\) 的边从 \(Y\) 定向到 \(X\) 。由下式定义的函数 \(f : A \rightarrow  \{ 1,2\}\)
+\end{tcolorbox}
+
+\[
+f\left( a\right)  \mathrel{\text{ := }} \left\{  \begin{array}{ll} 2 & \text{ if }a \in  {M}_{1} \\  1 & \text{ if }a \in  {M}_{2} \cup  {M}_{3} \end{array}\right.
+\]
+
+is a 3-flow in \(G\) .
+
+\begin{tcolorbox}
+构成 \(G\) 中的3-流。
+\end{tcolorbox}
+
+Conversely, let \(G\) be a cubic graph with a 3-flow \(f\) . Reversing orientations of arcs if necessary, we may assume that \(f\) is a positive 3-flow. The conservation condition now implies that, at any vertex \(v\) , either (i) there are two incoming arcs carrying a flow of one unit, and one outgoing arc carrying two units, or (ii) there is one incoming arc carrying a flow of two units, and two outgoing arcs each carrying one unit. Denote by \(X\) the set of vertices at which the flow pattern is as in (i), and by \(Y\) its complement. Then(X, Y)is a bipartition of \(G\) .
+
+\begin{tcolorbox}
+反之，设 \(G\) 为具有3-流 \(f\) 的三次图。必要时调整弧向，可假定 \(f\) 是正3-流。守恒条件表明:在任意顶点 \(v\) 处，要么(i)存在两条流入弧各承载1单位流量和一条流出弧承载2单位，要么(ii)存在一条流入弧承载2单位和两条流出弧各承载1单位。用 \(X\) 表示符合(i)的顶点集， \(Y\) 为其补集，则(X, Y)构成 \(G\) 的二部划分。
+\end{tcolorbox}
+
+\section*{THE FLOW POLYNOMIAL}
+
+\begin{tcolorbox}
+\section*{流多项式}
+\end{tcolorbox}
+
+We now turn briefly to another striking analogy between colourings and nowhere-zero circulations in graphs. Consider any graph \(G\) , and any finite additive abelian group \(\Gamma\) . Let \(F\left( {G,\Gamma }\right)\) denote the number of nowhere-zero circulations in \(G\) over \(\Gamma\) (that is, the number of nowhere-zero circulations over \(\Gamma\) in some fixed orientation of \(G\) ; by Exercise 21.1.4, this number is independent of the orientation).
+
+\begin{tcolorbox}
+现在简要讨论图着色与无处零环流之间的惊人类比。给定图 \(G\) 和有限加法阿贝尔群 \(\Gamma\) ，令 \(F\left( {G,\Gamma }\right)\) 表示 \(G\) 在 \(\Gamma\) 上无处零环流的数量(即 \(G\) 在固定定向下关于 \(\Gamma\) 的无处零环流数；根据习题21.1.4，该数与定向方式无关)。
+\end{tcolorbox}
+
+For any link \(e\) of \(G\) , each circulation \({f}^{\prime }\) in \(G/e\) is the restriction to \(E \smallsetminus  e\) of a unique circulation \(f\) in \(G\) . Therefore, \(F\left( {G/e,\Gamma }\right)\) is the number of circulations \(f\) in \(G\) which have nonzero values on all edges, except possibly on \(e\) . On the other hand, each circulation \({f}^{\prime }\) in \(G \smallsetminus  e\) is the restriction to \(E \smallsetminus  e\) of a unique circulation \(f\) in \(G\) with \(f\left( e\right)  = 0\) , so \(F\left( {G \smallsetminus  e,\Gamma }\right)\) is the number of circulations \(f\) in \(G\) which take nonzero values on all edges in \(E \smallsetminus  \{ e\}\) , and value zero on \(e\) . Therefore, as Tutte (1954a) observed, the function \(F\left( {G,\Gamma }\right)\) satisfies the following recursion formula, reminiscent of the recursion formulae for the number of spanning trees (Proposition 4.9) and the chromatic polynomial (14.6).
+
+\begin{tcolorbox}
+对于 \(G\) 的任意链节 \(e\) ， \(G/e\) 中的每个环流 \({f}^{\prime }\) 都是 \(G\) 中唯一环流 \(f\) 在 \(E \smallsetminus  e\) 上的限制。因此， \(F\left( {G/e,\Gamma }\right)\) 表示 \(G\) 中所有边上(除 \(e\) 外)均取非零值的环流 \(f\) 数量。另一方面， \(G \smallsetminus  e\) 中的每个环流 \({f}^{\prime }\) 都是 \(G\) 中满足 \(f\left( e\right)  = 0\) 的唯一环流 \(f\) 在 \(E \smallsetminus  e\) 上的限制，故 \(F\left( {G \smallsetminus  e,\Gamma }\right)\) 表示 \(G\) 中在 \(E \smallsetminus  \{ e\}\) 所有边上取非零值且在 \(e\) 上取零值的环流 \(f\) 数量。因此，如Tutte(1954a)所述，函数 \(F\left( {G,\Gamma }\right)\) 满足以下递推公式，其形式类似于生成树数(命题4.9)和色多项式(14.6)的递推公式。
+\end{tcolorbox}
+
+Theorem 21.6 For any graph \(G\) , any link \(e\) of \(G\) , and any finite additive abelian group \(\Gamma\) ,
+
+\begin{tcolorbox}
+定理21.6 对任意图 \(G\) 、其任意链节 \(e\) 及任意有限加法阿贝尔群 \(\Gamma\) ，有
+\end{tcolorbox}
+
+\[
+F\left( {G,\Gamma }\right)  = F\left( {G/e,\Gamma }\right)  - F\left( {G \smallsetminus  e,\Gamma }\right)
+\]
+
+By a simple inductive argument similar to the one used to demonstrate that the number of \(k\) -colourings is a polynomial in \(k\) , one can derive the following implication of Theorem 21.6 (Exercise 21.2.4). What is striking here is that \(F\left( {G,\Gamma }\right)\) depends not on the structure of the group \(\Gamma\) , but only on its order.
+
+\begin{tcolorbox}
+通过类似于证明 \(k\) -着色数为 \(k\) 多项式的归纳论证，可从定理21.6推出以下结论(习题21.2.4)。值得注意的是， \(F\left( {G,\Gamma }\right)\) 不依赖于群 \(\Gamma\) 的结构，仅与其阶数相关。
+\end{tcolorbox}
+
+Theorem 21.7 For any graph \(G\) without cut edges, there exists a polynomial \(Q\left( {G,x}\right)\) such that \(F\left( {G,\Gamma }\right)  = Q\left( {G,k}\right)\) for every additive abelian group \(\Gamma\) of order \(k\) . Moreover, if \(G\) is simple and \(e\) is any edge of \(G\) , then \(Q\left( {G,x}\right)\) satisfies the recursion formula:
+
+\begin{tcolorbox}
+定理21.7 对任意无割边图 \(G\) ，存在多项式 \(Q\left( {G,x}\right)\) 使得对任意阶为 \(k\) 的加法阿贝尔群 \(\Gamma\) 都有 \(F\left( {G,\Gamma }\right)  = Q\left( {G,k}\right)\) 。若 \(G\) 是简单图且 \(e\) 是其任意边，则 \(Q\left( {G,x}\right)\) 满足递推公式:
+\end{tcolorbox}
+
+\[
+Q\left( {G,x}\right)  = Q\left( {G/e,x}\right)  - Q\left( {G \smallsetminus  e,x}\right)
+\]
+
+The polynomial \(Q\left( {G,x}\right)\) is known as the flow polynomial of \(G\) . An explicit expression for the flow polynomial, analogous to Whitney's expansion formula for the chromatic polynomial (see Exercise 14.7.12) is given in Exercise 21.2.13.
+
+\begin{tcolorbox}
+该多项式 \(Q\left( {G,x}\right)\) 称为 \(G\) 的流多项式。流多项式的显式表达式(类比Whitney色多项式展开公式，见习题14.7.12)由习题21.2.13给出。
+\end{tcolorbox}
+
+\section*{INTEGER FLOWS AND COVERS BY EVEN SUBGRAPHS}
+
+\begin{tcolorbox}
+\section*{整数流与偶子图覆盖}
+\end{tcolorbox}
+
+A particularly interesting instance of Theorem 21.7 arises when the order of the group \(\Gamma\) is a nontrivial product \({k}_{1}{k}_{2}\) . In this case, the group \(\Gamma\) may be chosen to be either \({\mathbb{Z}}_{{k}_{1}{k}_{2}}\) or \({\mathbb{Z}}_{{k}_{1}} \times  {\mathbb{Z}}_{{k}_{2}}\) , resulting in the following corollary.
+
+\begin{tcolorbox}
+当群 \(\Gamma\) 的阶数是非平凡积 \({k}_{1}{k}_{2}\) 时，定理21.7会出现一个特别有趣的实例。这种情况下，可以选择群 \(\Gamma\) 为 \({\mathbb{Z}}_{{k}_{1}{k}_{2}}\) 或 \({\mathbb{Z}}_{{k}_{1}} \times  {\mathbb{Z}}_{{k}_{2}}\) ，从而得到以下推论。
+\end{tcolorbox}
+
+Corollary 21.8 Let \(G\) be a graph, and let \({k}_{1}\) and \({k}_{2}\) be integers, where \({k}_{i} \geq  2\) , \(i = 1,2\) . Then the number of nowhere-zero circulations in \(G\) over \({\mathbb{Z}}_{{k}_{1}{k}_{2}}\) is equal to the number of nowhere-zero circulations in \(G\) over \({\mathbb{Z}}_{{k}_{1}} \times  {\mathbb{Z}}_{{k}_{2}}\) .
+
+\begin{tcolorbox}
+推论21.8 设 \(G\) 为图， \({k}_{1}\) 和 \({k}_{2}\) 为整数，其中 \({k}_{i} \geq  2\) ， \(i = 1,2\) 。则 \(G\) 在 \({\mathbb{Z}}_{{k}_{1}{k}_{2}}\) 上的无处零环流数等于 \(G\) 在 \({\mathbb{Z}}_{{k}_{1}} \times  {\mathbb{Z}}_{{k}_{2}}\) 上的无处零环流数。
+\end{tcolorbox}
+
+When combined with Theorem 21.3, Corollary 21.8 provides an important link between flows and structural properties of graphs.
+
+\begin{tcolorbox}
+推论21.8与定理21.3结合后，为图的流与结构性质之间建立了重要联系。
+\end{tcolorbox}
+
+Theorem 21.9 Let \(G\) be a graph and let \({k}_{1}\) and \({k}_{2}\) be integers, where \({k}_{i} \geq  2\) , \(i = 1,2\) . Then \(G\) admits a \({k}_{1}{k}_{2}\) -flow if and only if \(G = {G}_{1} \cup  {G}_{2}\) , where \({G}_{i}\) admits \(a{k}_{i}\) -flow, \(i = 1,2\) .
+
+\begin{tcolorbox}
+定理21.9 设 \(G\) 为图， \({k}_{1}\) 和 \({k}_{2}\) 为整数，其中 \({k}_{i} \geq  2\) ， \(i = 1,2\) 。则 \(G\) 存在 \({k}_{1}{k}_{2}\) -流当且仅当 \(G = {G}_{1} \cup  {G}_{2}\) ，其中 \({G}_{i}\) 存在 \(a{k}_{i}\) -流， \(i = 1,2\) 。
+\end{tcolorbox}
+
+Proof If \(G\) has a \({k}_{1}{k}_{2}\) -flow, then it has a nowhere-zero circulation over \({\mathbb{Z}}_{{k}_{1}{k}_{2}}\) , by virtue of Theorem 21.3. By Corollary 21.8, this implies that \(G\) has a nowhere-zero circulation \(f \mathrel{\text{ := }} \left( {{f}_{1},{f}_{2}}\right)\) over \({\mathbb{Z}}_{{k}_{1}} \times  {\mathbb{Z}}_{{k}_{2}}\) . Let \({G}_{i} \mathrel{\text{ := }} G\left\lbrack  {E}_{i}\right\rbrack\) , where \({E}_{i}\) is the support of \({f}_{i},i = 1,2\) . Then \(G = {G}_{1} \cup  {G}_{2}\) , because \(f\) is nowhere zero. Moreover, \({f}_{i}\) is a nowhere-zero circulation in \({G}_{i}\) over \({\mathbb{Z}}_{{k}_{i}},i = 1,2\) . Appealing once more to Theorem 21.3, we conclude that \(G = {G}_{1} \cup  {G}_{2}\) , where \({G}_{i}\) has a \({k}_{i}\) -flow, \(i = 1,2\) . The converse is proved by reversing the above argument.
+
+\begin{tcolorbox}
+证明 若 \(G\) 具有 \({k}_{1}{k}_{2}\) -流，则根据定理21.3，其在 \({\mathbb{Z}}_{{k}_{1}{k}_{2}}\) 上存在无处零环流。由推论21.8可知， \(G\) 在 \({\mathbb{Z}}_{{k}_{1}} \times  {\mathbb{Z}}_{{k}_{2}}\) 上存在无处零环流 \(f \mathrel{\text{ := }} \left( {{f}_{1},{f}_{2}}\right)\) 。令 \({G}_{i} \mathrel{\text{ := }} G\left\lbrack  {E}_{i}\right\rbrack\) ，其中 \({E}_{i}\) 是 \({f}_{i},i = 1,2\) 的支撑集。因 \(f\) 非零，故 \(G = {G}_{1} \cup  {G}_{2}\) 。此外， \({f}_{i}\) 是 \({G}_{i}\) 在 \({\mathbb{Z}}_{{k}_{i}},i = 1,2\) 上的无处零环流。再次应用定理21.3可得: \(G = {G}_{1} \cup  {G}_{2}\) 当且仅当 \({G}_{i}\) 存在 \({k}_{i}\) -流， \(i = 1,2\) 。逆命题通过逆向推导上述论证得证。
+\end{tcolorbox}
+
+The following consequence of Theorem 21.9 is implicit in the work of Jaeger (1976) and Kilpatrick (1975).
+
+\begin{tcolorbox}
+定理21.9的下列结论隐含在Jaeger(1976)和Kilpatrick(1975)的研究中。
+\end{tcolorbox}
+
+Corollary 21.10 A graph admits a \({2}^{k}\) -flow if and only if it admits a covering by \(k\) even subgraphs.
+
+\begin{tcolorbox}
+推论21.10 图存在 \({2}^{k}\) -流当且仅当该图可被 \(k\) 个偶子图覆盖。
+\end{tcolorbox}
+
+Proof Apply Theorem 21.9 recursively, with \({k}_{i} = 2,1 \leq  i \leq  k\) , and invoke Theorem 21.4.
+
+\begin{tcolorbox}
+证明 递归应用定理21.9(令 \({k}_{i} = 2,1 \leq  i \leq  k\) )并调用定理21.4即可得证。
+\end{tcolorbox}
+
+Matthews (1978) gave a proof of Corollary 21.10 by describing a bijection between \({2}^{k}\) -flows and coverings by \(k\) -tuples of even subgraphs.
+
+\begin{tcolorbox}
+Matthews(1978)通过建立 \({2}^{k}\) -流与偶子图 \(k\) 元组覆盖之间的双射关系，给出了推论21.10的证明。
+\end{tcolorbox}
+
+Corollary 21.10 implies, in particular, that a graph has a 4-flow if and only if it has a covering by two even subgraphs. In the case of cubic graphs, this condition may be expressed in terms of edge colourings because a cubic graph has a covering by two even subgraphs if and only if it is 3-edge-colourable (Exercise 17.3.4a). Thus, as a consequence of the case \(k = 2\) of Corollary 21.10, we have:
+
+\begin{tcolorbox}
+推论21.10特别指出，当且仅当图能被两个偶子图覆盖时，该图才具有4-流。对于三次图而言，这一条件可通过边着色来表达——因为三次图能被两个偶子图覆盖的充要条件是其可3-边着色(习题17.3.4a)。因此，作为推论21.10中 \(k = 2\) 情形的直接推论，我们得到:
+\end{tcolorbox}
+
+Theorem 21.11 A cubic graph admits a 4-flow if and only if it is 3-edge-colourable.
+
+\begin{tcolorbox}
+定理21.11 当且仅当三次图可3-边着色时，该图才允许存在4-流。
+\end{tcolorbox}
+
+The Petersen graph, being cubic but not 3-edge-colourable, therefore has no 4-flow. As noted earlier, this implies that its flow number is equal to five.
+
+\begin{tcolorbox}
+彼得森图作为三次图却不可3-边着色，因此不存在4-流。如前所述，这意味着其流数等于五。
+\end{tcolorbox}
+
+The foregoing discussion reveals a close connection between cycle covers and integer flows in graphs. Jaeger (1985) found a still stronger link, between orientable cycle double covers and integer flows. Recall that a cycle double cover of a graph is orientable if its members can be oriented as directed cycles so that, taken together, they traverse each edge once in each direction. For instance, the cycle double cover of the cube given in Figure 3.8 is orientable, as shown in Figure 21.3. A double cover by even subgraphs is likewise said to be orientable if its members can be decomposed to form an orientable cycle double cover. Jaeger (1985) proved the following theorem.
+
+\begin{tcolorbox}
+上述讨论揭示了图的圈覆盖与整数流之间存在紧密联系。Jaeger(1985)发现了可定向双圈覆盖与整数流之间更强的关联。需注意，当图的双圈覆盖中各成员能定向为有向圈，且共同作用时使每条边在正反方向各经过一次，则称该覆盖为可定向。例如图3.8所示立方体的双圈覆盖即为可定向，如图21.3所示。类似地，若偶子图构成的双覆盖可分解形成可定向双圈覆盖，则称其为可定向。Jaeger(1985)证明了以下定理。
+\end{tcolorbox}
+
+\begin{center}
+\includegraphics[width=0.4\textwidth]{images/bo_d31e24n7aajc738tfcjg_467_543_177_451_460_0.jpg}
+\end{center}
+\hspace*{3em} 
+
+Fig. 21.3. An oriented cycle double cover of the cube
+
+\begin{tcolorbox}
+图21.3 立方体的一个定向双圈覆盖
+\end{tcolorbox}
+
+Theorem 21.12 Every graph which admits an orientable double cover by \(k\) even subgraphs admits a \(k\) -flow.
+
+\begin{tcolorbox}
+定理21.12 每个具有 \(k\) 偶子图可定向双覆盖的图都存在 \(k\) -流。
+\end{tcolorbox}
+
+Proof Let \(\left\{  {{C}_{i} : 1 \leq  i \leq  k}\right\}\) be an orientable double cover of \(G\) by \(k\) even subgraphs and let \({f}_{i}\) be the positive 2-flow on an even orientation \({D}_{i}\) of \({C}_{i}\) . Now consider a fixed orientation \(D\) of \(G\) and, for \(1 \leq  i \leq  k\) , let \({g}_{i}\) denote the function on \(A\left( D\right)\) such that
+
+\begin{tcolorbox}
+证明 设 \(\left\{  {{C}_{i} : 1 \leq  i \leq  k}\right\}\) 是 \(G\) 的 \(k\) 偶子图构成的可定向双覆盖， \({f}_{i}\) 为 \({C}_{i}\) 的偶定向 \({D}_{i}\) 上的正2-流。现考虑 \(G\) 的固定定向 \(D\) ，对于 \(1 \leq  i \leq  k\) ，令 \({g}_{i}\) 表示 \(A\left( D\right)\) 上的函数满足:
+\end{tcolorbox}
+
+\[
+{g}_{i}\left( a\right)  \mathrel{\text{ := }} \begin{cases} {f}_{i}\left( a\right) , & \text{ if }a \in  A\left( {D}_{i}\right) \\   - {f}_{i}\left( a\right) , & \text{ if }\overleftarrow{a} \in  A\left( {D}_{i}\right) \\  0, & \text{ otherwise } \end{cases}
+\]
+
+where ’ \(a\) denotes the arc obtained by reversing the orientation of \(a\) . Then \(g \mathrel{\text{ := }}\)  \(\mathop{\sum }\limits_{{i = 1}}^{k}i{g}_{i}\) is a \(k\) -flow on \(G\) .
+
+\begin{tcolorbox}
+其中' \(a\) '表示 \(a\) 方向反转所得的弧。则 \(g \mathrel{\text{ := }}\)  \(\mathop{\sum }\limits_{{i = 1}}^{k}i{g}_{i}\) 构成 \(G\) 上的 \(k\) -流。
+\end{tcolorbox}
+
+\section*{Exercises}
+
+\begin{tcolorbox}
+\section*{习题}
+\end{tcolorbox}
+
+\section*{\(\star  \mathbf{{21.2.1}}\) Show that:}
+
+\begin{tcolorbox}
+\section*{\(\star  \mathbf{{21.2.1}}\) 证明:}
+\end{tcolorbox}
+
+a) if a graph \(G\) has a \(k\) -flow, then some orientation of \(G\) has a positive \(k\) -flow,
+
+\begin{tcolorbox}
+a) 若图 \(G\) 存在 \(k\) -流，则 \(G\) 的某定向存在正 \(k\) -流；
+\end{tcolorbox}
+
+b) a connected digraph has a positive \(k\) -flow for some \(k \geq  1\) if and only if it is strongly connected.
+
+\begin{tcolorbox}
+b) 连通有向图存在某 \(k \geq  1\) 的正 \(k\) -流当且仅当其强连通。
+\end{tcolorbox}
+
+\(\star  \mathbf{{21}.{2.2}}\) Show that any graph which admits a 2-flow is even.
+
+\begin{tcolorbox}
+\(\star  \mathbf{{21}.{2.2}}\) 证明任何具有2-流的图均为偶图。
+\end{tcolorbox}
+
+21.2.3 Let \(G\) be a 2-edge-connected graph, and let \(e\) be an edge of \(G\) . If \(G \smallsetminus  e\) has a \(k\) -flow, show that \(G\) has a \(\left( {k + 1}\right)\) -flow. (C.Q.Zhang)
+
+\begin{tcolorbox}
+21.2.3 设 \(G\) 为2-边连通图， \(e\) 为其边。若 \(G \smallsetminus  e\) 存在 \(k\) -流，证明 \(G\) 存在 \(\left( {k + 1}\right)\) -流。(张存铨)
+\end{tcolorbox}
+
+\(\star  \mathbf{{21.2.4}}\) Deduce from Theorem 21.6 that, for any graph \(G\) , the function \(F\left( {G,\Gamma }\right)\) is a polynomial in the order of \(\Gamma\) .
+
+\begin{tcolorbox}
+\(\star  \mathbf{{21.2.4}}\) 由定理21.6推导:对任意图 \(G\) ，函数 \(F\left( {G,\Gamma }\right)\) 是 \(\Gamma\) 阶数的多项式。
+\end{tcolorbox}
+
+21.2.5 Show that every hamiltonian graph has a 4-flow.
+
+\begin{tcolorbox}
+21.2.5 证明每个哈密顿图都存在4-流。
+\end{tcolorbox}
+
+21.2.6 Determine the flow polynomials of:
+
+\begin{tcolorbox}
+21.2.6 求下列图的流多项式:
+\end{tcolorbox}
+
+a) the wheel \({W}_{n},n \geq  3\) ,
+
+\begin{tcolorbox}
+a) 轮图 \({W}_{n},n \geq  3\) ；
+\end{tcolorbox}
+
+b) the complete graph \({K}_{5}\) .
+
+\begin{tcolorbox}
+b) 完全图 \({K}_{5}\) 。
+\end{tcolorbox}
+
+\(\star  \mathbf{{21.2}.}\) Let \(G\) be a graph and let \({k}_{1}\) and \({k}_{2}\) be integers, where \({k}_{i} \geq  2,i = 1,2\) . Prove that \(G\) has a \({k}_{1}{k}_{2}\) -flow if and only if there is a subgraph \(F\) of \(G\) such that \(F\) has a \({k}_{1}\) -flow and \(G/F\) has a \({k}_{2}\) -flow.
+
+\begin{tcolorbox}
+\(\star  \mathbf{{21.2}.}\) 设 \(G\) 为一个图， \({k}_{1}\) 和 \({k}_{2}\) 为整数，其中 \({k}_{i} \geq  2,i = 1,2\) 。证明 \(G\) 存在 \({k}_{1}{k}_{2}\) -流当且仅当存在 \(G\) 的子图 \(F\) ，使得 \(F\) 具有 \({k}_{1}\) -流且 \(G/F\) 具有 \({k}_{2}\) -流。
+\end{tcolorbox}
+
+\[
+\text{ \_\_\_\_\_22\_\_\_\_\_ }
+\]
+
+21.2.8 Using Hoffman’s Circulation Theorem (20.9), show that a graph \(G\) admits a \(k\) -flow if and only if it has an orientation \(D\) such that \({d}^{ - }\left( X\right)  \leq  \left( {k - 1}\right) {d}^{ + }\left( X\right)\) for all subsets \(X\) of \(V\) .
+
+\begin{tcolorbox}
+21.2.8 运用霍夫曼环流定理(20.9)，证明图 \(G\) 存在 \(k\) -流当且仅当它存在一个定向 \(D\) ，使得对于 \(V\) 的所有子集 \(X\) 满足 \({d}^{ - }\left( X\right)  \leq  \left( {k - 1}\right) {d}^{ + }\left( X\right)\) 。
+\end{tcolorbox}
+
+21.2.9 A \(\left( {k + l}\right)\) -regular graph is(k, l)-orientable if it has an orientation in which each indegree (and each outdegree) is either \(k\) or \(l\) .
+
+\begin{tcolorbox}
+21.2.9 若 \(\left( {k + l}\right)\) -正则图存在一个定向使得每个入度(及出度)为 \(k\) 或 \(l\) ，则称其为(k, l)-可定向的。
+\end{tcolorbox}
+
+a) Suppose that \(k \geq  l\) . Show that a loopless \(\left( {k + l}\right)\) -regular graph \(G\) is(k, l)- orientable if and only if there is a partition(X, Y)of \(V\) such that, for every subset \(S\) of \(V\) ,
+
+\begin{tcolorbox}
+a) 假设 \(k \geq  l\) 。证明无环 \(\left( {k + l}\right)\) -正则图 \(G\) 是(k, l)-可定向的当且仅当存在 \(V\) 的划分(X, Y)，使得对于 \(V\) 的每个子集 \(S\) 满足:
+\end{tcolorbox}
+
+\[
+d\left( S\right)  \geq  \left( {k - l}\right) \left( {\left| {S \cap  X}\right|  - \left| {S \cap  Y}\right| }\right)
+\]
+
+b) Deduce that every(k, l)-orientable graph, where \(k > l\) , is also \(\left( {k - 1,l + 1}\right)\) - orientable.
+
+\begin{tcolorbox}
+b) 推导出当 \(k > l\) 时，每个(k, l)-可定向图也是 \(\left( {k - 1,l + 1}\right)\) -可定向的。
+\end{tcolorbox}
+
+21.2.10 Let \(f\) be a positive \(k\) -flow on a digraph \(D\) . Set \(S \mathrel{\text{ := }} \{ a \in  A : f\left( a\right)  = k - 1\}\) .
+
+\begin{tcolorbox}
+21.2.10 设 \(f\) 为有向图 \(D\) 上的正 \(k\) -流。令 \(S \mathrel{\text{ := }} \{ a \in  A : f\left( a\right)  = k - 1\}\) 。
+\end{tcolorbox}
+
+a) i) Show that there is a(k - 1)-flow \({f}^{\prime }\) on \(D \smallsetminus  S\) such that \({f}^{\prime }\left( a\right)  \equiv  f\left( a\right) ({\;\operatorname{mod}\;k} -\) 1) for all \(a \in  A \smallsetminus  S\) .
+
+\begin{tcolorbox}
+a) i) 证明存在 \(D \smallsetminus  S\) 上的(k-1)-流 \({f}^{\prime }\) ，使得对所有 \(a \in  A \smallsetminus  S\) 满足 \({f}^{\prime }\left( a\right)  \equiv  f\left( a\right) ({\;\operatorname{mod}\;k} -\) 1)。
+\end{tcolorbox}
+
+ii) Deduce that there is a positive 2-flow on \(D\) whose support contains \(S\) . b) Deduce from (a) that \(f\) can be expressed as a sum of \(k - 1\) positive 2-flows on \(D.\;\) (C.H.C. Little, W.T. Tutte, and D.H. Younger)
+
+\begin{tcolorbox}
+ii) 推导出 \(D\) 上存在一个正2-流，其支撑集包含 \(S\) 。b) 由(a)推导出 \(f\) 可表示为 \(D.\;\) 上 \(k - 1\) 个正2-流之和(C.H.C. Little, W.T. Tutte, D.H. Younger)
+\end{tcolorbox}
+
+21.2.11 a) Show that if \(G\) and \(H\) are disjoint, then \(Q\left( {G \cup  H,x}\right)  = Q\left( {G,x}\right) Q\left( {H,x}\right)\) .
+
+\begin{tcolorbox}
+21.2.11 a) 证明若 \(G\) 与 \(H\) 不相交，则 \(Q\left( {G \cup  H,x}\right)  = Q\left( {G,x}\right) Q\left( {H,x}\right)\) 。
+\end{tcolorbox}
+
+b) Deduce that the flow polynomial of a graph is equal to the product of the flow polynomials of its components.
+
+\begin{tcolorbox}
+b) 推导出图的流多项式等于其各连通分支流多项式的乘积。
+\end{tcolorbox}
+
+\section*{21.2 .12}
+
+a) Let \(D\) be a digraph, \(T\) a maximal forest of \(D\) , and \(\Gamma\) a finite additive abelian group. Show that any mapping from \(A\left( D\right)  \smallsetminus  A\left( T\right)\) to \(\Gamma\) extends to a unique circulation in \(D\) over \(\Gamma\) .
+
+\begin{tcolorbox}
+a) 设 \(D\) 为有向图， \(T\) 是 \(D\) 的极大森林， \(\Gamma\) 为有限加法阿贝尔群。证明任何从 \(A\left( D\right)  \smallsetminus  A\left( T\right)\) 到 \(\Gamma\) 的映射都可唯一延拓为 \(D\) 上关于 \(\Gamma\) 的环流。
+\end{tcolorbox}
+
+b) Deduce that the number of circulations in \(D\) over \(\Gamma\) is \({k}^{m - n + c}\) , where \(k\) is the order of \(\Gamma\) .
+
+\begin{tcolorbox}
+b) 推导出 \(D\) 上关于 \(\Gamma\) 的环流数量为 \({k}^{m - n + c}\) ，其中 \(k\) 是 \(\Gamma\) 的阶数。
+\end{tcolorbox}
+
+\section*{21.2 .13}
+
+a) Let \(a\) be an arc of a digraph \(D\) . Show that:
+
+\begin{tcolorbox}
+a) 设 \(a\) 为有向图 \(D\) 的一条弧。证明:
+\end{tcolorbox}
+
+i) a function on \(A \smallsetminus  a\) is a circulation in \(D/a\) if and only if it is the restriction to \(A \smallsetminus  a\) of a circulation in \(D\) ,
+
+\begin{tcolorbox}
+i) \(A \smallsetminus  a\) 上的函数是 \(D/a\) 中的环流当且仅当它是 \(D\) 中某环流在 \(A \smallsetminus  a\) 上的限制。
+\end{tcolorbox}
+
+ii) if \(a\) is a link of \(D\) and \({f}^{\prime }\) is a circulation in \(D/a\) , then there is a unique circulation \(f\) in \(D\) such that \({f}^{\prime }\) is the restriction of \(f\) to \(A \smallsetminus  a\) .
+
+\begin{tcolorbox}
+ii) 若 \(a\) 是 \(D\) 的链接且 \({f}^{\prime }\) 是 \(D/a\) 中的环流，则存在 \(D\) 中唯一的环流 \(f\) ，使得 \({f}^{\prime }\) 是 \(f\) 在 \(A \smallsetminus  a\) 上的限制。
+\end{tcolorbox}
+
+b) Let \(G\) be a graph and let \(\Gamma\) be an additive abelian group of order \(k\) . For a subset \(S\) of \(E\) , let \(c\left( S\right)\) denote the number of components of the spanning subgraph of \(G\) with edge set \(S\) .
+
+\begin{tcolorbox}
+b) 设 \(G\) 为图， \(\Gamma\) 为阶数 \(k\) 的加法阿贝尔群。对于 \(E\) 的子集 \(S\) ，令 \(c\left( S\right)\) 表示以 \(S\) 为边集的 \(G\) 生成子图的分支数。
+\end{tcolorbox}
+
+i) Show that the number of nowhere-zero circulations in \(G\) over \(\Gamma\) is equal to \(\mathop{\sum }\limits_{{S \subset  A}}{\left( -1\right) }^{m - \left| S\right| }{k}^{\left| S\right|  - n + c\left( S\right) }\) .
+
+\begin{tcolorbox}
+i) 证明 \(G\) 上在 \(\Gamma\) 中的无处零环流数等于 \(\mathop{\sum }\limits_{{S \subset  A}}{\left( -1\right) }^{m - \left| S\right| }{k}^{\left| S\right|  - n + c\left( S\right) }\) 。
+\end{tcolorbox}
+
+ii) Conclude that \(Q\left( {G,x}\right)  = \mathop{\sum }\limits_{{S \subseteq  E}}{\left( -1\right) }^{m - \left| S\right| }{x}^{\left| S\right|  - n + c\left( S\right) }\) . (W.T. TUTTE)
+
+\begin{tcolorbox}
+ii) 由此可推出 \(Q\left( {G,x}\right)  = \mathop{\sum }\limits_{{S \subseteq  E}}{\left( -1\right) }^{m - \left| S\right| }{x}^{\left| S\right|  - n + c\left( S\right) }\) 。(W.T. 塔特)
+\end{tcolorbox}
+
+\section*{21.3 Tutte's Flow Conjectures}
+
+\begin{tcolorbox}
+\section*{21.3 塔特流猜想}
+\end{tcolorbox}
+
+Tutte (1954a, 1966b, 1972) proposed three celebrated conjectures on integer flows. They are arguably the most significant problems in the whole of graph theory.
+
+\begin{tcolorbox}
+塔特(1954a, 1966b, 1972)提出了关于整数流的三个著名猜想，它们堪称图论领域最具重要意义的问题。
+\end{tcolorbox}
+
+THE FIVE-FLOW CONJECTURE
+
+\begin{tcolorbox}
+五流猜想
+\end{tcolorbox}
+
+Conjecture 21.13 Every 2-edge-connected graph admits a 5-flow.
+
+\begin{tcolorbox}
+猜想21.13 每个2-边连通图都存在5-流。
+\end{tcolorbox}
+
+If true, then by Theorems 21.2 and 21.3 this conjecture would be a generalization of the Five-Colour Theorem (11.6). There has been essentially no progress on this problem. Theorem 21.12 suggests the following conjecture, formulated independently by Archdeacon (1984) and Jaeger (1988), which is a common generalization of the Five-Flow Conjecture and the Cycle Double Cover Conjecture (3.9).
+
+\begin{tcolorbox}
+若该猜想成立，则根据定理21.2和21.3，它将构成五色定理(11.6)的推广。该问题迄今基本无进展。定理21.12引出了下述猜想——由阿奇迪肯(1984)和耶格(1988)分别独立提出，是五流猜想与循环双覆盖猜想(3.9)的共同推广。
+\end{tcolorbox}
+
+Conjecture 21.14 Every 2-edge-connected graph admits an orientable double cover by five even subgraphs.
+
+\begin{tcolorbox}
+猜想21.14 每个2-边连通图都可由五个偶子图构成可定向双覆盖。
+\end{tcolorbox}
+
+The second of Tutte's three conjectures seeks to generalize the Four-Colour Conjecture.
+
+\begin{tcolorbox}
+塔特三大猜想中的第二个旨在推广四色猜想。
+\end{tcolorbox}
+
+The Four-Flow Conjecture
+
+\begin{tcolorbox}
+四流猜想
+\end{tcolorbox}
+
+Conjecture 21.15 Every 2-edge-connected graph with no Petersen graph minor admits a 4-flow.
+
+\begin{tcolorbox}
+猜想21.15 不含彼得森图子式的2-边连通图都存在4-流。
+\end{tcolorbox}
+
+For cubic graphs, this conjecture has been proved by N. Robertson, D. Sanders, P. D. Seymour and R. Thomas \({}^{1}\) , using a similar approach to the one employed to establish the Four-Colour Theorem (described in Section 15.2). By Theorem 21.11, this special case is equivalent to yet another conjecture of Tutte (1966b), namely that every 2-edge-connected cubic graph with no Petersen graph minor is 3-edge-colourable.
+
+\begin{tcolorbox}
+对于三次图，该猜想已被N.罗伯逊、D.桑德斯、P.D.西摩和R.托马斯 \({}^{1}\) 证明，其证明思路与确立四色定理的方法类似(见15.2节)。根据定理21.11，这一特例等价于塔特(1966b)的另一猜想:每个不含彼得森图子式的2-边连通三次图都是3-边可着色的。
+\end{tcolorbox}
+
+Tutte's third conjecture, if true, would generalize Grötzsch's Theorem (15.10).
+
+\begin{tcolorbox}
+塔特的第三个猜想若成立，将推广格勒奇定理(15.10)。
+\end{tcolorbox}
+
+THE THREE-FLOW CONJECTURE
+
+\begin{tcolorbox}
+三流猜想
+\end{tcolorbox}
+
+Conjecture 21.16 Every 2-edge-connected graph without 3-edge cuts admits a 3-flow.
+
+\begin{tcolorbox}
+猜想21.16 每个无3边割的2边连通图都允许存在3流。
+\end{tcolorbox}
+
+Although Tutte's flow conjectures are about 2-edge-connected graphs, all three may be restricted to 3-edge-connected graphs (Exercise 21.3.5). Moreover, because the Three-Flow Conjecture only concerns graphs without 3-edge cuts, it can be reformulated as: every 4-edge-connected graph admits a 3-flow. It is not even known whether there exists any integer \(k\) such that every \(k\) -edge-connected graph admits a 3-flow. This weaker version of the Three-Flow Conjecture was proposed by Jaeger (1979). However, as we prove in Section 21.5, every 4-edge-connected graph has a 4-flow.
+
+\begin{tcolorbox}
+虽然塔特(Tutte)的流猜想针对的是2边连通图，但所有三个猜想都可限制在3边连通图范围内(练习21.3.5)。此外，由于三流猜想仅涉及无3边割的图，可重新表述为:每个4边连通图都允许存在3流。目前甚至尚未证实是否存在某个整数 \(k\) 使得每个 \(k\) 边连通图都允许存在3流。这个三流猜想的弱化版本由耶格(Jaeger)于1979年提出。但正如我们在21.5节所证明的，每个4边连通图都存在4流。
+\end{tcolorbox}
+
+\section*{Exercises}
+
+\begin{tcolorbox}
+\section*{练习题}
+\end{tcolorbox}
+
+21.3.1 Let \(G\) be a graph and let \({G}^{\prime }\) be a graph obtained from \(G\) by splitting off two edges. Show that if \({G}^{\prime }\) admits a \(k\) -flow then so does \(G\) .
+
+\begin{tcolorbox}
+21.3.1 设 \(G\) 为图， \({G}^{\prime }\) 是通过对 \(G\) 进行两条边分裂操作得到的图。证明若 \({G}^{\prime }\) 允许 \(k\) 流，则 \(G\) 也允许。
+\end{tcolorbox}
+
+\begin{center}
+\includegraphics[width=0.3\textwidth]{images/bo_d31e24n7aajc738tfcjg_470_571_1485_395_50_0.jpg}
+\end{center}
+\hspace*{3em} 
+
+\section*{21.3.2}
+
+a) Let \(G\) be a 2-edge-connected graph with no 3-edge cut, and let \(v\) be a vertex of \(G\) whose degree is not equal to five. Show that some pair of edges incident with \(v\) may be split off so that the resulting graph is 2-edge-connected and has no 3-edge cut.
+
+\begin{tcolorbox}
+a) 设 \(G\) 为无3边割的2边连通图， \(v\) 是 \(G\) 中度数不等于五的顶点。证明存在与 \(v\) 关联的某对边可被分裂，使得所得图保持2边连通且无3边割。
+\end{tcolorbox}
+
+b) Deduce that the Three-Flow Conjecture (21.16) is equivalent to the statement that every 4-edge-connected 5-regular graph has a 3-flow.
+
+\begin{tcolorbox}
+b) 推导得出:三流猜想(21.16)等价于"每个4边连通的5正则图都存在3流"这一命题。
+\end{tcolorbox}
+
+21.3.3 Show that every 2-edge-connected graph with no \({K}_{3,3}\) -minor admits a 4- flow.
+
+\begin{tcolorbox}
+21.3.3 证明每个无 \({K}_{3,3}\) 子式的2边连通图都允许存在4流。
+\end{tcolorbox}
+
+\customfootnote{
+
+\({}^{1}\) The proof consists of five papers by various subsets of these authors, of which only one, Robertson et al. (1997b), has so far appeared in print.
+
+\begin{tcolorbox}
+\({}^{1}\) 该证明由这些作者的不同组合撰写的五篇论文构成，其中仅罗伯逊(Robertson)等人(1997b)的论文已正式发表。
+\end{tcolorbox}
+
+}
+
+21.3.4 Let \(G\) be a 2-edge-connected graph and let(X, Y)be a nontrivial partition of \(V\) . Show that:
+
+\begin{tcolorbox}
+21.3.4 设 \(G\) 为2边连通图，(X, Y)是 \(V\) 的非平凡划分。证明:
+\end{tcolorbox}
+
+\[
+Q\left( {G,x}\right)  = \frac{Q\left( {G/X,x}\right)  \cdot  Q\left( {G/Y,x}\right) }{x - 1}\text{ if }d\left( X\right)  = 2
+\]
+
+\[
+Q\left( {G,x}\right)  = \frac{Q\left( {G/X,x}\right)  \cdot  Q\left( {G/Y,x}\right) }{\left( {x - 1}\right) \left( {x - 2}\right) }\text{ if }d\left( X\right)  = 3
+\]
+
+(K. Sekine and C.-Q. Zhang)
+
+\begin{tcolorbox}
+(关根和与张庆启)
+\end{tcolorbox}
+
+\(\star  \mathbf{{21.3.5}}\) Show that:
+
+\begin{tcolorbox}
+\(\star  \mathbf{{21.3.5}}\) 证明:
+\end{tcolorbox}
+
+a) it suffices to prove the Three-Flow, Four-Flow, and Five-Flow Conjectures for 3-edge-connected graphs,
+
+\begin{tcolorbox}
+a) 只需对3边连通图证明三流、四流和五流猜想即可，
+\end{tcolorbox}
+
+b) for \(k \geq  6\) , every 2-edge-connected graph admits a \(k\) -flow if and only if every 3-edge-connected graph admits a \(k\) -flow.
+
+\begin{tcolorbox}
+b) 对于 \(k \geq  6\) ，每个2边连通图允许 \(k\) 流当且仅当每个3边连通图允许 \(k\) 流。
+\end{tcolorbox}
+
+21.3.6 Let \(k\) be a positive integer. A digraph \(D\) is said to be \(\left( {\;\operatorname{mod}\;k}\right)\) -balanced if \({d}^{ - }\left( v\right)  \equiv  {d}^{ + }\left( v\right) \left( {\;\operatorname{mod}\;k}\right)\) . Show that:
+
+\begin{tcolorbox}
+21.3.6 设 \(k\) 为正整数。若有向图 \(D\) 满足 \({d}^{ - }\left( v\right)  \equiv  {d}^{ + }\left( v\right) \left( {\;\operatorname{mod}\;k}\right)\) ，则称其为 \(\left( {\;\operatorname{mod}\;k}\right)\) 平衡的。证明:
+\end{tcolorbox}
+
+a) the Three-Flow Conjecture is true if and only if every 4-edge-connected graph admits a (mod 3)-balanced orientation,
+
+\begin{tcolorbox}
+a) 三流猜想成立当且仅当每个4边连通图都存在(mod 3)平衡定向，
+\end{tcolorbox}
+
+b) the Five-Flow Conjecture is true if and only if every 8-edge-connected graph admits a (mod 5)-balanced orientation. (F. JAEGER)
+
+\begin{tcolorbox}
+b) 五流猜想成立当且仅当每个8边连通图都存在(mod 5)平衡定向。(F·耶格)
+\end{tcolorbox}
+
+\section*{21.4 Edge-Disjoint Spanning Trees}
+
+\begin{tcolorbox}
+\section*{21.4 边不交生成树}
+\end{tcolorbox}
+
+In the previous section, we saw that a graph has a \({2}^{k}\) -flow if and only if it has a covering by \(k\) even subgraphs (Corollary 21.10). This prompts one to ask which graphs have coverings by few even subgraphs. For instance, a graph which contains a Hamilton cycle or two edge-disjoint spanning trees has such a covering (Exercises 4.3.9 and 4.3.10).
+
+\begin{tcolorbox}
+前文已证明，当且仅当图能被 \(k\) 个偶子图覆盖时，才存在 \({2}^{k}\) 流(推论21.10)。这引发了对"哪些图可被少量偶子图覆盖"的探讨。例如，含哈密顿回路或两棵边不交生成树的图即满足该条件(习题4.3.9与4.3.10)。
+\end{tcolorbox}
+
+Motivated by the latter observation, we consider here the problem of determining the maximum possible number of edge-disjoint spanning trees in a graph. According to Theorem 4.6, a graph has a spanning tree if and only if it is connected, that is, if and only if \(\partial \left( X\right)  \neq  \varnothing\) for every nonempty proper subset \(X\) of \(V\) . Thus a graph has a spanning tree if and only if, for every partition of its vertex set into two nonempty parts, there is an edge with one end in each part. Generalizing this result, we present a necessary and sufficient condition for a graph to contain \(k\) edge-disjoint spanning trees, where \(k\) is an arbitrary positive integer. This fundamental structural theorem, found independently by Nash-Williams (1961) and Tutte (1961a), has a number of important applications, in particular to flows. These are described in the next section.
+
+\begin{tcolorbox}
+基于后者，我们研究图中边不交生成树的最大可能数量。定理4.6指出，图存在生成树当且仅当其连通，即对顶点集 \(V\) 的每个非空真子集 \(X\) 都有 \(\partial \left( X\right)  \neq  \varnothing\) 。推广该结论，我们给出图包含 \(k\) 棵边不交生成树的充要条件。这个由Nash-Williams(1961)和Tutte(1961a)独立证明的基础定理，在流论等领域有重要应用。
+\end{tcolorbox}
+
+\section*{THE NASH-WILLIAMS-TUTTE THEOREM}
+
+\begin{tcolorbox}
+\section*{纳什-威廉姆斯-塔特定理}
+\end{tcolorbox}
+
+Recall that the graph obtained from a graph \(G\) by shrinking a subset \(X\) of the vertex set \(V\) of \(G\) is denoted \(G/X\) . We may extend this shrinking operation to partitions of \(V\) , as follows. Given a partition \(\mathcal{P} = \left\{  {{V}_{1},{V}_{2},\ldots ,{V}_{p}}\right\}\) of \(V\) into nonempty parts, we shrink \(\mathcal{P}\) by shrinking each set \({V}_{i},1 \leq  i \leq  p\) , and we denote the resulting \(p\) -vertex graph by \(G/\mathcal{P}\) . Note that \(G/\mathcal{P}\) might have multiple edges, even if \(G\) is simple, but not loops.
+
+\begin{tcolorbox}
+将图 \(G\) 的顶点集 \(V\) 按划分 \(\mathcal{P} = \left\{  {{V}_{1},{V}_{2},\ldots ,{V}_{p}}\right\}\) 收缩时，每个非空子集 \({V}_{i},1 \leq  i \leq  p\) 被收缩为超顶点，所得 \(p\) 阶图记作 \(G/\mathcal{P}\) 。注意即使 \(G\) 是简单图， \(G/\mathcal{P}\) 也可能含平行边(但无自环)。
+\end{tcolorbox}
+
+Suppose now that \(G\) is connected, and consider a spanning tree \(T\) of \(G\) and a partition \(\mathcal{P}\) of \(V\) . Because \(T\) is connected, so is \(T/\mathcal{P}\) . Therefore, \(e\left( {T/\mathcal{P}}\right)  \geq  \left| \mathcal{P}\right|  - 1\) , where \(\left| \mathcal{P}\right|\) denotes the number of parts of \(\mathcal{P}\) . Moreover, if \(G\) has \(k\) edge-disjoint spanning trees, then this inequality is valid for each of them, and so \(e\left( {G/\mathcal{P}}\right)  \geq\)  \(k\left( {\left| \mathcal{P}\right|  - 1}\right)\) . Consequently, a necessary condition for a graph \(G\) to have \(k\) edge-disjoint spanning trees is that this inequality hold for all partitions \(\mathcal{P}\) of \(V\) . What Nash-Williams and Tutte proved is that this condition is also sufficient. The proof we give here is due to Frank (1978).
+
+\begin{tcolorbox}
+对于连通图 \(G\) 及其生成树 \(T\) ，任意顶点划分 \(\mathcal{P}\) 满足 \(e\left( {T/\mathcal{P}}\right)  \geq  \left| \mathcal{P}\right|  - 1\) ( \(\left| \mathcal{P}\right|\) 为划分数)。若存在 \(k\) 棵边不交生成树，则需满足 \(e\left( {G/\mathcal{P}}\right)  \geq\)  \(k\left( {\left| \mathcal{P}\right|  - 1}\right)\) 。Nash-Williams和Tutte证明该条件也是充分的，下文采用Frank(1978)的证明方法。
+\end{tcolorbox}
+
+\section*{Theorem 21.17 The NASH-WILLIAMS-TUTTE THEOREM}
+
+\begin{tcolorbox}
+\section*{定理21.17 纳什-威廉姆斯-塔特定理}
+\end{tcolorbox}
+
+A graph \(G\) has \(k\) edge-disjoint spanning trees if and only if, for every partition \(\mathcal{P}\) of \(V\) into nonempty parts,
+
+\begin{tcolorbox}
+图 \(G\) 存在 \(k\) 棵边不交生成树，当且仅当对其顶点集 \(V\) 的每个非空划分 \(\mathcal{P}\) 满足:
+\end{tcolorbox}
+
+\[
+e\left( {G/\mathcal{P}}\right)  \geq  k\left( {\left| \mathcal{P}\right|  - 1}\right)  \tag{21.1}
+\]
+
+Proof We have already shown that (21.1) is a necessary condition for \(G\) to have \(k\) edge-disjoint spanning trees. It remains to establish its sufficiency. We do so by proving that if condition (21.1) holds, then some orientation of \(G\) has \(k\) edge-disjoint spanning branchings rooted at some vertex \(x\) . By virtue of Theorem 19.13, it suffices to show that \(G\) has an orientation \(D\) satisfying condition (19.6). On taking complements, we may state this condition in the equivalent form:
+
+\begin{tcolorbox}
+必要性已证，现证充分性。若条件(21.1)成立，则存在 \(G\) 的某个定向包含 \(k\) 棵以 \(x\) 为根的边不交生成分支树。根据定理19.13，只需构造满足等价条件(19.6)的定向 \(D\) 即可。
+\end{tcolorbox}
+
+\[
+{d}^{ - }\left( X\right)  \geq  k\text{ , for every nonempty subset }X\text{ of }V \smallsetminus  \{ x\}  \tag{21.2}
+\]
+
+Because no family of \(k\) edge-disjoint spanning trees can use more than \(k\) parallel edges, we may assume that each edge of \(G\) has multiplicity at most \(k\) .
+
+\begin{tcolorbox}
+由于任何 \(k\) 边不相交生成树族最多只能使用 \(k\) 条平行边，因此可假定 \(G\) 的每条边重数不超过 \(k\) 。
+\end{tcolorbox}
+
+Let \(G\) be a graph which satisfies (21.1) but does not satisfy (21.2) for any \(x \in  V\) . Subject to these conditions, let its maximum degree \(\Delta\) be as large as possible, and consider a vertex \(x\) of degree \(\Delta\) in \(G\) . Note that \(x\) is joined to some vertex \(y\) by fewer than \(k\) edges, for if \(x\) were joined to every other vertex by \(k\) edges, the desired orientation would clearly exist. We add a new edge \(e\) to \(G\) joining \(x\) and \(y\) , and set \({G}^{\prime } \mathrel{\text{ := }} G + e\) .
+
+\begin{tcolorbox}
+设 \(G\) 是满足(21.1)但对任意 \(x \in  V\) 都不满足(21.2)的图。在这些条件下，令其最大度 \(\Delta\) 尽可能大，并考虑 \(G\) 中度为 \(\Delta\) 的顶点 \(x\) 。注意到 \(x\) 与某顶点 \(y\) 的连边数少于 \(k\) ，因为若 \(x\) 与其他每个顶点都有 \(k\) 条边相连，显然会存在所需定向。我们在 \(G\) 中添加连接 \(x\) 和 \(y\) 的新边 \(e\) ，并设 \({G}^{\prime } \mathrel{\text{ := }} G + e\) 。
+\end{tcolorbox}
+
+Observe that \({G}^{\prime }\) satisfies (21.1). Therefore, by the choice of \(G\) , the graph \({G}^{\prime }\) has an orientation \({D}^{\prime }\) such that \({d}_{{D}^{\prime }}^{ - }\left( X\right)  \geq  k\) for every nonempty subset \(X\) of \(V \smallsetminus  \{ x\}\) . We may assume that \(x\) is a source of \({D}^{\prime }\) , because no arc entering \(x\) can lie in an \(x\) -branching. We denote by \(a\) the arc of \({D}^{\prime }\) obtained by orienting \(e\) , and by \(Y\) the set of all vertices reachable from \(y\) by means of directed paths in \({D}^{\prime }\) . Setting \(\bar{Y} \mathrel{\text{ := }} V \smallsetminus  Y\) , we have \(x \in  \bar{Y}\) , because \(x\) is a source of \({D}^{\prime }\) , and \(y \in  Y\) .
+
+\begin{tcolorbox}
+观察到 \({G}^{\prime }\) 满足(21.1)。因此根据 \(G\) 的选择，图 \({G}^{\prime }\) 存在定向 \({D}^{\prime }\) 使得对于 \(V \smallsetminus  \{ x\}\) 的每个非空子集 \(X\) 都有 \({d}_{{D}^{\prime }}^{ - }\left( X\right)  \geq  k\) 。可设 \(x\) 是 \({D}^{\prime }\) 的源点，因为进入 \(x\) 的弧不可能位于 \(x\) 分支中。用 \(a\) 表示定向 \(e\) 得到的弧， \(Y\) 表示 \({D}^{\prime }\) 中通过有向路径从 \(y\) 可达的所有顶点集合。设 \(\bar{Y} \mathrel{\text{ := }} V \smallsetminus  Y\) ，则有 \(x \in  \bar{Y}\) (因 \(x\) 是 \({D}^{\prime }\) 的源点)且 \(y \in  Y\) 。
+\end{tcolorbox}
+
+Call a nonempty subset \(X\) of \(V \smallsetminus  \{ x\}\) critical if \({d}_{{D}^{\prime }}^{ - }\left( X\right)  = k\) . We claim that any critical set \(X\) that meets \(Y\) is a subset of \(Y\) . Suppose, to the contrary, that both \(X \cap  Y\) and \(X \cap  \bar{Y}\) are nonempty (see Figure 21.4).
+
+\begin{tcolorbox}
+若 \({d}_{{D}^{\prime }}^{ - }\left( X\right)  = k\) ，则称 \(V \smallsetminus  \{ x\}\) 的非空子集 \(X\) 为临界集。我们断言:任何与 \(Y\) 相交的临界集 \(X\) 都是 \(Y\) 的子集。反设 \(X \cap  Y\) 和 \(X \cap  \bar{Y}\) 均非空(见图21.4)。
+\end{tcolorbox}
+
+\begin{center}
+\includegraphics[width=1.0\textwidth]{images/bo_d31e24n7aajc738tfcjg_473_193_348_1149_424_0.jpg}
+\end{center}
+\hspace*{3em} 
+
+Fig. 21.4. (a) \(k\) arcs entering \(X \cap  \bar{Y}\) ,(b) the case \(y \in  X \cap  Y\) ,(c) the case \(y \in  \bar{X} \cap  Y\)
+
+\begin{tcolorbox}
+图21.4 (a)进入 \(X \cap  \bar{Y}\) 的 \(k\) 条弧，(b) \(y \in  X \cap  Y\) 情形，(c) \(y \in  \bar{X} \cap  Y\) 情形
+\end{tcolorbox}
+
+By the definition of \(Y\) , every arc that enters \(X \cap  \bar{Y}\) must enter from \(\bar{X} \cap  \bar{Y}\) (see Figure 21.4a). There are at least \(k\) such arcs because \({d}_{{D}^{\prime }}^{ - }\left( {X \cap  \bar{Y}}\right)  \geq  k\) . If \(y \in  X \cap  Y\) , then the arc \(a = \left( {x,y}\right)\) is in \({\partial }_{{D}^{\prime }}^{ - }\left( X\right)\) also (Figure 21.4b). And if \(y \in  \bar{X} \cap  Y\) , at least one arc enters the nonempty set \(X \cap  Y\) from \(\bar{X} \cap  Y\) , by the definition of \(Y\) (Figure 21.4(c)). In either case, \({d}_{{D}^{\prime }}^{ - }\left( X\right)  > k\) , contradicting the assumption that \(X\) is critical. We conclude that \(X \subseteq  Y\) .
+
+\begin{tcolorbox}
+根据 \(Y\) 定义，进入 \(X \cap  \bar{Y}\) 的每条弧必来自 \(\bar{X} \cap  \bar{Y}\) (见图21.4a)。由于 \({d}_{{D}^{\prime }}^{ - }\left( {X \cap  \bar{Y}}\right)  \geq  k\) ，这样的弧至少有 \(k\) 条。若 \(y \in  X \cap  Y\) ，则弧 \(a = \left( {x,y}\right)\) 也在 \({\partial }_{{D}^{\prime }}^{ - }\left( X\right)\) 中(图21.4b)；若 \(y \in  \bar{X} \cap  Y\) ，根据 \(Y\) 定义，至少有一条弧从 \(\bar{X} \cap  Y\) 进入非空集 \(X \cap  Y\) (图21.4c)。两种情形下均有 \({d}_{{D}^{\prime }}^{ - }\left( X\right)  > k\) ，这与 \(X\) 为临界集的假设矛盾。故得证 \(X \subseteq  Y\) 。
+\end{tcolorbox}
+
+To complete the proof, we consider two cases.
+
+\begin{tcolorbox}
+为完成证明，我们分两种情形讨论。
+\end{tcolorbox}
+
+Case 1: There exists a vertex \(z\) in \(Y\) which belongs to no critical set. (This means that \(\left. {{d}_{{D}^{\prime }}^{ - }\left( X\right) }\right)  > k\) for every subset \(X\) of \(V \smallsetminus  \{ x\}\) which contains \(z\) .) Because \(y \in  Y\) , there exists a directed(y, z)-path \(P\) in \({D}^{\prime }\) . The digraph \(D\) obtained from \({D}^{\prime }\) by reversing the arcs of \(P\) and deleting the arc \(a\) is an orientation of \(G\) satisfying condition (21.2) (Exercise 21.4.2).
+
+\begin{tcolorbox}
+情形1:在 \(Y\) 中存在一个顶点 \(z\) 不属于任何临界集。(这意味着对于 \(V \smallsetminus  \{ x\}\) 中每个包含 \(z\) 的子集 \(X\) ，都有 \(\left. {{d}_{{D}^{\prime }}^{ - }\left( X\right) }\right)  > k\) 。)由于 \(y \in  Y\) ，在 \({D}^{\prime }\) 中存在一条有向(y, z)-路径 \(P\) 。通过反转 \(P\) 的弧并删除弧 \(a\) ，从 \({D}^{\prime }\) 得到的图 \(D\) 是满足条件(21.2)的 \(G\) 定向(习题21.4.2)。
+\end{tcolorbox}
+
+Case 2: Every vertex of \(Y\) is contained in a critical set. As in the proof of Edmonds’ Branching Theorem (19.13), one may show that the union of intersecting critical sets is critical (Exercise 21.4.1). Because every vertex of \(Y\) is contained in a critical set, and every critical set which meets \(Y\) is a subset of \(Y\) , the maximal critical sets contained in \(Y\) form a partition \(\left\{  {{Y}_{1},{Y}_{2},\ldots ,{Y}_{p - 1}}\right\}\) of \(Y\) . Without loss of generality, we may assume that \(y \in  {Y}_{1}\) .
+
+\begin{tcolorbox}
+情形2: \(Y\) 的每个顶点都包含在某个临界集中。如Edmonds分支定理(19.13)的证明所示，可以证明相交临界集的并集仍是临界的(习题21.4.1)。由于 \(Y\) 的每个顶点都属于某个临界集，且每个与 \(Y\) 相交的临界集都是 \(Y\) 的子集，因此 \(Y\) 中包含的极大临界集构成 \(Y\) 的一个划分 \(\left\{  {{Y}_{1},{Y}_{2},\ldots ,{Y}_{p - 1}}\right\}\) 。不失一般性，可假设 \(y \in  {Y}_{1}\) 。
+\end{tcolorbox}
+
+Now set \({Y}_{p} \mathrel{\text{ := }} \bar{Y}\) , and consider the partition \(\mathcal{P} = \left\{  {{Y}_{1},{Y}_{2},\ldots ,{Y}_{p}}\right\}\) of \(V\) . Because \({Y}_{1},{Y}_{2},\ldots ,{Y}_{p - 1}\) are critical sets, \({d}_{{D}^{\prime }}^{ - }\left( {Y}_{i}\right)  = k\) for \(1 \leq  i \leq  p - 1\) . Thus \({d}_{D}^{ - }\left( {Y}_{1}\right)  = k - 1\) , and \({d}_{D}^{ - }\left( {Y}_{i}\right)  = k\) for \(2 \leq  i \leq  p - 1\) . Finally, by the definition of \(Y,{d}_{D}^{ - }\left( {Y}_{p}\right)  = 0\) . We
+
+\begin{tcolorbox}
+现设 \({Y}_{p} \mathrel{\text{ := }} \bar{Y}\) ，考虑 \(V\) 的划分 \(\mathcal{P} = \left\{  {{Y}_{1},{Y}_{2},\ldots ,{Y}_{p}}\right\}\) 。由于 \({Y}_{1},{Y}_{2},\ldots ,{Y}_{p - 1}\) 是临界集，对于 \(1 \leq  i \leq  p - 1\) 有 \({d}_{{D}^{\prime }}^{ - }\left( {Y}_{i}\right)  = k\) 。因此 \({d}_{D}^{ - }\left( {Y}_{1}\right)  = k - 1\) ，且对于 \(2 \leq  i \leq  p - 1\) 有 \({d}_{D}^{ - }\left( {Y}_{i}\right)  = k\) 。最后根据 \(Y,{d}_{D}^{ - }\left( {Y}_{p}\right)  = 0\) 的定义，我们
+\end{tcolorbox}
+
+now have:
+
+\begin{tcolorbox}
+现在得到:
+\end{tcolorbox}
+
+\[
+e\left( {G/\mathcal{P}}\right)  = \mathop{\sum }\limits_{{i = 1}}^{p}{d}_{D}^{ - }\left( {Y}_{i}\right)  = k\left( {p - 1}\right)  - 1 < k\left( {\left| \mathcal{P}\right|  - 1}\right)
+\]
+
+contradicting (21.1).
+
+\begin{tcolorbox}
+这与(21.1)矛盾。
+\end{tcolorbox}
+
+The following corollary is due to Polesskiĭ (1971).
+
+\begin{tcolorbox}
+下述推论由Polesskiĭ (1971)给出。
+\end{tcolorbox}
+
+Corollary 21.18 Every 2k-edge-connected graph contains \(k\) edge-disjoint spanning trees.
+
+\begin{tcolorbox}
+推论21.18 每个2k边连通图包含 \(k\) 棵边不交的生成树。
+\end{tcolorbox}
+
+Proof Let \(G\) be a \({2k}\) -edge-connected graph and let \(\mathcal{P} \mathrel{\text{ := }} \left\{  {{V}_{1},{V}_{2},\ldots ,{V}_{p}}\right\}\) be a partition of \(V\) . The number edges from \({V}_{i}\) to the other parts of \(\mathcal{P}\) is \(d\left( {V}_{i}\right)\) and, since \(G\) is \({2k}\) -edge-connected, \(d\left( {V}_{i}\right)  \geq  {2k},1 \leq  i \leq  p\) . Thus
+
+\begin{tcolorbox}
+证明 设 \(G\) 是 \({2k}\) 边连通图， \(\mathcal{P} \mathrel{\text{ := }} \left\{  {{V}_{1},{V}_{2},\ldots ,{V}_{p}}\right\}\) 是 \(V\) 的划分。从 \({V}_{i}\) 到 \(\mathcal{P}\) 其他部分的边数为 \(d\left( {V}_{i}\right)\) ，由于 \(G\) 是 \({2k}\) 边连通的，故 \(d\left( {V}_{i}\right)  \geq  {2k},1 \leq  i \leq  p\) 。因此
+\end{tcolorbox}
+
+\[
+e\left( {G/\mathcal{P}}\right)  = \frac{1}{2}\mathop{\sum }\limits_{{i = 1}}^{p}d\left( {V}_{i}\right)  \geq  {kp} > k\left( {\left| \mathcal{P}\right|  - 1}\right)
+\]
+
+By Theorem 21.17, \(G\) has \(k\) edge-disjoint spanning trees.
+
+\begin{tcolorbox}
+根据定理21.17， \(G\) 具有 \(k\) 棵边不交的生成树。
+\end{tcolorbox}
+
+\section*{Exercises}
+
+\begin{tcolorbox}
+\section*{习题}
+\end{tcolorbox}
+
+\(\star  \mathbf{{21.4}.1}\) Show that the union of two intersecting critical sets is critical.
+
+\begin{tcolorbox}
+\(\star  \mathbf{{21.4}.1}\) 证明两个相交临界集的并集仍是临界的。
+\end{tcolorbox}
+
+\(\star  \mathbf{{21.4.2}}\) In Case 1 of the proof of Theorem 21.17, verify that the orientation \(D\) of \(G\) satisfies condition (21.2).
+
+\begin{tcolorbox}
+\(\star  \mathbf{{21.4.2}}\) 在定理21.17证明的情形1中，验证 \(G\) 的定向 \(D\) 满足条件(21.2)。
+\end{tcolorbox}
+
+21.4.3
+
+a) According to Theorem 21.17, a graph \(G\) has a spanning tree if and only if \(e\left( {G/\mathcal{P}}\right)  \geq  \left| \mathcal{P}\right|  - 1\) for every partition \(\mathcal{P}\) of \(V\) into nonempty parts. Show that this condition holds if and only if it holds for all partitions \(\mathcal{P}\) of \(V\) into two nonempty parts.
+
+\begin{tcolorbox}
+a) 根据定理21.17，图 \(G\) 存在生成树当且仅当对于 \(V\) 的每个非空划分 \(\mathcal{P}\) 都满足 \(e\left( {G/\mathcal{P}}\right)  \geq  \left| \mathcal{P}\right|  - 1\) 。证明该条件成立的充要条件是:对于 \(V\) 的所有划分为两个非空部分的 \(\mathcal{P}\) 都满足该条件。
+\end{tcolorbox}
+
+b) For some integer \(k \geq  2\) , give an example of a graph \(G\) which satisfies condition (21.1) for all partitions \(\mathcal{P}\) of \(V\) into two nonempty parts, but which does not have \(k\) edge-disjoint spanning trees.
+
+\begin{tcolorbox}
+b) 对于某个整数 \(k \geq  2\) ，给出一个图 \(G\) 的示例，该图满足对所有将 \(V\) 划分为两个非空部分的 \(\mathcal{P}\) 的条件(21.1)，但不具有 \(k\) 棵边不交的生成树。
+\end{tcolorbox}
+
+21.4.4 Describe a polynomial-time algorithm which accepts any graph \(G\) as input and returns either a family of \(k\) edge-disjoint spanning trees of \(G\) or a partition \(\mathcal{P}\) of \(G\) which fails condition (21.1). Determine the complexity of your algorithm.
+
+\begin{tcolorbox}
+21.4.4 描述一个多项式时间算法，该算法接受任意图 \(G\) 作为输入，并返回 \(G\) 的 \(k\) 棵边不交生成树集合，或返回一个不满足条件(21.1)的 \(G\) 的划分 \(\mathcal{P}\) 。确定该算法的时间复杂度。
+\end{tcolorbox}
+
+\[
+\text{ \_\_\_\_\_22\_\_\_\_\_ }
+\]
+
+21.4.5 Show that a graph \(G\) has an orientation \(D\) with \({d}^{ + }\left( v\right)  \leq  k\) for all \(v \in  V\) if and only if \(e\left( X\right)  \leq  k\left| X\right|\) for all \(X \subseteq  V\) . (A. Frank and A. Gyársfás)
+
+\begin{tcolorbox}
+21.4.5 证明图 \(G\) 存在一个定向 \(D\) 使得对所有 \(v \in  V\) 满足 \({d}^{ + }\left( v\right)  \leq  k\) ，当且仅当对所有 \(X \subseteq  V\) 满足 \(e\left( X\right)  \leq  k\left| X\right|\) 。(A.弗兰克与A.基亚什法斯)
+\end{tcolorbox}
+
+\section*{21.4.6 ARBORICITY}
+
+\begin{tcolorbox}
+\section*{21.4.6 树荫度}
+\end{tcolorbox}
+
+The arboricity of a graph is the least number of forests into which it can be decomposed.
+
+\begin{tcolorbox}
+图的树荫度是指能够将其分解成的最少森林数量。
+\end{tcolorbox}
+
+a) By appealing to Exercises 19.4.4 and 21.4.5, show that a graph \(G\) has arboricity at most \(k\) if and only if \(e\left( X\right)  \leq  k\left( {\left| X\right|  - 1}\right)\) for all nonempty subsets \(X\) of \(V\) .
+
+\begin{tcolorbox}
+a) 通过援引习题19.4.4和21.4.5，证明图 \(G\) 的树荫度不超过 \(k\) 当且仅当对于 \(V\) 的所有非空子集 \(X\) 满足 \(e\left( X\right)  \leq  k\left( {\left| X\right|  - 1}\right)\) 。
+\end{tcolorbox}
+
+(C.St.J.A. Nash-Williams)
+
+\begin{tcolorbox}
+(C.St.J.A. Nash-Williams)
+\end{tcolorbox}
+
+b) Deduce that every simple planar graph can be decomposed into three forests.
+
+\begin{tcolorbox}
+b) 由此推导出每个简单平面图都能分解为三片森林。
+\end{tcolorbox}
+
+21.4.7 Let \(G\) be a 4-edge-connected graph.
+
+\begin{tcolorbox}
+21.4.7 设 \(G\) 为4边连通图。
+\end{tcolorbox}
+
+a) Show that \(G\) has an eulerian spanning subgraph. (C. ThoMASSEN)
+
+\begin{tcolorbox}
+a) 证明 \(G\) 存在欧拉生成子图。(C. ThoMASSEN)
+\end{tcolorbox}
+
+b) Deduce from (a) and Exercise 3.3.6 that the line graph of \(G\) is hamiltonian.
+
+\begin{tcolorbox}
+b) 由(a)及习题3.3.6推导出 \(G\) 的线图是哈密尔顿图。
+\end{tcolorbox}
+
+c) Let \({m}_{1},{m}_{2},\ldots ,{m}_{k}\) be positive integers whose sum is \(m\) . Deduce from (b) that \(G\) admits a decomposition into \(k\) connected subgraphs, of sizes \({m}_{1},{m}_{2},\ldots ,{m}_{k}\) .
+
+\begin{tcolorbox}
+c) 设 \({m}_{1},{m}_{2},\ldots ,{m}_{k}\) 是总和为 \(m\) 的正整数。由(b)推导出 \(G\) 可分解为 \(k\) 个连通子图，其规模分别为 \({m}_{1},{m}_{2},\ldots ,{m}_{k}\) 。
+\end{tcolorbox}
+
+\section*{21.5 The Four-Flow and Eight-Flow Theorems}
+
+\begin{tcolorbox}
+\section*{21.5 四流定理与八流定理}
+\end{tcolorbox}
+
+By exploiting the relationship between spanning trees and even subgraphs described in Corollary 4.12, and applying the results of the preceding section, Jaeger (1976) and Kilpatrick (1975) derived two fundamental theorems on integer flows, the Four-Flow Theorem and the Eight-Flow Theorem. For notational clarity, we identify trees with their edge sets.
+
+\begin{tcolorbox}
+Jaeger(1976)和Kilpatrick(1975)利用推论4.12中生成树与偶子图的关系，结合前节结论，导出了整数流理论的两大基础定理——四流定理与八流定理。为表述清晰，我们将树与其边集视为等同。
+\end{tcolorbox}
+
+Theorem 21.19 Every 4-edge-connected graph admits a covering by two even subgraphs.
+
+\begin{tcolorbox}
+定理21.19 每个4边连通图都可由两个偶子图覆盖。
+\end{tcolorbox}
+
+Proof Let \(G\) be a 4-edge-connected graph. By Corollary 21.18, \(G\) has two edge-disjoint spanning trees, hence (Exercise 4.3.10) a covering by two even subgraphs.
+
+\begin{tcolorbox}
+证明 设 \(G\) 为4边连通图。根据推论21.18， \(G\) 存在两条边不交的生成树，故(习题4.3.10)可由两个偶子图覆盖。
+\end{tcolorbox}
+
+Corollary 21.10 and Theorem 21.19 now yield:
+
+\begin{tcolorbox}
+由推论21.10与定理21.19可得:
+\end{tcolorbox}
+
+Theorem 21.20 THE FOUR-FLOW THEOREM
+
+\begin{tcolorbox}
+定理21.20 四流定理
+\end{tcolorbox}
+
+Every 4-edge-connected graph admits a 4-flow.
+
+\begin{tcolorbox}
+每个4边连通图都存在4流。
+\end{tcolorbox}
+
+The proof of the Eight-Flow Theorem proceeds along similar lines, but requires a more subtle argument.
+
+\begin{tcolorbox}
+八流定理的证明思路类似，但需要更精细的论证。
+\end{tcolorbox}
+
+Theorem 21.21 Every 2-edge-connected graph admits a covering by three even subgraphs.
+
+\begin{tcolorbox}
+定理21.21 每个2边连通图都可由三个偶子图覆盖。
+\end{tcolorbox}
+
+Proof It suffices to prove the assertion for 3-edge-connected graphs (Exercise 21.5.1). Thus let \(G\) be a 3-edge-connected graph. Denote by \(H\) the graph obtained by duplicating each edge of \(G\) . Being 6-edge-connected, \(H\) has three edge-disjoint spanning trees, by Corollary 21.18. These trees correspond to three spanning trees of \(G,{T}_{1},{T}_{2}\) , and \({T}_{3}\) , such that \({T}_{1} \cap  {T}_{2} \cap  {T}_{3} = \varnothing\) . By Corollary 4.12, there exist even subgraphs \({C}_{1},{C}_{2}\) , and \({C}_{3}\) such that \({C}_{i} \supseteq  E \smallsetminus  {T}_{i},i = 1,2,3\) . Thus
+
+\begin{tcolorbox}
+证明 只需对3-边连通图证明该命题即可(练习21.5.1)。因此设 \(G\) 为3-边连通图。用 \(H\) 表示通过复制 \(G\) 的每条边所得的图。根据推论21.18，由于 \(H\) 是6-边连通的，故存在三棵边不交的生成树。这些树对应于 \(G,{T}_{1},{T}_{2}\) 的三棵生成树，且满足 \({T}_{3}\) ，使得 \({T}_{1} \cap  {T}_{2} \cap  {T}_{3} = \varnothing\) 。由推论4.12可知，存在偶子图 \({C}_{1},{C}_{2}\) 和 \({C}_{3}\) ，使得 \({C}_{i} \supseteq  E \smallsetminus  {T}_{i},i = 1,2,3\) 。因此
+\end{tcolorbox}
+
+\[
+{C}_{1} \cup  {C}_{2} \cup  {C}_{3} \supseteq  \left( {E \smallsetminus  {T}_{1}}\right)  \cup  \left( {E \smallsetminus  {T}_{2}}\right)  \cup  \left( {E \smallsetminus  {T}_{3}}\right)  = E \smallsetminus  \left( {{T}_{1} \cap  {T}_{2} \cap  {T}_{3}}\right)  = E
+\]
+
+in other words, \(\left\{  {{C}_{1},{C}_{2},{C}_{3}}\right\}\) is a covering of \(G\) .
+
+\begin{tcolorbox}
+换言之， \(\left\{  {{C}_{1},{C}_{2},{C}_{3}}\right\}\) 是 \(G\) 的一个覆盖。
+\end{tcolorbox}
+
+Theorem 21.21 combined with Corollary 21.10 yields:
+
+\begin{tcolorbox}
+定理21.21结合推论21.10可得:
+\end{tcolorbox}
+
+Theorem 21.22 The EIGHT-FLOW THEOREM
+
+\begin{tcolorbox}
+定理21.22 八流定理(EIGHT-FLOW THEOREM)
+\end{tcolorbox}
+
+Every 2-edge-connected graph admits an 8-flow.
+
+\begin{tcolorbox}
+每个2-边连通图都存在8-流。
+\end{tcolorbox}
+
+\section*{Uniform Covers by Even Subgraphs}
+
+\begin{tcolorbox}
+\section*{偶子图的一致覆盖}
+\end{tcolorbox}
+
+Theorems 21.19 and 21.21 also yield conditions for the existence of uniform covers by even subgraphs. The link between coverings and uniform covers is provided by the following proposition.
+
+\begin{tcolorbox}
+定理21.19和21.21也给出了偶子图一致覆盖存在的条件。覆盖与一致覆盖之间的联系由以下命题提供。
+\end{tcolorbox}
+
+Proposition 21.23 If a graph admits a covering by \(k\) even subgraphs, then it admits a \({2}^{k - 1}\) -cover by \({2}^{k} - 1\) even subgraphs.
+
+\begin{tcolorbox}
+命题21.23 若图存在 \(k\) 个偶子图的覆盖，则该图存在 \({2}^{k} - 1\) 个偶子图的 \({2}^{k - 1}\) -覆盖。
+\end{tcolorbox}
+
+Proof Let \(\left\{  {{C}_{1},{C}_{2}\ldots ,{C}_{k}}\right\}\) be a covering of a graph \(G\) by \(k\) even subgraphs, and let \(e\) be an edge of \(G\) that belongs to \(j\) of these subgraphs, without loss of generality \({C}_{1},{C}_{2},\ldots ,{C}_{j}\) . Then \(e\) belongs to all the even subgraphs \(\bigtriangleup \left\{  {{C}_{i} : i \in  S}\right\}\) , such that \(S \subseteq  \{ 1,2,\ldots ,k\}\) and \(\left| {S\cap \{ 1,2,\ldots ,j\} }\right|\) is odd. There are \({2}^{k - 1}\) such subgraphs. Therefore
+
+\begin{tcolorbox}
+证明 设 \(\left\{  {{C}_{1},{C}_{2}\ldots ,{C}_{k}}\right\}\) 是图 \(G\) 的 \(k\) 个偶子图的覆盖，且设 \(e\) 为 \(G\) 的一条边，该边属于其中 \(j\) 个子图，不失一般性设为 \({C}_{1},{C}_{2},\ldots ,{C}_{j}\) 。则 \(e\) 属于所有满足 \(S \subseteq  \{ 1,2,\ldots ,k\}\) 且 \(\left| {S\cap \{ 1,2,\ldots ,j\} }\right|\) 为奇数的偶子图 \(\bigtriangleup \left\{  {{C}_{i} : i \in  S}\right\}\) 。共有 \({2}^{k - 1}\) 个这样的子图。因此
+\end{tcolorbox}
+
+\[
+\left\{  {\bigtriangleup \left\{  {{C}_{i} : i \in  S}\right\}   : S \subseteq  \{ 1,2,\ldots ,k\} ,S \neq  \varnothing }\right\}
+\]
+
+is a \({2}^{k - 1}\) -cover of \(G\) by \({2}^{k} - 1\) even subgraphs.
+
+\begin{tcolorbox}
+是由 \({2}^{k} - 1\) 个偶子图构成的 \({2}^{k - 1}\) -覆盖。
+\end{tcolorbox}
+
+The case \(k = 2\) of Proposition 21.23 (or Exercise 3.5.4a), combined with Theorem 21.19, implies the truth of the Cycle Double Cover Conjecture for 4-edge-connected graphs.
+
+\begin{tcolorbox}
+命题21.23中 \(k = 2\) 的情形(或练习3.5.4a)，结合定理21.19，可推出4-边连通图的圈双覆盖猜想成立。
+\end{tcolorbox}
+
+Theorem 21.24 Every 4-edge-connected graph admits a double cover by three even subgraphs.
+
+\begin{tcolorbox}
+定理21.24 每个4-边连通图都存在三个偶子图构成的双覆盖。
+\end{tcolorbox}
+
+The same approach, using Theorem 21.21, yields the following result of Bermond et al. (1983) (see, also, Exercise 3.5.4b).
+
+\begin{tcolorbox}
+类似地，应用定理21.21可得到Bermond等人(1983)的以下结果(另见练习3.5.4b)。
+\end{tcolorbox}
+
+Theorem 21.25 Every 2-edge-connected graph admits a quadruple cover by seven even subgraphs.
+
+\begin{tcolorbox}
+定理21.25 每个2-边连通图都存在七个偶子图构成的四重覆盖。
+\end{tcolorbox}
+
+\section*{Exercises}
+
+\begin{tcolorbox}
+\section*{练习}
+\end{tcolorbox}
+
+\(\star  \mathbf{{21.5}.1}\) Suppose that every 3-edge-connected graph has a covering by three even subgraphs. Show that every 2-edge-connected graph also has such a covering.
+
+\begin{tcolorbox}
+\(\star  \mathbf{{21.5}.1}\) 假设每个3-边连通图都有三个偶子图的覆盖。证明每个2-边连通图也存在这样的覆盖。
+\end{tcolorbox}
+
+21.5.2 Let \(G\) be a 2-edge-connected graph which has no \(k\) -flow. Show that there exists an essentially 4-edge-connected cubic graph \(H\) with \(v\left( H\right)  + e\left( H\right)  \leq  v\left( G\right)  +\)  \(e\left( G\right)\) which has no \(k\) -flow.
+
+\begin{tcolorbox}
+21.5.2 设 \(G\) 为一个无 \(k\) 流的2-边连通图。证明存在一个本质4-边连通的立方图 \(H\) ，其具有 \(v\left( H\right)  + e\left( H\right)  \leq  v\left( G\right)  +\)  \(e\left( G\right)\) 且无 \(k\) 流。
+\end{tcolorbox}
+
+21.5.3
+
+a) Let \(G\) be an essentially 4-edge-connected cubic graph and let \(C\) be a 2-factor of \(G\) which is not a Hamilton cycle. Show that the graph obtained from \(G\) by contracting the edges of \(C\) is 4-edge-connected.
+
+\begin{tcolorbox}
+a) 设 \(G\) 为本质4-边连通的立方图， \(C\) 为 \(G\) 的非哈密顿环2-因子。证明通过收缩 \(C\) 的边所得之图是4-边连通的。
+\end{tcolorbox}
+
+b) Using (a) and Exercise 21.5.2, derive the Eight-Flow Theorem (21.22) from the Four-Flow Theorem (21.20).
+
+\begin{tcolorbox}
+b) 运用(a)与习题21.5.2，从四流定理(21.20)推导八流定理(21.22)。
+\end{tcolorbox}
+
+\section*{21.6 The Six-Flow Theorem}
+
+\begin{tcolorbox}
+\section*{21.6 六流定理}
+\end{tcolorbox}
+
+We present here a proof of Seymour's Six-Flow Theorem (Seymour (1981b)), and also an elegant application of this theorem to uniform covers by even subgraphs, due to Fan (1992). For notational clarity, we identify even subgraphs with their edge sets.
+
+\begin{tcolorbox}
+本节将呈现Seymour六流定理(Seymour (1981b))的证明，以及Fan (1992)对该定理在偶子图均匀覆盖中的精妙应用。为表述清晰，我们将偶子图与其边集等同视之。
+\end{tcolorbox}
+
+The Six-Flow Theorem is proved by showing that every 3-edge-connected graph \(G\) contains an even subgraph \(C\) such that the graph \(G/C\) has a nowhere-zero circulation over \({\mathbb{Z}}_{3}\) ; equivalently, \(G\) has a circulation over \({\mathbb{Z}}_{3}\) whose support includes \(E \smallsetminus  C\) (see Exercise 21.2.7). The notion of the 2-closure of a subgraph plays a key role in establishing this property.
+
+\begin{tcolorbox}
+六流定理的证明通过展示:每个3-边连通图 \(G\) 都包含偶子图 \(C\) ，使得图 \(G/C\) 在 \({\mathbb{Z}}_{3}\) 上具有无处为零的环流；等价地说， \(G\) 存在 \({\mathbb{Z}}_{3}\) 上的环流，其支撑集包含 \(E \smallsetminus  C\) (参见习题21.2.7)。子图的2-闭包概念对建立此性质至关重要。
+\end{tcolorbox}
+
+Let \(S\) be a set of edges of a graph \(G\) . The 2-closure of \(S\) is the (unique) maximal subset of \(E\) obtained from \(S\) by recursively adding edges, one or two at a time, subject to the condition that the edge or edges added at each stage form a cycle with some of the edges of the subset constructed up to that stage. For example, in the Petersen graph, the 2-closure of a 5-cycle is just the edge set of the cycle itself, whereas the 2-closure of a 9-cycle is the entire edge set.
+
+\begin{tcolorbox}
+设 \(S\) 为图 \(G\) 的边集。其2-闭包是通过递归添加边(每次一条或两条)从 \(S\) 得到的(唯一)极大子集 \(E\) ，要求每次添加的边与该阶段已构建子集的某些边形成环路。例如在Petersen图中，5-环的2-闭包就是该环自身的边集，而9-环的2-闭包则是整个边集。
+\end{tcolorbox}
+
+Lemma 21.26 Let \(S\) be a set of edges of a graph \(G\) whose 2-closure is the entire set \(E\) . Then there exists a circulation in \(G\) over \({\mathbb{Z}}_{3}\) whose support includes \(E \smallsetminus  S\) .
+
+\begin{tcolorbox}
+引理21.26 设 \(S\) 为图 \(G\) 的边集，其2-闭包为全集 \(E\) 。则 \(G\) 中存在 \({\mathbb{Z}}_{3}\) 上的环流，其支撑集包含 \(E \smallsetminus  S\) 。
+\end{tcolorbox}
+
+Proof The proof is by induction on \(\left| {E \smallsetminus  S}\right|\) , the result being trivial when \(S = E\) . Assume that \(S\) is a proper subset of \(E\) . By hypothesis, there is a cycle \(C\) in \(G\) such that \(1 \leq  \left| {C \smallsetminus  S}\right|  \leq  2\) . Set \({S}^{\prime } \mathrel{\text{ := }} S \cup  C\) . Then \(\left| {E \smallsetminus  {S}^{\prime }}\right|  < \left| {E \smallsetminus  S}\right|\) and the 2-closure of \({S}^{\prime }\) is \(E\) . Let \(D = \left( {V,A}\right)\) be an orientation of \(G\) in which \(C\) is a directed cycle. By the induction hypothesis, there is a circulation \(f\) in \(D\) over \({\mathbb{Z}}_{3}\) whose support includes \(A \smallsetminus  {S}^{\prime }\) . Let \({f}_{C}\) be a circulation in \(D\) over \({\mathbb{Z}}_{3}\) such that \({f}_{C}\left( e\right)  \mathrel{\text{ := }} 1\) if \(e \in  C\) , and \({f}_{C}\left( e\right)  \mathrel{\text{ := }} 0\) otherwise. Then one of \(f,f + {f}_{C},f - {f}_{C}\) is a circulation in \(G\) over \({\mathbb{Z}}_{3}\) whose support includes \(E \smallsetminus  S\) (Exercise 21.6.3).
+
+\begin{tcolorbox}
+证明 采用对 \(\left| {E \smallsetminus  S}\right|\) 的数学归纳法，当 \(S = E\) 时结论显然成立。假设 \(S\) 是 \(E\) 的真子集。根据假设，存在 \(G\) 中的环路 \(C\) 使得 \(1 \leq  \left| {C \smallsetminus  S}\right|  \leq  2\) 。令 \({S}^{\prime } \mathrel{\text{ := }} S \cup  C\) ，则 \(\left| {E \smallsetminus  {S}^{\prime }}\right|  < \left| {E \smallsetminus  S}\right|\) 且 \({S}^{\prime }\) 的2-闭包为 \(E\) 。设 \(D = \left( {V,A}\right)\) 是 \(G\) 的一个定向，其中 \(C\) 为有向环。根据归纳假设， \(D\) 上存在 \({\mathbb{Z}}_{3}\) 的环流 \(f\) ，其支撑集包含 \(A \smallsetminus  {S}^{\prime }\) 。再设 \({f}_{C}\) 是 \(D\) 上 \({\mathbb{Z}}_{3}\) 的环流，满足:当 \(e \in  C\) 时 \({f}_{C}\left( e\right)  \mathrel{\text{ := }} 1\) ，否则 \({f}_{C}\left( e\right)  \mathrel{\text{ := }} 0\) 。那么 \(f,f + {f}_{C},f - {f}_{C}\) 中必有一个是 \(G\) 上 \({\mathbb{Z}}_{3}\) 的环流，其支撑集包含 \(E \smallsetminus  S\) (习题21.6.3)。
+\end{tcolorbox}
+
+Lemma 21.27 Every 3-edge-connected graph \(G\) contains an even subgraph \(C\) whose 2-closure is \(E\) .
+
+\begin{tcolorbox}
+引理21.27 每个3-边连通图 \(G\) 都包含偶子图 \(C\) ，其2-闭包为 \(E\) 。
+\end{tcolorbox}
+
+Proof Let \(C\) be an even subgraph of \(G\) such that:
+
+\begin{tcolorbox}
+证明 设 \(C\) 是 \(G\) 的偶子图，满足:
+\end{tcolorbox}
+
+i) the subgraph \(H\) of \(G\) induced by the 2-closure of \(C\) is connected,
+
+\begin{tcolorbox}
+i) 由 \(C\) 的2-闭包在 \(G\) 中诱导的子图 \(H\) 是连通的，
+\end{tcolorbox}
+
+ii) subject to (i), \(C\) is as large as possible.
+
+\begin{tcolorbox}
+ii) 在满足(i)的前提下， \(C\) 尽可能大。
+\end{tcolorbox}
+
+We may assume that \(H\) is not a spanning subgraph of \(G\) . Otherwise, by the definition of 2-closure, \(H = G\) and the assertion holds. Let \(K\) be a component of \(G - V\left( H\right)\) . Note that no vertex of \(K\) is adjacent to two vertices of \(H\) (again by the definition of 2-closure). Because \(\delta \left( G\right)  \geq  3\) , we therefore have \(\delta \left( K\right)  \geq  2\) , so the endblocks of \(K\) are 2-connected.
+
+\begin{tcolorbox}
+假设 \(H\) 不是 \(G\) 的生成子图(否则根据2-闭包定义， \(H = G\) 成立)。设 \(K\) 是 \(G - V\left( H\right)\) 的一个分支。注意到 \(K\) 中顶点不会与 \(H\) 的两个顶点相邻(依据2-闭包定义)。由于 \(\delta \left( G\right)  \geq  3\) ，故有 \(\delta \left( K\right)  \geq  2\) ，因此 \(K\) 的末端块是2-连通的。
+\end{tcolorbox}
+
+Consider a maximal 2-edge-connected subgraph \(F\) of \(K\) containing one of these endblocks. Because \(G\) is 3-edge-connected, \(F\) is linked to \(H\) by two (or more) edges The ends of these edges in \(F\) are distinct because no vertex of \(K\) is adjacent to two vertices of \(H\) , and these ends are connected by two edge-disjoint paths in \(F\) by the edge version of Menger’s Theorem (7.17). Let \(S\) be the union of the edge sets of these paths. Then \(C \cup  S\) contradicts the choice of \(C\) .
+
+\begin{tcolorbox}
+考虑包含某个末端块的极大2-边连通子图 \(F\) 。因 \(G\) 是3-边连通的， \(F\) 通过两条(或更多)边与 \(H\) 相连。这些边在 \(F\) 中的端点互异(因为 \(K\) 中顶点不与 \(H\) 的两个顶点相邻)，根据门格尔定理边形式(7.17)，这些端点间存在两条边不相交路径。设 \(S\) 为这些路径的边集并，则 \(C \cup  S\) 与 \(C\) 的选择矛盾。
+\end{tcolorbox}
+
+The above proof of Seymour's Lemma 21.27 is due to Younger (1983).
+
+\begin{tcolorbox}
+上述塞缪尔引理21.27的证明由Younger(1983年)给出。
+\end{tcolorbox}
+
+Theorem 21.28 The Six-Flow Theorem
+
+\begin{tcolorbox}
+定理21.28 六流定理
+\end{tcolorbox}
+
+Every 2-edge-connected graph admits a 6-flow.
+
+\begin{tcolorbox}
+每个2-边连通图都存在6-流。
+\end{tcolorbox}
+
+Proof By Exercise 21.3.5b, it suffices to prove the theorem for 3-edge-connected graphs. Let \(G\) be such a graph. By Lemma 21.27, \(G\) contains an even subgraph \(C\) whose 2-closure is \(E\) . Let \(D\) be an orientation of \(G,{f}_{1}\) a circulation in \(D\) over \({\mathbb{Z}}_{2}\) whose support is \(C\) , and \({f}_{2}\) a circulation in \(D\) over \({\mathbb{Z}}_{3}\) whose support includes \(E \smallsetminus  C\) ; such a circulation \({f}_{2}\) exists by Lemma 21.26. Then \(\left( {{f}_{1},{f}_{2}}\right)\) is a nowhere-zero circulation in \(D\) over \({\mathbb{Z}}_{2} \times  {\mathbb{Z}}_{3}\) . By Corollary 21.8 with \({k}_{1} = 2\) and \({k}_{2} = 3,G\) has a nowhere-zero circulation over \({\mathbb{Z}}_{6}\) . Theorem 21.3 now implies that \(G\) has a 6 -flow. SEXTUPLE COVERS BY EVEN SUBGRAPHS
+
+\begin{tcolorbox}
+根据习题21.3.5b的证明，只需对3-边连通图证明该定理即可。设 \(G\) 为这样的图。由引理21.27可知， \(G\) 包含一个偶子图 \(C\) ，其2-闭包为 \(E\) 。令 \(D\) 是 \(G,{f}_{1}\) 的一个定向，在 \(D\) 上存在 \({\mathbb{Z}}_{2}\) 环流其支集为 \(C\) ，且在 \(D\) 上存在 \({\mathbb{Z}}_{3}\) 环流 \({f}_{2}\) 其支集包含 \(E \smallsetminus  C\) ；根据引理21.26可知这样的环流 \({f}_{2}\) 存在。于是 \(\left( {{f}_{1},{f}_{2}}\right)\) 构成 \(D\) 上 \({\mathbb{Z}}_{2} \times  {\mathbb{Z}}_{3}\) 的非零环流。根据推论21.8结合 \({k}_{1} = 2\) 与 \({k}_{2} = 3,G\) ，可知存在 \({\mathbb{Z}}_{6}\) 上的非零环流。定理21.3表明 \(G\) 具有6-流。偶子图的六重覆盖
+\end{tcolorbox}
+
+We now give the application by Fan (1992) of the Six-Flow Theorem to uniform covers by even subgraphs.
+
+\begin{tcolorbox}
+下面给出范(1992)将六流定理应用于偶子图一致覆盖的实例。
+\end{tcolorbox}
+
+Theorem 21.29 Every 2-edge-connected graph admits a sextuple cover by ten even subgraphs.
+
+\begin{tcolorbox}
+定理21.29 每个2-边连通图都可被十个偶子图六重覆盖。
+\end{tcolorbox}
+
+Proof It suffices to prove the theorem for 3-edge-connected graphs (Exercise 21.6.4). Let \(G\) be such a graph. By Lemma 21.27, \(G\) contains an even subgraph \(C\) whose edge set has 2-closure \(E\) . Consider an orientation \(D\) of \(G\) whose restriction to \(C\) is even, and let \({f}^{\prime }\) be the circulation in \(D\) over \({\mathbb{Z}}_{3}\) defined by \({f}^{\prime }\left( e\right)  \mathrel{\text{ := }} 1\) for \(e \in  C\) , and \({f}^{\prime }\left( e\right)  \mathrel{\text{ := }} 0\) for \(e \in  E \smallsetminus  C\) . By Lemma 21.26, \(D\) has a circulation \(f\) over \({\mathbb{Z}}_{3}\) whose support contains \(E \smallsetminus  C\) . Set
+
+\begin{tcolorbox}
+证明 只需对3-边连通图证明该定理(习题21.6.4)。设 \(G\) 为这样的图。由引理21.27可知， \(G\) 包含边集具有2-闭包 \(E\) 的偶子图 \(C\) 。考虑 \(G\) 的一个定向 \(D\) ，其在 \(C\) 上的限制为偶定向，并定义 \(D\) 上 \({\mathbb{Z}}_{3}\) 环流 \({f}^{\prime }\) :对 \(e \in  C\) 取 \({f}^{\prime }\left( e\right)  \mathrel{\text{ := }} 1\) ，对 \(e \in  E \smallsetminus  C\) 取 \({f}^{\prime }\left( e\right)  \mathrel{\text{ := }} 0\) 。根据引理21.26， \(D\) 存在支集包含 \(E \smallsetminus  C\) 的 \({\mathbb{Z}}_{3}\) 环流 \(f\) 。设
+\end{tcolorbox}
+
+\[
+{S}_{i} \mathrel{\text{ := }} \{ e \in  C : f\left( e\right)  \equiv  i\left( {\;\operatorname{mod}\;3}\right) \}
+\]
+
+so that \(\left( {{S}_{0},{S}_{1},{S}_{2}}\right)\) is a partition of \(C\) . Then \(f - i{f}^{\prime }\) is a nowhere-zero circulation in \({G}_{i} \mathrel{\text{ := }} G \smallsetminus  {S}_{i}\) over \({\mathbb{Z}}_{3}\) , so there is a 3-flow \({f}_{i}\) in \({G}_{i},i = 0,1,2\) , by Theorem 21.3. Note that each edge of \(C\) lies in two of the three subgraphs \({G}_{i}\) and each edge of \(E \smallsetminus  C\) lies in all three of them. We may regard \({f}_{i}\) as a 4-flow in \({G}_{i}\) . Theorem 21.21 then implies that \({G}_{i}\) has a double cover by three even subgraphs \({\mathcal{C}}_{i} \mathrel{\text{ := }} \left\{  {{C}_{i1},{C}_{i2},{C}_{i3}}\right\}\) . Thus \(\mathcal{C} \mathrel{\text{ := }} {\mathcal{C}}_{1} \cup  {\mathcal{C}}_{2} \cup  {\mathcal{C}}_{3}\) is a collection of nine even subgraphs of \(G\) which together cover each edge of \(C\) four times and each edge of \(E \smallsetminus  C\) six times. It follows that \(\mathcal{D} \mathrel{\text{ := }} \left\{  {C\bigtriangleup {C}^{\prime } : {C}^{\prime } \in  \mathcal{C}}\right\}\) is a collection of nine even subgraphs of \(G\) which together cover each edge of \(C\) five times and each edge of \(E \smallsetminus  C\) six times. Now \(C \cup  \mathcal{D}\) is a sextuple cover of \(G\) by ten even subgraphs.
+
+\begin{tcolorbox}
+使得 \(\left( {{S}_{0},{S}_{1},{S}_{2}}\right)\) 成为 \(C\) 的一个划分。根据定理21.3， \(f - i{f}^{\prime }\) 是 \({G}_{i} \mathrel{\text{ := }} G \smallsetminus  {S}_{i}\) 上 \({\mathbb{Z}}_{3}\) 的非零环流，因此 \({G}_{i},i = 0,1,2\) 中存在3-流 \({f}_{i}\) 。注意 \(C\) 的每条边位于三个子图 \({G}_{i}\) 中的两个，而 \(E \smallsetminus  C\) 的每条边位于所有三个子图中。我们可以将 \({f}_{i}\) 视为 \({G}_{i}\) 中的4-流。根据定理21.21， \({G}_{i}\) 存在由三个偶子图 \({\mathcal{C}}_{i} \mathrel{\text{ := }} \left\{  {{C}_{i1},{C}_{i2},{C}_{i3}}\right\}\) 构成的双重覆盖。因此 \(\mathcal{C} \mathrel{\text{ := }} {\mathcal{C}}_{1} \cup  {\mathcal{C}}_{2} \cup  {\mathcal{C}}_{3}\) 是 \(G\) 的九个偶子图集合，它们共同覆盖 \(C\) 的每条边四次、 \(E \smallsetminus  C\) 的每条边六次。由此可得 \(\mathcal{D} \mathrel{\text{ := }} \left\{  {C\bigtriangleup {C}^{\prime } : {C}^{\prime } \in  \mathcal{C}}\right\}\) 是 \(G\) 的九个偶子图集合，它们共同覆盖 \(C\) 的每条边五次、 \(E \smallsetminus  C\) 的每条边六次。现在 \(C \cup  \mathcal{D}\) 是由十个偶子图构成的 \(G\) 的六重覆盖。
+\end{tcolorbox}
+
+The complement of a perfect matching in a cubic graph is an even subgraph. Using this relationship between perfect matchings and even subgraphs, Fulkerson's
+
+\begin{tcolorbox}
+三次图中完美匹配的补集是一个偶子图。利用完美匹配与偶子图的这种关联性，富尔克森
+\end{tcolorbox}
+
+Conjecture (17.6) may be restated as: every 2-edge-connected cubic graph has a quadruple cover by six even subgraphs. Jaeger (1988) observed that the following more general statement is equivalent to Fulkerson's Conjecture (Exercise 21.6.5).
+
+\begin{tcolorbox}
+猜想(17.6)可重新表述为:每个2-边连通三次图都存在由六个偶子图构成的四重覆盖。雅格(1988)发现以下更一般的陈述与富尔克森猜想等价(习题21.6.5)。
+\end{tcolorbox}
+
+JAEGER'S CONJECTURE
+
+\begin{tcolorbox}
+雅格猜想
+\end{tcolorbox}
+
+Conjecture 21.30 Every 2-edge-connected graph admits a quadruple cover by six even subgraphs.
+
+\begin{tcolorbox}
+猜想21.30 每个2-边连通图都允许由六个偶子图构成的四重覆盖。
+\end{tcolorbox}
+
+By Theorem 21.25, this assertion is true if six is replaced by seven. On the other hand, it is not even known whether there is any integer \(k\) such that every 2-edge-connected graph has a \({2k}\) -cover by \({3k}\) even subgraphs. Such an integer must be even, because the Petersen graph has no \({2k}\) -cover by \({3k}\) even subgraphs when \(k\) is odd (Exercise 21.6.6). In particular, the Petersen graph has no sextuple cover by nine even subgraphs. In this sense, Theorem 21.29 is sharp.
+
+\begin{tcolorbox}
+根据定理21.25，若将六个替换为七个，该命题成立。但尚未知晓是否存在某个整数 \(k\) ，使得每个2-边连通图都有 \({3k}\) 个偶子图构成的 \({2k}\) -覆盖。这样的整数必为偶数，因为当 \(k\) 为奇数时，彼得森图不存在 \({3k}\) 个偶子图构成的 \({2k}\) -覆盖(习题21.6.6)。特别地，彼得森图不存在九个偶子图构成的六重覆盖。在这个意义上，定理21.29是最优结果。
+\end{tcolorbox}
+
+\section*{Exercises}
+
+\begin{tcolorbox}
+\section*{习题}
+\end{tcolorbox}
+
+\(\star  \mathbf{{21.6}.1}\) Show that the 2-closure is well-defined.
+
+\begin{tcolorbox}
+\(\star  \mathbf{{21.6}.1}\) 证明2-闭包是良定义的。
+\end{tcolorbox}
+
+21.6.2 Find an example of a 2-edge-connected graph \(G\) which contains no even subgraph with 2-closure \(E\) .
+
+\begin{tcolorbox}
+21.6.2 找出一个2-边连通图 \(G\) 的例子，其中不包含具有2-闭包 \(E\) 的偶子图。
+\end{tcolorbox}
+
+\(\star  \mathbf{{21.6.3}}\) . In the proof of Lemma 21.26, show that one of the functions \(f,f + {f}_{C}\) , \(f - {f}_{C}\) is a circulation in \(G\) over \({\mathbb{Z}}_{3}\) whose support includes \(E \smallsetminus  S\)
+
+\begin{tcolorbox}
+\(\star  \mathbf{{21.6.3}}\) 在引理21.26的证明中，证明函数 \(f,f + {f}_{C}\) 、 \(f - {f}_{C}\) 中至少有一个是 \(G\) 上 \({\mathbb{Z}}_{3}\) 的环流，其支集包含 \(E \smallsetminus  S\)
+\end{tcolorbox}
+
+\(\star  \mathbf{{21.6}.4}\) Let \(k\) and \(l\) be positive integers. Suppose that every 3-edge-connected graph has an \(l\) -cover by \(k\) even subgraphs. Show that every 2-edge-connected graph has such a cover.
+
+\begin{tcolorbox}
+\(\star  \mathbf{{21.6}.4}\) 设 \(k\) 和 \(l\) 为正整数。假设每个3-边连通图都有 \(k\) 个偶子图构成的 \(l\) -覆盖。证明每个2-边连通图也存在这样的覆盖。
+\end{tcolorbox}
+
+\[
+\text{ \_\_\_\_\_22\_\_\_\_\_ }
+\]
+
+21.6.5 Show that Fulkerson's Conjecture (17.6) and Jaeger's Conjecture (21.30) are equivalent.
+
+\begin{tcolorbox}
+21.6.5 证明富尔克森猜想(17.6)与耶格猜想(21.30)等价。
+\end{tcolorbox}
+
+21.6.6 Show that the Petersen graph has no \({2k}\) -cover by \({3k}\) even subgraphs if \(k\) is odd.
+
+\begin{tcolorbox}
+21.6.6 证明当 \(k\) 为奇数时，彼得森图不存在由 \({3k}\) 个偶子图构成的 \({2k}\) -覆盖。
+\end{tcolorbox}
+
+\section*{21.7 The Tutte Polynomial}
+
+\begin{tcolorbox}
+\section*{21.7 塔特多项式}
+\end{tcolorbox}
+
+A function on the class of all graphs is called a graphical invariant if it takes the same value on isomorphic graphs. The connectivity and stability number are examples of graphical invariants, as are the chromatic polynomial and flow polynomial.
+
+\begin{tcolorbox}
+若某函数在同构图上的取值相同，则称该函数为图类上的图形不变量。连通度、稳定数以及色多项式与流多项式都是图形不变量的实例。
+\end{tcolorbox}
+
+Tutte (1947c) showed that several important graphical invariants satisfy two simple and natural recursion rules. Consider, for example, the number of maximal spanning forests of a graph \(G\) . Let us denote this number by \(f\left( G\right)\) . Now a subgraph of a graph \(G\) is a maximal spanning forest if and only if it is a union of spanning trees of the components of \(G\) . A consequence of the recursion formula for the number of spanning trees of a graph (Proposition 4.9) is that \(f\) satisfies the following identities.
+
+\begin{tcolorbox}
+塔特(1947c)证明了若干重要图形不变量满足两条简单自然的递归规则。以图 \(G\) 的最大生成森林数量为例，记该数量为 \(f\left( G\right)\) 。当且仅当子图是 \(G\) 各连通分量生成树的并集时，它才是最大生成森林。根据图生成树数量的递归公式(命题4.9)， \(f\) 满足下列恒等式。
+\end{tcolorbox}
+
+\[
+f\left( G\right)  = f\left( {G \smallsetminus  e}\right)  + f\left( {G/e}\right) \;\text{ if }e\text{ is a link of }G \tag{21.3}
+\]
+
+\[
+f\left( {G \cup  H}\right)  = f\left( G\right) f\left( H\right) \;\text{ if }G\text{ and }H\text{ are disjoint } \tag{21.4}
+\]
+
+The chromatic and flow polynomials also satisfy (21.4) (Exercises 14.7.7 and 21.2.11). Moreover, even though they do not quite satisfy (21.3), they can be made to do so by a minor adjustment of signs. Indeed, the polynomials \({\left( -1\right) }^{n}P\left( {G,x}\right)\) and \({\left( -1\right) }^{m - n}Q\left( {G,x}\right)\) satisfy both (21.3) and (21.4) (Exercise 21.7.1).
+
+\begin{tcolorbox}
+色多项式与流多项式同样满足(21.4)式(见习题14.7.7与21.2.11)。尽管它们不完全满足(21.3)式，但通过符号的微小调整即可实现。事实上，多项式 \({\left( -1\right) }^{n}P\left( {G,x}\right)\) 与 \({\left( -1\right) }^{m - n}Q\left( {G,x}\right)\) 同时满足(21.3)和(21.4)式(习题21.7.1)。
+\end{tcolorbox}
+
+Tutte (1947c) showed that there is a two-variable polynomial with the remarkable property that every invariant which satisfies (21.3) and (21.4), and appropriate initial conditions, is an evaluation of that polynomial. This fundamental result has far-reaching ramifications, with applications to diverse areas of mathematics.
+
+\begin{tcolorbox}
+塔特(1947c)发现存在一个双变量多项式，其非凡特性在于:任何满足(21.3)与(21.4)式且符合初始条件的不变量，都是该多项式的特例。这一基础性结论影响深远，在数学多个领域均有应用。
+\end{tcolorbox}
+
+We denote by \({L}_{m}\) the graph consisting of one vertex and \(m\) incident loops; thus \({L}_{0} = {K}_{1}\) and \({L}_{1}\) is the loop graph. Tutte (1947c) proved that any graphical invariant which satisfies (21.3) and (21.4), and takes its values in a commutative ring, is determined by the values it takes on the graphs \({L}_{m},m \geq  0\) . As an example of such an invariant, he introduced a two-variable polynomial obtained by combining the expression for the chromatic polynomial due to Whitney (1932b) with its analogue for nowhere-zero flows (see Exercises 14.7.12 and 21.2.13). This polynomial differs by a multiplicative factor of \({\left( -1\right) }^{c\left( G\right) }\) from a polynomial now commonly known as the Whitney (rank) polynomial. We give here a definition of this latter polynomial as it lends itself more easily to generalizations in other areas of mathematics such as matroid theory.
+
+\begin{tcolorbox}
+记 \({L}_{m}\) 为由单个顶点及 \(m\) 条关联环构成的图，因此 \({L}_{0} = {K}_{1}\) 而 \({L}_{1}\) 为环图。塔特(1947c)证明:任何满足(21.3)与(21.4)式且在交换环中取值的图形不变量，均由其在图族 \({L}_{m},m \geq  0\) 上的取值唯一确定。作为此类不变量的范例，他通过结合惠特尼(1932b)的色多项式表达式与无处为零流的对应形式(见习题14.7.12与21.2.13)，引入了一个双变量多项式。该多项式与现今通称的惠特尼(秩)多项式相差一个乘法因子 \({\left( -1\right) }^{c\left( G\right) }\) 。本文采用后者的定义，因其更易于推广至拟阵论等其他数学领域。
+\end{tcolorbox}
+
+For a given graph \(G\) , the Whitney polynomial of \(G\) , denoted by \(W\left( {G;x,y}\right)\) , is defined by the expression
+
+\begin{tcolorbox}
+对于给定图 \(G\) ，其惠特尼多项式记作 \(W\left( {G;x,y}\right)\) ，由下式定义
+\end{tcolorbox}
+
+\[
+W\left( {G;x,y}\right)  \mathrel{\text{ := }} \mathop{\sum }\limits_{{S \subseteq  E}}{x}^{c\left( S\right)  - c\left( G\right) }{y}^{\left| S\right|  - v\left( G\right)  + c\left( S\right) }
+\]
+
+where \(c\left( S\right)\) is the number of components of the spanning subgraph of \(G\) with edge set \(S\) .
+
+\begin{tcolorbox}
+其中 \(c\left( S\right)\) 表示边集为 \(S\) 的 \(G\) 生成子图的连通分量数。
+\end{tcolorbox}
+
+As an example, consider the \(m\) -bond \({B}_{m}\) , the graph consisting of two vertices joined by \(m\) links, \(m \geq  1\) ; for instance, \({B}_{1} = {K}_{2}\) and \({B}_{2}\) is the 2-cycle. The term of \(W\left( {{B}_{m};x,y}\right)\) corresponding to \(S = \varnothing\) is \({x}^{2 - 1}{y}^{0 - 2 + 2} = x\) . If \(S\) is any subset of \(E\left( {B}_{m}\right)\) of cardinality \(i,1 \leq  i \leq  m\) , the spanning subgraph of \({B}_{m}\) with edge set \(S\) is connected, and so the term of \(W\left( {{B}_{m};x,y}\right)\) corresponding to \(S\) is \({x}^{1 - 1}{y}^{i - 2 + 1} = {y}^{i - 1}\) . Thus the Whitney polynomial of \({B}_{m}\) is given by
+
+\begin{tcolorbox}
+例如，考虑 \(m\) -键 \({B}_{m}\) ，即由 \(m\) 条边连接两个顶点构成的图， \(m \geq  1\) ；例如， \({B}_{1} = {K}_{2}\) 和 \({B}_{2}\) 构成2-循环。对应于 \(S = \varnothing\) 的 \(W\left( {{B}_{m};x,y}\right)\) 项是 \({x}^{2 - 1}{y}^{0 - 2 + 2} = x\) 。若 \(S\) 是 \(E\left( {B}_{m}\right)\) 的基数为 \(i,1 \leq  i \leq  m\) 的任意子集，则具有边集 \(S\) 的 \({B}_{m}\) 生成子图是连通的，因此对应于 \(S\) 的 \(W\left( {{B}_{m};x,y}\right)\) 项为 \({x}^{1 - 1}{y}^{i - 2 + 1} = {y}^{i - 1}\) 。由此可得 \({B}_{m}\) 的惠特尼多项式表达式为
+\end{tcolorbox}
+
+\[
+W\left( {{B}_{m};x,y}\right)  = x + \mathop{\sum }\limits_{{i = 1}}^{m}\left( \begin{matrix} m \\  i \end{matrix}\right) {y}^{i - 1}
+\]
+
+Tutte (1954a) introduced a polynomial which is obtained by a simple modification of the Whitney polynomial. He called it the dichromate. This polynomial, now known as the Tutte polynomial and denoted \(T\left( {G;x,y}\right)\) , is defined by \(T\left( {G;x,y}\right)  \mathrel{\text{ := }} W\left( {G;x - 1,y - 1}\right)\) . Thus
+
+\begin{tcolorbox}
+Tutte(1954a)通过简单修改惠特尼多项式引入了一个新多项式，称之为双色多项式。该多项式现称为Tutte多项式，记作 \(T\left( {G;x,y}\right)\) ，其定义为 \(T\left( {G;x,y}\right)  \mathrel{\text{ := }} W\left( {G;x - 1,y - 1}\right)\) 。因此
+\end{tcolorbox}
+
+\[
+T\left( {G;x,y}\right)  = \mathop{\sum }\limits_{{S \subseteq  E}}{\left( x - 1\right) }^{c\left( S\right)  - c\left( G\right) }{\left( y - 1\right) }^{\left| S\right|  - v\left( G\right)  + c\left( S\right) }
+\]
+
+Although the two polynomials \(W\left( {G;x,y}\right)\) and \(T\left( {G;x,y}\right)\) encode the same information about the graph \(G\) , the Tutte polynomial tends to have smaller coefficients. For example, it may be verified (Exercise 21.7.2a) that
+
+\begin{tcolorbox}
+尽管两个多项式 \(W\left( {G;x,y}\right)\) 和 \(T\left( {G;x,y}\right)\) 编码了关于图 \(G\) 的相同信息，但Tutte多项式通常具有更小的系数。例如，可通过练习21.7.2a验证:
+\end{tcolorbox}
+
+\[
+T\left( {{B}_{m};x,y}\right)  = {y}^{m - 1} + {y}^{m - 2} + \cdots  + {y}^{2} + x + y
+\]
+
+The following theorem lists various basic properties of the Tutte polynomial.
+
+\begin{tcolorbox}
+以下定理列出了Tutte多项式的各项基本性质。
+\end{tcolorbox}
+
+Theorem 21.31 The Tutte polynomial \(T\left( {G;x,y}\right)\) has the following properties.
+
+\begin{tcolorbox}
+定理21.31 Tutte多项式 \(T\left( {G;x,y}\right)\) 具有以下性质。
+\end{tcolorbox}
+
+\(T\left( {{L}_{0};x,y}\right)  = 1,\;T\left( {{B}_{1};x,y}\right)  = x,\;T\left( {{L}_{1};x,y}\right)  = y.\)
+
+\(\vartriangleright\) If \(e\) is a loop of \(G\) ,
+
+\begin{tcolorbox}
+\(\vartriangleright\) 若 \(e\) 是 \(G\) 的自环边，
+\end{tcolorbox}
+
+\[
+T\left( {G;x,y}\right)  = y \cdot  T\left( {G \smallsetminus  e;x,y}\right)
+\]
+
+\(\vartriangleright\) If \(e\) is a cut edge of \(G\) ,
+
+\begin{tcolorbox}
+\(\vartriangleright\) 若 \(e\) 是 \(G\) 的割边，
+\end{tcolorbox}
+
+\[
+T\left( {G;x,y}\right)  = x \cdot  T\left( {G/e;x,y}\right)
+\]
+
+\(\vartriangleright\) If \(e\) is neither a loop nor a cut edge of \(G\) ,
+
+\begin{tcolorbox}
+\(\vartriangleright\) 若 \(e\) 既非 \(G\) 的自环边也非割边，
+\end{tcolorbox}
+
+\[
+T\left( {G;x,y}\right)  = T\left( {G \smallsetminus  e;x,y}\right)  + T\left( {G/e;x,y}\right)
+\]
+
+\(>\) If \({G}_{1},{G}_{2},\ldots ,{G}_{k}\) are the blocks of \(G\) ,
+
+\begin{tcolorbox}
+\(>\) 若 \({G}_{1},{G}_{2},\ldots ,{G}_{k}\) 是 \(G\) 的块，
+\end{tcolorbox}
+
+\[
+T\left( {G;x,y}\right)  = \mathop{\prod }\limits_{{i = 1}}^{k}T\left( {{G}_{i};x,y}\right)
+\]
+
+What makes the Tutte polynomial so special is that it is a universal invariant in the sense of the following theorem, due to Tutte (1948a) and rediscovered by Brylawski (1972).
+
+\begin{tcolorbox}
+Tutte多项式之所以特殊，在于它是如下定理所述的通用不变量，该定理由Tutte(1948a)提出并由Brylawski(1972)重新发现。
+\end{tcolorbox}
+
+Theorem 21.32 Let \(f\) be a graphical invariant which takes values in a commutative ring \(R\) , is multiplicative on the blocks of the graph, and satisfies \(f\left( {L}_{0}\right)  = 1\) , the unit element of \(R\) . Suppose, furthermore, that \(f\left( {B}_{1}\right)  = x\) and \(f\left( {L}_{1}\right)  = y\) , and that:
+
+\begin{tcolorbox}
+定理21.32 设 \(f\) 是取值于交换环 \(R\) 的图不变量，在图的块上具有可乘性，且满足 \(R\) 的单位元 \(f\left( {L}_{0}\right)  = 1\) 。进一步假设 \(f\left( {B}_{1}\right)  = x\) 和 \(f\left( {L}_{1}\right)  = y\) ，并满足:
+\end{tcolorbox}
+
+\(f\left( G\right)  = y \cdot  f\left( {G \smallsetminus  e}\right)\) if \(e\) is a loop of \(G\) ,
+
+\begin{tcolorbox}
+\(f\left( G\right)  = y \cdot  f\left( {G \smallsetminus  e}\right)\) 若 \(e\) 是 \(G\) 的自环边，
+\end{tcolorbox}
+
+\(> f\left( G\right)  = x \cdot  f\left( {G/e}\right)\) if \(e\) is a cut edge of \(G\) ,
+
+\begin{tcolorbox}
+\(> f\left( G\right)  = x \cdot  f\left( {G/e}\right)\) 若 \(e\) 是 \(G\) 的割边，
+\end{tcolorbox}
+
+\(f\left( {G \smallsetminus  e}\right)  + f\left( {G/e}\right)\) otherwise.
+
+\begin{tcolorbox}
+\(f\left( {G \smallsetminus  e}\right)  + f\left( {G/e}\right)\) 其他情况。
+\end{tcolorbox}
+
+Then \(f\left( G\right)  = T\left( {G;x,y}\right)\) .
+
+\begin{tcolorbox}
+则 \(f\left( G\right)  = T\left( {G;x,y}\right)\) 。
+\end{tcolorbox}
+
+We leave the proofs of Theorems 21.31 and 21.32 as an exercise (21.7.6).
+
+\begin{tcolorbox}
+我们将定理21.31和21.32的证明留作练习(21.7.6)。
+\end{tcolorbox}
+
+Evaluations of the Tutte polynomial at certain special values of \(x\) and \(y\) are given in the table of Figure 21.5. For convenience, the graph \(G\) is assumed to be connected; there are analogous results for disconnected graphs. The formula for the number of acyclic orientations is due to Winder (1966) and, independently, Stanley (1973), and the formula for the dimension of the intersection of the cycle and bond spaces is due to Rosenstiehl and Read (1978). We leave the verification of these evaluations to the reader (Exercise 21.7.5).
+
+\begin{tcolorbox}
+图21.5的表格中给出了Tutte多项式在 \(x\) 和 \(y\) 特定特殊值处的计算结果。为方便起见，假定图 \(G\) 是连通的；对于非连通图也存在类似结果。无环定向数目的公式归功于Winder(1966)与Stanley(1973)的独立研究，而圈空间与键空间交维数的公式则由Rosenstiehl和Read(1978)提出。这些计算结果的验证工作留给读者完成(习题21.7.5)。
+\end{tcolorbox}
+
+\begin{center}
+\adjustbox{width=\textwidth}{
+\begin{tabular}{|c|c|}
+\hline
+\(T\left( {G;1,1}\right)\) & number of spanning trees \\
+\cline{1-2}
+\(T\left( {G;1,2}\right)\) & number of connected spanning subgraphs \\
+\cline{1-2}
+\(T\left( {G;2,1}\right)\) & number of spanning forests \\
+\cline{1-2}
+\(T\left( {G;2,0}\right)\) & number of acyclic orientations \\
+\cline{1-2}
+\(T\left( {G; - 1, - 1}\right)\) & \({\left( -1\right) }^{n - 1}{\left( -2\right) }^{\dim \left( {\mathcal{B} \cap  \mathcal{C}}\right) }\) \\
+\cline{1-2}
+\(T\left( {G;1 - x,0}\right)\) & \({\left( -1\right) }^{n - 1}P\left( {G,x}\right)\) \\
+\cline{1-2}
+\(T\left( {G;0,1 - x}\right)\) & \({\left( -1\right) }^{m - n + 1}Q\left( {G,x}\right)\) \\
+\cline{1-2}
+\hline
+\end{tabular}
+}
+\end{center}
+
+Fig. 21.5. Special evaluations of the Tutte polynomial of a connected graph \(G\)
+
+\begin{tcolorbox}
+图21.5. 连通图 \(G\) 的Tutte多项式特殊值计算
+\end{tcolorbox}
+
+As mentioned earlier, the importance of the Tutte polynomial extends to many other areas of mathematics. For example, a well-known polynomial in knot theory, the Jones polynomial, is closely related to the Tutte polynomial. The article by Brylawski and Oxley (1992) provides an excellent survey of applications of the Tutte polynomial. For an account of the computational aspects of the Tutte polynomial, we refer the reader to Welsh (1993).
+
+\begin{tcolorbox}
+如前所述，Tutte多项式的重要性延伸至数学的许多其他领域。例如，纽结理论中的著名多项式——Jones多项式，就与Tutte多项式密切相关。Brylawski和Oxley(1992)的论文对Tutte多项式的应用作了精彩综述。关于Tutte多项式的计算方面，我们推荐读者参阅Welsh(1993)的著作。
+\end{tcolorbox}
+
+\section*{Exercises}
+
+\begin{tcolorbox}
+\section*{习题}
+\end{tcolorbox}
+
+21.7.1 Verify that \({\left( -1\right) }^{n}P\left( {G,x}\right)\) and \({\left( -1\right) }^{m - n}Q\left( {G,x}\right)\) satisfy (21.3) and (21.4).
+
+\begin{tcolorbox}
+21.7.1 验证 \({\left( -1\right) }^{n}P\left( {G,x}\right)\) 和 \({\left( -1\right) }^{m - n}Q\left( {G,x}\right)\) 满足式(21.3)及(21.4)。
+\end{tcolorbox}
+
+21.7.2 Verify the following results.
+
+\begin{tcolorbox}
+21.7.2 验证以下结果。
+\end{tcolorbox}
+
+a) For the \(m\) -bond \({B}_{m},T\left( {{B}_{m};x,y}\right)  = {y}^{m - 1} + {y}^{m - 2} + \ldots  + {y}^{2} + x + y\) .
+
+\begin{tcolorbox}
+a) 对于 \(m\) 键 \({B}_{m},T\left( {{B}_{m};x,y}\right)  = {y}^{m - 1} + {y}^{m - 2} + \ldots  + {y}^{2} + x + y\) 。
+\end{tcolorbox}
+
+b) For the \(n\) -cycle \({C}_{n},T\left( {{C}_{n};x,y}\right)  = {x}^{n - 1} + {x}^{n - 2} + \ldots  + {x}^{2} + x + y\) .
+
+\begin{tcolorbox}
+b) 对于 \(n\) 环 \({C}_{n},T\left( {{C}_{n};x,y}\right)  = {x}^{n - 1} + {x}^{n - 2} + \ldots  + {x}^{2} + x + y\) 。
+\end{tcolorbox}
+
+c) For any tree \(G\) on \(n\) vertices, \(T\left( {G;x,y}\right)  = {x}^{n - 1}\) .
+
+\begin{tcolorbox}
+c) 对于任何具有 \(n\) 个顶点的树 \(G\) ， \(T\left( {G;x,y}\right)  = {x}^{n - 1}\) 。
+\end{tcolorbox}
+
+21.7.3 For the two nonisomorphic graphs \(G\) and \(H\) in Figure 21.6, show that \(T\left( {G;x,y}\right)  = T\left( {H;x,y}\right) .\)
+
+\begin{tcolorbox}
+21.7.3 针对图21.6中两个非同构图 \(G\) 和 \(H\) ，证明 \(T\left( {G;x,y}\right)  = T\left( {H;x,y}\right) .\)
+\end{tcolorbox}
+
+\begin{center}
+\includegraphics[width=0.8\textwidth]{images/bo_d31e24n7aajc738tfcjg_483_318_952_898_303_0.jpg}
+\end{center}
+\hspace*{3em} 
+
+Fig. 21.6. Nonisomorphic graphs with the same Tutte polynomial
+
+\begin{tcolorbox}
+图21.6 具有相同Tutte多项式(Tutte polynomial)的非同构图
+\end{tcolorbox}
+
+21.7.4 Let \(G\) be a plane graph, and let \({G}^{ * }\) be its dual. Show that \(T\left( {G;x,y}\right)  =\)  \(T\left( {{G}^{ * };y,x}\right)\) .
+
+\begin{tcolorbox}
+21.7.4 设 \(G\) 为平面图， \({G}^{ * }\) 为其对偶图。证明 \(T\left( {G;x,y}\right)  =\)  \(T\left( {{G}^{ * };y,x}\right)\) 。
+\end{tcolorbox}
+
+21.7.5 Verify the entries in the table of Figure 21.5.
+
+\begin{tcolorbox}
+21.7.5 验证图21.5表格中的条目。
+\end{tcolorbox}
+
+\begin{center}
+\includegraphics[width=0.3\textwidth]{images/bo_d31e24n7aajc738tfcjg_483_571_1624_390_50_0.jpg}
+\end{center}
+\hspace*{3em} 
+
+21.7.6 Supply proofs of Theorems 21.31 and 21.32.
+
+\begin{tcolorbox}
+21.7.6 给出定理21.31和定理21.32的证明。
+\end{tcolorbox}
+
+21.7.7 Show that the Tutte polynomial is reconstructible.
+
+\begin{tcolorbox}
+21.7.7 证明Tutte多项式(Tutte polynomial)是可重构的。
+\end{tcolorbox}
+
+21.7.8 Let \(f\) be a graphical invariant which takes values in a commutative ring \(R\) , is multiplicative on the blocks of the graph, and satisfies \(f\left( {K}_{1}\right)  = 1\) , the unit element of \(R\) . Suppose that \(f\left( {B}_{1}\right)  = x\) and \(f\left( {L}_{1}\right)  = y\) , and that there exist nonzero elements \(r\) and \(s\) of \(R\) such that:
+
+\begin{tcolorbox}
+21.7.8 设 \(f\) 是取值于交换环 \(R\) 的图不变量，在图的分块上具有可乘性，且满足 \(f\left( {K}_{1}\right)  = 1\) (即 \(R\) 的单位元)。假设 \(f\left( {B}_{1}\right)  = x\) 和 \(f\left( {L}_{1}\right)  = y\) ，并且存在 \(R\) 的非零元素 \(r\) 和 \(s\) 使得:
+\end{tcolorbox}
+
+\(\vartriangleright  f\left( G\right)  = y \cdot  f\left( {G \smallsetminus  e}\right)\) if \(e\) is a loop of \(G\) ,
+
+\begin{tcolorbox}
+\(\vartriangleright  f\left( G\right)  = y \cdot  f\left( {G \smallsetminus  e}\right)\) 若 \(e\) 是 \(G\) 的自环，
+\end{tcolorbox}
+
+\(f\left( G\right)  = x \cdot  f\left( {G/e}\right)\) if \(e\) is a cut edge of \(G\) ,
+
+\begin{tcolorbox}
+\(f\left( G\right)  = x \cdot  f\left( {G/e}\right)\) 若 \(e\) 是 \(G\) 的割边，
+\end{tcolorbox}
+
+\(f\left( G\right)  = r \cdot  f\left( {G \smallsetminus  e}\right)  + s \cdot  f\left( {G/e}\right)\) otherwise.
+
+\begin{tcolorbox}
+\(f\left( G\right)  = r \cdot  f\left( {G \smallsetminus  e}\right)  + s \cdot  f\left( {G/e}\right)\) 其他情况。
+\end{tcolorbox}
+
+Show that \(f\left( G\right)  = {r}^{m - n + 1}{s}^{n - 1}T\left( {G;x/s,y/r}\right)\) . (J. OXLEY AND D.J.A. WELSH)
+
+\begin{tcolorbox}
+证明 \(f\left( G\right)  = {r}^{m - n + 1}{s}^{n - 1}T\left( {G;x/s,y/r}\right)\) 。(J. OXLEY与D.J.A. WELSH)
+\end{tcolorbox}
+
+21.7.9 The Reliability Polynomial
+
+\begin{tcolorbox}
+21.7.9 可靠性多项式(Reliability Polynomial)
+\end{tcolorbox}
+
+Let \(G\) be a connected graph and let \({G}_{p}\) be a random spanning subgraph of \(G\) obtained by retaining each edge independently with probability \(p \in  \lbrack 0,1)\) (or deleting it with probability \(q \mathrel{\text{ := }} 1 - p\) ). Denote by \(R\left( {G,p}\right)\) the probability that \({G}_{p}\) is connected. Show that \(R\left( {G,p}\right)  = {p}^{n - 1}{q}^{m - n + 1}T\left( {G;1,1/q}\right)\) .
+
+\begin{tcolorbox}
+设 \(G\) 为一个连通图， \({G}_{p}\) 是通过以概率 \(p \in  \lbrack 0,1)\) 独立保留每条边(或以概率 \(q \mathrel{\text{ := }} 1 - p\) 删除边)得到的 \(G\) 的随机生成子图。用 \(R\left( {G,p}\right)\) 表示 \({G}_{p}\) 保持连通的概率。证明 \(R\left( {G,p}\right)  = {p}^{n - 1}{q}^{m - n + 1}T\left( {G;1,1/q}\right)\) 。
+\end{tcolorbox}
+
+(If \(G\) represents a communication network and \(q\) denotes the probability of failure of a link, then \(R\left( {G,p}\right)\) is the probability of communications remaining possible between all centres. For this reason, \(R\left( {G,p}\right)\) is known as the reliability polynomial of \(G\) .)
+
+\begin{tcolorbox}
+(若 \(G\) 表示通信网络， \(q\) 表示链路故障概率，则 \(R\left( {G,p}\right)\) 即为所有通信中心间仍能保持通信的概率。因此， \(R\left( {G,p}\right)\) 被称为 \(G\) 的可靠性多项式。)
+\end{tcolorbox}
+
+\section*{21.8 Related Reading}
+
+\begin{tcolorbox}
+\section*{21.8 延伸阅读}
+\end{tcolorbox}
+
+Several of the concepts and theorems covered in this chapter have natural generalizations to matroids.
+
+\begin{tcolorbox}
+本章涉及的若干概念与定理可自然推广至拟阵。
+\end{tcolorbox}
+
+Packing Bases in Matroids
+
+\begin{tcolorbox}
+拟阵中的基覆盖
+\end{tcolorbox}
+
+Edmonds (1965a) showed that a matroid \(M\) defined on a set \(E\) has \(k\) disjoint bases if and only if
+
+\begin{tcolorbox}
+Edmonds (1965a) 证明:定义在集合 \(E\) 上的拟阵 \(M\) 存在 \(k\) 个不相交基当且仅当
+\end{tcolorbox}
+
+\[
+{kr}\left( S\right)  + \left| {E \smallsetminus  S}\right|  \geq  {kr}\left( E\right) \text{ for all }S \subseteq  E
+\]
+
+When this theorem is applied to the cycle matroid of a graph, one obtains the Nash-Williams-Tutte Theorem (21.17). It can be derived from Rado's generalization of Hall's Theorem mentioned in Section 16.6, but Edmonds' proof has the advantage that it gives rise to a polynomial-time algorithm.
+
+\begin{tcolorbox}
+将该定理应用于图的圈拟阵时，可得到Nash-Williams-Tutte定理(21.17)。该定理可由16.6节提到的Hall定理的Rado推广形式推导得出，但Edmonds的证明具有能产生多项式时间算法的优势。
+\end{tcolorbox}
+
+\section*{THE TUTTE POLYNOMIAL FOR MATROIDS}
+
+\begin{tcolorbox}
+\section*{拟阵的Tutte多项式}
+\end{tcolorbox}
+
+Crapo (1969) observed that with any matroid one may associate a two-variable polynomial analogous to the Tutte polynomial for graphs. As with graphs, it is convenient to define first the Whitney polynomial of a matroid \(M\) on a set \(E\) :
+
+\begin{tcolorbox}
+Crapo (1969)指出，任何拟阵都可关联一个类似于图Tutte多项式的双变量多项式。与图的情形类似，宜先定义集合 \(E\) 上拟阵 \(M\) 的Whitney多项式:
+\end{tcolorbox}
+
+\[
+W\left( {M;x,y}\right)  \mathrel{\text{ := }} \mathop{\sum }\limits_{{S \subseteq  E}}{x}^{r\left( E\right)  - r\left( S\right) }{y}^{{r}^{ * }\left( E\right)  - {r}^{ * }\left( {E \smallsetminus  S}\right) }
+\]
+
+The Tutte polynomial of \(M\) can then be obtained from the Whitney polynomial by a change of variables, as in the case of graphs. The Tutte polynomial of the cycle matroid of a graph is simply the Tutte polynomial of the graph. For a survey of applications of Tutte polynomials of matroids, see Brylawski and Oxley (1992).
+
+\begin{tcolorbox}
+通过变量替换(如图的情形)，可从Whitney多项式得到拟阵的Tutte多项式。图圈拟阵的Tutte多项式即该图的Tutte多项式。有关拟阵Tutte多项式应用的综述，参见Brylawski和Oxley (1992)。
+\end{tcolorbox}

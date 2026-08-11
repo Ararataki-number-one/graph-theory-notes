@@ -1,0 +1,1444 @@
+
+\section{Walks and Connection途径与连通性}
+
+
+\subsection{WALKS途 径}
+
+
+In Section 1.1, the notion of connectedness was defined in terms of edge cuts. Here, we give an alternative definition based on the notion of a walk in a graph.
+
+\begin{tcolorbox}
+在1.1节中，连通性概念是通过边割定义的。此处我们基于图中的途径概念给出另一种定义。
+\end{tcolorbox}
+
+\begin{definition}{walk}
+A \textbf{walk} in a graph \(G\) is a sequence \(W \mathrel{\text{ := }} {v}_{0}{e}_{1}{v}_{1}\ldots {v}_{\ell  - 1}{e}_{\ell }{v}_{\ell }\) , whose terms are alternately vertices and edges of \(G\) (\underline{not necessarily distinct}), such that \({v}_{i - 1}\) and \({v}_{i}\) are the ends of \({e}_{i},1 \leq  i \leq  \ell\) .(We regard loops as giving rise to distinct walks with the same sequence, because they may be traversed in either sense. Thus if \(e\) is a loop incident with a vertex \(v\) , we count the walk vev not just once, but twice.)
+\end{definition}
+ If \({v}_{0} = x\) and \({v}_{\ell } = y\) , we say that \(W\) connects \(x\) to \(y\) and refer to \(W\) as an \({xy}\) -walk. The vertices \(x\) and \(y\) are called the ends of the walk, \(x\) being its initial vertex and \(y\) its terminal vertex; the vertices \({v}_{1},\ldots ,{v}_{\ell  - 1}\) are its internal vertices. The integer \(\ell\) (the number of edge terms) is the length of \(W\) . An \(x\) -walk is a walk with initial vertex \(x\) . If \(u\) and \(v\) are two vertices of a walk \(W\) , where \(u\) precedes \(v\) on \(W\) , the subsequence of \(W\) starting with \(u\) and ending with \(v\) is denoted by \({uWv}\) and called the segment of \(W\) from \(u\) to \(v\) . The notation \({uWv}\) is also used simply to signify a \({uv}\) -walk \(W\) .
+\begin{tcolorbox}
+图 \(G\) 中的\textbf{途径}是指一个交替包含 \(G\) 的顶点与边(不必互异)的序列 \(W \mathrel{\text{ := }} {v}_{0}{e}_{1}{v}_{1}\ldots {v}_{\ell  - 1}{e}_{\ell }{v}_{\ell }\) ，其中 \({v}_{i - 1}\) 和 \({v}_{i}\) 是 \({e}_{i},1 \leq  i \leq  \ell\) 的端点。(对于自环，我们认为其可生成具有相同序列的不同途径，因为可按两种方向遍历。因此若 \(e\) 是与顶点 \(v\) 关联的自环，途径$vev$不仅计为一次，而是两次。)若 \({v}_{0} = x\) 且 \({v}_{\ell } = y\) ，则称 \(W\) 连接了 \(x\) 与 \(y\) ，并将 \(W\) 称为 \({xy}\) -途径。顶点 \(x\) 和 \(y\) 称为途径的端点，其中 \(x\) 为起点， \(y\) 为终点；顶点 \({v}_{1},\ldots ,{v}_{\ell  - 1}\) 称为内部顶点。整数 \(\ell\) (边的数量)是 \(W\) 的长度。 \(x\) -途径指起点为 \(x\) 的途径。若 \(u\) 和 \(v\) 是途径 \(W\) 上的两个顶点，且 \(u\) 在 \(W\) 中先于 \(v\) ，则 \(W\) 中从 \(u\) 开始到 \(v\) 结束的子序列记作 \({uWv}\) ，称为 \(W\) 的 \(u\) 到 \(v\) 段。记号 \({uWv}\) 也可仅用于表示 \({uv}\) -途径 \(W\) 。
+\end{tcolorbox}
+
+In a simple graph, a walk \({v}_{0}{e}_{1}{v}_{1}\ldots {v}_{\ell  - 1}{e}_{\ell }{v}_{\ell }\) is determined, and is commonly specified, by the sequence \({v}_{0}{v}_{1}\ldots {v}_{\ell }\) of its vertices. Indeed, even if a graph is not simple, we frequently refer to a sequence of vertices in which consecutive terms are adjacent vertices as a 'walk'. In such cases, it should be understood that the discussion is valid for any walk with that vertex sequence. 
+
+\begin{definition}{paths}
+This convention is especially useful in discussing \textbf{paths}, which may be viewed as walks whose \underline{vertices (and edges) are distinct.}
+\end{definition}
+
+\begin{tcolorbox}
+在简单图中，途径 \({v}_{0}{e}_{1}{v}_{1}\ldots {v}_{\ell  - 1}{e}_{\ell }{v}_{\ell }\) 由其顶点序列 \({v}_{0}{v}_{1}\ldots {v}_{\ell }\) 唯一确定且通常以此指定。事实上，即使图不是简单的，我们也常将连续项为相邻顶点的顶点序列称为"途径"。此时应理解为讨论适用于具有该顶点序列的任何途径。该约定在讨论路径时特别有用，\textbf{路径}可视为顶点(及边)均互异的途径。
+\end{tcolorbox}
+
+\begin{definition}{closed walks and trails}
+A walk in a graph is \textbf{closed} if its initial and terminal vertices are identical, and is a \textbf{trail} if all its edge terms are distinct.
+
+\end{definition} A closed trail of positive length whose initial and internal vertices are distinct is simply the sequence of vertices and edges of a cycle. Reciprocally, with any cycle one may associate a closed trail whose terms are just the vertices and edges of the cycle. Even though this correspondence is not one-to-one (the trail may start and end at any vertex of the cycle, and traverse it in either sense), we often specify a cycle by describing an associated closed trail and refer to that trail as the cycle itself.
+
+\begin{tcolorbox}
+若途径的起点与终点重合则称为\textbf{闭途径}，若所有边项互异则称为\textbf{迹}。正长度的闭迹若其起点与内部顶点互异，则直接对应于某个圈的顶点和边序列。反之，对任意圈可关联一个闭迹，其项恰好是该圈的顶点和边。尽管这种对应不是一一映射(迹可从圈的任意顶点开始和结束，并可沿任一方向遍历)，我们常通过描述关联闭迹来指定圈，并将该迹称为圈本身。
+\end{tcolorbox}
+
+\subsection{CONNECTION连 通 性}
+
+
+Connectedness of pairs of vertices in a graph \(G\) is an equivalence relation on \(V\) . Clearly, each vertex \(x\) is connected to itself by the trivial walk \(W \mathrel{\text{ := }} x\) ; also, if \(x\) is connected to \(y\) by a walk \(W\) , then \(y\) is connected to \(x\) by the walk obtained on reversing the sequence \(W\) ; finally, for any three vertices, \(x,y\) , and \(z\) of \(G\) , if \({xWy}\) and \(y{W}^{\prime }z\) are walks, the sequence \({xWy}{W}^{\prime }z\) , obtained by concatenating \(W\) and \({W}^{\prime }\) at \(y\) , is a walk; thus, if \(x\) is connected to \(y\) and \(y\) is connected to \(z\) , then \(x\) is connected to \(z\) . The equivalence classes determined by this relation of connectedness are simply the vertex sets of the components of \(G\) (Exercise 3.1.3).
+
+\begin{tcolorbox}
+图中顶点对之间的连通性 \(G\) 是 \(V\) 上的等价关系。显然，每个顶点 \(x\) 通过平凡路径 \(W \mathrel{\text{ := }} x\) 与自身连通；此外，若 \(x\) 通过路径 \(W\) 与 \(y\) 连通，则 \(y\) 可通过逆转 \(W\) 序列得到的路径与 \(x\) 连通；最后，对于 \(G\) 中任意三个顶点 \(x,y\) 、 \(z\) ，若存在路径 \({xWy}\) 和 \(y{W}^{\prime }z\) ，则在 \(y\) 处拼接 \(W\) 与 \({W}^{\prime }\) 得到的序列 \({xWy}{W}^{\prime }z\) 仍为路径。因此，若 \(x\) 与 \(y\) 连通且 \(y\) 与 \(z\) 连通，则 \(x\) 与 \(z\) 连通。该连通关系确定的等价类即为 \(G\) 各分支的顶点集(习题3.1.3)。
+\end{tcolorbox}
+
+If there is an \({xy}\) -walk in a graph \(G\) , then there is also an \({xy}\) -path (Exercise 3.1.1). The length of a shortest such path is called the distance between \(x\) and \(y\) and denoted \({d}_{G}\left( {x,y}\right)\) . If there is no path connecting \(x\) and \(y\) (that is, if \(x\) and \(y\) lie in distinct components of \(G\) ), we set \({d}_{G}\left( {x,y}\right)  \mathrel{\text{ := }} \infty\) .
+
+\begin{tcolorbox}
+若图 \(G\) 中存在 \({xy}\) -途径，则必存在 \({xy}\) -路径(习题3.1.1)。此类最短路径的长度称为 \(x\) 与 \(y\) 之间的距离，记作 \({d}_{G}\left( {x,y}\right)\) 。若 \(x\) 与 \(y\) 无连通路径(即两者分属 \(G\) 的不同分支)，则设定 \({d}_{G}\left( {x,y}\right)  \mathrel{\text{ := }} \infty\) 。
+\end{tcolorbox}
+
+We may extend the notion of an \({xy}\) -path to paths connecting subsets \(X\) and \(Y\) of \(V\) . An(X, Y)-path is a path which starts at a vertex of \(X\) , ends at a vertex of \(Y\) , and whose internal vertices belong to neither \(X\) nor \(Y\) ; if \({F}_{1}\) and \({F}_{2}\) are subgraphs of a graph \(G\) , we write \(\left( {{F}_{1},{F}_{2}}\right)\) -path instead of \(\left( {V\left( {F}_{1}\right) ,V\left( {F}_{2}\right) }\right)\) -path. A useful property of connected graphs is that any two nonempty sets of vertices (or subgraphs) are connected by such a path (Exercise 3.1.4). 
+
+\begin{tcolorbox}
+可将 \({xy}\) -路径的概念推广至连接 \(V\) 的子集 \(X\) 与 \(Y\) 的路径。(X, Y)-路径指始于 \(X\) 某顶点、终于 \(Y\) 某顶点，且内部顶点不属于 \(X\) 或 \(Y\) 的路径；若 \({F}_{1}\) 与 \({F}_{2}\) 是图 \(G\) 的子图，则记作 \(\left( {{F}_{1},{F}_{2}}\right)\) -路径而非 \(\left( {V\left( {F}_{1}\right) ,V\left( {F}_{2}\right) }\right)\) -路径。连通图的重要性质是:任意两个非空顶点集(或子图)均可通过此类路径连通(习题3.1.4)。
+\end{tcolorbox}
+\subsection{Proof Technique: Eigenvalues证明技巧:特征值}
+
+We saw in Chapter 2 how certain problems can be solved by making use of arguments involving linear independence. Another powerful linear algebraic tool involves the computation of eigenvalues of appropriate matrices. Although this technique is suitable only for certain rather special problems, it is remarkably effective when applicable. Here is an illustration.
+
+\begin{tcolorbox}
+第二章中我们已了解如何利用线性无关性论证解决特定问题。另一强力的线性代数工具涉及计算特定矩阵的特征值。尽管该技术仅适用于某些特殊问题，但其适用时效果显著。以下为示例说明。
+\end{tcolorbox}
+
+A friendship graph is a simple graph in which any two vertices have exactly one common neighbour. By using a clever mixture of graph-theoretical and eigenvalue arguments, Erdős et al. (1966) proved that all friendship graphs have a very simple structure.
+
+\begin{tcolorbox}
+\textbf{友谊图}是指任意两顶点恰有一个共同邻接顶点的简单图。Erdős等人(1966)通过巧妙结合图论与特征值论证，证明所有友谊图均具有极简结构。
+\end{tcolorbox}
+
+\begin{theorem}{The Friendship Theorem定理3.1友谊定理}
+
+Let \(G\) be a simple graph in which any two vertices (people) have exactly one common neighbour (friend). Then \(G\) has a vertex of degree \(n - 1\) (a politician, everyone's friend).
+\end{theorem}
+\begin{tcolorbox}
+设 \(G\) 为任意两顶点(人)恰有一个共同邻接顶点(朋友)的简单图，则 \(G\) 必存在度为 \(n - 1\) 的顶点(政客型顶点，所有人的共同朋友)。
+\end{tcolorbox}
+
+\begin{proof}
+Suppose the theorem false, and let \(G\) be a friendship graph with \(\Delta  < n - 1\) . Let us show first of all that \(G\) is regular. Consider two nonadjacent vertices \(x\) and \(y\) , where, without loss of generality, \(d\left( x\right)  \geq  d\left( y\right)\) . By assumption, \(x\) and \(y\) have exactly one common neighbour, \(z\) . For each neighbour \(v\) of \(x\) other than \(z\) , denote by \(f\left( v\right)\) the common neighbour of \(v\) and \(y\) . Then \(f\) is a one-to-one mapping from \(N\left( x\right)  \setminus  \{ z\}\) to \(N\left( y\right)  \setminus  \{ z\}\) . Because \(\left| {N\left( x\right) }\right|  = d\left( x\right)  \geq  d\left( y\right)  = \left| {N\left( y\right) }\right|\) , we conclude that \(f\) is a bijection and hence that \(d\left( x\right)  = d\left( y\right)\) . Thus any two nonadjacent vertices of \(G\) have the same degree; equivalently, any two adjacent vertices of \(\bar{G}\) have the same degree.
+\end{proof}
+
+
+\begin{tcolorbox}
+证明 假设定理不成立，令 \(G\) 为具有 \(\Delta  < n - 1\) 的友谊图。首先证明 \(G\) 是正则图。考虑两个不相邻的顶点 \(x\) 和 \(y\) ，在不失一般性的情况下设 \(d\left( x\right)  \geq  d\left( y\right)\) 。根据假设， \(x\) 与 \(y\) 有唯一共同邻居 \(z\) 。对于 \(x\) 除 \(z\) 外的每个邻居 \(v\) ，记 \(f\left( v\right)\) 为 \(v\) 与 \(y\) 的共同邻居。则 \(f\) 构成从 \(N\left( x\right)  \setminus  \{ z\}\) 到 \(N\left( y\right)  \setminus  \{ z\}\) 的一一映射。由于 \(\left| {N\left( x\right) }\right|  = d\left( x\right)  \geq  d\left( y\right)  = \left| {N\left( y\right) }\right|\) ，可证 \(f\) 是双射，故 \(d\left( x\right)  = d\left( y\right)\) 。因此 \(G\) 中任意两个不相邻顶点度数相同；等价地， \(\bar{G}\) 中任意两个相邻顶点度数相同。
+\end{tcolorbox}
+
+In order to prove that \(G\) is regular, it therefore suffices to show that \(\bar{G}\) is connected. But \(\bar{G}\) has no singleton component, because \(\delta \left( \bar{G}\right)  = n - 1 - \Delta \left( G\right)  > 0\) , and cannot have two components of order two or more, because \(G\) would then contain a 4-cycle, thus two vertices with two common neighbours. Therefore \(G\) is \(k\) -regular for some positive integer \(k\) . Moreover, by counting the number of 2-paths in \(G\) in two ways, we have \(n\left( \begin{array}{l} k \\  2 \end{array}\right)  = \left( \begin{array}{l} n \\  2 \end{array}\right)\) ; that is, \(n = {k}^{2} - k + 1\) .
+
+\begin{tcolorbox}
+为证明 \(G\) 是正则图，只需证 \(\bar{G}\) 连通。因 \(\delta \left( \bar{G}\right)  = n - 1 - \Delta \left( G\right)  > 0\) ， \(\bar{G}\) 无孤立分量；又因若存在两个二阶及以上分量， \(G\) 将包含4-环(即两顶点有两个共同邻居)，故 \(G\) 对某正整数 \(k\) 是 \(k\) -正则图。此外，通过两种方式计数 \(G\) 中的2-路径可得 \(n\left( \begin{array}{l} k \\  2 \end{array}\right)  = \left( \begin{array}{l} n \\  2 \end{array}\right)\) ，即 \(n = {k}^{2} - k + 1\) 。
+\end{tcolorbox}
+
+Let \(\mathbf{A}\) be the adjacency matrix of \(G\) . Then (Exercise 3.1.2) \({\mathbf{A}}^{2} = \mathbf{J} + \left( {k - 1}\right) \mathbf{I}\) , where \(\mathbf{J}\) is the \(n \times  n\) matrix all of whose entries are 1, and \(\mathbf{I}\) is the \(n \times  n\) identity matrix. Because the eigenvalues of \(\mathbf{J}\) are 0, with multiplicity \(n - 1\) , and \(n\) , with multiplicity 1, the eigenvalues of \({\mathbf{A}}^{2}\) are \(k - 1\) , with multiplicity \(n - 1\) , and \(n + k - 1 = {k}^{2}\) , with multiplicity 1 . The graph \(G\) therefore has eigenvalues \(\pm  \sqrt{k - 1}\) , with total multiplicity \(n - 1\) , and \(k\) , with multiplicity 1 (see Exercise 1.1.22a).
+
+\begin{tcolorbox}
+设 \(\mathbf{A}\) 为 \(G\) 的邻接矩阵。则(习题3.1.2) \({\mathbf{A}}^{2} = \mathbf{J} + \left( {k - 1}\right) \mathbf{I}\) ，其中 \(\mathbf{J}\) 为全1的 \(n \times  n\) 矩阵， \(\mathbf{I}\) 为 \(n \times  n\) 单位矩阵。由于 \(\mathbf{J}\) 的特征值为0(重数 \(n - 1\) )和 \(n\) (重数1)，故 \({\mathbf{A}}^{2}\) 的特征值为 \(k - 1\) (重数 \(n - 1\) )和 \(n + k - 1 = {k}^{2}\) (重数1)。因此图 \(G\) 具有特征值 \(\pm  \sqrt{k - 1}\) (总重数 \(n - 1\) )和 \(k\) (重数1)(参见习题1.1.22a)。
+\end{tcolorbox}
+
+Because \(G\) is simple, the sum of its eigenvalues, the trace of \(\mathbf{A}\) , is zero. Thus \(t\sqrt{k - 1} = k\) for some integer \(t\) . But this implies that \(k = 2\) and \(n = 3\) , contradicting the assumption that \(\Delta  < n - 1\) .
+
+\begin{tcolorbox}
+因 \(G\) 是简单图，其特征值之和(即 \(\mathbf{A}\) 的迹)为零。故对某整数 \(t\) 有 \(t\sqrt{k - 1} = k\) 。但这意味着 \(k = 2\) 且 \(n = 3\) ，与 \(\Delta  < n - 1\) 的假设矛盾。
+\end{tcolorbox}
+
+Further applications of eigenvalues are outlined in Exercises 3.1.11 and 3.1.12.
+
+\begin{tcolorbox}
+特征值的进一步应用详见习题3.1.11与3.1.12。
+\end{tcolorbox}
+
+The above notions apply equally to digraphs. If \(W \mathrel{\text{ := }} {v}_{0}{a}_{1}{v}_{1}\ldots {v}_{\ell  - 1}{a}_{\ell }{v}_{\ell }\) is a walk in a digraph, an arc \({a}_{i}\) of \(W\) is a forward arc if \({v}_{i - 1}\) is the tail of \({a}_{i}\) and \({v}_{i}\) is its head, and a reverse arc if \({v}_{i}\) is the tail of \({a}_{i}\) and \({v}_{i - 1}\) its head. The sets of forward and reverse arcs of \(W\) are denoted by \({W}^{ + }\) and \({W}^{ - }\) , respectively. Walks in which all arcs are forward arcs, called directed walks, are discussed in Section 3.4.
+
+\begin{tcolorbox}
+上述概念同样适用于有向图。若 \(W \mathrel{\text{ := }} {v}_{0}{a}_{1}{v}_{1}\ldots {v}_{\ell  - 1}{a}_{\ell }{v}_{\ell }\) 是有向图中的游走，则边 \({a}_{i}\) 在 \(W\) 中:当 \({v}_{i - 1}\) 是 \({a}_{i}\) 的尾而 \({v}_{i}\) 是其头时称为\textbf{正向弧}；当 \({v}_{i}\) 是 \({a}_{i}\) 的尾而 \({v}_{i - 1}\) 是其头时称为\textbf{反向弧}。 \(W\) 的正向弧集与反向弧集分别记作 \({W}^{ + }\) 和 \({W}^{ - }\) 。所有弧均为正向弧的游走称为\textbf{有向游走}，将在3.4节讨论。
+\end{tcolorbox}
+
+Connectedness plays an essential role in applications of graph theory. For example, the graph representing a communications network needs to be connected for communication to be possible between all vertices. Connectedness also plays a basic role in theoretical considerations. For instance, in developing an algorithm to determine whether a given graph is planar, we may restrict our attention to connected graphs, because a graph is planar if and only if each of its components is planar.
+
+\begin{tcolorbox}
+连通性在图论应用中至关重要。例如，表示通信网络的图必须连通才能确保所有顶点间可通信。连通性在理论分析中也具有基础性作用。比如在判断给定图是否可平面的算法中，只需关注连通图——因为当且仅当每个分支都可平面时，整个图才可平面。
+\end{tcolorbox}
+
+\section*{Exercises}
+
+\begin{comment}
+
+
+\(\star  \mathbf{{3.1}.1}\) If there is an \({xy}\) -walk in a graph \(G\) , show that there is also an \({xy}\) -path in \(G\) .
+
+\begin{tcolorbox}
+\(\star  \mathbf{{3.1}.1}\) 若图 \(G\) 中存在 \({xy}\) -游走，证明其中必存在 \({xy}\) -路径。
+\end{tcolorbox}
+
+3.1.2 Let \(G\) be a graph with vertex set \(V\) and adjacency matrix \(\mathbf{A} = \left( {a}_{uv}\right)\) . Show that the number of \({uv}\) -walks of length \(k\) in \(G\) is the(u, v)entry of \({\mathbf{A}}^{k}\) .
+
+\begin{tcolorbox}
+3.1.2 设 \(G\) 是顶点集为 \(V\) 、邻接矩阵为 \(\mathbf{A} = \left( {a}_{uv}\right)\) 的图。证明 \(G\) 中长度为 \(k\) 的 \({uv}\) -游走数量等于矩阵 \({\mathbf{A}}^{k}\) 的(u, v)元素。
+\end{tcolorbox}
+
+\(\star  \mathbf{{3.1.3}}\) Show that the equivalence classes determined by the relation of connectedness between vertices are precisely the vertex sets of the components of the graph.
+
+\begin{tcolorbox}
+\(\star  \mathbf{{3.1.3}}\) 证明顶点间连通关系确定的等价类恰好是图各分支的顶点集。
+\end{tcolorbox}
+
+\(\star  \mathbf{{3.1}}\) . 4 Show that a graph \(G\) is connected if and only if there is an(X, Y)-path in \(G\) for any two nonempty subsets \(X\) and \(Y\) of \(V\) .
+
+\begin{tcolorbox}
+\(\star  \mathbf{{3.1}}\) .4 证明图 \(G\) 连通的充要条件是:对 \(V\) 的任意两个非空子集 \(X\) 和 \(Y\) ， \(G\) 中都存在(X, Y)-路径。
+\end{tcolorbox}
+
+3.1.5 Show that, in any graph \(G\) , the distance function satisfies the triangle inequality: for any three vertices \(x,y\) , and \(z,d\left( {x,y}\right)  + d\left( {y,z}\right)  \geq  d\left( {x,z}\right)\) .
+
+\begin{tcolorbox}
+3.1.5 证明在任何图 \(G\) 中，距离函数都满足三角不等式:对任意三个顶点 \(x,y\) 、 \(z,d\left( {x,y}\right)  + d\left( {y,z}\right)  \geq  d\left( {x,z}\right)\) 。
+\end{tcolorbox}
+
+3.1.6 Power of a Graph
+
+\begin{tcolorbox}
+3.1.6 图的幂
+\end{tcolorbox}
+
+The \(k\) th power of a simple graph \(G = \left( {V,E}\right)\) is the graph \({G}^{k}\) whose vertex set is \(V\) , two distinct vertices being adjacent in \({G}^{k}\) if and only if their distance in \(G\) is at most \(k\) . The graph \({G}^{2}\) is referred to as the square of \(G\) , the graph \({G}^{3}\) as the cube of \(G\) . Consider \({P}_{n}^{k}\) , the \(k\) th power of a path on \(n\) vertices, where \(n > {k}^{2} + k\) . Show that:
+
+\begin{tcolorbox}
+简单图 \(G = \left( {V,E}\right)\) 的 \(k\) 次幂是顶点集为 \(V\) 的图 \({G}^{k}\) ，其中两顶点在 \({G}^{k}\) 中相邻当且仅当它们在 \(G\) 中的距离不超过 \(k\) 。 \({G}^{2}\) 称为 \(G\) 的平方， \({G}^{3}\) 称为 \(G\) 的立方。考虑 \({P}_{n}^{k}\) (具有 \(n\) 个顶点的路径的 \(k\) 次幂，其中 \(n > {k}^{2} + k\) )，证明:
+\end{tcolorbox}
+
+a) \(d\left( {P}_{n}^{k}\right)  > {2k} - 1\) ,
+
+b) \(\delta \left( F\right)  \leq  k\) for every induced subgraph \(F\) of \({P}_{n}^{k}\) .
+
+\begin{tcolorbox}
+b) \(\delta \left( F\right)  \leq  k\) 对 \({P}_{n}^{k}\) 的每个导出子图 \(F\) 成立。
+\end{tcolorbox}
+
+3.1.7 DIAMETER
+
+\begin{tcolorbox}
+3.1.7 直径
+\end{tcolorbox}
+
+The diameter of a graph \(G\) is the greatest distance between two vertices of \(G\) .
+
+\begin{tcolorbox}
+图 \(G\) 的直径是其顶点间最大距离。
+\end{tcolorbox}
+
+a) Let \(G\) be a simple graph of diameter greater than three. Show that \(\bar{G}\) has diameter less than three.
+
+\begin{tcolorbox}
+a) 设 \(G\) 是直径大于三的简单图，证明 \(\bar{G}\) 的直径小于三。
+\end{tcolorbox}
+
+b) Deduce that every self-complementary graph has diameter at most three.
+
+\begin{tcolorbox}
+b) 推导出每个自补图的直径不超过三。
+\end{tcolorbox}
+
+c) For \(k = 0,1,2,3\) , give an example of a self-complementary graph of diameter \(k\) , if there is one.
+
+\begin{tcolorbox}
+c) 对 \(k = 0,1,2,3\) ，举例说明存在直径为 \(k\) 的自补图(若存在)。
+\end{tcolorbox}
+
+3.1.8 Show that if \(G\) is a simple graph of diameter two with \(\Delta  = n - 2\) , then \(m \geq  {2n} - 4\) .
+
+\begin{tcolorbox}
+3.1.8 证明若 \(G\) 是直径为二且满足 \(\Delta  = n - 2\) 的简单图，则 \(m \geq  {2n} - 4\) 。
+\end{tcolorbox}
+
+3.1.9 Show that the incidence graph of a finite projective plane has diameter three.
+
+\begin{tcolorbox}
+3.1.9 证明有限射影平面的关联图具有直径三的性质。
+\end{tcolorbox}
+
+3.1.10 If the girth of a graph is at least \({2k}\) , show that its diameter is at least \(k\) .
+
+\begin{tcolorbox}
+3.1.10 若图的围长至少为 \({2k}\) ，证明其直径至少为 \(k\) 。
+\end{tcolorbox}
+
+\begin{center}
+\includegraphics[width=0.3\textwidth]{images/bo_d2kros3ef24c73b1929g_86_573_562_391_52_0.jpg}
+\end{center}
+\hspace*{3em} 
+
+3.1.11
+
+a) Let \({G}_{1}\) and \({G}_{2}\) be edge-disjoint copies of the Petersen graph on the same vertex set. Show that 2 is an eigenvalue of \({G}_{1} \cup  {G}_{2}\) by proceeding as follows.
+
+\begin{tcolorbox}
+a) 设 \({G}_{1}\) 与 \({G}_{2}\) 为同一顶点集上边不相交的Petersen图副本。按以下步骤证明2是 \({G}_{1} \cup  {G}_{2}\) 的特征值:
+\end{tcolorbox}
+
+i) Observe that1is an eigenvector of both \({G}_{1}\) and \({G}_{2}\) corresponding to the eigenvalue 3.
+
+\begin{tcolorbox}
+i) 注意到1是 \({G}_{1}\) 和 \({G}_{2}\) 对应于特征值3的特征向量。
+\end{tcolorbox}
+
+ii) Let \({S}_{1}\) and \({S}_{2}\) denote the eigenspaces of \({G}_{1}\) and \({G}_{2}\) , respectively, corresponding to the eigenvalue 1. (Since 1 is an eigenvalue of the Petersen graph with multiplicity five, \({S}_{1}\) and \({S}_{2}\) are 5 -dimensional subspaces of \({\mathbb{R}}^{10}\) .) Using the fact that1is orthogonal to both \({S}_{1}\) and \({S}_{2}\) , show that the dimension of \({S}_{1} \cap  {S}_{2}\) is at least one.
+
+\begin{tcolorbox}
+ii) 令 \({S}_{1}\) 和 \({S}_{2}\) 分别表示 \({G}_{1}\) 与 \({G}_{2}\) 对应于特征值1的特征子空间。(由于1是Petersen图的五重特征值， \({S}_{1}\) 和 \({S}_{2}\) 是 \({\mathbb{R}}^{10}\) 的5维子空间。)利用1与 \({S}_{1}\) 和 \({S}_{2}\) 均正交的性质，证明 \({S}_{1} \cap  {S}_{2}\) 的维度至少为一。
+\end{tcolorbox}
+
+iii) Noting that \({\mathbf{A}}_{{G}_{1} \cup  {G}_{2}} = {\mathbf{A}}_{{G}_{1}} + {\mathbf{A}}_{{G}_{2}}\) , show that any nonzero vector in \({S}_{1} \cap  {S}_{2}\) is an eigenvector of \({G}_{1} \cup  {G}_{2}\) corresponding to the eigenvalue 2 .
+
+\begin{tcolorbox}
+iii) 注意到 \({\mathbf{A}}_{{G}_{1} \cup  {G}_{2}} = {\mathbf{A}}_{{G}_{1}} + {\mathbf{A}}_{{G}_{2}}\) ，证明 \({S}_{1} \cap  {S}_{2}\) 中任意非零向量都是 \({G}_{1} \cup  {G}_{2}\) 对应于特征值2的特征向量。
+\end{tcolorbox}
+
+b) Appealing now to Exercises 1.3.2 and 1.3.11, conclude that \({K}_{10}\) cannot be decomposed into three copies of the Petersen graph.
+
+\begin{tcolorbox}
+b) 结合习题1.3.2和1.3.11，可推出 \({K}_{10}\) 不能被分解为三个Petersen图的副本。
+\end{tcolorbox}
+
+3.1.12 Moore Graph
+
+\begin{tcolorbox}
+3.1.12 摩尔图
+\end{tcolorbox}
+
+A Moore graph of diameter \(d\) is a regular graph of diameter \(d\) and girth \({2d} + 1\) . Consider a \(k\) -regular Moore graph \(G\) of diameter two.
+
+\begin{tcolorbox}
+直径为 \(d\) 的摩尔图是指直径 \(d\) 且围长 \({2d} + 1\) 的正则图。考虑一个 \(k\) 正则的直径为二的摩尔图 \(G\) 。
+\end{tcolorbox}
+
+a) Show that \(n = {k}^{2} + 1\) .
+
+\begin{tcolorbox}
+a) 证明 \(n = {k}^{2} + 1\) 。
+\end{tcolorbox}
+
+b) Let \(\mathbf{A}\) be the adjacency matrix of \(G\) and \(\operatorname{tr}\left( \mathbf{A}\right)\) its trace.
+
+\begin{tcolorbox}
+b) 设 \(\mathbf{A}\) 为 \(G\) 的邻接矩阵， \(\operatorname{tr}\left( \mathbf{A}\right)\) 为其迹。
+\end{tcolorbox}
+
+i) Show that \(\operatorname{tr}\left( \mathbf{A}\right)  = 0\) .
+
+\begin{tcolorbox}
+i) 证明 \(\operatorname{tr}\left( \mathbf{A}\right)  = 0\) 。
+\end{tcolorbox}
+
+ii) Evaluate the matrix \({\mathbf{A}}^{2} + \mathbf{A}\) , determine its eigenvalues and their multiplicities, and deduce the possible eigenvalues of \(\mathbf{A}\) (but not their multiplicities).
+
+\begin{tcolorbox}
+ii) 计算矩阵 \({\mathbf{A}}^{2} + \mathbf{A}\) ，确定其特征值及其重数，并推导 \(\mathbf{A}\) 可能的特征值(不包含重数信息)。
+\end{tcolorbox}
+
+iii) Expressing \(\operatorname{tr}\left( \mathbf{A}\right)\) in terms of the eigenvalues of \(\mathbf{A}\) and their multiplicities, and noting that these multiplicities are necessarily integers, conclude that such a graph \(G\) can exist only if \(k = 2,3,7\) , or 57 .
+
+\begin{tcolorbox}
+iii) 用 \(\mathbf{A}\) 的特征值及其重数表示 \(\operatorname{tr}\left( \mathbf{A}\right)\) ，注意到这些重数必为整数，可得出结论:此类图 \(G\) 仅当 \(k = 2,3,7\) 或57时才可能存在。
+\end{tcolorbox}
+
+(A.J. Hoffman and R.R. Singleton)
+
+\begin{tcolorbox}
+(A.J. Hoffman与R.R. Singleton)
+\end{tcolorbox}
+
+c) Find such a graph \(G\) for \(k = 2\) and \(k = 3\) .
+
+\begin{tcolorbox}
+c) 寻找满足 \(G\) 对于 \(k = 2\) 和 \(k = 3\) 的此类图
+\end{tcolorbox}
+
+(A 7-regular example, the Hoffman-Singleton graph, discovered by Hoffman and Singleton (1960), is depicted in Figure 3.1; vertex \(i\) of \({P}_{j}\) is joined to vertex \(i + {jk}\left( {\;\operatorname{mod}\;5}\right)\) of \({Q}_{k}\) . A 57-regular example would have 3250 vertices. No such graph is known.)
+
+\begin{tcolorbox}
+(一个7-正则图的例子是Hoffman-Singleton图(霍夫曼-辛格尔顿图)，由Hoffman和Singleton于1960年发现，如图3.1所示； \({P}_{j}\) 的顶点 \(i\) 连接到 \({Q}_{k}\) 的顶点 \(i + {jk}\left( {\;\operatorname{mod}\;5}\right)\) 。一个57-正则图的例子将拥有3250个顶点。目前尚未发现此类图。)
+\end{tcolorbox}
+
+\begin{center}
+\includegraphics[width=1.0\textwidth]{images/bo_d2kros3ef24c73b1929g_87_196_170_1149_474_0.jpg}
+\end{center}
+\hspace*{3em} 
+
+Fig. 3.1. The Hoffman-Singleton graph
+
+\begin{tcolorbox}
+图3.1. 霍夫曼-辛格尔顿图
+\end{tcolorbox}
+
+3.1.13 CAGE
+
+\begin{tcolorbox}
+3.1.13 笼图
+\end{tcolorbox}
+
+A \(k\) -regular graph of girth \(g\) with the least possible number of vertices is called a (k, g)-cage. A(3, g)-cage is often simply referred to as a \(g\) -cage. Let \(f\left( {k,g}\right)\) denote the number of vertices in a(k, g)-cage. Observe that \(f\left( {2,g}\right)  = g\) .
+
+\begin{tcolorbox}
+具有最少可能顶点数且围长为 \(g\) 的 \(k\) -正则图被称为(k, g)-笼图。(3, g)-笼图常简称为 \(g\) -笼图。设 \(f\left( {k,g}\right)\) 表示(k, g)-笼图中的顶点数。注意 \(f\left( {2,g}\right)  = g\) 。
+\end{tcolorbox}
+
+a) For \(k \geq  3\) , show that:
+
+\begin{tcolorbox}
+a) 对于 \(k \geq  3\) ，证明:
+\end{tcolorbox}
+
+i) \(f\left( {k,{2r}}\right)  \geq  \left( {2{\left( k - 1\right) }^{r} - 2}\right) /\left( {k - 2}\right)\) ,
+
+ii) \(f\left( {k,{2r} + 1}\right)  \geq  \left( {k{\left( k - 1\right) }^{r} - 2}\right) /\left( {k - 2}\right)\) .
+
+\begin{tcolorbox}
+ii) \(f\left( {k,{2r} + 1}\right)  \geq  \left( {k{\left( k - 1\right) }^{r} - 2}\right) /\left( {k - 2}\right)\) 。
+\end{tcolorbox}
+
+b) Determine all \(g\) -cages, \(g = 3,4,5,6\) .
+
+\begin{tcolorbox}
+b) 确定所有 \(g = 3,4,5,6\) 的 \(g\) -笼图。
+\end{tcolorbox}
+
+c) Show that the incidence graph of a projective plane of order \(k - 1\) is a(k,6)- cage.
+
+\begin{tcolorbox}
+c) 证明阶数为 \(k - 1\) 的射影平面的关联图是一个(k,6)-笼。
+\end{tcolorbox}
+
+(Singleton (1966) showed, conversely, that any(k,6)-cage of order \(2\left( {{k}^{2} - k + 1}\right)\) is necessarily the incidence graph of a projective plane of order \(k - 1\) .)
+
+\begin{tcolorbox}
+(Singleton (1966) 逆向证明，任何阶数为 \(2\left( {{k}^{2} - k + 1}\right)\) 的(k,6)-笼必然是同阶射影平面 \(k - 1\) 的关联图。)
+\end{tcolorbox}
+
+3.1.14 The Tutte-Coxeter Graph
+
+\begin{tcolorbox}
+3.1.14 塔特-考克斯特图
+\end{tcolorbox}
+
+A highly symmetric cubic graph, known as the Tutte-Coxeter graph, is shown in Figure 3.2. Show that:
+
+\begin{tcolorbox}
+图3.2展示了一个高度对称的三次图，称为塔特-考克斯特图。证明:
+\end{tcolorbox}
+
+a) the Tutte-Coxeter graph is isomorphic to the bipartite graph \(G\left\lbrack  {X,Y}\right\rbrack\) derived from \({K}_{6}\) in the following manner. The vertices of \(X\) are the fifteen edges of \({K}_{6}\) and the vertices of \(Y\) are the fifteen 1 -factors of \({K}_{6}\) , an element \(e\) of \(X\) being adjacent to an element \(F\) of \(Y\) whenever \(e\) is an edge of the 1-factor \(F\) .
+
+\begin{tcolorbox}
+a) 该图与以下方式从 \({K}_{6}\) 导出的二分图 \(G\left\lbrack  {X,Y}\right\rbrack\) 同构: \(X\) 的顶点是 \({K}_{6}\) 的15条边， \(Y\) 的顶点是 \({K}_{6}\) 的15个1-因子，当 \(e\) 是1-因子 \(F\) 中的边时， \(X\) 的元素 \(e\) 与 \(Y\) 的元素 \(F\) 相邻。
+\end{tcolorbox}
+
+(H.S.M. CoxetER)
+
+\begin{tcolorbox}
+(H.S.M. 考克斯特)
+\end{tcolorbox}
+
+b) the Tutte-Coxeter graph is an 8-cage.
+
+\begin{tcolorbox}
+b) 塔特-考克斯特图是一个8-笼。
+\end{tcolorbox}
+
+(Tutte (1947b) showed that this graph is, in fact, the unique 8-cage.)
+
+\begin{tcolorbox}
+(塔特 (1947b) 证明该图实际上是唯一的8-笼。)
+\end{tcolorbox}
+
+3.1.15 \(t\) -ARC-TRANSITIVE GRAPH
+
+\begin{tcolorbox}
+3.1.15 \(t\) -弧传递图
+\end{tcolorbox}
+
+A walk \(\left( {{v}_{0},{v}_{1},\ldots ,{v}_{t}}\right)\) in a graph such that \({v}_{i - 1} \neq  {v}_{i + 1}\) , for \(1 \leq  i \leq  t - 1\) , is called a \(t\) -arc. A simple connected graph \(G\) is \(t\) -arc-transitive if, given any two \(t\) -arcs \(\left( {{v}_{0},{v}_{1},\ldots ,{v}_{t}}\right)\) and \(\left( {{w}_{0},{w}_{1},\ldots ,{w}_{t}}\right)\) , there is an automorphism of \(G\) which maps \({v}_{i}\) to \({w}_{i}\) , for \(0 \leq  i \leq  t\) . (Thus a 1-arc-transitive graph is the same as an arc-transitive graph, defined in Exercise 1.5.12.) Show that:
+
+\begin{tcolorbox}
+若图中路径 \(\left( {{v}_{0},{v}_{1},\ldots ,{v}_{t}}\right)\) 满足 \({v}_{i - 1} \neq  {v}_{i + 1}\) (对于 \(1 \leq  i \leq  t - 1\) )，则称其为 \(t\) -弧。简单连通图 \(G\) 若对任意两条 \(t\) -弧 \(\left( {{v}_{0},{v}_{1},\ldots ,{v}_{t}}\right)\) 和 \(\left( {{w}_{0},{w}_{1},\ldots ,{w}_{t}}\right)\) ，存在自同构将 \({v}_{i}\) 映射为 \({w}_{i}\) (对于 \(0 \leq  i \leq  t\) )，则称其为 \(t\) -弧传递图。(因此1-弧传递图即练习1.5.12定义的弧传递图。)证明:
+\end{tcolorbox}
+
+\begin{center}
+\includegraphics[width=0.4\textwidth]{images/bo_d2kros3ef24c73b1929g_88_504_177_521_543_0.jpg}
+\end{center}
+\hspace*{3em} 
+
+Fig. 3.2. The Tutte-Coxeter graph: the 8-cage
+
+\begin{tcolorbox}
+图3.2. 塔特-考克斯特图:8-笼
+\end{tcolorbox}
+
+a) \({K}_{3,3}\) is 2-arc-transitive,
+
+\begin{tcolorbox}
+a) \({K}_{3,3}\) 是2-弧传递的，
+\end{tcolorbox}
+
+b) the Petersen graph is 3-arc-transitive,
+
+\begin{tcolorbox}
+b) 佩特森图是3-弧传递的，
+\end{tcolorbox}
+
+c) the Heawood graph is 4-arc-transitive,
+
+\begin{tcolorbox}
+c) 希伍德图是4-弧传递的，
+\end{tcolorbox}
+
+d) the Tutte-Coxeter graph is 5-arc-transitive.
+
+\begin{tcolorbox}
+d) 塔特-考克斯特图是5-弧传递的。
+\end{tcolorbox}
+
+(Tutte (1947b) showed that there are no \(t\) -arc-transitive cubic graphs when \(t > 5\) .)
+
+\begin{tcolorbox}
+(塔特 (1947b) 证明当 \(t > 5\) 时不存在 \(t\) -弧传递的三次图。)
+\end{tcolorbox}
+\end{comment}
+\section{Cut Edges割边}
+
+
+For any edge \(e\) of a graph \(G\) , it is easy to see that either \(c\left( {G \setminus  e}\right)  = c\left( G\right)\) or \(c\left( {G \setminus  e}\right)  = c\left( G\right)  + 1\) (Exercise 3.2.1). \begin{definition}
+If \(c\left( {G \setminus  e}\right)  = c\left( G\right)  + 1\) , the edge \(e\) is called a \textbf{cut edg}e of \(G\) .
+\end{definition} Thus a cut edge of a connected graph is one whose deletion results in a disconnected graph. \begin{note}
+More generally, cut edges of a graph correspond to its bonds of size 1 (Exercise 3.2.2).
+\end{note}
+\begin{tcolorbox}
+对于图 \(G\) 中的任意边 \(e\) ，显然要么 \(c\left( {G \setminus  e}\right)  = c\left( G\right)\) 要么 \(c\left( {G \setminus  e}\right)  = c\left( G\right)  + 1\) (习题3.2.1)。若 \(c\left( {G \setminus  e}\right)  = c\left( G\right)  + 1\) ，则称边 \(e\) 为图 \(G\) 的割边。因此连通图的割边是指删除该边会导致图不连通的边。更一般地说，图的割边对应其大小为1的键(习题3.2.2)。
+\end{tcolorbox}
+
+The graph in Figure 3.3 has three cut edges.
+
+\begin{tcolorbox}
+图3.3中的图形具有三条割边。
+\end{tcolorbox}
+
+\begin{center}
+\includegraphics[width=0.4\textwidth]{images/bo_d2kros3ef24c73b1929g_88_508_1592_517_356_0.jpg}
+\end{center}
+\hspace*{3em} 
+
+Fig. 3.3. The cut edges of a graph
+
+\begin{tcolorbox}
+图3.3. 图的割边
+\end{tcolorbox}
+
+If \(e\) is a cut edge of a graph \(G\) , its ends \(x\) and \(y\) belong to different components of \(G \setminus  e\) , and so are not connected by a path in \(G \setminus  e\) ; equivalently, \(e\) lies in no cycle of \(G\) . Conversely, if \(e = {xy}\) is not a cut edge of \(G\) , the vertices \(x\) and \(y\) belong to the same component of \(G \setminus  e\) , so there is an \({xy}\) -path \(P\) in \(G \setminus  e\) , and \(P + e\) is a cycle in \(G\) through \(e\) . Hence we have the following characterization of cut edges.
+
+\begin{tcolorbox}
+若 \(e\) 是图 \(G\) 的割边，则其端点 \(x\) 与 \(y\) 属于 \(G \setminus  e\) 的不同连通分支，因此在 \(G \setminus  e\) 中不存在连接它们的路径；等价地说， \(e\) 不在 \(G\) 的任何环中。反之，若 \(e = {xy}\) 不是 \(G\) 的割边，则顶点 \(x\) 和 \(y\) 属于 \(G \setminus  e\) 的同一连通分支，故 \(G \setminus  e\) 中存在 \({xy}\) 路径 \(P\) ，且 \(P + e\) 构成 \(G\) 中经过 \(e\) 的环。由此我们得到割边的如下特征:
+\end{tcolorbox}
+
+\begin{proposition}
+An edge \(e\) of a graph \(G\) is a cut edge if and only if \(e\) belongs to no cycle of \(G\) .
+\end{proposition}
+
+
+\begin{tcolorbox}
+命题3.2 图 \(G\) 中的边 \(e\) 是割边，当且仅当 \(e\) 不属于 \(G\) 的任何环。
+\end{tcolorbox}
+\begin{note}
+    两边反证法很简单
+\end{note}
+\section*{Exercises}
+
+\begin{comment}
+
+\(\star  \mathbf{{3.2}.1}\) Show that if \(e \in  E\) , then either \(c\left( {G \setminus  e}\right)  = c\left( G\right)\) or \(c\left( {G \setminus  e}\right)  = c\left( G\right)  + 1\) .
+
+\begin{tcolorbox}
+\(\star  \mathbf{{3.2}.1}\) 证明若 \(e \in  E\) ，则要么 \(c\left( {G \setminus  e}\right)  = c\left( G\right)\) 要么 \(c\left( {G \setminus  e}\right)  = c\left( G\right)  + 1\) 。
+\end{tcolorbox}
+
+\(\star  \mathbf{{3.2.2}}\) Show that an edge \(e\) is a cut edge of a graph \(G\) if and only if \(\{ e\}\) is a bond of \(G\) .
+
+\begin{tcolorbox}
+\(\star  \mathbf{{3.2.2}}\) 证明边 \(e\) 是图 \(G\) 的割边，当且仅当 \(\{ e\}\) 是 \(G\) 的键。
+\end{tcolorbox}
+
+3.2.3 Let \(G\) be a connected even graph. Show that:
+
+\begin{tcolorbox}
+3.2.3 设 \(G\) 为连通偶图。证明:
+\end{tcolorbox}
+
+a) \(G\) has no cut edge,
+
+\begin{tcolorbox}
+a) \(G\) 不含割边，
+\end{tcolorbox}
+
+b) for any vertex \(v \in  V,c\left( {G - v}\right)  \leq  \frac{1}{2}d\left( v\right)\) .
+
+\begin{tcolorbox}
+b) 对于任意顶点 \(v \in  V,c\left( {G - v}\right)  \leq  \frac{1}{2}d\left( v\right)\) 。
+\end{tcolorbox}
+
+3.2.4 Let \(G\) be a \(k\) -regular bipartite graph with \(k \geq  2\) . Show that \(G\) has no cut edge.
+
+\begin{tcolorbox}
+3.2.4 设 \(G\) 是 \(k\) 正则二分图且 \(k \geq  2\) 。证明 \(G\) 无割边。
+\end{tcolorbox}
+
+
+    
+\end{comment}
+\section{Euler Tours欧拉环游}
+
+
+\begin{definition}{Euler trail欧拉迹}
+A trail that traverses every edge of a graph is called an \textbf{Euler trail}
+\end{definition}, because Euler (1736) was the first to investigate the existence of such trails. In the earliest known paper on graph theory, he showed that it was impossible to cross each of the seven bridges of Königsberg once and only once during a walk through the town. A plan of Königsberg and the river Pregel is shown in Figure 3.4a. As can be seen, proving that such a walk is impossible amounts to showing that the graph in Figure 3.4b has no Euler trail.
+
+\begin{tcolorbox}
+遍历图中每条边的迹称为欧拉迹，因欧拉(Euler，1736)最早研究了这类迹的存在性。在图论史上最早的论文中，他证明了穿过哥尼斯堡镇时不可能恰好经过每座桥一次。图3.4a展示了哥尼斯堡与普雷格尔河的地图。如图所示，证明这种走法不可能等价于证明图3.4b中的图不存在欧拉迹。
+\end{tcolorbox}
+
+\begin{definition}
+A \textbf{tour} of a connected graph \(G\) is a closed walk that traverses each edge of \(G\) at least once, and an \textbf{Euler tour} one that traverses each edge exactly once (in other words, a closed Euler trail). A graph is \textbf{eulerian} if it admits an Euler tour.
+\end{definition}
+\begin{note}
+    环游、欧拉环游要求闭合，欧拉迹则不要求闭合。
+\end{note}
+\begin{tcolorbox}
+连通图 \(G\) 的环游是指经过 \(G\) 每条边至少一次的闭行走，而欧拉环游是恰好经过每条边一次的环游(即闭欧拉迹)。若图存在欧拉环游，则称其为欧拉图。
+\end{tcolorbox}
+
+\subsection{FLEURY'S ALGORITHM弗勒里算法寻找欧拉环游}
+
+
+Let \(G\) be an eulerian graph, and let \(W\) be an Euler tour of \(G\) with initial and terminal vertex \(u\) . Each time a vertex \(v\) occurs as an internal vertex of \(W\) , two edges incident with \(v\) are accounted for. Since an Euler tour traverses each edge exactly once, \(d\left( v\right)\) is even for all \(v \neq  u\) . Similarly, \(d\left( u\right)\) is even, because \(W\) both starts and ends at \(u\) . Thus an eulerian graph is necessarily even.
+
+\begin{tcolorbox}
+设 \(G\) 为欧拉图， \(W\) 是以 \(u\) 为起点和终点的 \(G\) 的欧拉环游。每当顶点 \(v\) 作为 \(W\) 的内部顶点出现时，会关联两条边。由于欧拉环游每条边仅遍历一次，故对所有 \(v \neq  u\) 而言 \(d\left( v\right)\) 均为偶数。同理， \(d\left( u\right)\) 也是偶数，因为 \(W\) 始于且终于 \(u\) 。因此欧拉图必为偶图。
+\end{tcolorbox}
+
+\begin{center}
+\includegraphics[width=0.9\textwidth]{images/bo_d2kros3ef24c73b1929g_90_260_163_1034_443_0.jpg}
+\end{center}
+\hspace*{3em} 
+
+Fig. 3.4. The bridges of Königsberg and their graph
+
+\begin{tcolorbox}
+图3.4 柯尼斯堡七桥及其图表示
+\end{tcolorbox}
+
+The above necessary condition for the existence of an Euler tour in a connected graph also turns out to be sufficient. Moreover, there is a simple algorithm, due to Fleury (1883), which finds an Euler tour in an arbitrary connected even graph \(G\) (see also Lucas (1894)). Fleury’s Algorithm constructs such a tour of \(G\) by tracing out a trail subject to the condition that, at any stage, a cut edge of the untraced subgraph \(F\) is taken only if there is no alternative.
+
+\begin{tcolorbox}
+上述连通图中欧拉环游存在的必要条件也被证明是充分的。此外，弗勒里(1883)提出了一种简单算法，可在任意连通偶图 \(G\) 中寻找欧拉环游(参见Lucas(1894))。弗勒里算法通过追踪轨迹来构建 \(G\) 的环游，其核心原则是:在任意阶段，只有当无其他选择时才选取未追踪子图 \(F\) 的割边。
+\end{tcolorbox}
+
+
+\begin{proposition}
+    \textbf{Algorithm 3.3 FLEURY'S ALGORITHM}
+    \begin{tcolorbox}
+算法3.3 弗勒里算法
+\end{tcolorbox}
+
+INPUT: a connected even graph \(G\) and a specified vertex \(u\) of \(G\)
+
+\begin{tcolorbox}
+输入:连通偶图 \(G\) 及其指定顶点 \(u\)
+\end{tcolorbox}
+
+OUTPUT: an Euler tour \(W\) of \(G\) starting (and ending) at \(u\)
+
+\begin{tcolorbox}
+输出:始于(且终于) \(u\) 的 \(G\) 的欧拉环游 \(W\)
+\end{tcolorbox}
+
+1: set \(W \mathrel{\text{ := }} u,x \mathrel{\text{ := }} u,F \mathrel{\text{ := }} G\)
+
+2: while \({\partial }_{F}\left( x\right)  \neq  \varnothing\) do
+
+3: choose an edge \(e \mathrel{\text{ := }} {xy} \in  {\partial }_{F}\left( x\right)\) , where \(e\) is not a cut edge of \(F\) unless
+
+\hspace*{1em} there is no alternative
+
+4: replace \({uWx}\) by \({uWxey},x\) by \(y\) , and \(F\) by \(F \setminus  e\)
+
+5: end while
+
+6: return \(W\)
+\end{proposition}
+
+
+\begin{theorem}
+If \(G\) is a \underline{connected even graph}, the walk \(W\) returned by Fleury’s Algorithm is an Euler tour of \(G\) .
+\end{theorem}
+
+
+\begin{tcolorbox}
+定理3.4 若 \(G\) 是连通偶图，则弗勒里算法返回的路径 \(W\) 即为 \(G\) 的欧拉环游。
+\end{tcolorbox}
+
+\begin{proof}
+The sequence \(W\) is initially a trail, and remains one throughout the procedure, because Fleury’s Algorithm always selects an edge of \(F\) (that is, an as yet unchosen edge) which is incident to the terminal vertex \(x\) of \(W\) . Moreover, the algorithm terminates when \({\partial }_{F}\left( x\right)  = \varnothing\) , that is, when all the edges incident to the terminal vertex \(x\) of \(W\) have already been selected. Because \(G\) is even, we deduce that \(x = u\) ; in other words, the trail \(W\) returned by the algorithm is a closed trail of \(G\) .
+\end{proof}
+
+
+\begin{tcolorbox}
+证明 序列 \(W\) 初始为轨迹，并在整个过程中保持该性质——因为算法始终选择与 \(W\) 终点 \(x\) 关联的 \(F\) 边(即未被选过的边)。当 \({\partial }_{F}\left( x\right)  = \varnothing\) 时算法终止，此时与 \(W\) 终点 \(x\) 关联的边已全被选取。由于 \(G\) 是偶图，可推得 \(x = u\) ，即算法返回的轨迹 \(W\) 是 \(G\) 的闭轨迹。
+\end{tcolorbox}
+
+Suppose that \(W\) is not an Euler tour of \(G\) . Denote by \(X\) the set of vertices of positive degree in \(F\) when the algorithm terminates. Then \(X \neq  \varnothing\) , and \(F\left\lbrack  X\right\rbrack\) is an even subgraph of \(G\) . Likewise \(V \setminus  X \neq  \varnothing\) , because \(u \in  V \setminus  X\) . Since \(G\) is connected, \({\partial }_{G}\left( X\right)  \neq  \varnothing\) . On the other hand, \({\partial }_{F}\left( X\right)  = \varnothing\) . The last edge of \({\partial }_{G}\left( X\right)\) selected for inclusion in \(W\) was therefore a cut edge \(e = {xy}\) of \(F\) at the time it was chosen, with \(x \in  X\) and \(y \in  V \setminus  X\) (see Figure 3.5). But this violates the rule for choosing the next edge of the trail \(W\) , because the edges in \({\partial }_{F}\left( x\right)\) , which were also candidates for selection at the time, were not cut edges of \(F\) , by Theorem 2.10.
+
+\begin{tcolorbox}
+假设 \(W\) 不是 \(G\) 的欧拉环游。记算法终止时 \(F\) 中正度数顶点集为 \(X\) ，则 \(X \neq  \varnothing\) 且 \(F\left\lbrack  X\right\rbrack\) 是 \(G\) 的偶子图。同理 \(V \setminus  X \neq  \varnothing\) ，因 \(u \in  V \setminus  X\) 。由于 \(G\) 连通，故 \({\partial }_{G}\left( X\right)  \neq  \varnothing\) 。但 \({\partial }_{F}\left( X\right)  = \varnothing\) ，因此被选入 \(W\) 的最后一条边在选取时是 \(F\) 的割边 \(e = {xy}\) ，且满足 \(x \in  X\) 与 \(y \in  V \setminus  X\) (见图3.5)。这违反了轨迹 \(W\) 的边选取规则，因为根据定理2.10，当时同样可选的非 \({\partial }_{F}\left( x\right)\) 边并非 \(F\) 的割边。
+\end{tcolorbox}
+
+\begin{center}
+\includegraphics[width=0.4\textwidth]{images/bo_d2kros3ef24c73b1929g_91_511_506_512_381_0.jpg}
+\end{center}
+\hspace*{3em} 
+
+Fig. 3.5. Choosing a cut edge in Fleury's Algorithm
+
+\begin{tcolorbox}
+图3.5 弗勒里算法中割边的选取
+\end{tcolorbox}
+
+The validity of Fleury's Algorithm provides the following characterization of eulerian graphs.
+
+\begin{tcolorbox}
+弗勒里算法的正确性给出了欧拉图的如下特征。
+\end{tcolorbox}
+
+\begin{theorem}
+A connected graph is \underline{eulerian} if and only if it is \underline{even}.
+\end{theorem}
+
+
+\begin{tcolorbox}
+定理3.5 连通图是欧拉图当且仅当其为偶图。
+\end{tcolorbox}
+
+Let now \(x\) and \(y\) be two distinct vertices of a graph \(G\) . Suppose that we wish to find an Euler \({xy}\) -trail of \(G\) , if one exists. We may do so by adding a new edge \(e\) joining \(x\) and \(y\) . The graph \(G\) has an Euler trail connecting \(x\) and \(y\) if and only if \(G + e\) has an Euler tour (Exercise 3.3.3). Thus Fleury’s Algorithm may be adapted easily to find an Euler \({xy}\) -trail in \(G\) , if one exists.
+
+\begin{tcolorbox}
+设 \(x\) 和 \(y\) 为图 \(G\) 中两个不同的顶点。若存在欧拉 \({xy}\) 迹，可通过添加连接 \(x\) 与 \(y\) 的新边 \(e\) 来寻找。当且仅当 \(G + e\) 存在欧拉回路时(习题3.3.3)，图 \(G\) 才存在连接 \(x\) 和 \(y\) 的欧拉迹。因此可轻松改编弗勒里算法来寻找 \(G\) 中的欧拉 \({xy}\) 迹(若存在)。
+\end{tcolorbox}
+
+We remark that Fleury's Algorithm is an efficient algorithm, in a sense to be made precise in Chapter 8. When an edge is considered for inclusion in the current trail \(W\) , it must be examined to determine whether or not it is a cut edge of the remaining subgraph \(F\) . If it is not, it is appended to \(W\) right away. On the other hand, if it is found to be a cut edge of \(F\) , it remains a cut edge of \(F\) until it is eventually selected for inclusion in \(W\) ; therefore, each edge needs to be examined only once. In Chapter 7, we present an efficient algorithm for determining whether or not an edge is a cut edge of a graph.
+
+\begin{tcolorbox}
+需要说明的是，弗勒里算法在某种意义上是高效算法(第8章将精确定义)。当某条边被考虑加入当前迹 \(W\) 时，必须检测其是否为剩余子图 \(F\) 的割边。若非割边则立即加入 \(W\) ；若是割边，则在被选入 \(W\) 前始终保持割边性质，因此每条边仅需检测一次。第7章将给出高效判定边是否为图割边的算法。
+\end{tcolorbox}
+
+A comprehensive treatment of eulerian graphs and related topics can be found in Fleischner (1990, 1991).
+
+\begin{tcolorbox}
+关于欧拉图及相关主题的完整论述可参阅Fleischner(1990,1991)的著作。
+\end{tcolorbox}
+
+\section*{Exercises}
+
+\begin{comment}
+
+
+3.3.1 Which of the pictures in Figure 3.6 can be drawn without lifting one's pen from the paper and without tracing a line more than once?
+
+\begin{tcolorbox}
+3.3.1 图3.6中哪些图案能不抬笔且不重复描线地一笔画出？
+\end{tcolorbox}
+
+\begin{center}
+\includegraphics[width=0.8\textwidth]{images/bo_d2kros3ef24c73b1929g_92_285_176_962_285_0.jpg}
+\end{center}
+\hspace*{3em} 
+
+Fig. 3.6. Tracing pictures
+
+\begin{tcolorbox}
+图3.6. 描摹图案
+\end{tcolorbox}
+
+3.3.2 If possible, give an example of an eulerian graph \(G\) with \(n\) even and \(m\) odd. Otherwise, explain why there is no such graph.
+
+\begin{tcolorbox}
+3.3.2 若可能，举例说明顶点数为偶而边数为奇的欧拉图 \(G\) ；否则解释不存在此类图的原因。
+\end{tcolorbox}
+
+\(\star\) 3.3.3 Let \(G\) be a graph with two distinct specified vertices \(x\) and \(y\) , and let \(G + e\) be the graph obtained from \(G\) by the addition of a new edge \(e\) joining \(x\) and \(y\) .
+
+\begin{tcolorbox}
+\(\star\) 3.3.3 设 \(G\) 为含两个特定顶点 \(x\) 和 \(y\) 的图， \(G + e\) 是通过添加连接 \(x\) 与 \(y\) 的新边 \(e\) 获得的图。
+\end{tcolorbox}
+
+a) Show that \(G\) has an Euler trail connecting \(x\) and \(y\) if and only if \(G + e\) has an Euler tour.
+
+\begin{tcolorbox}
+a) 证明 \(G\) 存在连接 \(x\) 和 \(y\) 的欧拉迹当且仅当 \(G + e\) 存在欧拉回路。
+\end{tcolorbox}
+
+b) Deduce that \(G\) has an Euler trail connecting \(x\) and \(y\) if and only if \(d\left( x\right)\) and \(d\left( y\right)\) are odd and \(d\left( v\right)\) is even for all \(v \in  V \setminus  \{ x,y\}\) .
+
+\begin{tcolorbox}
+b) 推导出 \(G\) 存在连接 \(x\) 和 \(y\) 的欧拉迹当且仅当 \(d\left( x\right)\) 与 \(d\left( y\right)\) 为奇数度且其余顶点 \(d\left( v\right)\) 均为偶数度。
+\end{tcolorbox}
+
+3.3.4 Let \(G\) be a connected graph, and let \(X\) be the set of vertices of \(G\) of odd degree. Suppose that \(\left| X\right|  = {2k}\) , where \(k \geq  1\) .
+
+\begin{tcolorbox}
+3.3.4 设 \(G\) 为连通图， \(X\) 表示 \(G\) 中奇数度顶点的集合，且 \(\left| X\right|  = {2k}\) (其中 \(k \geq  1\) )。
+\end{tcolorbox}
+
+a) Show that there are \(k\) edge-disjoint trails \({Q}_{1},{Q}_{2},\ldots ,{Q}_{k}\) in \(G\) such that \(E\left( G\right)  = E\left( {Q}_{1}\right)  \cup  E\left( {Q}_{2}\right)  \cup  \ldots  \cup  E\left( {Q}_{k}\right) .\)
+
+\begin{tcolorbox}
+a) 证明存在 \(k\) 条边不相交的迹 \({Q}_{1},{Q}_{2},\ldots ,{Q}_{k}\) 使得 \(E\left( G\right)  = E\left( {Q}_{1}\right)  \cup  E\left( {Q}_{2}\right)  \cup  \ldots  \cup  E\left( {Q}_{k}\right) .\)
+\end{tcolorbox}
+
+b) Deduce that \(G\) contains \(k\) edge-disjoint paths connecting the vertices of \(X\) in pairs.
+
+\begin{tcolorbox}
+b) 推导出 \(G\) 包含 \(k\) 条连接 \(X\) 顶点对的边不相交路径。
+\end{tcolorbox}
+
+\begin{center}
+\includegraphics[width=0.3\textwidth]{images/bo_d2kros3ef24c73b1929g_92_571_1332_393_53_0.jpg}
+\end{center}
+\hspace*{3em} 
+
+3.3.5 Let \(G\) be a nontrivial eulerian graph, and let \(v \in  V\) . Show that each \(v\) -trail in \(G\) can be extended to an Euler tour of \(G\) if and only if \(G - v\) is acyclic. (O. ORE)
+
+\begin{tcolorbox}
+3.3.5 设 \(G\) 为非平凡欧拉图， \(v \in  V\) 。证明 \(G\) 中每条 \(v\) 迹可扩展为欧拉回路的充要条件是 \(G - v\) 无环。(O. Ore)
+\end{tcolorbox}
+
+3.3.6 Dominating Subgraph
+
+\begin{tcolorbox}
+3.3.6 支配子图
+\end{tcolorbox}
+
+A subgraph \(F\) of a graph \(G\) is dominating if every edge of \(G\) has at least one end in \(F\) . Let \(G\) be a graph with at least three edges. Show that \(L\left( G\right)\) is hamiltonian if and only if \(G\) has a dominating eulerian subgraph.
+
+\begin{tcolorbox}
+若子图 \(F\) 包含图 \(G\) 中每条边的至少一个端点，则称其为支配子图。证明至少含三条边的图 \(G\) 是哈密顿图当且仅当其存在支配性欧拉子图。
+\end{tcolorbox}
+
+\[
+\text{ (F. Harary and C.St.J.A. Nash-Williams) }
+\]
+
+3.3.7 A cycle decomposition of a loopless eulerian graph \(G\) induces a family of pairs of edges of \(G\) , namely the consecutive pairs of edges in the cycles comprising the decomposition. Each edge thus appears in two pairs, and each trivial edge cut \(\partial \left( v\right) ,v \in  V\) , is partitioned into pairs. An Euler tour of \(G\) likewise induces a family of pairs of edges with these same two properties. A cycle decomposition and Euler tour are said to be compatible if, for all vertices \(v\) , the resulting partitions of \(\partial \left( v\right)\) have no pairs in common. Show that every cycle decomposition of a loopless eulerian graph of minimum degree at least four is compatible with some Euler tour. (A. KOTZIG)
+
+\begin{tcolorbox}
+3.3.7 无环欧拉图的循环分解 \(G\) 会诱导出 \(G\) 的边对集合，即构成该分解的各循环中连续的边对。每条边因此出现在两个对中，且每个平凡边割 \(\partial \left( v\right) ,v \in  V\) 被划分为若干边对。 \(G\) 的欧拉回路同样会诱导出具有这两个性质的边对集合。若对于所有顶点 \(v\) ，所得 \(\partial \left( v\right)\) 的划分没有共同边对，则称该循环分解与欧拉回路兼容。证明最小度至少为四的无环欧拉图的每个循环分解都与某个欧拉回路兼容。(A. 科齐格)
+\end{tcolorbox}
+
+(G. Sabidussi has conjectured that, conversely, every Euler tour of a loopless eulerian graph of minimum degree at least four is compatible with some cycle decomposition; see Appendix A.)
+
+\begin{tcolorbox}
+(G. 萨比杜西猜想其逆命题亦成立:最小度至少为四的无环欧拉图的每个欧拉回路都与某个循环分解兼容；参见附录A。)
+\end{tcolorbox}
+
+\end{comment}
+\section{Connection in Digraphs有向图的连通性}
+
+
+As we saw earlier, in Section 3.1, the property of connection in graphs may be expressed not only in terms of edge cuts but also in terms of walks. By the same token, the property of strong connection, defined in terms of outcuts in Section 2.5, may be expressed alternatively in terms of directed walks. This is an immediate consequence of Theorem 3.6 below.
+
+\begin{tcolorbox}
+如3.1节所述，图的连通性不仅可通过边割表达，也可通过途径表述。同理，2.5节中通过外出割定义的强连通性，亦可等价地用有向途径来描述。这直接源于下述定理3.6。
+\end{tcolorbox}
+
+\begin{definition}{directed walk}
+A \textbf{directed walk }in a digraph \(D\) is an alternating sequence of vertices and arcs
+
+\begin{tcolorbox}
+有向图 \(D\) 中的有向途径是顶点与弧的交替序列
+\end{tcolorbox}
+\[
+W \mathrel{\text{ := }} \left( {{v}_{0},{a}_{1},{v}_{1},\ldots ,{v}_{\ell  - 1},{a}_{\ell },{v}_{\ell }}\right)
+\]
+
+such that \({v}_{i - 1}\) and \({v}_{i}\) are the tail and head of \({a}_{i}\) , respectively.\(1 \leq  i \leq  \ell {.}^{1}\) 
+
+If \(x\) and \(y\) are the initial and terminal vertices of \(W\) , we refer to \(W\) as a directed$(x, y)$-walk. Directed trails, tours, paths, and cycles in digraphs are defined analogously.
+
+\end{definition}
+ As for undirected graphs, the(u, v)-segment of a directed walk \(W\) , where \(u\) and \(v\) are two vertices of \(W\) ,$u$preceding \(v\) , is the subsequence of \(W\) starting with \(u\) and ending with \(v\) , and is denoted \({uWv}\) (the same notation as for undirected graphs).
+
+\begin{tcolorbox}
+其中 \({v}_{i - 1}\) 和 \({v}_{i}\) 分别是 \({a}_{i}\) 的尾和头， \(1 \leq  i \leq  \ell {.}^{1}\) 若 \(x\) 与 \(y\) 是 \(W\) 的起点和终点，则称 \(W\) 为有向(x, y)-途径。有向迹、回路、路径及环的定义类似。对于无向图，有向途径 \(W\) 中若 \(u\) 和 \(v\) 是 \(W\) 的两个顶点，且$u$先于 \(v\) 则$(u, v)$-段指从 \(u\) 开始到 \(v\) 结束的子序列，记作 \({uWv}\) (标记法与无向图相同)。
+\end{tcolorbox}
+
+
+We say that a vertex \(y\) is reachable from a vertex \(x\) if there is a directed(x, y)- path. The property of reachability can be expressed in terms of outcuts, as follows.
+
+\begin{tcolorbox}
+若存在有向$(x, y)$-路径，则称顶点 \(y\) 可从顶点 \(x\) 到达。可达性可通过外出割表述如下。
+\end{tcolorbox}
+
+\begin{theorem}
+Let \(x\) and \(y\) be two vertices of a digraph \(D\) . Then \(y\) is reachable from \(x\) in \(D\) if and only if \({\partial }^{ + }\left( X\right)  \neq  \varnothing\) for every subset \(X\) of \(V\) which contains \(x\) but not \(y\) .
+\end{theorem}
+
+
+\begin{tcolorbox}
+定理3.6 设 \(x\) 和 \(y\) 是有向图的两个顶点。当且仅当对于每个包含 \(x\) 但不含 \(y\) 的 \(V\) 子集 \(X\) 都有 \({\partial }^{ + }\left( X\right)  \neq  \varnothing\) 时， \(y\) 在 \(D\) 中可从 \(x\) 到达。
+\end{tcolorbox}
+
+\begin{proof}
+Suppose, first, that \(y\) is reachable from \(x\) by a directed path \(P\) . Consider any subset \(X\) of \(V\) which contains \(x\) but not \(y\) . Let \(u\) be the last vertex of \(P\) which belongs to \(X\) and let \(v\) be its successor on \(P\) . Then \(\left( {u,v}\right)  \in  {\partial }^{ + }\left( X\right)\) , so \({\partial }^{ + }\left( X\right)  \neq  \varnothing\) .
+
+
+
+\begin{tcolorbox}
+证明 先设 \(x\) 通过有向路径 \(P\) 可达 \(y\) 。考虑任何包含 \(x\) 但不含 \(y\) 的 \(V\) 子集 \(X\) 。令 \(u\) 为 \(P\) 中属于 \(X\) 的末顶点， \(v\) 为其在 \(P\) 上的后继顶点。则 \(\left( {u,v}\right)  \in  {\partial }^{ + }\left( X\right)\) ，故 \({\partial }^{ + }\left( X\right)  \neq  \varnothing\) 。
+\end{tcolorbox}
+
+Conversely, suppose that \(y\) is not reachable from \(x\) , and let \(X\) be the set of vertices which are reachable from \(x\) . Then \(x \in  X\) and \(y \notin  X\) . Furthermore, because no vertex of \(V \setminus  X\) is reachable from \(x\) , the outcut \({\partial }^{ + }\left( X\right)\) is empty.
+
+\begin{tcolorbox}
+反之设 \(y\) 不可从 \(x\) 到达，令 \(X\) 为 \(x\) 可达的顶点集。则 \(x \in  X\) 且 \(y \notin  X\) 。此外因 \(V \setminus  X\) 中无顶点可从 \(x\) 到达，外出割 \({\partial }^{ + }\left( X\right)\) 为空集。
+\end{tcolorbox}
+\end{proof}
+\begin{definition}{strongly connected of two vertices \(x\) and \(y\) }
+In a digraph \(D\) , two vertices \(x\) and \(y\) are \textbf{strongly connected} if there is a directed (x, y)-walk and also a directed(y, x)-walk (that is, if each of \(x\) and \(y\) is reachable from the other). 
+\end{definition}
+
+Just as connection is an equivalence relation on the vertex set of a graph, strong connection is an equivalence relation on the vertex set of a digraph (Exercise 3.4.1). The subdigraphs of \(D\) induced by the equivalence classes with respect to this relation are called the strong components of \(D\) . The strong components of the digraph shown in Figure 3.7a are indicated in Figure 3.7b. We leave it to the reader to verify that a digraph is strong if and only if it has exactly one strong component (Exercise 3.4.2).
+
+\begin{tcolorbox}
+在有向图 \(D\) 中，若存在从顶点 \(x\) 到 \(y\) 的有向路径和从 \(y\) 返回 \(x\) 的有向路径(即二者互相可达)，则称这两个顶点是强连通的。正如无向图中的连通性是顶点集上的等价关系，强连通性也是有向图顶点集上的等价关系(习题3.4.1)。根据该等价关系划分的诱导子图称为 \(D\) 的强连通分量。图3.7a所示有向图的强连通分量标注于图3.7b中。读者可自行验证:有向图是强连通的当且仅当其仅含一个强连通分量(习题3.4.2)。
+\end{tcolorbox}
+
+\({}^{1}\) Thus a walk in a graph corresponds to a directed walk in its associated digraph. This is consistent with our convention regarding the traversal of loops in walks.
+
+\begin{tcolorbox}
+\({}^{1}\) 因此无向图中的路径对应于其关联有向图中的有向路径。这与我们在路径遍历中处理自环的约定保持一致。
+\end{tcolorbox}
+
+\begin{center}
+\includegraphics[width=1.0\textwidth]{images/bo_d2kros3ef24c73b1929g_94_196_414_1149_325_0.jpg}
+\end{center}
+\hspace*{3em} 
+
+Fig. 3.7. (a) A digraph and (b) its strong components
+
+\begin{tcolorbox}
+图3.7 (a)有向图及(b)其强连通分量
+\end{tcolorbox}
+
+\begin{definition}
+A \textbf{directed Euler trail} is a directed trail which traverses each arc of the digraph exactly once, and a \textbf{directed Euler tour} is a directed tour with this same property.A digraph is \textbf{eulerian} if it admits a directed Euler tour.
+\end{definition}
+  There is a directed version of Theorem 3.5, whose proof we leave as an exercise (3.4.8).
+
+\begin{tcolorbox}
+有向欧拉迹是指恰好遍历有向图每条弧一次的有向迹，有向欧拉环游则是具有相同性质的有向环游。存在有向欧拉环游的有向图称为欧拉有向图。定理3.5的有向版本证明将作为练习留给读者(习题3.4.8)。
+\end{tcolorbox}
+
+\begin{definition}
+设 \(D=(V,A)\) 是一个有向图。若对每个顶点 \(v\in V\)，其入度与出度相等，即
+\[
+\deg^{+}(v) = \deg^{-}(v), \quad \forall v \in V,
+\]
+则称 \(D\) 为一个\textbf{偶图（even digraph）}。
+\end{definition}
+
+\begin{theorem}
+A connected \underline{digraph} is \underline{eulerian} if and only if it is \underline{even}.
+\end{theorem}
+
+
+
+\begin{tcolorbox}
+定理3.7 连通有向图是欧拉的当且仅当它是偶图。
+\end{tcolorbox}
+
+
+\section*{Exercises}
+\begin{comment}
+
+
+\(\star  \mathbf{{3.4}.1}\) Show that strong connection is an equivalence relation on the vertex set of a digraph.
+
+\begin{tcolorbox}
+\(\star  \mathbf{{3.4}.1}\) 证明强连通性是有向图顶点集上的等价关系。
+\end{tcolorbox}
+
+\(\star  \mathbf{{3.4}.2}\) Show that a digraph is strong if and only if it has exactly one strong component.
+
+\begin{tcolorbox}
+\(\star  \mathbf{{3.4}.2}\) 证明有向图是强连通的当且仅当其仅含一个强连通分量。
+\end{tcolorbox}
+
+\(\star\) 3.4.3 Let \(C\) be a strong component of a digraph \(D\) , and let \(P\) be a directed path in \(D\) connecting two vertices of \(C\) . Show that \(P\) is contained in \(C\) .
+
+\begin{tcolorbox}
+\(\star\) 3.4.3 设 \(C\) 是有向图 \(D\) 的强连通分量， \(P\) 是 \(D\) 中连接 \(C\) 两个顶点的有向路径。证明 \(P\) 整个包含于 \(C\) 中。
+\end{tcolorbox}
+
+3.4.4 Let \(D\) be a digraph with adjacency matrix \(\mathbf{A} = \left( {a}_{uv}\right)\) . Show that the number of directed(u, v)-walks of length \(k\) in \(D\) is the(u, v)entry of \({\mathbf{A}}^{k}\) .
+
+\begin{tcolorbox}
+3.4.4 设 \(D\) 是邻接矩阵为 \(\mathbf{A} = \left( {a}_{uv}\right)\) 的有向图。证明 \(D\) 中长度为 \(k\) 的(u, v)有向路径数等于矩阵 \({\mathbf{A}}^{k}\) 的(u, v)元素。
+\end{tcolorbox}
+
+3.4.5 Show that every tournament is either strong or can be transformed into a strong tournament by the reorientation of just one arc.
+
+\begin{tcolorbox}
+3.4.5 证明每个竞赛图要么是强连通的，要么仅需重定向一条弧即可转化为强连通竞赛图。
+\end{tcolorbox}
+
+*3.4.6 Condensation of a Digraph
+
+\begin{tcolorbox}
+*3.4.6 有向图的凝聚
+\end{tcolorbox}
+
+a) Show that all the arcs linking two strong components of a digraph have their tails in one strong component (and their heads in the other).
+
+\begin{tcolorbox}
+a) 证明连接有向图两个强连通分量的所有弧，其起点都位于同一强连通分量内(终点位于另一分量中)。
+\end{tcolorbox}
+
+b) The condensation \(C\left( D\right)\) of a digraph \(D\) is the digraph whose vertices correspond to the strong components of \(D\) , two vertices of \(C\left( D\right)\) being linked by an arc if and only if there is an arc in \(D\) linking the corresponding strong components, and with the same orientation. Draw the condensations of:
+
+\begin{tcolorbox}
+b) 有向图 \(D\) 的缩合图 \(C\left( D\right)\) 是指:其顶点对应于 \(D\) 的强连通分量，当且仅当 \(D\) 中存在连接对应强连通分量的弧且方向相同时， \(C\left( D\right)\) 的两个顶点之间才用弧连接。请绘制以下有向图的缩合图:
+\end{tcolorbox}
+
+i) the digraph of Figure 3.7a,
+
+\begin{tcolorbox}
+i) 图3.7a所示的有向图，
+\end{tcolorbox}
+
+ii) the four tournaments of Figure 1.25.
+
+\begin{tcolorbox}
+ii) 图1.25所示的四个竞赛图。
+\end{tcolorbox}
+
+c) Show that the condensation of any digraph is acyclic.
+
+\begin{tcolorbox}
+c) 证明任何有向图的缩合图都是无环的。
+\end{tcolorbox}
+
+d) Deduce that:
+
+\begin{tcolorbox}
+d) 由此推导:
+\end{tcolorbox}
+
+i) every digraph has a minimal strong component, namely one that dominates no other strong component,
+
+\begin{tcolorbox}
+i) 每个有向图都有一个极小强连通分量，即不支配任何其他强连通分量的分量，
+\end{tcolorbox}
+
+ii) the condensation of any tournament is a transitive tournament.
+
+\begin{tcolorbox}
+ii) 任何竞赛图的缩合图都是传递竞赛图。
+\end{tcolorbox}
+
+3.4.7 A digraph is unilateral if any two vertices \(x\) and \(y\) are connected either by a directed(x, y)-path or by a directed(y, x)-path, or both. Show that a digraph is unilateral if and only if its condensation has a directed Hamilton path.
+
+\begin{tcolorbox}
+3.4.7 若对于任意两个顶点 \(x\) 和 \(y\) ，都存在从x到y的有向路径或从y到x的有向路径(或两者兼具)，则该有向图称为单侧图。证明:有向图是单侧图当且仅当其缩合图包含一条有向哈密顿路径。
+\end{tcolorbox}
+
+*3.4.8 Prove Theorem 3.7.
+
+\begin{tcolorbox}
+*3.4.8 证明定理3.7。
+\end{tcolorbox}
+
+3.4.9 de Bruijn-Good Digraph
+
+\begin{tcolorbox}
+3.4.9 德布鲁因-古德有向图
+\end{tcolorbox}
+
+The de Bruijn-Good digraph \(B{G}_{n}\) has as vertex set the set of all binary sequences of length \(n\) , vertex \({a}_{1}{a}_{2}\ldots {a}_{n}\) being joined to vertex \({b}_{1}{b}_{2}\ldots {b}_{n}\) if and only if \({a}_{i + 1} = {b}_{i}\) for \(1 \leq  i \leq  n - 1\) . Show that \(B{G}_{n}\) is an eulerian digraph of order \({2}^{n}\) and directed diameter \(n\) .
+
+\begin{tcolorbox}
+德布鲁因-古德有向图 \(B{G}_{n}\) 的顶点集由所有长度为 \(n\) 的二进制序列组成，当且仅当满足条件 \({a}_{i + 1} = {b}_{i}\) (其中 \(1 \leq  i \leq  n - 1\) )时，顶点 \({a}_{1}{a}_{2}\ldots {a}_{n}\) 才连接到顶点 \({b}_{1}{b}_{2}\ldots {b}_{n}\) 。证明 \(B{G}_{n}\) 是阶数为 \({2}^{n}\) 、有向直径为 \(n\) 的欧拉有向图。
+\end{tcolorbox}
+
+3.4.10 DE BRUIJN-GOOD SEQUENCE
+
+\begin{tcolorbox}
+3.4.10 德布鲁因-古德序列
+\end{tcolorbox}
+
+A circular sequence \({s}_{1}{s}_{2}\ldots {s}_{{2}^{n}}\) of zeros and ones is called a de Bruijn-Good sequence of order \(n\) if the \({2}^{n}\) subsequences \({s}_{i}{s}_{i + 1}\ldots {s}_{i + n - 1},1 \leq  i \leq  {2}^{n}\) (where subscripts are taken modulo \({2}^{n}\) ) are distinct, and so constitute all possible binary sequences of length \(n\) . For example, the sequence 00011101 is a de Bruijn-Good sequence of order three. Show how to derive such a sequence of any order \(n\) by considering a directed Euler tour in the de Bruijn-Good digraph (N.G. de Bruijn; I.J. Good)
+
+\begin{tcolorbox}
+若零一循环序列 \({s}_{1}{s}_{2}\ldots {s}_{{2}^{n}}\) 的所有 \({2}^{n}\) 个子序列 \({s}_{i}{s}_{i + 1}\ldots {s}_{i + n - 1},1 \leq  i \leq  {2}^{n}\) (下标取模 \({2}^{n}\) 运算)互不相同，且构成了所有可能长度为 \(n\) 的二进制序列，则称该序列为 \(n\) 阶德布鲁因-古德序列。例如，序列00011101就是三阶德布鲁因-古德序列。说明如何通过在德布鲁因-古德有向图中寻找有向欧拉环游，构造任意 \(n\) 阶的此类序列(N.G. de Bruijn；I.J. Good)
+\end{tcolorbox}
+
+(An application of de Bruijn-Good sequences can be found in Chapter 10 of Bondy and Murty (1976).)
+
+\begin{tcolorbox}
+(德布鲁因-古德序列的应用可参阅Bondy和Murty (1976)的第十章。)
+\end{tcolorbox}
+
+\(\star  {3.4.11}\)
+
+a) Show that a digraph which has a closed directed walk of odd length contains a directed odd cycle.
+
+\begin{tcolorbox}
+a) 证明含有奇数长度闭合有向迹的有向图必然包含有向奇圈。
+\end{tcolorbox}
+
+b) Deduce that a strong digraph which contains an odd cycle contains a directed odd cycle.
+
+\begin{tcolorbox}
+b) 推导:含有奇圈的强连通有向图必然包含有向奇圈。
+\end{tcolorbox}
+
+\[
+\text{ \_\_\_\_\_22\_\_\_\_\_ }
+\]
+
+\(\star  \mathbf{{3.4.12}}\) Show that:
+
+\begin{tcolorbox}
+\(\star  \mathbf{{3.4.12}}\) 证明:
+\end{tcolorbox}
+
+a) every nontrivial strong tournament has a directed Hamilton cycle,
+
+\begin{tcolorbox}
+a) 每个非平凡强竞赛图都包含一个有向哈密顿环，
+\end{tcolorbox}
+
+(P. CAMION)
+
+\begin{tcolorbox}
+(P. 卡米永)
+\end{tcolorbox}
+
+b) each vertex of a nontrivial strong tournament \(D\) is contained in a directed cycle of every length \(l,3 \leq  l \leq  n\) , (J.W. Moon)
+
+\begin{tcolorbox}
+b) 非平凡强竞赛图 \(D\) 的每个顶点都包含在所有长度 \(l,3 \leq  l \leq  n\) 的有向环中，(J.W. 穆恩)
+\end{tcolorbox}
+
+c) each arc of an even tournament \(D\) is contained in a directed cycle of every length \(l,3 \leq  l \leq  n\) . (B. ALSPACH)
+
+\begin{tcolorbox}
+c) 偶数竞赛图 \(D\) 的每条弧都包含在所有长度 \(l,3 \leq  l \leq  n\) 的有向环中。(B. 阿尔斯帕奇)
+\end{tcolorbox}
+
+\end{comment}
+\section{Cycle Double Covers环双覆盖}
+
+
+In this section, we discuss a beautiful conjecture concerning cycle coverings of graphs. In order for a graph to admit a cycle covering, each of its edges must certainly lie in some cycle. On the other hand, once this requirement is fulfilled, the set of all cycles of the graph clearly constitutes a covering. Thus, by Proposition 3.2, a graph admits a cycle covering if and only if it has no cut edge.\textbf{ We are interested here in cycle coverings which cover no edge too many times.}
+
+\begin{tcolorbox}
+本节讨论一个关于图环覆盖的优美猜想。要使图存在环覆盖，其每条边必须位于某个环中。反之，满足此条件时，图的所有环显然构成覆盖。因此根据命题3.2，图存在环覆盖当且仅当它没有割边。\textbf{我们关注的是不会过多重复覆盖边的环覆盖。}
+\end{tcolorbox}
+
+Recall that a decomposition is a covering in which each edge is covered exactly once. According to Veblen's Theorem (2.7), the only graphs which admit such cycle coverings are the even graphs. Thus, if a graph has vertices of odd degree, some edges will necessarily be covered more than once in a cycle covering.\textbf{ One is led to ask whether every graph without cut edges admits a cycle covering in which no edge is covered more than twice.}
+
+\begin{tcolorbox}
+分解是指每条边恰好被覆盖一次的覆盖。根据维布伦定理(2.7)，仅偶数图具有此类环覆盖。因此若图含奇数度顶点，某些边在环覆盖中必然被重复覆盖。\textbf{这引出一个问题:是否所有无割边的图都存在每条边至多被覆盖两次的环覆盖？}
+\end{tcolorbox}
+
+All the known evidence suggests that this is indeed so. For example, each of the platonic graphs (shown in Figure 1.14) has such a cycle covering consisting of its facial cycles, those which bound its regions, or faces, as in Figure 3.8. More generally, the same is true of all polyhedral graphs, and indeed of all planar graphs without cut edges, as we show in Chapter 10.
+
+\begin{tcolorbox}
+现有证据均支持这一猜想。例如柏拉图图(图1.14所示)都具有由其面环(界定区域的边界环，如图3.8)构成的此类覆盖。更广泛地，所有多面体图及无割边平面图皆然，这将在第10章证明。
+\end{tcolorbox}
+
+\begin{center}
+\includegraphics[width=0.3\textwidth]{images/bo_d31e24n7aajc738tfcjg_1_599_1277_334_340_0.jpg}
+\end{center}
+\hspace*{3em} 
+
+Fig. 3.8. A double covering of the cube by its facial cycles
+
+\begin{tcolorbox}
+图3.8. 立方体的面环双覆盖
+\end{tcolorbox}
+
+In the example of Figure 3.8, observe that any five of the six facial cycles already constitute a cycle covering. Indeed, the covering shown, consisting of all six facial cycles, covers each edge exactly twice. Such a covering is called a cycle double cover of the graph. It turns out that cycle coverings and cycle double covers are closely related.
+
+\begin{tcolorbox}
+观察图3.8示例，六个面环中任意五个已构成覆盖。实际上，由全部六个面环组成的覆盖使每条边恰好被覆盖两次，称为图的环双覆盖。研究表明环覆盖与环双覆盖密切相关。
+\end{tcolorbox}
+
+\begin{proposition}
+If a graph has a cycle covering in which each edge is covered at most twice, then it has a cycle double cover.
+\end{proposition}
+
+
+\begin{tcolorbox}
+命题3.8 若图存在每条边至多被覆盖两次的环覆盖，则该图具有环双覆盖。
+\end{tcolorbox}
+
+\begin{proof}
+Let \(\mathcal{C}\) be a cycle covering of a graph \(G\) in which each edge is covered at most twice. The symmetric difference \(\bigtriangleup \{ E\left( C\right)  \mid  C \in  \mathcal{C}\}\) of the edge sets of the cycles in \(\mathcal{C}\) is then the set of edges of \(G\) which are covered just once by \(\mathcal{C}\) . Moreover, by Corollary 2.16, this set of edges is an even subgraph \({C}^{\prime }\) of \(G\) . By Veblen’s Theorem (2.7), \({C}^{\prime }\) has a cycle decomposition \({\mathcal{C}}^{\prime }\) . It is now easily checked that \(\mathcal{C} \cup  {\mathcal{C}}^{\prime }\) is a cycle double cover of \(G\) .
+\end{proof}
+
+
+\begin{tcolorbox}
+证明 设 \(\mathcal{C}\) 是图 \(G\) 的环覆盖，其中每条边至多被覆盖两次。环集 \(\mathcal{C}\) 边集的对称差 \(\bigtriangleup \{ E\left( C\right)  \mid  C \in  \mathcal{C}\}\) 即为被 \(\mathcal{C}\) 单次覆盖的边集。根据推论2.16，该边集构成 \(G\) 的偶子图 \({C}^{\prime }\) 。由维布伦定理(2.7)， \({C}^{\prime }\) 存在环分解 \({\mathcal{C}}^{\prime }\) 。易验证 \(\mathcal{C} \cup  {\mathcal{C}}^{\prime }\) 构成 \(G\) 的环双覆盖。
+\end{tcolorbox}
+
+Motivated by quite different considerations, Szekeres (1973) and Seymour (1979b) each put forward the conjecture that every graph without cut edges admits a cycle double cover.
+
+\begin{tcolorbox}
+基于不同研究背景，塞凯赖什(1973)和西摩(1979b)分别提出猜想:所有无割边图都存在环双覆盖。
+\end{tcolorbox}
+
+\subsection{The Cycle Double Cover Conjecture环双覆盖猜想}
+
+
+Conjecture 3.9 Every graph without cut edges has a cycle double cover.
+
+\begin{tcolorbox}
+猜想3.9 每个无割边的图都具有环双覆盖。
+\end{tcolorbox}
+
+A graph has a cycle double cover if and only if each of its components has one. Thus, in order to prove the Cycle Double Cover Conjecture, it is enough to prove it for nontrivial connected graphs. Indeed, one may restrict one's attention even further, to nonseparable graphs. Roughly speaking, these are the connected graphs which cannot be obtained by piecing together two smaller connected graphs at a single vertex. (Nonseparable graphs are defined and discussed in Chapter 5.) In the case of planar graphs, the boundaries of the faces in any planar embedding are then cycles, as we show in Chapter 10, and these facial cycles constitute a cycle double cover of the graph. This suggests one natural approach to the Cycle Double Cover Conjecture: find a suitable embedding of the graph on some surface, an embedding in which each face is bounded by a cycle; the facial cycles then form a cycle double cover.
+
+\begin{tcolorbox}
+一个图具有循环双覆盖当且仅当其每个连通分量都具有循环双覆盖。因此，为证明循环双覆盖猜想，只需对非平凡连通图进行验证即可。事实上，研究范围可进一步缩小至不可分图上。简言之，这类连通图无法通过将两个较小连通图在单一顶点处拼接而成(不可分图的定义与讨论见第五章)。对于平面图而言，如第十章所述，任何平面嵌入中的面边界都是循环，这些面循环便构成了图的循环双覆盖。这为证明循环双覆盖猜想提供了一种自然思路:在某个曲面上找到合适的图嵌入方式，使得每个面都由循环围成；这些面循环就能形成循环双覆盖。
+\end{tcolorbox}
+
+Consider, for example, the toroidal embeddings of the complete graph \({K}_{7}\) and the Petersen graph shown in Figure 3.9. The torus is represented here by a rectangle whose opposite sides are identified; identifying one pair of sides yields a cylinder, and identifying the two open ends of the cylinder results in a torus. In the embedding of \({K}_{7}\) , there are fourteen faces, each bounded by a triangle; these triangles form a cycle double cover of \({K}_{7}\) . In the embedding of the Petersen graph, there are five faces; three are bounded by cycles of length five (faces \(A,B,C\) ), one by a cycle of length six (face \(D\) ), and one by a cycle of length nine (face \(E\) ). These five cycles constitute a cycle double cover of the Petersen graph.
+
+\begin{tcolorbox}
+例如图3.9所示的完全图 \({K}_{7}\) 与Petersen图的环面嵌入。此处环面用对边粘合的长方形表示:粘合一对边形成圆柱面，再将圆柱两端粘合则得到环面。在 \({K}_{7}\) 的嵌入中，存在14个由三角形围成的面，这些三角形构成了 \({K}_{7}\) 的循环双覆盖。Petersen图嵌入中有五个面:三个由五边形围成(面 \(A,B,C\) )，一个六边形面(面 \(D\) )和一个九边形面(面 \(E\) )，这五个循环共同组成Petersen图的循环双覆盖。
+\end{tcolorbox}
+
+The above approach to the Cycle Double Cover Conjecture, via surface embed-dings, is supported by the following conjecture, which asserts that every loopless nonseparable graph can indeed be embedded in some surface in an appropriate fashion.
+
+\begin{tcolorbox}
+基于曲面嵌入的循环双覆盖猜想研究，得到下列猜想的支持:该猜想断言每个无环不可分图都能以特定方式嵌入某曲面。
+\end{tcolorbox}
+
+\begin{center}
+\includegraphics[width=0.9\textwidth]{images/bo_d31e24n7aajc738tfcjg_3_254_188_1026_373_0.jpg}
+\end{center}
+\hspace*{3em} 
+
+Fig. 3.9. Toroidal embeddings of (a) the complete graph \({K}_{7}\) , and (b) the Petersen graph
+
+\begin{tcolorbox}
+图3.9 (a)完全图 \({K}_{7}\) 与(b)Petersen图的环面嵌入
+\end{tcolorbox}
+
+\subsection{The Circular Embedding Conjecture圆形嵌入猜想}
+
+
+Conjecture 3.10 Every loopless nonseparable graph can be embedded in some surface in such a way that each face in the embedding is bounded by a cycle.
+
+\begin{tcolorbox}
+猜想3.10 每个无环不可分图都可嵌入某曲面，且嵌入中每个面均由循环围成。
+\end{tcolorbox}
+
+The origins of Conjecture 3.10 are uncertain. It was mentioned by W.T. Tutte (unpublished) in the mid-1960s, but was apparently already known at the time to several other graph-theorists, according to Robertson (2007). We discuss surface embeddings of graphs in greater detail in Chapter 10, and describe there a stronger conjecture on embeddings of graphs.
+
+\begin{tcolorbox}
+猜想3.10的起源尚无定论。据Robertson(2007)记载，W.T. Tutte(未发表)在1960年代中期提及该猜想时，当时已有其他图论学者知晓此猜想。我们将在第十章深入探讨图的曲面嵌入，并阐述一个更强的图嵌入猜想。
+\end{tcolorbox}
+
+Apart from its intrinsic beauty, due to the simplicity of its statement and the fact that it applies to essentially all graphs, the Cycle Double Cover Conjecture is of interest because it is closely related to a number of other basic problems in graph theory, including the Circular Embedding Conjecture. We encounter several more in future chapters.
+
+\begin{tcolorbox}
+循环双覆盖猜想因其表述简洁且适用于几乎所有图的特性而具有内在美感，同时它与图论中诸多基础问题密切相关(包括圆形嵌入猜想)，因而备受关注。后续章节还将涉及更多相关议题。
+\end{tcolorbox}
+
+\subsection{Double Covers by Even Subgraphs偶子图的双重覆盖}
+
+There is another attractive formulation of the Cycle Double Cover Conjecture, in terms of even subgraphs; here, by an even subgraph we mean the edge set of such a subgraph.
+
+\begin{tcolorbox}
+循环双覆盖猜想还有另一种基于偶子图的优美表述——此处偶子图特指该子图的边集。
+\end{tcolorbox}
+
+If a graph has a cycle covering, then it has a covering by even subgraphs because cycles are even subgraphs. Conversely, by virtue of Theorem 2.17, any covering by even subgraphs can be converted into a cycle covering by simply decomposing each even subgraph into cycles. It follows that a graph has a cycle double cover if and only if it has a double cover by even subgraphs. Coverings by even subgraphs therefore provide an alternative approach to the Cycle Double Cover Conjecture. If every graph without cut edges had a covering by at most two even subgraphs, such a covering would yield a cycle covering in which each edge was covered at most twice, thereby establishing the Cycle Double Cover Conjecture by virtue of Proposition 3.8. Unfortunately, this is not the case. Although many graphs do indeed admit such coverings, many do not. The Petersen graph, for instance, cannot be covered by two even subgraphs (Exercise 3.5.3a). On the other hand, it may be shown that every graph without cut edges admits a covering by three even subgraphs (Theorem 21.21).
+
+\begin{tcolorbox}
+若图存在循环覆盖，则必存在偶子图覆盖(因循环即偶子图)。反之根据定理2.17，通过将偶子图分解为循环，任何偶子图覆盖都可转化为循环覆盖。因此图具有循环双覆盖当且仅当具有偶子图双重覆盖。偶子图覆盖为研究循环双覆盖猜想提供了新视角。若每个无割边图都能被至多两个偶子图覆盖，根据命题3.8，这种覆盖将产生每边最多覆盖两次的循环覆盖，从而证实该猜想。但事实并非如此:虽然许多图确实存在此类覆盖，Petersen图却无法被两个偶子图覆盖(习题3.5.3a)。不过可以证明，所有无割边图都允许被三个偶子图覆盖(定理21.21)。
+\end{tcolorbox}
+
+Suppose, now, that every graph without cut edges does indeed have a cycle double cover. It is then natural to ask how few cycles there can be in such a covering; a covering with few cycles may be thought of as an efficient covering, in some sense. Let \(\mathcal{C}\) be a cycle double cover of a graph \(G\) . As each edge of \(G\) is covered exactly twice,
+
+\begin{tcolorbox}
+假设现在每个无割边的图确实都存在循环双覆盖。那么很自然地会问:在这样的覆盖中，最少需要多少个循环；某种意义上，用较少循环实现的覆盖可视为高效覆盖。设 \(\mathcal{C}\) 是图 \(G\) 的一个循环双覆盖。由于 \(G\) 的每条边恰好被覆盖两次，
+\end{tcolorbox}
+
+\[
+\mathop{\sum }\limits_{{C \in  \mathcal{C}}}e\left( C\right)  = {2m}
+\]
+
+Because \(e\left( C\right)  \leq  n\) for all \(C \in  \mathcal{C}\) , we deduce that \(\left| \mathcal{C}\right|  \geq  {2m}/n\) , the average degree of \(G\) . In particular, if \(G\) is a complete graph \({K}_{n}\) , the number of cycles in a cycle double cover of \(G\) must be at least \(n - 1\) . A cycle double cover consisting of no more than this number of cycles is called a small cycle double cover. Bondy (1990) conjectures that every simple graph \(G\) without cut edges admits such a covering.
+
+\begin{tcolorbox}
+因为对所有 \(C \in  \mathcal{C}\) 都有 \(e\left( C\right)  \leq  n\) ，我们可推得 \(\left| \mathcal{C}\right|  \geq  {2m}/n\) ，即 \(G\) 的平均度数。特别地，若 \(G\) 是完全图 \({K}_{n}\) ，则 \(G\) 的循环双覆盖中循环数至少为 \(n - 1\) 。循环数不超过此值的双覆盖称为小型循环双覆盖。Bondy (1990)猜想每个无割边的简单图 \(G\) 都存在此类覆盖。
+\end{tcolorbox}
+
+Conjecture 3.11 THE SMALL CYCLE DOUBLE COVER CONJECTURE Every simple graph without cut edges has a small cycle double cover.
+
+\begin{tcolorbox}
+猜想3.11 小型循环双覆盖猜想 每个无割边的简单图都存在小型循环双覆盖。
+\end{tcolorbox}
+
+Several other strengthenings of the Cycle Double Cover Conjecture have been proposed. One of these is a conjecture put forward by Jaeger (1988).
+
+\begin{tcolorbox}
+循环双覆盖猜想已有若干强化版本被提出，其中之一由Jaeger (1988)提出。
+\end{tcolorbox}
+
+Conjecture 3.12 THE ORIENTED CYCLE DOUBLE COVER CONJECTURE Let \(G\) be a graph without cut edges. Then the associated digraph \(D\left( G\right)\) of \(G\) admits a decomposition into directed cycles of length at least three.
+
+\begin{tcolorbox}
+猜想3.12 有向循环双覆盖猜想 设 \(G\) 为无割边的图，则其关联有向图 \(D\left( G\right)\) 可分解为长度至少为3的有向循环。
+\end{tcolorbox}
+
+Further information on these and a number of related conjectures can be found in the book by Zhang (1997).
+
+\begin{tcolorbox}
+关于这些猜想及相关理论的更多信息，可参阅Zhang (1997)的专著。
+\end{tcolorbox}
+
+\section*{Exercises}
+
+\begin{comment}
+
+3.5.1 Show that every loopless graph has a double covering by bonds.
+
+\begin{tcolorbox}
+3.5.1 证明每个无环图都存在键合双重覆盖。
+\end{tcolorbox}
+
+3.5.2 Let \(\left\{  {{C}_{1},{C}_{2},{C}_{3}}\right\}\) be a covering of a graph \(G\) by three even subgraphs such that \({C}_{1} \cap  {C}_{2} \cap  {C}_{3} = \varnothing\) . Show that \(\left\{  {{C}_{1}\bigtriangleup {C}_{2},{C}_{1}\bigtriangleup {C}_{3}}\right\}\) is a covering of \(G\) by two even subgraphs. \(\star  {3.5.3}\)
+
+\begin{tcolorbox}
+3.5.2 设 \(\left\{  {{C}_{1},{C}_{2},{C}_{3}}\right\}\) 是图 \(G\) 由三个偶子图构成的覆盖且满足 \({C}_{1} \cap  {C}_{2} \cap  {C}_{3} = \varnothing\) 。证明 \(\left\{  {{C}_{1}\bigtriangleup {C}_{2},{C}_{1}\bigtriangleup {C}_{3}}\right\}\) 可构成 \(G\) 的两个偶子图覆盖。 \(\star  {3.5.3}\)
+\end{tcolorbox}
+
+a) Show that the Petersen graph has no covering by two even subgraphs.
+
+\begin{tcolorbox}
+a) 证明Petersen图不存在两个偶子图的覆盖。
+\end{tcolorbox}
+
+b) Deduce, using Exercise 3.5.2, that this graph has no double cover by four even subgraphs.
+
+\begin{tcolorbox}
+b) 运用习题3.5.2推导该图不存在四个偶子图构成的双重覆盖。
+\end{tcolorbox}
+
+c) Find a covering of the Petersen graph by three even subgraphs, and a double cover by five even subgraphs.
+
+\begin{tcolorbox}
+c) 找出Petersen图的三个偶子图覆盖，以及五个偶子图构成的双重覆盖。
+\end{tcolorbox}
+
+3.5.4
+
+a) i) Let \(\left\{  {{C}_{1},{C}_{2}}\right\}\) be a covering of a graph \(G\) by two even subgraphs. Show that \(\left\{  {{C}_{1},{C}_{2},{C}_{1}\bigtriangleup {C}_{2}}\right\}\) is a double cover of \(G\) by three even subgraphs.
+
+\begin{tcolorbox}
+a) i) 设 \(\left\{  {{C}_{1},{C}_{2}}\right\}\) 是图 \(G\) 由两个偶子图构成的覆盖。证明 \(\left\{  {{C}_{1},{C}_{2},{C}_{1}\bigtriangleup {C}_{2}}\right\}\) 可形成 \(G\) 的三个偶子图双重覆盖。
+\end{tcolorbox}
+
+ii) Deduce that a graph has a covering by two even subgraphs if and only if it has a double cover by three even subgraphs.
+
+\begin{tcolorbox}
+ii) 推导出:图存在两个偶子图覆盖当且仅当存在三个偶子图构成的双重覆盖。
+\end{tcolorbox}
+
+b) Let \(\left\{  {{C}_{1},{C}_{2},{C}_{3}}\right\}\) be a covering of a graph \(G\) by three even subgraphs. Show that \(G\) has a quadruple cover (a covering in which each edge is covered exactly four times) by seven even subgraphs.
+
+\begin{tcolorbox}
+b) 设 \(\left\{  {{C}_{1},{C}_{2},{C}_{3}}\right\}\) 是图 \(G\) 由三个偶子图构成的覆盖。证明 \(G\) 存在七个偶子图构成的四重覆盖(每条边恰好被覆盖四次的覆盖)。
+\end{tcolorbox}
+
+(We show in Theorem 21.25 that every graph without cut edges has a covering by three even subgraphs, and hence a quadruple cover by seven even subgraphs.)
+
+\begin{tcolorbox}
+(定理21.25将证明:每个无割边的图都存在三个偶子图的覆盖，因而也存在七个偶子图的四重覆盖。)
+\end{tcolorbox}
+
+3.5.5 Find a small cycle double cover of \({K}_{6}\) .
+
+\begin{tcolorbox}
+3.5.5 寻找 \({K}_{6}\) 的一个小型循环双覆盖。
+\end{tcolorbox}
+
+3.5.6 Find a decomposition of \(D\left( {K}_{6}\right)\) into directed cycles of length at least three.
+
+\begin{tcolorbox}
+3.5.6 将 \(D\left( {K}_{6}\right)\) 分解为长度至少为三的有向循环。
+\end{tcolorbox}
+
+
+3.5.7 Show that every graph without cut edges has a uniform cycle covering.
+
+\begin{tcolorbox}
+3.5.7 证明每个无割边的图都具有均匀循环覆盖。
+\end{tcolorbox}
+
+3.5.8 Let \(G\) be a graph, and let \(\mathcal{C}\) be the set of all cycles of \(G\) . For \(C \in  \mathcal{C}\) , denote by \({\mathbf{f}}_{C}\) the incidence vector of \(C\) , and set \({\mathbf{F}}_{\mathcal{C}} \mathrel{\text{ := }} \left\{  {{\mathbf{f}}_{C} : C \in  \mathcal{C}}\right\}\) .
+
+\begin{tcolorbox}
+3.5.8 设 \(G\) 为图， \(\mathcal{C}\) 为 \(G\) 所有循环的集合。对于 \(C \in  \mathcal{C}\) ，用 \({\mathbf{f}}_{C}\) 表示 \(C\) 的关联向量，并设 \({\mathbf{F}}_{\mathcal{C}} \mathrel{\text{ := }} \left\{  {{\mathbf{f}}_{C} : C \in  \mathcal{C}}\right\}\) 。
+\end{tcolorbox}
+
+a) Let \(\mathbf{x} \in  {\mathbb{R}}^{E}\) . Show that:
+
+\begin{tcolorbox}
+a) 设 \(\mathbf{x} \in  {\mathbb{R}}^{E}\) 。证明:
+\end{tcolorbox}
+
+i) the vector \(\mathbf{x}\) lies in the vector space generated by \({\mathbf{F}}_{\mathcal{C}}\) if and only if the following two conditions hold:
+
+\begin{tcolorbox}
+i) 向量 \(\mathbf{x}\) 位于 \({\mathbf{F}}_{\mathcal{C}}\) 生成的向量空间中，当且仅当以下两个条件成立:
+\end{tcolorbox}
+
+\(\vartriangleright  x\left( e\right)  = 0\) for every cut edge \(e\) ,
+
+\begin{tcolorbox}
+\(\vartriangleright  x\left( e\right)  = 0\) 对于每条割边 \(e\) ，
+\end{tcolorbox}
+
+\(\vartriangleright  x\left( e\right)  = x\left( f\right)\) for every edge cut \(\{ e,f\}\) of cardinality two,
+
+\begin{tcolorbox}
+\(\vartriangleright  x\left( e\right)  = x\left( f\right)\) 对于每个基数为二的边割 \(\{ e,f\}\) ，
+\end{tcolorbox}
+
+ii) if \(\mathbf{x}\) is a nonnegative linear combination of vectors in \({\mathbf{F}}_{\mathcal{C}}\) , then for any bond \(B\) of \(G\) and any edge \(e\) of \(B\) :
+
+\begin{tcolorbox}
+ii) 若 \(\mathbf{x}\) 是 \({\mathbf{F}}_{\mathcal{C}}\) 中向量的非负线性组合，则对于 \(G\) 的任何键 \(B\) 及 \(B\) 的任意边 \(e\) :
+\end{tcolorbox}
+
+\[
+x\left( e\right)  \leq  \mathop{\sum }\limits_{{f \in  B\setminus \{ e\} }}x\left( f\right)  \tag{3.1}
+\]
+
+(Seymour (1979b) showed that this necessary condition is also sufficient for a nonnegative vector \(\mathbf{x}\) to be a nonnegative linear combination of vectors in \(\left. {{\mathbf{F}}_{C}\text{ . }}\right)\)
+
+\begin{tcolorbox}
+(Seymour (1979b)证明该必要条件对于非负向量 \(\mathbf{x}\) 作为 \(\left. {{\mathbf{F}}_{C}\text{ . }}\right)\) 中向量的非负线性组合也是充分的)
+\end{tcolorbox}
+
+iii) if \(\mathbf{x}\) is a nonnegative integer linear combination of vectors in \({\mathbf{F}}_{\mathcal{C}}\) , then for any bond \(B\) , in addition to (3.1), \(\mathbf{x}\) must satisfy the condition:
+
+\begin{tcolorbox}
+iii) 若 \(\mathbf{x}\) 是 \({\mathbf{F}}_{\mathcal{C}}\) 中向量的非负整数线性组合，则对于任何键 \(B\) ，除(3.1)外， \(\mathbf{x}\) 还需满足条件:
+\end{tcolorbox}
+
+\[
+\mathop{\sum }\limits_{{e \in  B}}x\left( e\right)  \equiv  0\left( {\;\operatorname{mod}\;2}\right)  \tag{3.2}
+\]
+
+b) With the aid of Exercise 2.4.6, give an example showing that conditions (3.1) and (3.2) are not sufficient for a nonnegative integer vector \(\mathbf{x}\) in \({\mathbb{R}}^{E}\) to be a nonnegative integer linear combination of vectors in \({\mathbf{F}}_{\mathcal{C}}\) . (Seymour (1979b) showed, however, that these two conditions are sufficient when \(G\) is a planar graph. Furthermore, he conjectured that they are sufficient in any graph if each component of \(\mathbf{x}\) is an even integer. This conjecture clearly implies the Cycle Double Cover Conjecture. For related work, see Alspach et al. (1994).)
+
+\begin{tcolorbox}
+b) 借助习题2.4.6，举例说明条件(3.1)和(3.2)不足以保证 \({\mathbb{R}}^{E}\) 中的非负整数向量 \(\mathbf{x}\) 能表示为 \({\mathbf{F}}_{\mathcal{C}}\) 中向量的非负整数线性组合。(但Seymour (1979b)证明当 \(G\) 为平面图时这两个条件充分。此外他猜想:若 \(\mathbf{x}\) 的每个分量均为偶数，则这些条件对任意图都充分。该猜想显然蕴含循环双覆盖猜想。相关研究参见Alspach等人(1994)。)
+\end{tcolorbox}
+
+\end{comment}
+\section{Related Reading延伸阅读}
+
+
+
+\subsection{CAGES笼图}
+
+
+Cages were introduced in Exercise 3.1.13. There are many interesting examples of such graphs, the Petersen graph and the Heawood graph being but two. Numerous others are described in the survey by Wong (1982). Two particularly interesting infinite families of examples are those constructed from projective geometries by Benson (1966), namely the(k,8)- and(k,12)-cages, where \(k - 1\) is a prime power. For \(\ell  = 3,5\) , the Benson cages furnish examples of dense graphs (graphs with many edges) containing no \(2\ell\) -cycles. For \(\ell  = 2\) , examples are provided by polarity graphs of projective planes (see Exercises 12.2.12, 12.2.13, and 12.2.14.) The question as to how many edges a graph on \(n\) vertices can have without containing a \(2\ell\) -cycle is unsolved for other values of \(\ell\) , and in particular for \(\ell  = 4\) ; see Appendix A.
+
+\begin{tcolorbox}
+笼图概念在习题3.1.13中引入。此类图有许多有趣实例，如Petersen图和Heawood图。更多案例见Wong(1982)的综述。特别值得关注的是Benson(1966)利用射影几何构造的两类无限族笼图:(k,8)-笼和(k,12)-笼，其中 \(k - 1\) 为素数幂。当 \(\ell  = 3,5\) 时，Benson笼图提供了不含 \(2\ell\) -环的稠密图(多边图)范例； \(\ell  = 2\) 时，射影平面极性图可提供实例(见习题12.2.12-14)。关于 \(n\) 顶点不含 \(2\ell\) -环的图最多可含多少边的问题，在 \(\ell\) 取其他值(尤其是 \(\ell  = 4\) )时尚未解决，参见附录A。
+\end{tcolorbox}
+
+The study of directed cages, smallest \(k\) -diregular digraphs with specified directed girth \(g\) , was initiated by Behzad et al. (1970). They conjectured that the directed circulants on \(k\left( {g - 1}\right)  + 1\) vertices in which each vertex dominates the \(k\) vertices succeeding it are directed cages. This conjecture remains open; see Appendix A.
+
+\begin{tcolorbox}
+关于有向笼(directed cages)的研究，即具有特定有向围长(directed girth)的最小 \(k\) -正则有向图，由Behzad等人(1970年)开创。他们猜想:在 \(k\left( {g - 1}\right)  + 1\) 个顶点上的有向循环图，其中每个顶点支配其后继的 \(k\) 个顶点，即为有向笼。该猜想至今未解，详见附录A。
+\end{tcolorbox}

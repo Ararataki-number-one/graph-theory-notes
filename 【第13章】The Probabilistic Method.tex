@@ -1,0 +1,2380 @@
+\section{Random Graphs【随机图】}
+
+As mentioned in Section 12.3, the lower bound on Ramsey numbers given in Theorem 12.8 was obtained by means of a proof technique known as the probabilistic method. Roughly speaking, this technique is based on an understanding of how graphs behave on the average. Theorem 12.8, for instance, was proved by showing that the majority of graphs on \({2}^{n/2}\) vertices have no clique of cardinality \(n\) . (This is evidently not true of all graphs on \({2}^{n/2}\) vertices.) An understanding of the expected behaviour of graphs turns out to be of immense value in demonstrating the existence of graphs with particular properties. The probabilistic method is also a remarkably effective tool for establishing properties of graphs in general.
+
+\begin{tcolorbox}
+如12.3节所述，定理12.8中给出的拉姆齐数下界是通过概率方法证明技术获得的。简言之，该技术基于对图在平均情况下行为的理解。例如定理12.8的证明表明:在 \({2}^{n/2}\) 个顶点的图中，大多数图不包含基数 \(n\) 的团(显然并非所有 \({2}^{n/2}\) 顶点图都满足此性质)。理解图的预期行为对于证明具有特定性质的图存在性具有重要价值。概率方法也是确立图一般性质的强效工具。
+\end{tcolorbox}
+
+A (finite) probability space \(\left( {\Omega ,P}\right)\) consists of a finite set \(\Omega\) , called the sample space, and a probability function \(P : \Omega  \rightarrow  \left\lbrack  {0,1}\right\rbrack\) satisfying \(\mathop{\sum }\limits_{{\omega  \in  \Omega }}P\left( \omega \right)  = 1\) . We may regard the set \({\mathcal{G}}_{n}\) of all labelled graphs on \(n\) vertices (or, equivalently, the set of all spanning subgraphs of \({K}_{n}\) ) as the sample space of a finite probability space \(\left( {{\mathcal{G}}_{n},P}\right)\) . The result of selecting an element \(G\) of this sample space according to the probability function \(P\) is called a random graph.
+
+\begin{tcolorbox}
+(有限)概率空间 \(\left( {\Omega ,P}\right)\) 由称为样本空间的有限集 \(\Omega\) 和满足 \(\mathop{\sum }\limits_{{\omega  \in  \Omega }}P\left( \omega \right)  = 1\) 的概率函数 \(P : \Omega  \rightarrow  \left\lbrack  {0,1}\right\rbrack\) 组成。我们可以将所有 \(n\) 顶点标记图(或等价地， \({K}_{n}\) 的所有生成子图)的集合 \({\mathcal{G}}_{n}\) 视为有限概率空间 \(\left( {{\mathcal{G}}_{n},P}\right)\) 的样本空间。根据概率函数 \(P\) 从该样本空间选择元素 \(G\) 的结果称为随机图。
+\end{tcolorbox}
+
+The simplest example of such a probability space arises when all graphs \(G \in  {\mathcal{G}}_{n}\) have the same probability of being chosen. Because \(\left| {\mathcal{G}}_{n}\right|  = {2}^{N}\) , where \(N \mathrel{\text{ := }} \left( \begin{array}{l} n \\  2 \end{array}\right)\) , the probability function in this case is:
+
+\begin{tcolorbox}
+当所有图 \(G \in  {\mathcal{G}}_{n}\) 被选中的概率相同时，构成最简单的概率空间。由于 \(\left| {\mathcal{G}}_{n}\right|  = {2}^{N}\) (其中 \(N \mathrel{\text{ := }} \left( \begin{array}{l} n \\  2 \end{array}\right)\) )，此时概率函数为:
+\end{tcolorbox}
+
+\[
+P\left( G\right)  = {2}^{-N},\;\text{ for all }G \in  {\mathcal{G}}_{n}
+\]
+
+A natural way of viewing this probability space is to imagine the edges of \({K}_{n}\) as being considered for inclusion one by one, each edge being chosen with probability one half (for example, by flipping a fair coin), these choices being made independently of one another. The result of such a procedure is a spanning subgraph \(G\) of \({K}_{n}\) , with all \(G \in  {\mathcal{G}}_{n}\) being equiprobable.
+
+\begin{tcolorbox}
+该概率空间的直观理解方式是:依次考虑 \({K}_{n}\) 的各条边是否被纳入，每条边以1/2概率被选中(例如通过抛掷公平硬币)，这些选择相互独立。此过程将生成 \({K}_{n}\) 的一个生成子图 \(G\) ，且所有 \(G \in  {\mathcal{G}}_{n}\) 均等可能。
+\end{tcolorbox}
+
+A more refined probability space on the set \({\mathcal{G}}_{n}\) may be obtained by fixing a real number \(p\) between 0 and 1 and choosing each edge with probability \(p\) , these choices again being independent of one another. Because \(1 - p\) is the probability that any particular edge is not chosen, the resulting probability function \(P\) is given by
+
+\begin{tcolorbox}
+通过在0到1之间固定实数 \(p\) ，并以概率 \(p\) 独立选择每条边，可在集合 \({\mathcal{G}}_{n}\) 上获得更精细的概率空间。由于 \(1 - p\) 表示特定边未被选中的概率，所得概率函数 \(P\) 为:
+\end{tcolorbox}
+
+\[
+P\left( G\right)  = {p}^{m}{\left( 1 - p\right) }^{N - m},\;\text{ for each }G \in  {\mathcal{G}}_{n}
+\]
+
+where \(m \mathrel{\text{ := }} e\left( G\right)\) . This space is denoted by \({\mathcal{G}}_{n,p}\) . For example, \({\mathcal{G}}_{3,p}\) has as sample space the \({2}^{\left( \begin{matrix} 3 \\  2 \end{matrix}\right) } = 8\) spanning subgraphs of \({K}_{3}\) shown in Figure 13.1, with the probability function indicated.
+
+\begin{tcolorbox}
+其中 \(m \mathrel{\text{ := }} e\left( G\right)\) 。该空间记作 \({\mathcal{G}}_{n,p}\) 。例如 \({\mathcal{G}}_{3,p}\) 的样本空间为图13.1所示 \({K}_{3}\) 的 \({2}^{\left( \begin{matrix} 3 \\  2 \end{matrix}\right) } = 8\) 个生成子图，并标有对应概率函数。
+\end{tcolorbox}
+
+Note that the smaller the value of \(p\) , the higher the probability of obtaining a sparse graph. We are interested in computing or estimating the probability that a random graph has a particular property.
+
+\begin{tcolorbox}
+注意 \(p\) 值越小，获得稀疏图的概率越高。我们关注计算或估计随机图具有特定性质的概率。
+\end{tcolorbox}
+
+To each graph property, such as connectedness, there corresponds a subset of \({\mathcal{G}}_{n}\) , namely those members of \({\mathcal{G}}_{n}\) which have the given property. The probability that a random graph has this particular property is then just the sum of the probabilities of these graphs. For instance, the probability that a random graph in \({\mathcal{G}}_{3,p}\) is connected is equal to \(3{p}^{2}\left( {1 - p}\right)  + {p}^{3} = {p}^{2}\left( {3 - {2p}}\right)\) , the probability that it is bipartite is \({\left( 1 - p\right) }^{3} + 3{\left( 1 - p\right) }^{2}p + 3\left( {1 - p}\right) {p}^{2} = \left( {1 - p}\right) \left( {1 + p + {p}^{2}}\right)\) , and the probability that it is both connected and bipartite is \(3{p}^{2}\left( {1 - p}\right)\) .
+
+\begin{tcolorbox}
+对于每个图属性(如连通性)，都对应着 \({\mathcal{G}}_{n}\) 的一个子集，即那些具有该属性的 \({\mathcal{G}}_{n}\) 成员。随机图具有这一特定属性的概率，就是这些图概率的总和。例如， \({\mathcal{G}}_{3,p}\) 中随机图连通的概率等于 \(3{p}^{2}\left( {1 - p}\right)  + {p}^{3} = {p}^{2}\left( {3 - {2p}}\right)\) ，其为二分图的概率是 \({\left( 1 - p\right) }^{3} + 3{\left( 1 - p\right) }^{2}p + 3\left( {1 - p}\right) {p}^{2} = \left( {1 - p}\right) \left( {1 + p + {p}^{2}}\right)\) ，同时具备连通性和二分性的概率则是 \(3{p}^{2}\left( {1 - p}\right)\) 。
+\end{tcolorbox}
+
+In a probability space \(\left( {\Omega ,P}\right)\) , any subset \(A\) of \(\Omega\) is referred to as an event, and the probability of the event \(A\) is defined by:
+
+\begin{tcolorbox}
+在概率空间 \(\left( {\Omega ,P}\right)\) 中， \(\Omega\) 的任意子集 \(A\) 被称为事件，事件 \(A\) 的概率定义为:
+\end{tcolorbox}
+
+\[
+P\left( A\right)  \mathrel{\text{ := }} \mathop{\sum }\limits_{{\omega  \in  A}}P\left( \omega \right)  \tag{13.1}
+\]
+
+\begin{center}
+\begin{tabular}{|c|c|c|c|}
+\hline
+\({v}_{0}\)  \({v}_{3}\;{v}_{2}\)  \({\left( 1 - p\right) }^{3}\) &  \includegraphics[width=0.1\textwidth]{images/bo_d31e24n7aajc738tfcjg_234_564_215_181_175_0.jpg} \(p{\left( 1 - p\right) }^{2}\) & \({v}_{0}\) \includegraphics[width=0.1\textwidth]{images/bo_d31e24n7aajc738tfcjg_234_808_334_182_54_0.jpg} \(p{\left( 1 - p\right) }^{2}\) &  \includegraphics[width=0.1\textwidth]{images/bo_d31e24n7aajc738tfcjg_234_1055_213_192_177_0.jpg} \(p{\left( 1 - p\right) }^{2}\) \\
+\cline{1-4}
+ \includegraphics[width=0.1\textwidth]{images/bo_d31e24n7aajc738tfcjg_234_298_501_191_176_0.jpg} \({p}^{2}\left( {1 - p}\right)\) &  \includegraphics[width=0.1\textwidth]{images/bo_d31e24n7aajc738tfcjg_234_548_500_198_177_0.jpg} \({p}^{2}\left( {1 - p}\right)\) &  \includegraphics[width=0.1\textwidth]{images/bo_d31e24n7aajc738tfcjg_234_802_502_193_175_0.jpg} \({p}^{2}\left( {1 - p}\right)\) &  \includegraphics[width=0.1\textwidth]{images/bo_d31e24n7aajc738tfcjg_234_1054_500_193_177_0.jpg} \({p}^{3}\) \\
+\cline{1-4}
+\hline
+\end{tabular}
+\end{center}
+
+Fig. 13.1. The probability space \({\mathcal{G}}_{3,p}\)
+
+\begin{tcolorbox}
+图13.1 概率空间 \({\mathcal{G}}_{3,p}\)
+\end{tcolorbox}
+
+\section*{INDEPENDENT EVENTS【独立事件】}
+
+
+Events \(A\) and \(B\) in a probability space \(\left( {\Omega ,P}\right)\) are independent if \(P\left( {A \cap  B}\right)  =\)  \(P\left( A\right) P\left( B\right)\) ; otherwise, they are dependent. More generally, events \({A}_{i},i \in  I\) , are (mutually) independent if, for any subset \(S\) of \(I\) ,
+
+\begin{tcolorbox}
+若概率空间 \(\left( {\Omega ,P}\right)\) 中的事件 \(A\) 与 \(B\) 满足 \(P\left( {A \cap  B}\right)  =\)  \(P\left( A\right) P\left( B\right)\) ，则称二者独立；否则为相关。更一般地，若对 \(I\) 的任意子集 \(S\) 都有特定关系成立，则称事件 \({A}_{i},i \in  I\) (相互)独立。
+\end{tcolorbox}
+
+\[
+P\left( {{ \cap  }_{i \in  S}{A}_{i}}\right)  = \mathop{\prod }\limits_{{i \in  S}}P\left( {A}_{i}\right)
+\]
+
+For example, if \(A\) is the event ’ \(G\) is connected’ and \(B\) is the event ’ \(G\) is bipartite’ in the space \({\mathcal{G}}_{3,p}\) , then (unless \(p = 0\) or \(p = 1\) )
+
+\begin{tcolorbox}
+例如，在空间 \({\mathcal{G}}_{3,p}\) 中，若 \(A\) 表示" \(G\) 连通"事件， \(B\) 表示" \(G\) 是二分图"事件，则(除非 \(p = 0\) 或 \(p = 1\) )
+\end{tcolorbox}
+
+\[
+P\left( A\right) P\left( B\right)  = {p}^{2}\left( {3 - {2p}}\right) \left( {1 - p}\right) \left( {1 + p + {p}^{2}}\right)  \neq  3{p}^{2}\left( {1 - p}\right)  = P\left( {A \cap  B}\right)
+\]
+
+Thus these two events are dependent. In other words, the knowledge that \(G\) is bipartite has a bearing on the probability of it being connected.
+
+\begin{tcolorbox}
+因此这两个事件相关。换言之，得知 \(G\) 是二分图会影响其连通概率。
+\end{tcolorbox}
+
+It is important to realize that a set of events may well be dependent even if the events are pairwise independent (see Exercise 13.1.2).
+
+\begin{tcolorbox}
+需注意，即使事件两两独立，其集合仍可能相关(见习题13.1.2)。
+\end{tcolorbox}
+
+\section*{Random Variables}
+
+\begin{tcolorbox}
+\section*{随机变量}
+\end{tcolorbox}
+
+Much of graph theory is concerned with the study of basic parameters, such as the connectivity, the clique number, or the stability number. As we have seen, the values of these parameters provide much information about a graph and its properties. In the context of random graphs, functions such as these are known as random variables, because they depend on which graph happens to be selected. More generally, a random variable on a probability space \(\left( {\Omega ,P}\right)\) is any real-valued function defined on the sample space \(\Omega\) . In the combinatorial context, random variables are frequently integer-valued. Here is a typical example.
+
+\begin{tcolorbox}
+图论研究多聚焦于基本参数，如连通度、团数或独立数。这些参数值能揭示图及其属性的重要信息。在随机图中，此类函数被称为随机变量，因其取值取决于随机选择的图。更广义地说，概率空间 \(\left( {\Omega ,P}\right)\) 上的随机变量是定义在样本空间 \(\Omega\) 上的实值函数。组合数学中，随机变量常取整数值。下面是个典型例子。
+\end{tcolorbox}
+
+Let \(S\) be a set of vertices of a random graph \(G \in  {\mathcal{G}}_{n,p}\) . We may associate with \(S\) a random variable \({X}_{S}\) defined by:
+
+\begin{tcolorbox}
+设 \(S\) 为随机图 \(G \in  {\mathcal{G}}_{n,p}\) 的顶点集，可定义关联随机变量 \({X}_{S}\) 如下:
+\end{tcolorbox}
+
+\[
+{X}_{S}\left( G\right)  \mathrel{\text{ := }} \left\{  \begin{array}{ll} 1 & \text{ if }S\text{ is a stable set of }G, \\  0 & \text{ otherwise. } \end{array}\right.  \tag{13.2}
+\]
+
+The random variable \({X}_{S}\) is an example of what is known as an indicator random variable, because it indicates whether the set \(S\) is a stable set of \(G\) . More generally, each event \(A\) in a probability space \(\left( {\Omega ,P}\right)\) has an associated indicator random variable \({X}_{A}\) , defined by:
+
+\begin{tcolorbox}
+随机变量 \({X}_{S}\) 是指示型随机变量的典型实例，因其标示集合 \(S\) 是否为 \(G\) 的独立集。更普遍地，概率空间 \(\left( {\Omega ,P}\right)\) 中的每个事件 \(A\) 都有对应的指示随机变量 \({X}_{A}\) ，其定义为:
+\end{tcolorbox}
+
+\[
+{X}_{A}\left( \omega \right)  \mathrel{\text{ := }} \left\{  \begin{array}{ll} 1 & \text{ if }\omega  \in  A, \\  0 & \text{ otherwise. } \end{array}\right.
+\]
+
+(In the preceding example, \(A\) is simply the event that \(S\) is a stable set.)
+
+\begin{tcolorbox}
+(前例中， \(A\) 即表示 \(S\) 是独立集的事件。)
+\end{tcolorbox}
+
+Thus to each event there corresponds a random variable. Conversely, with each random variable \(X\) and each real number \(t\) , we may associate the event
+
+\begin{tcolorbox}
+由此可见，每个事件都对应一个随机变量。反之，对于每个随机变量 \(X\) 和实数 \(t\) ，可关联如下事件:
+\end{tcolorbox}
+
+\[
+\{ \omega  \in  \Omega  : X\left( \omega \right)  = t\}
+\]
+
+This event is denoted for short by \(X = t\) . Analogously, one may define four related events: \(X < t,X \leq  t,X \geq  t\) , and \(X > t\) . For instance, if \(X\) is the number of components of \(G \in  {\mathcal{G}}_{3,p}\) , the event \(X \geq  2\) consists of the first four graphs in Figure 13.1; and if \({X}_{S}\) is the random variable defined in (13.2), the event \({X}_{S} = 1\) consists of those graphs \(G \in  {\mathcal{G}}_{n,p}\) in which \(S\) is a stable set. We are interested in the probabilities of such events.
+
+\begin{tcolorbox}
+该事件简记为 \(X = t\) 。类似地，可定义四个相关事件: \(X < t,X \leq  t,X \geq  t\) 和 \(X > t\) 。例如，若 \(X\) 表示 \(G \in  {\mathcal{G}}_{3,p}\) 的分支数量，则事件 \(X \geq  2\) 由图13.1中前四个图形组成；若 \({X}_{S}\) 为(13.2)式定义的随机变量，则事件 \({X}_{S} = 1\) 由满足 \(S\) 为稳定集的所有图 \(G \in  {\mathcal{G}}_{n,p}\) 构成。我们关注此类事件的概率。
+\end{tcolorbox}
+
+Random variables \({X}_{i},i \in  I\) , are (mutually) independent if the events \({X}_{i} = {t}_{i}\) , \(i \in  I\) , are independent for all real numbers \({t}_{i}\) . Random variables are dependent if they are not independent.
+
+\begin{tcolorbox}
+若对任意实数 \({t}_{i}\) ，事件 \({X}_{i} = {t}_{i}\) 与 \(i \in  I\) 均相互独立，则称随机变量 \({X}_{i},i \in  I\) (相互)独立。不满足独立性条件的随机变量称为相依变量。
+\end{tcolorbox}
+
+\section*{Exercises}
+
+\begin{comment}
+
+13.1.1 Let \(G \in  {\mathcal{G}}_{n,1/2}\) . For a subset \(S\) of \(V\) , let \({A}_{S}\) denote the event that \(S\) is a stable set of \(G\) . Show that if \(S\) and \(T\) are two distinct \(k\) -subsets of \(V\) , then \(A\left( S\right)\) and \(A\left( T\right)\) are independent if \(\left| {S \cap  T}\right|  = 0\) or \(\left| {S \cap  T}\right|  = 1\) , and dependent otherwise.
+
+\begin{tcolorbox}
+13.1.1 设 \(G \in  {\mathcal{G}}_{n,1/2}\) 。对于 \(V\) 的子集 \(S\) ，用 \({A}_{S}\) 表示 \(S\) 是 \(G\) 的稳定集这一事件。证明:若 \(S\) 与 \(T\) 是 \(V\) 的两个不同 \(k\) 元子集，则当 \(\left| {S \cap  T}\right|  = 0\) 或 \(\left| {S \cap  T}\right|  = 1\) 时， \(A\left( S\right)\) 与 \(A\left( T\right)\) 独立；否则相依。
+\end{tcolorbox}
+
+13.1.2 Let \(V\) be an \(n\) -set. Consider the probability space \(\left( {\Omega ,P}\right)\) , where \(\Omega\) is the set of \(k\) -colourings \(\left( {{V}_{1},{V}_{2},\ldots ,{V}_{k}}\right)\) of \(V\) , all colourings being equiprobable (thus each occurring with probability \(\left. {k}^{-n}\right)\) . An element of this space is called a random \(k\) -colouring of \(V\) . Consider a random \(k\) -colouring of the vertices of a simple graph \(G\) . For an edge \(e\) of \(G\) , let \({A}_{e}\) denote the event that the two ends of \(e\) receive the same colour. Show that:
+
+\begin{tcolorbox}
+13.1.2 设 \(V\) 为 \(n\) 元集。考虑概率空间 \(\left( {\Omega ,P}\right)\) ，其中 \(\Omega\) 是 \(V\) 的所有 \(k\) 着色方案 \(\left( {{V}_{1},{V}_{2},\ldots ,{V}_{k}}\right)\) 集合(每种着色概率均等，即出现概率为 \(\left. {k}^{-n}\right)\) )。该空间的元素称为 \(V\) 的随机 \(k\) 着色。对于简单图 \(G\) 的顶点进行随机 \(k\) 着色时，对任意边 \(e\) ，用 \({A}_{e}\) 表示该边两端同色的事件。证明:
+\end{tcolorbox}
+
+a) for any two edges \(e\) and \(f\) of \(G\) , the events \({A}_{e}\) and \({A}_{f}\) are independent,
+
+\begin{tcolorbox}
+a) 对图 \(G\) 中任意两条边 \(e\) 与 \(f\) ，事件 \({A}_{e}\) 与 \({A}_{f}\) 相互独立；
+\end{tcolorbox}
+
+b) if \(e,f\) , and \(g\) are the three edges of a triangle of \(G\) , the events \({A}_{e},{A}_{f}\) , and \({A}_{g}\) are dependent.
+
+\begin{tcolorbox}
+b) 若 \(e,f\) 、 \(g\) 和 \(G\) 是三角形的三条边，则事件 \({A}_{e},{A}_{f}\) 、 \({A}_{g}\) 相互依存。
+\end{tcolorbox}
+
+13.1.3
+
+a) Let \(\left\{  {{A}_{i} : i \in  I}\right\}\) be a set of events in a probability space \(\left( {\Omega ,P}\right)\) . Express the probability of the event \(\overline{{ \cup  }_{i \in  I}{A}_{i}}\) in terms of the probabilities of the events \({ \cap  }_{i \in  S}{A}_{i}\) , where \(S\) ranges over all nonempty subsets of \(I\) .
+
+\begin{tcolorbox}
+a) 设概率空间 \(\left( {\Omega ,P}\right)\) 中存在事件集 \(\left\{  {{A}_{i} : i \in  I}\right\}\) 。用 \(I\) 所有非空子集 \(S\) 对应事件 \({ \cap  }_{i \in  S}{A}_{i}\) 的概率，表示事件 \(\overline{{ \cup  }_{i \in  I}{A}_{i}}\) 的发生概率。
+\end{tcolorbox}
+
+b) Let \(V\) be an \(n\) -set. Consider the probability space \(\left( {\Omega ,P}\right)\) , where \(\Omega\) is the set of permutations of \(V\) , all permutations being equiprobable (thus each occurring with probability \(1/n\) !). An element of this space is called a random permutation or random linear ordering of \(V\) . A permutation \(\pi\) of \(V\) is a derangement of \(V\) if \(\pi \left( v\right)  \neq  v\) for all \(v \in  V\) . Determine the probability of the set of all derangements of \(V\) , and the asymptotic value of this probability.
+
+\begin{tcolorbox}
+b) 设 \(V\) 为 \(n\) 元集。考虑概率空间 \(\left( {\Omega ,P}\right)\) ，其中 \(\Omega\) 是 \(V\) 的所有排列集合(每种排列等概率出现，概率为 \(1/n\) !)。该空间的元素称为 \(V\) 的随机排列或随机线性序。若排列 \(\pi\) 满足对所有 \(v \in  V\) 有 \(\pi \left( v\right)  \neq  v\) ，则称为 \(V\) 的错位排列。求所有错位排列集合的概率及其渐近值。
+\end{tcolorbox}
+
+\(\star  \mathbf{{13}.{1.4}}\) Let \(\left\{  {{A}_{i} : i \in  I}\right\}\) be a set of independent events in a probability space \(\left( {\Omega ,P}\right)\) . For all \(S \subseteq  I\) , show that the events \({A}_{i},i \in  S\) , and \(\overline{{A}_{i}},i \in  I \smallsetminus  S\) are independent.
+
+\begin{tcolorbox}
+\(\star  \mathbf{{13}.{1.4}}\) 设 \(\left\{  {{A}_{i} : i \in  I}\right\}\) 为概率空间 \(\left( {\Omega ,P}\right)\) 中的一组独立事件。对于所有 \(S \subseteq  I\) ，证明事件 \({A}_{i},i \in  S\) 与 \(\overline{{A}_{i}},i \in  I \smallsetminus  S\) 相互独立。
+\end{tcolorbox}
+
+
+    
+\end{comment}
+
+\section{Expectation【期望】}
+
+
+The average value, or mean, of a random variable \(X\) is called its expectation, and is denoted by \(E\left( X\right)\) . Thus
+
+\begin{tcolorbox}
+随机变量 \(X\) 的平均值或均值称为其期望，记作 \(E\left( X\right)\) 。因此
+\end{tcolorbox}
+
+\[
+E\left( X\right)  \mathrel{\text{ := }} \mathop{\sum }\limits_{{\omega  \in  \Omega }}X\left( \omega \right) P\left( \omega \right)  \tag{13.3}
+\]
+
+For instance, if \(X\) denotes the number of components of \(G \in  {\mathcal{G}}_{3,p}\) ,
+
+\begin{tcolorbox}
+例如，若 \(X\) 表示 \(G \in  {\mathcal{G}}_{3,p}\) 的分支数量，
+\end{tcolorbox}
+
+\[
+E\left( X\right)  = 3 \times  {\left( 1 - p\right) }^{3} + 2 \times  {3p}{\left( 1 - p\right) }^{2} + 1 \times  \left( {3{p}^{2}\left( {1 - p}\right)  + {p}^{3}}\right)  = 3 - {3p} + {p}^{3}
+\]
+
+\section*{LINEARITY OF EXPECTATION【期望的线性性质】}
+
+We make use of two basic properties of expectation which follow easily from definitions (13.1) and (13.3). Firstly, expectation is a linear function. In other words, for random variables \(X\) and \(Y\) , and real numbers \(r\) and \(s\) ,
+
+\begin{tcolorbox}
+我们利用期望的两个基本性质，这些性质可直接由定义(13.1)和(13.3)得出。首先，期望是线性函数。换言之，对于随机变量 \(X\) 和 \(Y\) ，以及实数 \(r\) 和 \(s\) ，
+\end{tcolorbox}
+
+\[
+E\left( {{rX} + {sY}}\right)  = {rE}\left( X\right)  + {sE}\left( Y\right)  \tag{13.4}
+\]
+
+This property is referred to as linearity of expectation. Secondly, if \({X}_{A}\) is an indicator random variable,
+
+\begin{tcolorbox}
+该性质称为期望线性性。其次，若 \({X}_{A}\) 是指示随机变量，
+\end{tcolorbox}
+
+\[
+E\left( {X}_{A}\right)  = P\left( {{X}_{A} = 1}\right)  \tag{13.5}
+\]
+
+It is important to emphasize that identity (13.4) is valid for any two random variables \(X\) and \(Y\) , whether or not they are independent. We repeatedly make use of this fact. By contrast, the identity \(E\left( {XY}\right)  = E\left( X\right) E\left( Y\right)\) does not hold in general, although it is valid when \(X\) and \(Y\) are independent random variables (Exercise 13.2.2).
+
+\begin{tcolorbox}
+需要重点强调的是，恒等式(13.4)对任意两个随机变量 \(X\) 和 \(Y\) 都成立，无论它们是否独立。我们频繁运用这一事实。相比之下，恒等式 \(E\left( {XY}\right)  = E\left( X\right) E\left( Y\right)\) 通常不成立，除非 \(X\) 和 \(Y\) 是独立随机变量(习题13.2.2)。
+\end{tcolorbox}
+
+\section*{The Crossing Lemma【交叉引理】}
+
+In order to convince the reader of the power of the probabilistic method, we present a remarkably simple application of this proof technique to crossing numbers of graphs. We obtain a lower bound for the crossing number of a graph in terms of its order and size, and then use this bound to derive two theorems in combinatorial geometry.
+
+\begin{tcolorbox}
+为使读者理解概率方法的强大，我们展示该证明技术在图交叉数问题中的精妙应用。我们根据图的阶与规模给出交叉数的下界，并运用该界推导组合几何中的两个定理。
+\end{tcolorbox}
+
+Recall that the crossing number \(\operatorname{cr}\left( G\right)\) of a graph \(G\) is the least number of crossings in a plane embedding of \(G\) . This parameter satisfies the trivial lower bound \(\operatorname{cr}\left( G\right)  \geq  m - {3n}\) (in fact \(\operatorname{cr}\left( G\right)  \geq  m - {3n} + 6\) for \(n \geq  3\) ; Exercise 10.3.1). The following much stronger lower bound was given by Ajtai et al. (1982) and, independently, by Leighton (1983). Its very short probabilistic proof is due to \(\mathrm{N}\) . Alon; see Alon and Spencer (2000).
+
+\begin{tcolorbox}
+回顾图 \(G\) 的交叉数 \(\operatorname{cr}\left( G\right)\) 是指其平面嵌入中的最小交叉次数。该参数满足简单下界 \(\operatorname{cr}\left( G\right)  \geq  m - {3n}\) (实际上当 \(n \geq  3\) 时 \(\operatorname{cr}\left( G\right)  \geq  m - {3n} + 6\) ；习题10.3.1)。Ajtai等人(1982)与Leighton(1983)分别独立给出了以下更强下界，其简短的概率证明由 \(\mathrm{N}\) 给出。详见Alon与Spencer(2000)。
+\end{tcolorbox}
+
+
+
+\begin{theorem}{The Crossing Lemma}
+Let \(G\) be a simple graph with \(m \geq  {4n}\) . Then
+
+\[
+\operatorname{cr}\left( G\right)  \geq  \frac{1}{64}\frac{{m}^{3}}{{n}^{2}}
+\]
+\end{theorem}
+
+Proof Consider a planar embedding \(\widetilde{G}\) of \(G\) with \(\operatorname{cr}\left( G\right)\) crossings. Let \(S\) be a random subset of \(V\) obtained by choosing each vertex of \(G\) independently with probability \(p \mathrel{\text{ := }} {4n}/m\) , and set \(H \mathrel{\text{ := }} G\left\lbrack  S\right\rbrack\) and \(\widetilde{H} \mathrel{\text{ := }} \widetilde{G}\left\lbrack  S\right\rbrack\) .
+
+\begin{tcolorbox}
+证明 考虑 \(G\) 的平面嵌入 \(\widetilde{G}\) 具有 \(\operatorname{cr}\left( G\right)\) 个交叉点。令 \(S\) 是通过以概率 \(p \mathrel{\text{ := }} {4n}/m\) 独立选取 \(G\) 各顶点得到的 \(V\) 随机子集，并设 \(H \mathrel{\text{ := }} G\left\lbrack  S\right\rbrack\) 和 \(\widetilde{H} \mathrel{\text{ := }} \widetilde{G}\left\lbrack  S\right\rbrack\) 。
+\end{tcolorbox}
+
+Define random variables \(X,Y,Z\) on \(\Omega\) as follows: \(X\) is the number of vertices, \(Y\) the number of edges, and \(Z\) the number of crossings of \(\widetilde{H}\) . The trivial bound noted above, when applied to \(H\) , yields the inequality \(Z \geq  \operatorname{cr}\left( H\right)  \geq  Y - {3X}\) . By linearity of expectation (13.4), \(E\left( Z\right)  \geq  E\left( Y\right)  - {3E}\left( X\right)\) . Now \(E\left( X\right)  = {pn},E\left( Y\right)  = {p}^{2}m\) (each edge having two ends) and \(E\left( Z\right)  = {p}^{4}\operatorname{cr}\left( G\right)\) (each crossing being defined by four vertices). Hence
+
+\begin{tcolorbox}
+定义随机变量 \(X,Y,Z\) 在 \(\Omega\) 上如下: \(X\) 表示顶点数量， \(Y\) 表示边数， \(Z\) 表示 \(\widetilde{H}\) 的交叉点数。应用前述平凡界于 \(H\) ，可得不等式 \(Z \geq  \operatorname{cr}\left( H\right)  \geq  Y - {3X}\) 。根据期望线性性质(13.4)， \(E\left( Z\right)  \geq  E\left( Y\right)  - {3E}\left( X\right)\) 。由于 \(E\left( X\right)  = {pn},E\left( Y\right)  = {p}^{2}m\) (每条边有两个端点)且 \(E\left( Z\right)  = {p}^{4}\operatorname{cr}\left( G\right)\) (每个交叉点由四个顶点确定)，因此
+\end{tcolorbox}
+
+\[
+{p}^{4}\operatorname{cr}\left( G\right)  \geq  {p}^{2}m - {3pn}
+\]
+
+Dividing both sides by \({p}^{4}\) , we have:
+
+\begin{tcolorbox}
+两边同除以 \({p}^{4}\) 得:
+\end{tcolorbox}
+
+\[
+\operatorname{cr}\left( G\right)  \geq  \frac{{pm} - {3n}}{{p}^{3}} = \frac{n}{{\left( 4n/m\right) }^{3}} = \frac{1}{64}\frac{{m}^{3}}{{n}^{2}}
+\]
+
+Székely (1997) realized that the Crossing Lemma (13.1) could be used to derive very easily a number of theorems in combinatorial geometry, some of which hitherto had been regarded as extremely challenging. We now give proofs of two of them.
+
+\begin{tcolorbox}
+Székely(1997)发现交叉引理(13.1)能极简地推导组合几何中的多个定理，其中某些曾被视作极具挑战性。现给出其中两个定理的证明。
+\end{tcolorbox}
+
+Consider a set of \(n\) points in the plane. Any two of these points determine a line, but it might happen that some of these lines pass through more than two of the points. Specifically, given a positive integer \(k\) , one may ask how many lines there can be which pass through at least \(k\) points. For instance, if \(n\) is a perfect square and the points are in the form of a square grid, there are \(2\sqrt{n} + 2\) lines which pass through \(\sqrt{n}\) points. Is there a configuration of points which contains more lines through this number of points? The following theorem of Szemerédi and Trotter (1983) gives a general bound on the number of lines which pass through more than \(k\) points.
+
+\begin{tcolorbox}
+考虑平面上 \(n\) 个点的集合。任意两点确定一条直线，但可能存在通过超过两点的直线。具体而言，给定正整数 \(k\) ，可探究通过至少 \(k\) 个点的直线数量上限。例如当 \(n\) 为完全平方数且点集呈方阵排列时，存在 \(2\sqrt{n} + 2\) 条通过 \(\sqrt{n}\) 个点的直线。是否存在点集包含更多通过该数量点的直线？Szemerédi与Trotter(1983)的下述定理给出了通过超过 \(k\) 个点的直线数量的一般上界。
+\end{tcolorbox}
+
+Theorem 13.2 Let \(P\) be a set of \(n\) points in the plane, and let \(\ell\) be the number of lines in the plane passing through at least \(k + 1\) of these points, where \(1 \leq  k \leq  2\sqrt{2n}\) . Then \(\ell  < {32}{n}^{2}/{k}^{3}\) .
+
+\begin{tcolorbox}
+定理13.2 设 \(P\) 为平面上 \(n\) 个点的集合， \(\ell\) 表示通过至少 \(k + 1\) 个点的直线数量(其中 \(1 \leq  k \leq  2\sqrt{2n}\) )，则 \(\ell  < {32}{n}^{2}/{k}^{3}\) 。
+\end{tcolorbox}
+
+Proof Form a graph \(G\) with vertex set \(P\) whose edges are the segments between consecutive points on the lines which pass through at least \(k + 1\) points of \(P\) . This graph has at least \(k\ell\) edges and crossing number at most \(\left( \begin{array}{l} \ell \\  2 \end{array}\right)\) . Thus either \(k\ell  < {4n}\) , in which case \(\ell  < {4n}/k \leq  {32}{n}^{2}/{k}^{3}\) , or \({\ell }^{2}/2 > \left( \begin{array}{l} \ell \\  2 \end{array}\right)  \geq  \operatorname{cr}\left( G\right)  \geq  {\left( k\ell \right) }^{3}/{64}{n}^{2}\) by the Crossing Lemma (13.1), and again \(\ell  < {32}{n}^{2}/{k}^{3}\) .
+
+\begin{tcolorbox}
+证明 构造图 \(G\) ，其顶点集为 \(P\) ，边由通过 \(P\) 中至少 \(k + 1\) 个点的直线上连续点间的线段构成。该图至少有 \(k\ell\) 条边且交叉数至多为 \(\left( \begin{array}{l} \ell \\  2 \end{array}\right)\) 。因此若 \(k\ell  < {4n}\) 则 \(\ell  < {4n}/k \leq  {32}{n}^{2}/{k}^{3}\) ；否则由交叉引理(13.1)得 \({\ell }^{2}/2 > \left( \begin{array}{l} \ell \\  2 \end{array}\right)  \geq  \operatorname{cr}\left( G\right)  \geq  {\left( k\ell \right) }^{3}/{64}{n}^{2}\) ，此时仍有 \(\ell  < {32}{n}^{2}/{k}^{3}\) 。
+\end{tcolorbox}
+
+A second application of the Crossing Lemma (13.1) concerns the number of pairs of points there can be, among a set of \(n\) points, whose distance is exactly one. The square grid (see Figure 1.27) shows that this number can grow faster than \(n\) , as \(n\) tends to infinity. (For this, one has to choose a grid in which the distance between consecutive points is less than one; the calculation relies on a little elementary number theory.) The following theorem, due to Spencer et al. (1984), provides an upper bound on the number of pairs of points at distance one.
+
+\begin{tcolorbox}
+交叉引理(13.1)的第二个应用涉及 \(n\) 个点集中距离恰为1的点对数量。如图1.27所示方阵表明，当 \(n\) 趋近无穷时，该数量增长速度可超过 \(n\) (需选择相邻点距小于1的网格，其计算基于初等数论)。Spencer等人(1984)的下述定理给出了单位距离点对数量的上界。
+\end{tcolorbox}
+
+Theorem 13.3 Let \(P\) be a set of \(n\) points in the plane, and let \(k\) be the number of pairs of points of \(P\) at unit distance. Then \(k < 5{n}^{4/3}\) .
+
+\begin{tcolorbox}
+定理13.3 设 \(P\) 为平面上 \(n\) 个点的集合， \(k\) 表示其中单位距离点对数量，则 \(k < 5{n}^{4/3}\) 。
+\end{tcolorbox}
+
+Proof Draw a unit circle around each point of \(P\) . Let \({n}_{i}\) be the number of these circles passing through exactly \(i\) points of \(P\) . Then \(\mathop{\sum }\limits_{{i = 0}}^{{n - 1}}{n}_{i} = n\) and \(k =\)  \(\frac{1}{2}\mathop{\sum }\limits_{{i = 0}}^{{n - 1}}i{n}_{i}\) . Now form a graph \(H\) with vertex set \(P\) whose edges are the arcs between consecutive points on the circles that pass through at least three points
+
+\begin{tcolorbox}
+证明 在每个 \(P\) 点周围绘制单位圆。设 \({n}_{i}\) 为恰好通过 \(P\) 中 \(i\) 个点的圆的数量，则 \(\mathop{\sum }\limits_{{i = 0}}^{{n - 1}}{n}_{i} = n\) 且 \(k =\)  \(\frac{1}{2}\mathop{\sum }\limits_{{i = 0}}^{{n - 1}}i{n}_{i}\) 。现构造图 \(H\) ，其顶点集为 \(P\) ，边由通过至少三个点的圆上连续点之间的弧构成
+\end{tcolorbox}
+
+of \(P\) . Then
+
+\begin{tcolorbox}
+的 \(P\) 。于是
+\end{tcolorbox}
+
+\[
+e\left( H\right)  = \mathop{\sum }\limits_{{i = 3}}^{{n - 1}}i{n}_{i} = {2k} - {n}_{1} - 2{n}_{2} \geq  {2k} - {2n}
+\]
+
+Some pairs of vertices of \(H\) might be joined by two parallel edges. Delete from \(H\) one of each pair of parallel edges, so as to obtain a simple graph \(G\) with \(e\left( G\right)  \geq\)  \(k - n\) . Now \(\operatorname{cr}\left( G\right)  \leq  n\left( {n - 1}\right)\) because \(G\) is formed from at most \(n\) circles, and any two circles cross at most twice. Thus either \(e\left( G\right)  < {4n}\) , in which case \(k < {5n} < 5{n}^{4/3}\) , or \({n}^{2} > n\left( {n - 1}\right)  \geq  \operatorname{cr}\left( G\right)  \geq  {\left( k - n\right) }^{3}/{64}{n}^{2}\) by the Crossing Lemma (13.1), and \(k < 4{n}^{4/3} + n < 5{n}^{4/3}\) .
+
+\begin{tcolorbox}
+\(H\) 的某些顶点对可能由两条平行边连接。从 \(H\) 中删除每对平行边中的一条，得到简单图 \(G\) ，其边数为 \(e\left( G\right)  \geq\)  \(k - n\) 。由于 \(G\) 最多由 \(n\) 个圆生成，且任意两圆至多相交两次，故 \(\operatorname{cr}\left( G\right)  \leq  n\left( {n - 1}\right)\) 。因此要么 \(e\left( G\right)  < {4n}\) (此时 \(k < {5n} < 5{n}^{4/3}\) )，要么根据交叉引理(13.1)得 \({n}^{2} > n\left( {n - 1}\right)  \geq  \operatorname{cr}\left( G\right)  \geq  {\left( k - n\right) }^{3}/{64}{n}^{2}\) ，且 \(k < 4{n}^{4/3} + n < 5{n}^{4/3}\) 。
+\end{tcolorbox}
+
+\section*{ASYMPTOTIC NOTATION}
+
+\begin{tcolorbox}
+\section*{渐近记法}
+\end{tcolorbox}
+
+In the sequel, we are concerned with probability spaces \(\left( {{\Omega }_{n},{P}_{n}}\right)\) which are defined for all positive integers \(n\) . Because it is with sparse graphs that we are mostly concerned, we study the behaviour of the probability space \({\mathcal{G}}_{n,p}\) when \(p\) is a function of \(n\) and \(p\left( n\right)  \rightarrow  0\) as \(n \rightarrow  \infty\) . Given a sequence \(\left( {{\Omega }_{n},{P}_{n}}\right) ,n \geq  1\) , of probability spaces, a property \(A\) is said to be satisfied almost surely if \({P}_{n}\left( {A}_{n}\right)  \rightarrow  1\) as \(n \rightarrow  \infty\) , where \({A}_{n} \mathrel{\text{ := }} A \cap  {\Omega }_{n}\) .
+
+\begin{tcolorbox}
+后续讨论中，我们关注对所有正整数 \(n\) 定义的概率空间 \(\left( {{\Omega }_{n},{P}_{n}}\right)\) 。因主要研究稀疏图，当 \(p\) 是 \(n\) 的函数且 \(p\left( n\right)  \rightarrow  0\) 随 \(n \rightarrow  \infty\) 变化时，我们考察概率空间 \({\mathcal{G}}_{n,p}\) 的行为。给定概率空间序列 \(\left( {{\Omega }_{n},{P}_{n}}\right) ,n \geq  1\) ，若 \({P}_{n}\left( {A}_{n}\right)  \rightarrow  1\) 当 \(n \rightarrow  \infty\) 时(其中 \({A}_{n} \mathrel{\text{ := }} A \cap  {\Omega }_{n}\) )，则称性质 \(A\) 几乎必然成立。
+\end{tcolorbox}
+
+The following asymptotic notation is employed. If \(f : \mathbb{N} \rightarrow  \mathbb{R}\) and \(g : \mathbb{N} \rightarrow  \mathbb{R}\) are two functions such that \(g\left( n\right)  > 0\) for \(n\) sufficiently large, we write:
+
+\begin{tcolorbox}
+采用以下渐近记法:若函数 \(f : \mathbb{N} \rightarrow  \mathbb{R}\) 和 \(g : \mathbb{N} \rightarrow  \mathbb{R}\) 满足当 \(n\) 足够大时 \(g\left( n\right)  > 0\) ，则记作:
+\end{tcolorbox}
+
+\[
+f \ll  g\text{ if }f\left( n\right) /g\left( n\right)  \rightarrow  0\;\text{ as }n \rightarrow  \infty
+\]
+
+\[
+f \gg  g\text{ if }f\left( n\right) /g\left( n\right)  \rightarrow  \infty \text{ as }n \rightarrow  \infty
+\]
+
+\[
+f \sim  g\;\text{ if }\;f\left( n\right) /g\left( n\right)  \rightarrow  1\;\text{ as }n \rightarrow  \infty
+\]
+
+\section*{Markov's Inequality}
+
+\begin{tcolorbox}
+\section*{马尔可夫不等式}
+\end{tcolorbox}
+
+The following simple inequality, often used in conjunction with identities (13.4) and (13.5), is one of the basic tools of the probabilistic method.
+
+\begin{tcolorbox}
+这个常与恒等式(13.4)和(13.5)结合使用的基本不等式，是概率方法的核心工具之一。
+\end{tcolorbox}
+
+Proposition 13.4 MARKOV's INEQUALITY
+
+\begin{tcolorbox}
+命题13.4 马尔可夫不等式
+\end{tcolorbox}
+
+Let \(X\) be a nonnegative random variable and \(t\) a positive real number. Then
+
+\begin{tcolorbox}
+设 \(X\) 为非负随机变量， \(t\) 为正实数，则有
+\end{tcolorbox}
+
+\[
+P\left( {X \geq  t}\right)  \leq  \frac{E\left( X\right) }{t}
+\]
+
+Proof
+
+\begin{tcolorbox}
+证明
+\end{tcolorbox}
+
+\[
+E\left( X\right)  = \sum \{ X\left( \omega \right) P\left( \omega \right)  : \omega  \in  \Omega \}  \geq  \sum \{ X\left( \omega \right) P\left( \omega \right)  : \omega  \in  \Omega ,X\left( \omega \right)  \geq  t\}
+\]
+
+\[
+\geq  \sum \{ {tP}\left( \omega \right)  : \omega  \in  \Omega ,X\left( \omega \right)  \geq  t\}  = t\sum \{ P\left( \omega \right)  : \omega  \in  \Omega ,X\left( \omega \right)  \geq  t\}
+\]
+
+\[
+= {tP}\left( {X \geq  t}\right)
+\]
+
+Dividing the first and last members by \(t\) yields the asserted inequality.
+
+\begin{tcolorbox}
+将首末项同除以 \(t\) 即得所证不等式。
+\end{tcolorbox}
+
+Markov's Inequality is frequently applied in the following form in order to show that a random graph in \({\mathcal{G}}_{n,p}\) almost surely has a particular property for a certain value of \(p\) . It is obtained by setting \(X = {X}_{n}\) and \(t = 1\) in Proposition 13.4.
+
+\begin{tcolorbox}
+马尔可夫不等式常用以下形式证明:当 \(p\) 取特定值时， \({\mathcal{G}}_{n,p}\) 中的随机图几乎必然具有某性质。该形式通过在命题13.4中令 \(X = {X}_{n}\) 和 \(t = 1\) 得到。
+\end{tcolorbox}
+
+Corollary 13.5 Let \({X}_{n}\) be a nonnegative integer-valued random variable in a probability space \(\left( {{\Omega }_{n},{P}_{n}}\right) ,n \geq  1\) . If \(E\left( {X}_{n}\right)  \rightarrow  0\) as \(n \rightarrow  \infty\) , then \(P\left( {{X}_{n} = 0}\right)  \rightarrow  1\) as \(n \rightarrow  \infty\) .
+
+\begin{tcolorbox}
+推论13.5 设 \({X}_{n}\) 为概率空间 \(\left( {{\Omega }_{n},{P}_{n}}\right) ,n \geq  1\) 中的非负整数值随机变量。若当 \(n \rightarrow  \infty\) 时 \(E\left( {X}_{n}\right)  \rightarrow  0\) 成立，则当 \(n \rightarrow  \infty\) 时 \(P\left( {{X}_{n} = 0}\right)  \rightarrow  1\) 成立。
+\end{tcolorbox}
+
+As a simple example, let \(X\) be the number of triangles in \(G \in  {\mathcal{G}}_{n,p}\) . We may express \(X\) as the sum \(X = \sum \left\{  {{X}_{S} : S \subseteq  V,\left| S\right|  = 3}\right\}\) , where \({X}_{S}\) is the indicator random variable for the event \({A}_{S}\) that \(G\left\lbrack  S\right\rbrack\) is a triangle. Clearly \(P\left( {A}_{S}\right)  = {p}^{3}\) . By linearity of expectation, we have
+
+\begin{tcolorbox}
+举个简单例子，设 \(X\) 表示 \(G \in  {\mathcal{G}}_{n,p}\) 中三角形的数量。可将 \(X\) 表示为求和式 \(X = \sum \left\{  {{X}_{S} : S \subseteq  V,\left| S\right|  = 3}\right\}\) ，其中 \({X}_{S}\) 是事件 \({A}_{S}\) (即 \(G\left\lbrack  S\right\rbrack\) 构成三角形)的指示随机变量。显然 \(P\left( {A}_{S}\right)  = {p}^{3}\) 。根据期望的线性性质，可得
+\end{tcolorbox}
+
+\[
+E\left( X\right)  = \sum \left\{  {E\left( {X}_{S}\right)  : S \subseteq  V,\left| S\right|  = 3}\right\}   = \left( \begin{array}{l} n \\  3 \end{array}\right) {p}^{3} < {\left( pn\right) }^{3}
+\]
+
+Thus if \({pn} \rightarrow  0\) as \(n \rightarrow  \infty\) , then \(E\left( X\right)  \rightarrow  0\) and, by Corollary 13.5, \(P\left( {X = 0}\right)  \rightarrow  1\) ; in other words, if \({pn} \rightarrow  0\) as \(n \rightarrow  \infty\) , then \(G\) will almost surely be triangle-free.
+
+\begin{tcolorbox}
+因此若当 \(n \rightarrow  \infty\) 时 \({pn} \rightarrow  0\) 成立，则 \(E\left( X\right)  \rightarrow  0\) ，根据推论13.5可知 \(P\left( {X = 0}\right)  \rightarrow  1\) ；换言之，若当 \(n \rightarrow  \infty\) 时 \({pn} \rightarrow  0\) 成立，则 \(G\) 几乎必然不含三角形。
+\end{tcolorbox}
+
+Using these same tools, we now establish a fundamental and very useful bound on the stability number of random graphs due to Erdős (1961a). Unless otherwise specified, \(\log\) stands for the natural logarithm (that is, to the base \(e\) ).
+
+\begin{tcolorbox}
+运用相同工具，我们现在建立由Erdős (1961a)提出的关于随机图稳定数的基础且极具实用性的界。除非特别说明， \(\log\) 均表示自然对数(即以 \(e\) 为底)。
+\end{tcolorbox}
+
+Theorem 13.6 A random graph in \({\mathcal{G}}_{n,p}\) almost surely has stability number at most \(\left\lceil  {2{p}^{-1}\log n}\right\rceil\) .
+
+\begin{tcolorbox}
+定理13.6 \({\mathcal{G}}_{n,p}\) 中的随机图几乎必然具有不超过 \(\left\lceil  {2{p}^{-1}\log n}\right\rceil\) 的稳定数。
+\end{tcolorbox}
+
+Proof Let \(G \in  {\mathcal{G}}_{n,p}\) and let \(S\) be a given set of \(k + 1\) vertices of \(G\) , where \(k \in  \mathbb{N}\) . The probability that \(S\) is a stable set of \(G\) is \({\left( 1 - p\right) }^{\left( \begin{matrix} k + 1 \\  2 \end{matrix}\right) }\) , this being the probability that none of the \(\left( \begin{matrix} k + 1 \\  2 \end{matrix}\right)\) pairs of vertices of \(S\) is an edge of the random graph \(G\) .
+
+\begin{tcolorbox}
+证明 设 \(G \in  {\mathcal{G}}_{n,p}\) ，并令 \(S\) 为 \(G\) 中给定的 \(k + 1\) 个顶点集，其中 \(k \in  \mathbb{N}\) 。 \(S\) 构成 \(G\) 稳定集的概率是 \({\left( 1 - p\right) }^{\left( \begin{matrix} k + 1 \\  2 \end{matrix}\right) }\) ，这意味着 \(S\) 的 \(\left( \begin{matrix} k + 1 \\  2 \end{matrix}\right)\) 对顶点中任意一对都不在随机图 \(G\) 的边集中。
+\end{tcolorbox}
+
+Let \({A}_{S}\) denote the event that \(S\) is a stable set of \(G\) , and let \({X}_{S}\) denote the indicator random variable for this event. By equation (13.5), we have
+
+\begin{tcolorbox}
+设 \({A}_{S}\) 表示事件 \(S\) 是 \(G\) 的稳定集， \({X}_{S}\) 为该事件的指示随机变量。根据公式(13.5)，可得
+\end{tcolorbox}
+
+\[
+E\left( {X}_{S}\right)  = P\left( {{X}_{S} = 1}\right)  = P\left( {A}_{S}\right)  = {\left( 1 - p\right) }^{\left( \begin{matrix} k + 1 \\  2 \end{matrix}\right) } \tag{13.6}
+\]
+
+Let \(X\) be the number of stable sets of cardinality \(k + 1\) in \(G\) . Then
+
+\begin{tcolorbox}
+设 \(X\) 为 \(G\) 中基数为 \(k + 1\) 的稳定集数量。则有
+\end{tcolorbox}
+
+\[
+X = \sum \left\{  {{X}_{S} : S \subseteq  V,\left| S\right|  = k + 1}\right\}
+\]
+
+and so, by (13.4) and (13.6),
+
+\begin{tcolorbox}
+因此，根据(13.4)和(13.6)式，
+\end{tcolorbox}
+
+\[
+E\left( X\right)  = \sum \left\{  {E\left( {X}_{S}\right)  : S \subseteq  V,\left| S\right|  = k + 1}\right\}   = \left( \begin{matrix} n \\  k + 1 \end{matrix}\right) {\left( 1 - p\right) }^{\left( \begin{matrix} k + 1 \\  2 \end{matrix}\right) }
+\]
+
+We bound the right-hand side by invoking two elementary inequalities (Exercise 13.2.1):
+
+\begin{tcolorbox}
+我们通过引用两个基本不等式(练习13.2.1)来限制右侧:
+\end{tcolorbox}
+
+\[
+\left( \begin{matrix} n \\  k + 1 \end{matrix}\right)  \leq  \frac{{n}^{k + 1}}{\left( {k + 1}\right) !}\;\text{ and }\;1 - p \leq  {e}^{-p}
+\]
+
+This yields the following upper bound on \(E\left( X\right)\) .
+
+\begin{tcolorbox}
+由此得出关于 \(E\left( X\right)\) 的以下上界。
+\end{tcolorbox}
+
+\[
+E\left( X\right)  \leq  \frac{{n}^{k + 1}{e}^{-p\left( \begin{matrix} k + 1 \\  2 \end{matrix}\right) }}{\left( {k + 1}\right) !} = \frac{{\left( n{e}^{-{pk}/2}\right) }^{k + 1}}{\left( {k + 1}\right) !} \tag{13.7}
+\]
+
+Suppose now that \(k = \left\lceil  {2{p}^{-1}\log n}\right\rceil\) . Then \(k \geq  2{p}^{-1}\log n\) , so \(n{e}^{-{pk}/2} \leq  1\) . Because \(k\) grows at least as fast as the logarithm of \(n,\left( {13.7}\right)\) implies that \(E\left( X\right)  \rightarrow  0\) as \(n \rightarrow  \infty\) . Because \(X\) is integer-valued and nonnegative, we deduce from Corollary 13.5 that \(P\left( {X = 0}\right)  \rightarrow  1\) as \(n \rightarrow  \infty\) . Consequently, a random graph in \({\mathcal{G}}_{n,p}\) almost surely has stability number at most \(k\) .
+
+\begin{tcolorbox}
+现假设 \(k = \left\lceil  {2{p}^{-1}\log n}\right\rceil\) ，则 \(k \geq  2{p}^{-1}\log n\) ，故 \(n{e}^{-{pk}/2} \leq  1\) 。由于 \(k\) 的增长速度至少与 \(n,\left( {13.7}\right)\) 的对数相当，这意味着当 \(n \rightarrow  \infty\) 时 \(E\left( X\right)  \rightarrow  0\) 。鉴于 \(X\) 为整数值且非负，根据推论13.5可推得当 \(n \rightarrow  \infty\) 时 \(P\left( {X = 0}\right)  \rightarrow  1\) 。因此， \({\mathcal{G}}_{n,p}\) 中的随机图几乎必然具有不超过 \(k\) 的稳定数。
+\end{tcolorbox}
+
+In the case where \(p = \frac{1}{2}\) , a slightly sharper bound on \(\alpha\) than the one provided by Theorem 13.6 can be obtained, yielding the lower bound on the Ramsey numbers given in Theorem 12.8 (see Exercise 13.2.11). We encounter further interesting and surprising applications of Theorem 13.6 in Chapter 14.
+
+\begin{tcolorbox}
+当 \(p = \frac{1}{2}\) 时，可获得比定理13.6所提供更精确的 \(\alpha\) 上界，从而得到定理12.8中给出的Ramsey数下界(参见练习13.2.11)。我们将在第14章遇到定理13.6更多有趣且出人意料的应用。
+\end{tcolorbox}
+
+This first excursion into the probabilistic method should have given the reader an idea of its remarkable power. A number of the exercises in this and subsequent sections provide further applications of the method. Many more can be found in the monographs by Spencer (1987), Alon and Spencer (2000), and Molloy and Reed (2002).
+
+\begin{tcolorbox}
+这次对概率方法的初步探索应能让读者领略其非凡威力。本节及后续章节的若干练习将进一步展示该方法的应用，更多案例可参阅Spencer(1987)、Alon与Spencer(2000)以及Molloy与Reed(2002)的专著。
+\end{tcolorbox}
+
+\section*{Exercises}
+\begin{comment}
+
+\(\star  \mathbf{{13}.{2.1}}\) Prove the inequalities:
+
+\begin{tcolorbox}
+\(\star  \mathbf{{13}.{2.1}}\) 证明下列不等式:
+\end{tcolorbox}
+
+a) \({n}^{k}/{k}^{k} \leq  \left( \begin{array}{l} n \\  k \end{array}\right)  \leq  {n}^{k}/k\) !, for \(n \geq  k \geq  0\) ,
+
+\begin{tcolorbox}
+a) \({n}^{k}/{k}^{k} \leq  \left( \begin{array}{l} n \\  k \end{array}\right)  \leq  {n}^{k}/k\) !，其中 \(n \geq  k \geq  0\) ，
+\end{tcolorbox}
+
+b) \(1 + x \leq  {e}^{x}\) , for all \(x \in  \mathbb{R}\) . \(\star  {13.2.2}\)
+
+\begin{tcolorbox}
+b) \(1 + x \leq  {e}^{x}\) ，对所有 \(x \in  \mathbb{R}\) 成立。 \(\star  {13.2.2}\)
+\end{tcolorbox}
+
+a) Let \({X}_{i},i \in  I\) , be independent random variables. Show that \(E\left( {\mathop{\prod }\limits_{{i \in  I}}{X}_{i}}\right)  =\)  \(\mathop{\prod }\limits_{{i \in  I}}E\left( {X}_{i}\right)\) .
+
+\begin{tcolorbox}
+a) 设 \({X}_{i},i \in  I\) 为独立随机变量，证明 \(E\left( {\mathop{\prod }\limits_{{i \in  I}}{X}_{i}}\right)  =\)  \(\mathop{\prod }\limits_{{i \in  I}}E\left( {X}_{i}\right)\) 。
+\end{tcolorbox}
+
+b) Give an example of dependent random variables \(X\) and \(Y\) such that \(E\left( {XY}\right)  =\)  \(E\left( X\right) E\left( Y\right)\) .
+
+\begin{tcolorbox}
+b) 举例说明存在相依随机变量 \(X\) 和 \(Y\) 使得 \(E\left( {XY}\right)  =\)  \(E\left( X\right) E\left( Y\right)\) 。
+\end{tcolorbox}
+
+\(\star  \mathbf{{13.2.3}}\) Let \(X\) be a nonnegative integer-valued random variable. Using the Cauchy-Schwarz Inequality, show that \(E\left( {X}^{2}\right) P\left( {X \geq  1}\right)  \geq  {E}^{2}\left( X\right)\) .
+
+\begin{tcolorbox}
+\(\star  \mathbf{{13.2.3}}\) 设 \(X\) 为非负整数值随机变量。运用柯西-施瓦茨不等式，证明 \(E\left( {X}^{2}\right) P\left( {X \geq  1}\right)  \geq  {E}^{2}\left( X\right)\) 。
+\end{tcolorbox}
+
+13.2.4 Find an infinite family of graphs \(G\) with \(\operatorname{cr}\left( G\right)  = c{m}^{3}/{n}^{2}\) , where \(c\) is a suitable positive constant.
+
+\begin{tcolorbox}
+13.2.4 找出无限图族 \(G\) 满足 \(\operatorname{cr}\left( G\right)  = c{m}^{3}/{n}^{2}\) ，其中 \(c\) 为适当正常数。
+\end{tcolorbox}
+
+13.2.5 Let \(G \mathrel{\text{ := }} \left( {V,E}\right)\) be a simple graph, let \(S\) be a random subset of \(V\) obtained by choosing each vertex of \(G\) independently with probability \(p\) , and let \(F \mathrel{\text{ := }} G\left\lbrack  S\right\rbrack\) . Consider the random variables \(X \mathrel{\text{ := }} v\left( F\right)\) and \(Y \mathrel{\text{ := }} e\left( F\right)\) .
+
+\begin{tcolorbox}
+13.2.5 设 \(G \mathrel{\text{ := }} \left( {V,E}\right)\) 为简单图， \(S\) 是通过以概率 \(p\) 独立选取 \(G\) 各顶点得到的随机子集， \(F \mathrel{\text{ := }} G\left\lbrack  S\right\rbrack\) 。考察随机变量 \(X \mathrel{\text{ := }} v\left( F\right)\) 与 \(Y \mathrel{\text{ := }} e\left( F\right)\) 。
+\end{tcolorbox}
+
+a) Show that \(\alpha \left( F\right)  \geq  X - Y\) .
+
+\begin{tcolorbox}
+a) 证明 \(\alpha \left( F\right)  \geq  X - Y\) 。
+\end{tcolorbox}
+
+b) By calculating \(E\left( X\right)\) and \(E\left( Y\right)\) , and selecting the value of \(p\) appropriately, deduce that \(\alpha \left( G\right)  \geq  {n}^{2}/{4m}\) , provided that \(m \geq  n/2\) .
+
+\begin{tcolorbox}
+b) 通过计算 \(E\left( X\right)\) 和 \(E\left( Y\right)\) ，并适当选择 \(p\) 的值，推导出 \(\alpha \left( G\right)  \geq  {n}^{2}/{4m}\) (当满足 \(m \geq  n/2\) 时)。
+\end{tcolorbox}
+
+13.2.6 Let \(G = \left( {V,E}\right)\) be a simple graph.
+
+\begin{tcolorbox}
+13.2.6 设 \(G = \left( {V,E}\right)\) 为简单图。
+\end{tcolorbox}
+
+a) If \(m = n\) , show that \(G\) contains a 3-path unless it has a specific structure.
+
+\begin{tcolorbox}
+a) 若 \(m = n\) ，证明 \(G\) 包含一条3-路径，除非其具有特定结构。
+\end{tcolorbox}
+
+b) Deduce that \(G\) contains at least \(m - n\) 3-paths.
+
+\begin{tcolorbox}
+b) 由此推导 \(G\) 至少包含 \(m - n\) 条3-路径。
+\end{tcolorbox}
+
+c) If \(m \geq  {3n}/2\) , show that \(G\) contains at least \(4{m}^{3}/{27}{n}^{2}3\) -paths.
+
+\begin{tcolorbox}
+c) 若 \(m \geq  {3n}/2\) ，证明 \(G\) 至少包含 \(4{m}^{3}/{27}{n}^{2}3\) 条路径。
+\end{tcolorbox}
+
+(R. Pinchasi and M. Sharir)
+
+\begin{tcolorbox}
+(R·平查西与M·沙里尔)
+\end{tcolorbox}
+
+d) By adopting the same approach, and appealing to Exercise 4.1.9b, show that if \(m \geq  {kn}\) , where \(k\) is a positive integer, then \(G\) contains at least \({k}^{-k}{m}^{k}/{n}^{k - 1}\) copies of every tree on \(k + 1\) vertices.
+
+\begin{tcolorbox}
+d) 采用相同方法，并引用习题4.1.9b，证明若 \(m \geq  {kn}\) (其中 \(k\) 为正整数)，则 \(G\) 至少包含 \({k}^{-k}{m}^{k}/{n}^{k - 1}\) 个具有 \(k + 1\) 个顶点的每棵树的副本。
+\end{tcolorbox}
+
+\section*{13.2.7}
+
+a) Let \(G \mathrel{\text{ := }} \left( {V,E}\right)\) be a graph. Consider a random 2-colouring of \(V\) . Show that the expected number of edges of \(G\) whose ends receive distinct colours is \(m/2\) .
+
+\begin{tcolorbox}
+a) 设 \(G \mathrel{\text{ := }} \left( {V,E}\right)\) 为图。考虑对 \(V\) 进行随机双色着色，证明 \(G\) 中两端点颜色相异的边数期望值为 \(m/2\) 。
+\end{tcolorbox}
+
+b) Deduce that every (loopless) graph \(G\) contains a spanning bipartite subgraph \(F\) with \(e\left( F\right)  \geq  \frac{1}{2}e\left( G\right)\) (compare Exercise 2.2.2a). (P. ERDős)
+
+\begin{tcolorbox}
+b) 由此推导每个(无自环)图 \(G\) 都包含一个生成二分子图 \(F\) ，其边数为 \(e\left( F\right)  \geq  \frac{1}{2}e\left( G\right)\) (对比习题2.2.2a)。(P·埃尔德什)
+\end{tcolorbox}
+
+13.2.8 Let \(G = \left( {V,E}\right)\) be a complete graph on \(n\) vertices. Consider the probability space \(\left( {\Omega ,P}\right)\) , where \(\Omega\) is the set of orientations of \(G\) , all orientations being equiprobable (thus each occurring with probability \({2}^{-N}\) , where \(N \mathrel{\text{ := }} \left( \begin{array}{l} n \\  2 \end{array}\right)\) ). An element of this space is called a random tournament.
+
+\begin{tcolorbox}
+13.2.8 设 \(G = \left( {V,E}\right)\) 为具有 \(n\) 个顶点的完全图。考虑概率空间 \(\left( {\Omega ,P}\right)\) ，其中 \(\Omega\) 是 \(G\) 的所有定向集合(各定向等概率出现，概率为 \({2}^{-N}\) ，其中 \(N \mathrel{\text{ := }} \left( \begin{array}{l} n \\  2 \end{array}\right)\) )。该空间的元素称为随机竞赛图。
+\end{tcolorbox}
+
+a) Show that the expected number of directed Hamilton paths in a random tournament is \({2}^{-\left( {n - 1}\right) }n\) !
+
+\begin{tcolorbox}
+a) 证明随机竞赛图中定向哈密顿路径的期望数量为 \({2}^{-\left( {n - 1}\right) }n\) ！
+\end{tcolorbox}
+
+b) Deduce that, for all \(n \geq  1\) , there is a tournament on \(n\) vertices which has at least \({2}^{-\left( {n - 1}\right) }n\) ! directed Hamilton paths.
+
+\begin{tcolorbox}
+b) 推导对于所有 \(n \geq  1\) ，存在一个具有 \(n\) 个顶点的竞赛图，其至少包含 \({2}^{-\left( {n - 1}\right) }n\) ！条定向哈密顿路径。
+\end{tcolorbox}
+
+(T. Szele)
+
+13.2.9 A hypergraph is 2-colourable if there is a 2-colouring of its vertex set with respect to which no edge is monochromatic.
+
+\begin{tcolorbox}
+13.2.9 若超图存在使其无单色边的顶点双色着色，则该超图可2-着色。
+\end{tcolorbox}
+
+a) Show that the Fano hypergraph is not 2-colourable and is minimal with respect to this property.
+
+\begin{tcolorbox}
+a) 证明法诺超图不可2-着色，且在该性质下是极小的。
+\end{tcolorbox}
+
+b) Let \(H \mathrel{\text{ := }} \left( {V,\mathcal{F}}\right)\) be a \(k\) -uniform hypergraph.
+
+\begin{tcolorbox}
+b) 设 \(H \mathrel{\text{ := }} \left( {V,\mathcal{F}}\right)\) 为 \(k\) -均匀超图。
+\end{tcolorbox}
+
+i) Consider a random 2-colouring of \(V\) . For each edge \(F\) of \(H\) , denote by \({A}_{F}\) the event that \(F\) is monochromatic. Show that \(P\left( {A}_{F}\right)  = {2}^{1 - k}\) .
+
+\begin{tcolorbox}
+i) 考虑对 \(V\) 进行随机双色着色。对于 \(H\) 的每条边 \(F\) ，用 \({A}_{F}\) 表示 \(F\) 为单色的事件。证明 \(P\left( {A}_{F}\right)  = {2}^{1 - k}\) 。
+\end{tcolorbox}
+
+ii) Deduce that if \(\left| \mathcal{F}\right|  < {2}^{k - 1}\) , then \(H\) is 2-colourable. (P. ERDős)
+
+\begin{tcolorbox}
+ii) 推导出若 \(\left| \mathcal{F}\right|  < {2}^{k - 1}\) ，则 \(H\) 可双色着色。(P·埃尔德什)
+\end{tcolorbox}
+
+c) By considering an appropriate hypergraph defined on the edge set of \({K}_{n}\) , deduce from (b)(ii) that if \(\left( \begin{array}{l} n \\  k \end{array}\right) {2}^{1 - \left( \begin{array}{l} k \\  2 \end{array}\right) } < 1\) , then \(r\left( {k,k}\right)  > n\) .
+
+\begin{tcolorbox}
+c) 通过在 \({K}_{n}\) 边集上定义适当的超图，由(b)(ii)推导出:若 \(\left( \begin{array}{l} n \\  k \end{array}\right) {2}^{1 - \left( \begin{array}{l} k \\  2 \end{array}\right) } < 1\) ，则 \(r\left( {k,k}\right)  > n\) 。
+\end{tcolorbox}
+
+\[
+\text{ \_\_\_\_\_22\_\_\_\_\_ }
+\]
+
+13.2.10 Let \(G = \left( {V,E}\right)\) be a graph.
+
+\begin{tcolorbox}
+13.2.10 设 \(G = \left( {V,E}\right)\) 为一个图。
+\end{tcolorbox}
+
+a) Let \(\sigma\) be a linear ordering of \(V\) . For \(x,y \in  V\) , write \(x{ \prec  }_{\sigma }y\) if \(x\) precedes \(y\) in the ordering \(\sigma\) . Show that \({S}_{\sigma } \mathrel{\text{ := }} \left\{  {x \in  V : x{ \prec  }_{\sigma }y\text{ for all }y \in  N\left( x\right) }\right\}\) is a stable set of \(G\) .
+
+\begin{tcolorbox}
+a) 设 \(\sigma\) 是 \(V\) 的线性序。对于 \(x,y \in  V\) ，若 \(x\) 在序 \(\sigma\) 中先于 \(y\) ，则记作 \(x{ \prec  }_{\sigma }y\) 。证明 \({S}_{\sigma } \mathrel{\text{ := }} \left\{  {x \in  V : x{ \prec  }_{\sigma }y\text{ for all }y \in  N\left( x\right) }\right\}\) 是 \(G\) 的稳定集。
+\end{tcolorbox}
+
+b) Consider a random linear ordering \(\sigma\) of \(V\) . For each vertex \(v\) , let \({X}_{v}\) be the indicator random variable for the event \(v \in  {S}_{\sigma }\) . Show that \(E\left( {X}_{v}\right)  = 1/(d\left( v\right)  +\) 1), where \(d\left( v\right)\) is the degree of \(v\) .
+
+\begin{tcolorbox}
+b) 考虑 \(V\) 的随机线性序 \(\sigma\) 。对每个顶点 \(v\) ，令 \({X}_{v}\) 为事件 \(v \in  {S}_{\sigma }\) 的指示随机变量。证明 \(E\left( {X}_{v}\right)  = 1/(d\left( v\right)  +\) 1)，其中 \(d\left( v\right)\) 是 \(v\) 的度数。
+\end{tcolorbox}
+
+c) Determine \(E\left( X\right)\) , where \(X \mathrel{\text{ := }} \mathop{\sum }\limits_{{v \in  V}}{X}_{v}\) .
+
+\begin{tcolorbox}
+c) 确定 \(E\left( X\right)\) ，其中 \(X \mathrel{\text{ := }} \mathop{\sum }\limits_{{v \in  V}}{X}_{v}\) 。
+\end{tcolorbox}
+
+d) Deduce that \(\alpha \left( G\right)  \geq  \mathop{\sum }\limits_{{v \in  V}}1/\left( {d\left( v\right)  + 1}\right)\) .
+
+\begin{tcolorbox}
+d) 推导出 \(\alpha \left( G\right)  \geq  \mathop{\sum }\limits_{{v \in  V}}1/\left( {d\left( v\right)  + 1}\right)\) 。
+\end{tcolorbox}
+
+e) Prove that equality holds in (d) if and only if \(G\) is a disjoint union of complete graphs.
+
+\begin{tcolorbox}
+e) 证明当且仅当 \(G\) 为完全图的不交并时，(d)中等式成立。
+\end{tcolorbox}
+
+f) Deduce Turán's Theorem (12.3). (N. Alon and J. Spencer)
+
+\begin{tcolorbox}
+f) 由此推导出Turán定理(12.3)。(N·阿隆与J·斯宾塞)
+\end{tcolorbox}
+
+\(\star  \mathbf{{13}.{2.11}}\) Let \(n\) be a positive integer. For \(0 \leq  k \leq  n\) , set \(f\left( k\right)  \mathrel{\text{ := }} \left( \begin{array}{l} n \\  k \end{array}\right) {2}^{-\left( \begin{array}{l} k \\  2 \end{array}\right) }\) .
+
+\begin{tcolorbox}
+\(\star  \mathbf{{13}.{2.11}}\) 设 \(n\) 为正整数。对于 \(0 \leq  k \leq  n\) ，令 \(f\left( k\right)  \mathrel{\text{ := }} \left( \begin{array}{l} n \\  k \end{array}\right) {2}^{-\left( \begin{array}{l} k \\  2 \end{array}\right) }\) 。
+\end{tcolorbox}
+
+a) Denote by \({k}^{ * }\) the least value of \(k\) for which \(f\left( k\right)\) is less than one. Show that:
+
+\begin{tcolorbox}
+a) 用 \({k}^{ * }\) 表示使 \(f\left( k\right)\) 小于1的 \(k\) 的最小值。证明:
+\end{tcolorbox}
+
+i) \({k}^{ * } \leq  \left\lceil  {2{\log }_{2}n}\right\rceil   \leq  {k}^{ * } + {\log }_{2}{k}^{ * } - 1\) ,
+
+ii) \(f\left( {{k}^{ * } + 1}\right)  \rightarrow  0\) as \(n \rightarrow  \infty\) ,
+
+\begin{tcolorbox}
+ii) 当 \(n \rightarrow  \infty\) 时， \(f\left( {{k}^{ * } + 1}\right)  \rightarrow  0\) ，
+\end{tcolorbox}
+
+iii) \(f\left( {k}^{ * }\right)  \ll  f\left( {{k}^{ * } - 1}\right)\) ,
+
+\begin{tcolorbox}
+iii) \(f\left( {k}^{ * }\right)  \ll  f\left( {{k}^{ * } - 1}\right)\) ，
+\end{tcolorbox}
+
+iv) \(f\left( {{k}^{ * } - 2}\right)  \geq  n/4\) for \({k}^{ * } \geq  2\) .
+
+\begin{tcolorbox}
+iv) 对于 \({k}^{ * } \geq  2\) ， \(f\left( {{k}^{ * } - 2}\right)  \geq  n/4\) 。
+\end{tcolorbox}
+
+b) Deduce from (a)(i) and (a)(ii) that:
+
+\begin{tcolorbox}
+b) 由(a)(i)和(a)(ii)推导出:
+\end{tcolorbox}
+
+i) if \(G \in  {\mathcal{G}}_{n,1/2}\) , then almost surely \(\alpha \left( G\right)  \leq  \left\lceil  {2{\log }_{2}n}\right\rceil\) ,
+
+\begin{tcolorbox}
+i) 若 \(G \in  {\mathcal{G}}_{n,1/2}\) ，则几乎必然 \(\alpha \left( G\right)  \leq  \left\lceil  {2{\log }_{2}n}\right\rceil\) ，
+\end{tcolorbox}
+
+ii) the Ramsey number \(r\left( {k,k}\right)\) is at least \({2}^{k/2}\) .
+
+\begin{tcolorbox}
+ii) 拉姆齐数(Ramsey number) \(r\left( {k,k}\right)\) 至少为 \({2}^{k/2}\) 。
+\end{tcolorbox}
+
+(P. ERDós)
+
+13.2.12 A dominating set in a graph \(G \mathrel{\text{ := }} \left( {V,E}\right)\) is a subset \(S\) of \(V\) such that each vertex of \(G\) either belongs to \(S\) or is adjacent to some element of \(S\) ; that is, \(S \cup  N\left( S\right)  = V\) . Let \(G = \left( {V,E}\right)\) be a graph with minimum degree \(\delta\) , and let \(S\) be a random subset of \(V\) obtained by selecting each vertex of \(G\) independently with probability \(p\) . Set \(T \mathrel{\text{ := }} V \smallsetminus  \left( {S \cup  N\left( S\right) }\right)\) .
+
+\begin{tcolorbox}
+13.2.12 图(graph) \(G \mathrel{\text{ := }} \left( {V,E}\right)\) 中的支配集(dominating set)是指顶点子集 \(S\) ，使得 \(V\) 的每个顶点要么属于 \(S\) ，要么与 \(S\) 中某个元素相邻；即 \(S \cup  N\left( S\right)  = V\) 。设 \(G = \left( {V,E}\right)\) 是最小度为 \(\delta\) 的图， \(S\) 是通过以概率 \(p\) 独立选取 \(G\) 各顶点获得的随机子集。令 \(T \mathrel{\text{ := }} V \smallsetminus  \left( {S \cup  N\left( S\right) }\right)\) 。
+\end{tcolorbox}
+
+a) Show that:
+
+\begin{tcolorbox}
+a) 证明:
+\end{tcolorbox}
+
+i) \(E\left( \left| S\right| \right)  = {pn}\) ,
+
+ii) \(E\left( \left| T\right| \right)  \leq  {\left( 1 - p\right) }^{\delta  + 1}n\) ,
+
+\begin{tcolorbox}
+ii) \(E\left( \left| T\right| \right)  \leq  {\left( 1 - p\right) }^{\delta  + 1}n\) ，
+\end{tcolorbox}
+
+iii) \(S \cup  T\) is a dominating set of \(G\) .
+
+\begin{tcolorbox}
+iii) \(S \cup  T\) 是 \(G\) 的支配集。
+\end{tcolorbox}
+
+b) Deduce that \(G\) contains a dominating set of at most \(\left( {\log \left( {\delta  + 1}\right)  + 1}\right) n/\left( {\delta  + 1}\right)\) vertices.
+
+\begin{tcolorbox}
+b) 推导出 \(G\) 包含至多 \(\left( {\log \left( {\delta  + 1}\right)  + 1}\right) n/\left( {\delta  + 1}\right)\) 个顶点的支配集。
+\end{tcolorbox}
+
+13.2.13
+
+a) i) Let \(\mathcal{F} \mathrel{\text{ := }} \left\{  {\left( {{X}_{i},{Y}_{i}}\right)  : 1 \leq  i \leq  m}\right\}\) be a family of pairs of sets such that:
+
+\begin{tcolorbox}
+a) i) 设 \(\mathcal{F} \mathrel{\text{ := }} \left\{  {\left( {{X}_{i},{Y}_{i}}\right)  : 1 \leq  i \leq  m}\right\}\) 为满足下列条件的集合对族:
+\end{tcolorbox}
+
+\(\vartriangleright  \left| {X}_{i}\right|  = k\) and \(\left| {Y}_{i}\right|  = \ell ,1 \leq  i \leq  m\) ,
+
+\begin{tcolorbox}
+\(\vartriangleright  \left| {X}_{i}\right|  = k\) 且 \(\left| {Y}_{i}\right|  = \ell ,1 \leq  i \leq  m\) ，
+\end{tcolorbox}
+
+\(\vartriangleright  {X}_{i} \cap  {Y}_{j} = \varnothing\) if and only if \(i = j\) .
+
+\begin{tcolorbox}
+\(\vartriangleright  {X}_{i} \cap  {Y}_{j} = \varnothing\) 当且仅当 \(i = j\) 。
+\end{tcolorbox}
+
+By considering a random linear ordering of the set \({ \cup  }_{i = 1}^{m}\left( {{X}_{i} \cup  {Y}_{i}}\right)\) , show that \(m \leq  \left( \begin{matrix} k + \ell \\  k \end{matrix}\right)\) .
+
+\begin{tcolorbox}
+通过考虑集合 \({ \cup  }_{i = 1}^{m}\left( {{X}_{i} \cup  {Y}_{i}}\right)\) 的随机线性序，证明 \(m \leq  \left( \begin{matrix} k + \ell \\  k \end{matrix}\right)\) 。
+\end{tcolorbox}
+
+ii) Give an example of such a family \(\mathcal{F}\) with \(m = \left( \begin{matrix} k + \ell \\  k \end{matrix}\right)\) .
+
+\begin{tcolorbox}
+ii) 举例说明存在满足 \(m = \left( \begin{matrix} k + \ell \\  k \end{matrix}\right)\) 的此类族 \(\mathcal{F}\) 。
+\end{tcolorbox}
+
+b) i) Suppose that each edge-deleted subgraph of a graph \(G\) has more stable sets on \(k\) vertices than \(G\) itself. Using (a), show that \(m \leq  \left( \begin{matrix} n - k + 2 \\  2 \end{matrix}\right)\) .
+
+\begin{tcolorbox}
+b) i) 假设图 \(G\) 的每条边删除子图在 \(k\) 个顶点上的稳定集数量多于原图。利用(a)证明 \(m \leq  \left( \begin{matrix} n - k + 2 \\  2 \end{matrix}\right)\) 。
+\end{tcolorbox}
+
+ii) Give an example of such a graph \(G\) with \(m = \left( \begin{matrix} n - k + 2 \\  2 \end{matrix}\right)\) .
+
+\begin{tcolorbox}
+ii) 举例说明存在满足 \(m = \left( \begin{matrix} n - k + 2 \\  2 \end{matrix}\right)\) 的此类图 \(G\) 。
+\end{tcolorbox}
+
+13.2.14 Let \(G \mathrel{\text{ := }} G\left\lbrack  {{V}_{1},{V}_{2},\ldots ,{V}_{k}}\right\rbrack\) be a \(k\) -partite graph on \(n\) vertices. Denote by \({d}_{ij}\) the density \(d\left( {{V}_{i},{V}_{j}}\right)\) (as defined in Section 12.4), and by \({d}_{k}\) the smallest value of \(d\) such that every \(k\) -partite graph in which all densities \({d}_{ij}\) are greater than \(d\) contains a triangle.
+
+\begin{tcolorbox}
+13.2.14 设 \(G \mathrel{\text{ := }} G\left\lbrack  {{V}_{1},{V}_{2},\ldots ,{V}_{k}}\right\rbrack\) 为具有 \(n\) 个顶点的 \(k\) 部图(-partite graph)。用 \({d}_{ij}\) 表示密度(density) \(d\left( {{V}_{i},{V}_{j}}\right)\) (定义见第12.4节)， \({d}_{k}\) 表示使得所有密度 \({d}_{ij}\) 大于 \(d\) 的 \(k\) 部图均包含三角形的最小阈值。
+\end{tcolorbox}
+
+a) By considering the graph derived from \({K}_{k,k}\) by deleting a perfect matching, prove that \({d}_{k} \geq  \frac{1}{2}\) for all \(k \geq  3\) .
+
+\begin{tcolorbox}
+a) 通过考虑从 \({K}_{k,k}\) 删除一个完美匹配后得到的图，证明对于所有 \(k \geq  3\) ， \({d}_{k} \geq  \frac{1}{2}\) 成立。
+\end{tcolorbox}
+
+b) A transversal of \(\bar{G}\) is a set \(S \subseteq  V\) such that \(\left| {S \cap  {V}_{i}}\right|  = 1\) for all \(i,1 \leq  i \leq  k\) . Let \(S\) be a transversal obtained by selecting one vertex from each set \({V}_{i}\) uniformly and at random. Denote by \(X\) the number of edges of \(G\left\lbrack  S\right\rbrack\) , and by \({X}_{ij}\) the number of edges of \(G\left\lbrack  S\right\rbrack\) linking \({V}_{i}\) and \({V}_{j}\) . Prove that \(E\left( {X}_{ij}\right)  = {d}_{ij}\) and that \(E\left( X\right)  = \mathop{\sum }\limits_{{1 < i < j < k}}{d}_{ij}.\)
+
+\begin{tcolorbox}
+b) \(\bar{G}\) 的横截集是指集合 \(S \subseteq  V\) 满足对所有 \(i,1 \leq  i \leq  k\) 都有 \(\left| {S \cap  {V}_{i}}\right|  = 1\) 。设 \(S\) 是通过从每个集合 \({V}_{i}\) 中均匀随机选取一个顶点获得的横截集，用 \(X\) 表示 \(G\left\lbrack  S\right\rbrack\) 的边数， \({X}_{ij}\) 表示连接 \({V}_{i}\) 和 \({V}_{j}\) 的 \(G\left\lbrack  S\right\rbrack\) 边数。证明 \(E\left( {X}_{ij}\right)  = {d}_{ij}\) 且 \(E\left( X\right)  = \mathop{\sum }\limits_{{1 < i < j < k}}{d}_{ij}.\) 。
+\end{tcolorbox}
+
+c) Deduce that \(G\) has a transversal with at least \(\mathop{\sum }\limits_{{1 \leq  i < j \leq  k}}{d}_{ij}\) edges.
+
+\begin{tcolorbox}
+c) 由此推导出 \(G\) 存在一个至少包含 \(\mathop{\sum }\limits_{{1 \leq  i < j \leq  k}}{d}_{ij}\) 条边的横截集。
+\end{tcolorbox}
+
+d) By applying Turán’s Theorem (12.3), conclude that \({d}_{k} \rightarrow  \frac{1}{2}\) as \(k \rightarrow  \infty\) .
+
+\begin{tcolorbox}
+d) 应用Turán定理(12.3)，得出结论:当 \(k \rightarrow  \infty\) 时， \({d}_{k} \rightarrow  \frac{1}{2}\) 。
+\end{tcolorbox}
+
+(J.A. Bondy, J. Shen, S. Thomassé, and C. Thomassen)
+
+\begin{tcolorbox}
+(J.A.邦迪、J.沈、S.托马塞和C.托马森)
+\end{tcolorbox}
+
+13.2.15 Let \(t\) be a positive integer. Set \(k \mathrel{\text{ := }} {2t},n \mathrel{\text{ := }} 2{t}^{2}\) , and \(p \mathrel{\text{ := }} 2\left( \begin{matrix} {t}^{2} \\  {2t} \end{matrix}\right) /\left( \begin{matrix} 2{t}^{2} \\  {2t} \end{matrix}\right)\) . Consider a set \(V\) of \(n\) elements and a 2-colouring \(c\) of \(V\) .
+
+\begin{tcolorbox}
+13.2.15 设 \(t\) 为正整数，定义 \(k \mathrel{\text{ := }} {2t},n \mathrel{\text{ := }} 2{t}^{2}\) 和 \(p \mathrel{\text{ := }} 2\left( \begin{matrix} {t}^{2} \\  {2t} \end{matrix}\right) /\left( \begin{matrix} 2{t}^{2} \\  {2t} \end{matrix}\right)\) 。考虑具有 \(n\) 个元素的集合 \(V\) 及其双色染色 \(c\) 。
+\end{tcolorbox}
+
+a) Let \(S\) be a random \(k\) -subset of \(V\) . Denote by \({A}_{S}\) the event that the colouring \(c\) assigns the same colour to all vertices of \(S\) . Show that \(P\left( {A}_{S}\right)  \geq  p\) .
+
+\begin{tcolorbox}
+a) 设 \(S\) 为 \(V\) 的随机 \(k\) 子集，用 \({A}_{S}\) 表示染色 \(c\) 将 \(S\) 所有顶点赋予同色的事件。证明 \(P\left( {A}_{S}\right)  \geq  p\) 。
+\end{tcolorbox}
+
+b) Let \(\mathcal{F}\) be a family of \(m\) random \(k\) -subsets of \(V\) . Denote by \({A}_{\mathcal{F}}\) the event that \(c\) is a proper 2-colouring of the hypergraph(V, F). Show that \(P\left( {A}_{\mathcal{F}}\right)  \leq  {\left( 1 - p\right) }^{m}\) .
+
+\begin{tcolorbox}
+b) 设 \(\mathcal{F}\) 为由 \(m\) 个 \(V\) 的随机 \(k\) 子集构成的族，用 \({A}_{\mathcal{F}}\) 表示 \(c\) 为超图(V, F)正常双色染色的事件。证明 \(P\left( {A}_{\mathcal{F}}\right)  \leq  {\left( 1 - p\right) }^{m}\) 。
+\end{tcolorbox}
+
+c) Deduce that there exists a non-2-colourable hypergraph(V, F)with \(\left| V\right|  = n\) and \(\left| \mathcal{F}\right|  = \lceil n\log 2/p\rceil\) .
+
+\begin{tcolorbox}
+c) 由此推导存在不可双色染色的超图(V, F)，其满足 \(\left| V\right|  = n\) 且 \(\left| \mathcal{F}\right|  = \lceil n\log 2/p\rceil\) 。
+\end{tcolorbox}
+
+d) Estimate \(p\) by using the asymptotic formula, valid for \(k \sim  \gamma {n}^{1/2}\) ( \(\gamma\) being a positive constant):
+
+\begin{tcolorbox}
+d) 利用渐近公式估算 \(p\) (适用于 \(k \sim  \gamma {n}^{1/2}\) ，其中 \(\gamma\) 为正常数):
+\end{tcolorbox}
+
+\[
+\left( \begin{array}{l} n \\  k \end{array}\right)  \sim  \frac{{n}^{k}}{k!}{e}^{-{k}^{2}/{2n}}
+\]
+
+e) Deduce that there exists a non-2-colourable \(k\) -uniform hypergraph \(H \mathrel{\text{ := }} \left( {V,\mathcal{F}}\right)\) with \(\left| V\right|  = {k}^{2}/2\) and \(\left| \mathcal{F}\right|  \leq  \alpha {k}^{2}{2}^{k}\) , for some constant \(\alpha\) .
+
+\begin{tcolorbox}
+e) 推导存在不可双色染色的 \(k\) 一致超图 \(H \mathrel{\text{ := }} \left( {V,\mathcal{F}}\right)\) ，其满足 \(\left| V\right|  = {k}^{2}/2\) 和 \(\left| \mathcal{F}\right|  \leq  \alpha {k}^{2}{2}^{k}\) (其中 \(\alpha\) 为某常数)。
+\end{tcolorbox}
+
+13.2.16 The LYM Inequality and Sperner's Theorem
+
+\begin{tcolorbox}
+13.2.16 LYM不等式与斯佩纳定理
+\end{tcolorbox}
+
+A clutter is a hypergraph no edge of which is properly contained in another.
+
+\begin{tcolorbox}
+杂簇是指其边互不包含的超图。
+\end{tcolorbox}
+
+a) Let(V, F)be a clutter on \(n\) vertices. Consider a random permutation \(\sigma\) of \(V\) . For \(F \in  \mathcal{F}\) , let \({A}_{F}\) denote the event that the first \(\left| F\right|\) symbols of \(\sigma\) are precisely the elements of \(F\) . Show that:
+
+\begin{tcolorbox}
+a) 设(V, F)为定义在 \(n\) 个顶点上的簇。考虑 \(V\) 的一个随机排列 \(\sigma\) 。对于 \(F \in  \mathcal{F}\) ，令 \({A}_{F}\) 表示 \(\sigma\) 的前 \(\left| F\right|\) 个符号恰好是 \(F\) 元素的事件。证明:
+\end{tcolorbox}
+
+i) the events \({A}_{F},F \in  \mathcal{F}\) , are pairwise disjoint,
+
+\begin{tcolorbox}
+i) 事件 \({A}_{F},F \in  \mathcal{F}\) 两两互斥，
+\end{tcolorbox}
+
+ii) if \(\left| F\right|  = k\) , then \(P\left( {A}_{F}\right)  = 1/\left( \begin{array}{l} n \\  k \end{array}\right)\) .
+
+\begin{tcolorbox}
+ii) 若 \(\left| F\right|  = k\) ，则 \(P\left( {A}_{F}\right)  = 1/\left( \begin{array}{l} n \\  k \end{array}\right)\) 。
+\end{tcolorbox}
+
+b) Deduce:
+
+\begin{tcolorbox}
+b) 推导:
+\end{tcolorbox}
+
+i) The LYM Inequality: if(V, F)is a clutter on \(n\) vertices, where \(n \geq  1\) , and \({\mathcal{F}}_{k} \mathrel{\text{ := }} \{ F \in  \mathcal{F} : \left| F\right|  = k\} ,1 \leq  k \leq  n\) , then \(\mathop{\sum }\limits_{{k = 1}}^{n}\left| {\mathcal{F}}_{k}\right| /\left( \begin{array}{l} n \\  k \end{array}\right)  \leq  1\) .
+
+\begin{tcolorbox}
+i) LYM不等式:若(V, F)是定义在 \(n\) 个顶点上的簇，其中 \(n \geq  1\) 且 \({\mathcal{F}}_{k} \mathrel{\text{ := }} \{ F \in  \mathcal{F} : \left| F\right|  = k\} ,1 \leq  k \leq  n\) ，则 \(\mathop{\sum }\limits_{{k = 1}}^{n}\left| {\mathcal{F}}_{k}\right| /\left( \begin{array}{l} n \\  k \end{array}\right)  \leq  1\) 。
+\end{tcolorbox}
+
+(D. Lubell; K. Yahahoro; I.D. Meshalkin)
+
+\begin{tcolorbox}
+(D·卢贝尔；K·矢原；I·D·梅沙尔金)
+\end{tcolorbox}
+
+ii) Sperner’s Theorem: for all \(n \geq  1\) , a clutter on \(n\) vertices has at most \(\left( \begin{matrix} n \\  \lfloor n/2\rfloor  \end{matrix}\right)\) (E. SPERNER)
+
+\begin{tcolorbox}
+ii) 斯佩纳定理:对所有 \(n \geq  1\) ，定义在 \(n\) 个顶点上的簇至多有 \(\left( \begin{matrix} n \\  \lfloor n/2\rfloor  \end{matrix}\right)\) 条边(E·斯佩纳)
+\end{tcolorbox}
+
+c) For all \(n \geq  1\) , give an example of a clutter on \(n\) vertices with exactly \(\left( \begin{matrix} n \\  \left| {n/2}\right|  \end{matrix}\right)\) edges.
+
+\begin{tcolorbox}
+c) 对所有 \(n \geq  1\) ，给出一个定义在 \(n\) 个顶点上且恰好具有 \(\left( \begin{matrix} n \\  \left| {n/2}\right|  \end{matrix}\right)\) 条边的簇实例。
+\end{tcolorbox}
+
+13.2.17 The Erdős-Ko-Rado Theorem
+
+\begin{tcolorbox}
+13.2.17 埃尔德什-柯-拉多定理
+\end{tcolorbox}
+
+Let(V, F)be an intersecting \(k\) -uniform hypergraph, where \(V \mathrel{\text{ := }} \{ 1,2,\ldots ,n\}\) and \(n \geq  {2k}\) .
+
+\begin{tcolorbox}
+设(V, F)为相交 \(k\) -一致超图，其中 \(V \mathrel{\text{ := }} \{ 1,2,\ldots ,n\}\) 且 \(n \geq  {2k}\) 。
+\end{tcolorbox}
+
+a) Set \({F}_{i} \mathrel{\text{ := }} \{ i,i + 1,\ldots ,i + k - 1\} ,1 \leq  i \leq  n\) , addition being modulo \(n\) . Show that \(\mathcal{F}\) contains at most \(k\) of the sets \({F}_{i},1 \leq  i \leq  n\) .
+
+\begin{tcolorbox}
+a) 令 \({F}_{i} \mathrel{\text{ := }} \{ i,i + 1,\ldots ,i + k - 1\} ,1 \leq  i \leq  n\) (加法模 \(n\) )。证明 \(\mathcal{F}\) 至多包含 \(k\) 个集合 \({F}_{i},1 \leq  i \leq  n\) 。
+\end{tcolorbox}
+
+b) Consider a random permutation \(\sigma\) of \(V\) and a random element \(i\) of \(V\) , and set \(F \mathrel{\text{ := }} \{ \sigma \left( i\right) ,\sigma \left( {i + 1}\right) ,\ldots ,\sigma \left( {i + k - 1}\right) \} .\)
+
+\begin{tcolorbox}
+b) 考虑 \(V\) 的随机排列 \(\sigma\) 和随机元素 \(i\) ，并设 \(F \mathrel{\text{ := }} \{ \sigma \left( i\right) ,\sigma \left( {i + 1}\right) ,\ldots ,\sigma \left( {i + k - 1}\right) \} .\)
+\end{tcolorbox}
+
+i) Deduce from (a) that \(P\left( {F \in  \mathcal{F}}\right)  \leq  k/n\) .
+
+\begin{tcolorbox}
+i) 由(a)推导得 \(P\left( {F \in  \mathcal{F}}\right)  \leq  k/n\) 。
+\end{tcolorbox}
+
+ii) Show, on the other hand, that \(P\left( {F \in  \mathcal{F}}\right)  = \left| \mathcal{F}\right| /\left( \begin{array}{l} n \\  k \end{array}\right)\) .
+
+\begin{tcolorbox}
+ii) 另一方面证明 \(P\left( {F \in  \mathcal{F}}\right)  = \left| \mathcal{F}\right| /\left( \begin{array}{l} n \\  k \end{array}\right)\) 。
+\end{tcolorbox}
+
+c) Deduce the Erdős-Ko-Rado Theorem: an intersecting \(k\) -uniform hypergraph on \(n\) vertices, where \(n \geq  {2k}\) , has at most \(\left( \begin{matrix} n - 1 \\  k - 1 \end{matrix}\right)\) edges. (G.O.H. KATONA)
+
+\begin{tcolorbox}
+c) 推导埃尔德什-柯-拉多定理:定义在 \(n\) 个顶点上的相交 \(k\) -一致超图(其中 \(n \geq  {2k}\) )至多有 \(\left( \begin{matrix} n - 1 \\  k - 1 \end{matrix}\right)\) 条边。(G·O·H·卡托纳)
+\end{tcolorbox}
+
+d) For \(n \geq  {2k}\) and \(k \geq  1\) , give an example of an intersecting \(k\) -uniform hypergraph on \(n\) vertices with exactly \(\left( \begin{array}{l} n - 1 \\  k - 1 \end{array}\right)\) edges.
+
+\begin{tcolorbox}
+d) 对于 \(n \geq  {2k}\) 和 \(k \geq  1\) ，给出一个在 \(n\) 个顶点上恰好具有 \(\left( \begin{array}{l} n - 1 \\  k - 1 \end{array}\right)\) 条边的相交 \(k\) -均匀超图示例。
+\end{tcolorbox}
+
+\section*{13.2.18 The Countable Random Graph}
+
+\begin{tcolorbox}
+\section*{13.2.18 可数随机图}
+\end{tcolorbox}
+
+Consider a random graph \(G\) on a countably infinite set of vertices in which each potential edge is selected independently with probability \(\frac{1}{2}\) . Show that:
+
+\begin{tcolorbox}
+考虑一个在可数无限顶点集上的随机图 \(G\) ，其中每条潜在边以概率 \(\frac{1}{2}\) 独立地被选中。证明:
+\end{tcolorbox}
+
+a) with probability one \(G\) satisfies the following adjacency property: given any two disjoint finite sets \(X\) and \(Y\) of vertices of \(G\) , there exists a vertex \(z\) which is adjacent to every vertex of \(X\) and to no vertex of \(Y\) ,
+
+\begin{tcolorbox}
+a) 以概率1， \(G\) 满足以下邻接性质:给定 \(G\) 的任意两个不相交有限顶点集 \(X\) 和 \(Y\) ，存在一个顶点 \(z\) 与 \(X\) 中所有顶点相邻，且与 \(Y\) 中任何顶点不相邻，
+\end{tcolorbox}
+
+b) any two countable graphs satisfying the above property are isomorphic.
+
+\begin{tcolorbox}
+b) 任何满足上述性质的两个可数图都是同构的。
+\end{tcolorbox}
+
+(P. ERDÖS AND A. RÉNYI; R. RADO)
+
+\begin{tcolorbox}
+(P·埃尔德什与A·雷尼；R·拉多)
+\end{tcolorbox}
+
+(The unique countable graph which satisfies this adjacency property is called the Rado graph or countable random graph; many of its remarkable properties are discussed by Cameron (1997, 2001).)
+
+\begin{tcolorbox}
+(满足这一邻接性质的唯一可数图称为拉多图(Rado graph)或可数随机图；其诸多显著特性由Cameron(1997，2001)进行了论述。)
+\end{tcolorbox}
+
+    
+\end{comment}
+\section{Variance【方差】}
+
+
+For a random variable \(X\) , it is often useful to know not only its expectation \(E\left( X\right)\) but also how concentrated is its distribution about this value. A basic measure of this degree of concentration is the variance \(V\left( X\right)\) of \(X\) , defined by
+
+\begin{tcolorbox}
+对于随机变量 \(X\) ，不仅需要知道其期望值 \(E\left( X\right)\) ，了解其分布在该值附近的集中程度也极为重要。衡量这种集中程度的基本指标是 \(X\) 的方差 \(V\left( X\right)\) ，其定义为
+\end{tcolorbox}
+
+\[
+V\left( X\right)  \mathrel{\text{ := }} E\left( {\left( X - E\left( X\right) \right) }^{2}\right)
+\]
+
+Thus the smaller the variance, the more concentrated is the random variable about its expectation.
+
+\begin{tcolorbox}
+因此方差越小，随机变量在其期望值附近的分布就越集中。
+\end{tcolorbox}
+
+The variance is evidently nonnegative. Using linearity of expectation, it can be expressed in the form
+
+\begin{tcolorbox}
+方差显然是非负的。利用期望的线性性质，可将其表示为
+\end{tcolorbox}
+
+\[
+V\left( X\right)  = E\left( {X}^{2}\right)  - {E}^{2}\left( X\right)
+\]
+
+In particular, if \(X\) is an indicator random variable, then \(E\left( {X}^{2}\right)  = E\left( X\right)\) , so \(V\left( X\right)  = E\left( X\right)  - {E}^{2}\left( X\right)  \leq  E\left( X\right) .\)
+
+\begin{tcolorbox}
+特别地，若 \(X\) 是指示随机变量，则 \(E\left( {X}^{2}\right)  = E\left( X\right)\) ，故 \(V\left( X\right)  = E\left( X\right)  - {E}^{2}\left( X\right)  \leq  E\left( X\right) .\)
+\end{tcolorbox}
+
+\section*{CHEBYSHEV'S INEQUALITY}
+
+\begin{tcolorbox}
+\section*{切比雪夫不等式}
+\end{tcolorbox}
+
+The following inequality bounds the divergence of a random variable from its mean. It plays, in some sense, a complementary role to that of Markov's Inequality.
+
+\begin{tcolorbox}
+以下不等式限定了随机变量与其均值的偏离程度。在某种意义上，它与马尔可夫不等式起着互补作用。
+\end{tcolorbox}
+
+Theorem 13.7 CHEBYSHEV's INEQUALITY
+
+\begin{tcolorbox}
+定理13.7 切比雪夫不等式
+\end{tcolorbox}
+
+Let \(X\) be a random variable and let \(t\) be a positive real number. Then
+
+\begin{tcolorbox}
+设 \(X\) 为随机变量， \(t\) 为正实数，则有
+\end{tcolorbox}
+
+\[
+P\left( {\left| {X - E\left( X\right) }\right|  \geq  t}\right)  \leq  \frac{V\left( X\right) }{{t}^{2}}
+\]
+
+Proof By Markov's Inequality,
+
+\begin{tcolorbox}
+证明 根据马尔可夫不等式，
+\end{tcolorbox}
+
+\[
+P\left( {\left| {X - E\left( X\right) }\right|  \geq  t}\right)  = P\left( {{\left( X - E\left( X\right) \right) }^{2} \geq  {t}^{2}}\right)  \leq  \frac{E\left( {\left( X - E\left( X\right) \right) }^{2}\right) }{{t}^{2}} = \frac{V\left( X\right) }{{t}^{2}}
+\]
+
+Chebyshev's Inequality is frequently applied in the following form.
+
+\begin{tcolorbox}
+切比雪夫不等式常以下列形式应用。
+\end{tcolorbox}
+
+Corollary 13.8 Let \({X}_{n}\) be a random variable in a probability space \(\left( {{\Omega }_{n},{P}_{n}}\right) ,n \geq\) 1. If \(E\left( {X}_{n}\right)  \neq  0\) and \(V\left( {X}_{n}\right)  \ll  {E}^{2}\left( {X}_{n}\right)\) , then
+
+\begin{tcolorbox}
+推论13.8 设 \({X}_{n}\) 为概率空间 \(\left( {{\Omega }_{n},{P}_{n}}\right) ,n \geq\) 中的随机变量。若 \(E\left( {X}_{n}\right)  \neq  0\) 且 \(V\left( {X}_{n}\right)  \ll  {E}^{2}\left( {X}_{n}\right)\) ，则
+\end{tcolorbox}
+
+\[
+P\left( {{X}_{n} = 0}\right)  \rightarrow  0\text{ as }n \rightarrow  \infty
+\]
+
+Proof Set \(X \mathrel{\text{ := }} {X}_{n}\) and \(t \mathrel{\text{ := }} \left| {E\left( {X}_{n}\right) }\right|\) in Chebyshev’s Inequality, and observe that \(P\left( {{X}_{n} = 0}\right)  \leq  P\left( {\left| {{X}_{n} - E\left( {X}_{n}\right) }\right|  \geq  \left| {E\left( {X}_{n}\right) }\right| }\right)\) because \(\left| {{X}_{n} - E\left( {X}_{n}\right) }\right|  = \left| {E\left( {X}_{n}\right) }\right|\) when \({X}_{n} = 0\) .
+
+\begin{tcolorbox}
+证明 在切比雪夫不等式中取 \(X \mathrel{\text{ := }} {X}_{n}\) 和 \(t \mathrel{\text{ := }} \left| {E\left( {X}_{n}\right) }\right|\) ，注意到 \(P\left( {{X}_{n} = 0}\right)  \leq  P\left( {\left| {{X}_{n} - E\left( {X}_{n}\right) }\right|  \geq  \left| {E\left( {X}_{n}\right) }\right| }\right)\) ，因为当 \({X}_{n} = 0\) 时 \(\left| {{X}_{n} - E\left( {X}_{n}\right) }\right|  = \left| {E\left( {X}_{n}\right) }\right|\) 。
+\end{tcolorbox}
+
+Let us illustrate the use of Chebyshev's Inequality by considering triangles in random graphs. Let \(G \in  {\mathcal{G}}_{n,p}\) be a random graph. We showed earlier, with the aid of Markov’s Inequality, that \(G\) almost surely is triangle-free when \({pn} \rightarrow  0\) . We prove here, on the other hand, that if \({pn} \rightarrow  \infty\) , then \(G\) almost surely has at least one triangle.
+
+\begin{tcolorbox}
+我们通过随机图中的三角形问题来演示切比雪夫不等式的应用。设 \(G \in  {\mathcal{G}}_{n,p}\) 为随机图。先前借助马尔可夫不等式已证明，当 \({pn} \rightarrow  0\) 时 \(G\) 几乎必然无三角形。反之，若 \({pn} \rightarrow  \infty\) ，则可证 \(G\) 几乎必然存在至少一个三角形。
+\end{tcolorbox}
+
+As before, we denote by \({A}_{S}\) the event that \(G\left\lbrack  S\right\rbrack\) is a triangle, where \(S\) is a 3-subset of \(V\) , and by \({X}_{S}\) the indicator random variable for \({A}_{S}\) . As before, we set
+
+\begin{tcolorbox}
+如前所述，用 \({A}_{S}\) 表示 \(G\left\lbrack  S\right\rbrack\) 构成三角形的事件(其中 \(S\) 是 \(V\) 的3元素子集)，并用 \({X}_{S}\) 表示 \({A}_{S}\) 的指示随机变量。同前，设
+\end{tcolorbox}
+
+\[
+X \mathrel{\text{ := }} \sum \left\{  {{X}_{S} : S \subseteq  V,\left| S\right|  = 3}\right\}
+\]
+
+so that \(X\) is the number of triangles in \(G\) . Recall that \(E\left( X\right)  = \left( \begin{array}{l} n \\  3 \end{array}\right) {p}^{3}\) . We now apply Corollary 13.8. The following concept is useful in this regard.
+
+\begin{tcolorbox}
+因此 \(X\) 表示 \(G\) 中的三角形数量。回顾 \(E\left( X\right)  = \left( \begin{array}{l} n \\  3 \end{array}\right) {p}^{3}\) ，现应用推论13.8。以下概念对此有重要帮助。
+\end{tcolorbox}
+
+The covariance \(C\left( {X,Y}\right)\) of two random variables \(X\) and \(Y\) is defined by
+
+\begin{tcolorbox}
+两个随机变量 \(X\) 与 \(Y\) 的协方差 \(C\left( {X,Y}\right)\) 定义为
+\end{tcolorbox}
+
+\[
+C\left( {X,Y}\right)  \mathrel{\text{ := }} E\left( {XY}\right)  - E\left( X\right) E\left( Y\right)
+\]
+
+Because \(X\) is a sum of indicator random variables \({X}_{S}\) , its variance can be bounded in terms of covariances as follows (Exercise 13.3.1).
+
+\begin{tcolorbox}
+由于 \(X\) 是指示随机变量 \({X}_{S}\) 的和，其方差可通过协方差界定如下(习题13.3.1)。
+\end{tcolorbox}
+
+\[
+V\left( X\right)  \leq  E\left( X\right)  + \mathop{\sum }\limits_{{S \neq  T}}C\left( {{X}_{S},{X}_{T}}\right)  \tag{13.8}
+\]
+
+The value of \(C\left( {{X}_{S},{X}_{T}}\right)\) depends only on \(\left| {S \cap  T}\right|\) . If either \(\left| {S \cap  T}\right|  = 0\) or \(\left| {S \cap  T}\right|  = 1\) , then \(G\left\lbrack  S\right\rbrack\) and \(G\left\lbrack  T\right\rbrack\) can have no common edges, so \(E\left( {{X}_{S}{X}_{T}}\right)  = {p}^{6} =\)  \(E\left( {X}_{S}\right) E\left( {X}_{T}\right)\) and \(C\left( {{X}_{S},{X}_{T}}\right)  = 0\) . However, if \(\left| {S \cap  T}\right|  = 2\) , then \(G\left\lbrack  S\right\rbrack\) and \(G\left\lbrack  T\right\rbrack\) have one potential edge in common, so \(C\left( {{X}_{S},{X}_{T}}\right)  = E\left( {{X}_{S}{X}_{T}}\right)  - E\left( {X}_{S}\right) E\left( {X}_{T}\right)  =\)  \({p}^{5} - {p}^{6}\) . There are \(\left( \begin{array}{l} n \\  2 \end{array}\right) \left( {n - 2}\right) \left( {n - 3}\right)\) such pairs(S, T). Thus
+
+\begin{tcolorbox}
+\(C\left( {{X}_{S},{X}_{T}}\right)\) 的值仅取决于 \(\left| {S \cap  T}\right|\) 。若 \(\left| {S \cap  T}\right|  = 0\) 或 \(\left| {S \cap  T}\right|  = 1\) 成立，则 \(G\left\lbrack  S\right\rbrack\) 与 \(G\left\lbrack  T\right\rbrack\) 无公共边，故 \(E\left( {{X}_{S}{X}_{T}}\right)  = {p}^{6} =\)  \(E\left( {X}_{S}\right) E\left( {X}_{T}\right)\) 且 \(C\left( {{X}_{S},{X}_{T}}\right)  = 0\) 。但当 \(\left| {S \cap  T}\right|  = 2\) 时， \(G\left\lbrack  S\right\rbrack\) 与 \(G\left\lbrack  T\right\rbrack\) 存在一条潜在公共边，此时 \(C\left( {{X}_{S},{X}_{T}}\right)  = E\left( {{X}_{S}{X}_{T}}\right)  - E\left( {X}_{S}\right) E\left( {X}_{T}\right)  =\)  \({p}^{5} - {p}^{6}\) 。共有 \(\left( \begin{array}{l} n \\  2 \end{array}\right) \left( {n - 2}\right) \left( {n - 3}\right)\) 组这样的(S, T)对。因此
+\end{tcolorbox}
+
+\[
+V\left( X\right)  \leq  E\left( X\right)  + \mathop{\sum }\limits_{{S \neq  T}}C\left( {{X}_{S},{X}_{T}}\right)  \leq  \left( \begin{array}{l} n \\  3 \end{array}\right) {p}^{3} + \left( \begin{array}{l} n \\  2 \end{array}\right) \left( {n - 2}\right) \left( {n - 3}\right) {p}^{5}
+\]
+
+It follows that if \({pn} \rightarrow  \infty\) , then \(V\left( X\right) /{E}^{2}\left( X\right)  \rightarrow  0\) as \(n \rightarrow  \infty\) . Corollary 13.8 now tells us that \(P\left( {X = 0}\right)  \rightarrow  0\) as \(n \rightarrow  \infty\) ; in other words, \(G\) almost surely has at least one triangle.
+
+\begin{tcolorbox}
+由此可得:当 \({pn} \rightarrow  \infty\) 时， \(V\left( X\right) /{E}^{2}\left( X\right)  \rightarrow  0\) 随 \(n \rightarrow  \infty\) 趋近于无穷。根据推论13.8， \(P\left( {X = 0}\right)  \rightarrow  0\) 亦随 \(n \rightarrow  \infty\) 趋近于无穷；换言之， \(G\) 几乎必然包含至少一个三角形。
+\end{tcolorbox}
+
+The bound in Chebyshev's Inequality can be sharpened significantly when the random variable \(X\) has a particular structure, for instance when \(X\) is a sum of independent random variables \({X}_{i},1 \leq  i \leq  n\) , such that \(P\left( {{X}_{i} =  + 1}\right)  = P\left( {{X}_{i} = }\right.\)  \(- 1) = 1/2\) (see Exercise 13.3.4).
+
+\begin{tcolorbox}
+当随机变量 \(X\) 具有特定结构时(例如 \(X\) 是独立随机变量 \({X}_{i},1 \leq  i \leq  n\) 的和，且满足 \(P\left( {{X}_{i} =  + 1}\right)  = P\left( {{X}_{i} = }\right.\)  \(- 1) = 1/2\) )，切比雪夫不等式中的界可显著收紧(参见习题13.3.4)。
+\end{tcolorbox}
+
+\section*{Stability Numbers of Random Graphs}
+
+\begin{tcolorbox}
+\section*{随机图的稳定数}
+\end{tcolorbox}
+
+We showed in Theorem 13.6 that a random graph in \({\mathcal{G}}_{n,p}\) almost surely has stability number at most \(\left\lceil  {2{p}^{-1}\log n}\right\rceil\) . We also noted that this bound can be refined to \(\left\lceil  {2{\log }_{2}n}\right\rceil\) when \(p = \frac{1}{2}\) (see Exercise 13.2.11). Here we use Corollary 13.8 to derive a very much sharper result, due independently to Bollobás and Erdős (1976) and Matula (1976).
+
+\begin{tcolorbox}
+定理13.6证明， \({\mathcal{G}}_{n,p}\) 中的随机图几乎必然具有不超过 \(\left\lceil  {2{p}^{-1}\log n}\right\rceil\) 的稳定数。当 \(p = \frac{1}{2}\) 时，该界可改进为 \(\left\lceil  {2{\log }_{2}n}\right\rceil\) (见习题13.2.11)。此处运用推论13.8，将导出Bollobás与Erdős(1976)及Matula(1976)各自独立获得的更精确结果。
+\end{tcolorbox}
+
+Theorem 13.9 Let \(G \in  {\mathcal{G}}_{n,1/2}\) . For \(0 \leq  k \leq  n\) , set \(f\left( k\right)  \mathrel{\text{ := }} \left( \begin{array}{l} n \\  k \end{array}\right) {2}^{-\left( \begin{array}{l} k \\  2 \end{array}\right) }\) and let \({k}^{ * }\) be the least value of \(k\) for which \(f\left( k\right)\) is less than one. Then almost surely \(\alpha \left( G\right)\) takes one of the three values \({k}^{ * } - 2,{k}^{ * } - 1,{k}^{ * }\) .
+
+\begin{tcolorbox}
+定理13.9 设 \(G \in  {\mathcal{G}}_{n,1/2}\) 。对于 \(0 \leq  k \leq  n\) ，令 \(f\left( k\right)  \mathrel{\text{ := }} \left( \begin{array}{l} n \\  k \end{array}\right) {2}^{-\left( \begin{array}{l} k \\  2 \end{array}\right) }\) ，并设 \({k}^{ * }\) 为使 \(f\left( k\right)\) 小于1的 \(k\) 的最小值。则几乎必然地， \(\alpha \left( G\right)\) 取三个值 \({k}^{ * } - 2,{k}^{ * } - 1,{k}^{ * }\) 之一。
+\end{tcolorbox}
+
+Proof As in the proof of Theorem 13.6, let \({X}_{S}\) denote the indicator random variable for the event \({A}_{S}\) that a given subset \(S\) of \(V\) is a stable set of \(G\) , and set \(X \mathrel{\text{ := }} \sum \left\{  {{X}_{S} : S \subseteq  V,\left| S\right|  = k}\right\}\) so that \(E\left( X\right)  = f\left( k\right)\) . Almost surely \(\alpha \left( G\right)  \leq  {k}^{ * }\) (Exercise 13.2.11b). Consequently, by virtue of Corollary 13.8, it will suffice to prove that \(V\left( X\right)  \ll  {E}^{2}\left( X\right)\) when \(k = {k}^{ * } - 2\) . We assume from now on that \(k\) takes this value. By Exercise 13.2.11a, we have:
+
+\begin{tcolorbox}
+证明 如定理13.6的证明所示，令 \({X}_{S}\) 表示事件 \({A}_{S}\) 的指示随机变量，该事件指给定子集 \(S\) 是 \(G\) 的稳定集，并设 \(X \mathrel{\text{ := }} \sum \left\{  {{X}_{S} : S \subseteq  V,\left| S\right|  = k}\right\}\) 使得 \(E\left( X\right)  = f\left( k\right)\) 。几乎必然地 \(\alpha \left( G\right)  \leq  {k}^{ * }\) (习题13.2.11b)。因此，根据推论13.8，只需证明当 \(k = {k}^{ * } - 2\) 时 \(V\left( X\right)  \ll  {E}^{2}\left( X\right)\) 。我们从此假设 \(k\) 取此值。由习题13.2.11a可得:
+\end{tcolorbox}
+
+\[
+k < 2{\log }_{2}n\text{ and }f\left( k\right)  \geq  n/4 \tag{13.9}
+\]
+
+As above, we bound the variance \(V\left( X\right)\) by applying inequality (13.8).
+
+\begin{tcolorbox}
+同上，我们通过不等式(13.8)来界定方差 \(V\left( X\right)\) 。
+\end{tcolorbox}
+
+Let \(S\) and \(T\) be two sets of \(k\) vertices. The value of the covariance \(C\left( {{X}_{S},{X}_{T}}\right)\) depends only on \(\left| {S \cap  T}\right|\) . If either \(\left| {S \cap  T}\right|  = 0\) or \(\left| {S \cap  T}\right|  = 1\) , then \(C\left( {{X}_{S},{X}_{T}}\right)  = 0\) because no edge has both ends in \(S \cap  T\) . If \(\left| {S \cap  T}\right|  = i\) , where \(2 \leq  i \leq  k - 1\) , then
+
+\begin{tcolorbox}
+设 \(S\) 和 \(T\) 为两个 \(k\) 顶点集。协方差 \(C\left( {{X}_{S},{X}_{T}}\right)\) 的值仅取决于 \(\left| {S \cap  T}\right|\) 。若 \(\left| {S \cap  T}\right|  = 0\) 或 \(\left| {S \cap  T}\right|  = 1\) ，则 \(C\left( {{X}_{S},{X}_{T}}\right)  = 0\) ，因为无边以 \(S \cap  T\) 为两端。若 \(\left| {S \cap  T}\right|  = i\) ，其中 \(2 \leq  i \leq  k - 1\) ，则
+\end{tcolorbox}
+
+\[
+C\left( {{X}_{S},{X}_{T}}\right)  \leq  E\left( {{X}_{S}{X}_{T}}\right)  = P\left( {{A}_{S} \cap  {A}_{T}}\right)  = {2}^{\left( \begin{matrix} i \\  2 \end{matrix}\right)  - 2\left( \begin{matrix} k \\  2 \end{matrix}\right) }
+\]
+
+There are \(\left( \begin{array}{l} n \\  k \end{array}\right)\) choices for \(S,\left( \begin{array}{l} k \\  i \end{array}\right)\) choices for \(S \cap  T\) , and \(\left( \begin{matrix} n - k \\  k - i \end{matrix}\right)\) choices for \(T\) . Thus, by inequality (13.8),
+
+\begin{tcolorbox}
+有 \(\left( \begin{array}{l} n \\  k \end{array}\right)\) 种选择 \(S,\left( \begin{array}{l} k \\  i \end{array}\right)\) ， \(S \cap  T\) 种选择 \(\left( \begin{matrix} n - k \\  k - i \end{matrix}\right)\) ，及 \(T\) 种选择。因此，由不等式(13.8)得:
+\end{tcolorbox}
+
+\[
+V\left( X\right)  \leq  E\left( X\right)  + \mathop{\sum }\limits_{{S \neq  T}}C\left( {{X}_{S},{X}_{T}}\right)  \leq  E\left( X\right)  + \mathop{\sum }\limits_{{i = 2}}^{{k - 1}}\left( \begin{array}{l} n \\  k \end{array}\right) \left( \begin{matrix} k \\  i \end{matrix}\right) \left( \begin{matrix} n - k \\  k - i \end{matrix}\right) {2}^{\left( \begin{array}{l} i \\  2 \end{array}\right)  - 2\left( \begin{array}{l} k \\  2 \end{array}\right) }
+\]
+
+Because \(E\left( X\right)  \ll  {E}^{2}\left( X\right)\) , it remains to show that
+
+\begin{tcolorbox}
+由于 \(E\left( X\right)  \ll  {E}^{2}\left( X\right)\) ，仍需证明
+\end{tcolorbox}
+
+\[
+\mathop{\sum }\limits_{{i = 2}}^{{k - 1}}\left( \begin{array}{l} n \\  k \end{array}\right) \left( \begin{matrix} k \\  i \end{matrix}\right) \left( \begin{matrix} n - k \\  k - i \end{matrix}\right) {2}^{\left( \begin{array}{l} i \\  2 \end{array}\right)  - 2\left( \begin{array}{l} k \\  2 \end{array}\right) } \ll  {E}^{2}\left( X\right)  = {\left( \begin{array}{l} n \\  k \end{array}\right) }^{2}{2}^{-2\left( \begin{array}{l} k \\  2 \end{array}\right) }
+\]
+
+or equivalently that
+
+\begin{tcolorbox}
+或等价地
+\end{tcolorbox}
+
+\[
+{\left( \begin{array}{l} n \\  k \end{array}\right) }^{-1}\mathop{\sum }\limits_{{i = 2}}^{{k - 1}}g\left( i\right)  \rightarrow  0\text{ as }n \rightarrow  \infty  \tag{13.10}
+\]
+
+where
+
+\begin{tcolorbox}
+其中
+\end{tcolorbox}
+
+\[
+g\left( i\right)  \mathrel{\text{ := }} \left( \begin{matrix} k \\  i \end{matrix}\right) \left( \begin{matrix} n - k \\  k - i \end{matrix}\right) {2}^{\left( \begin{matrix} i \\  2 \end{matrix}\right) }
+\]
+
+We have:
+
+\begin{tcolorbox}
+我们有:
+\end{tcolorbox}
+
+\[
+g\left( 2\right)  = 2\left( \begin{array}{l} k \\  2 \end{array}\right) \left( \begin{array}{l} n - k \\  k - 2 \end{array}\right)  < {k}^{2}\left( \begin{matrix} n \\  k - 2 \end{matrix}\right)
+\]
+
+and, for \(2 \leq  i \leq  k - 2\) ,
+
+\begin{tcolorbox}
+且对于 \(2 \leq  i \leq  k - 2\) ，
+\end{tcolorbox}
+
+\[
+\frac{g\left( {i + 1}\right) }{g\left( i\right) } = \frac{{\left( k - i\right) }^{2}{2}^{i}}{\left( {i + 1}\right) \left( {n - {2k} + i + 1}\right) } < \frac{{k}^{2}{2}^{i}}{i\left( {n - {2k}}\right) } = \left( \frac{{2}^{i}}{i}\right) \left( \frac{{k}^{2}}{n - {2k}}\right)
+\]
+
+Set \(t \mathrel{\text{ := }} \left\lfloor  {c{\log }_{2}n}\right\rfloor\) , where \(0 < c < 1\) . Then, for \(2 \leq  i \leq  t - 1\) and \(n\) sufficiently large,
+
+\begin{tcolorbox}
+设 \(t \mathrel{\text{ := }} \left\lfloor  {c{\log }_{2}n}\right\rfloor\) ，其中 \(0 < c < 1\) 。则当 \(2 \leq  i \leq  t - 1\) 和 \(n\) 充分大时，
+\end{tcolorbox}
+
+\[
+\frac{g\left( {i + 1}\right) }{g\left( i\right) } < \left( \frac{{2}^{t}}{t}\right) \left( \frac{{k}^{2}}{n - {2k}}\right)  < \left( \frac{{n}^{c}}{c{\log }_{2}n}\right) \left( \frac{{\left( 2{\log }_{2}n\right) }^{2}}{n - 4{\log }_{2}n}\right)  = \frac{4{n}^{c}{\log }_{2}n}{c\left( {n - 4{\log }_{2}n}\right) } \leq  1
+\]
+
+so
+
+\begin{tcolorbox}
+故
+\end{tcolorbox}
+
+\[
+{\left( \begin{array}{l} n \\  k \end{array}\right) }^{-1}\mathop{\sum }\limits_{{i = 2}}^{t}g\left( i\right)  < t{\left( \begin{array}{l} n \\  k \end{array}\right) }^{-1}g\left( 2\right)  \sim  \frac{t{k}^{4}}{{n}^{2}} \rightarrow  0\text{ as }n \rightarrow  \infty  \tag{13.11}
+\]
+
+We now consider the remaining terms of the sum in (13.10). We have:
+
+\begin{tcolorbox}
+现考虑(13.10)式中求和的剩余项。我们有:
+\end{tcolorbox}
+
+\[
+\mathop{\sum }\limits_{{i = t + 1}}^{{k - 1}}g\left( i\right)  = \mathop{\sum }\limits_{{i = t + 1}}^{{k - 1}}\left( \begin{matrix} k \\  i \end{matrix}\right) \left( \begin{matrix} n - k \\  k - i \end{matrix}\right) {2}^{\left( \begin{array}{l} i \\  2 \end{array}\right) } = {2}^{\left( \begin{array}{l} k \\  2 \end{array}\right) }\mathop{\sum }\limits_{{i = t + 1}}^{{k - 1}}\left( \begin{matrix} k \\  k - i \end{matrix}\right) \left( \begin{matrix} n - k \\  k - i \end{matrix}\right) {2}^{-\left( {k - i}\right) \left( {k + i - 1}\right) /2}
+\]
+
+\[
+= {2}^{\left( \begin{matrix} k \\  2 \end{matrix}\right) }\mathop{\sum }\limits_{{j = 1}}^{{k - t - 1}}\left( \begin{array}{l} k \\  j \end{array}\right) \left( \begin{matrix} n - k \\  j \end{matrix}\right) {2}^{-j\left( {{2k} - j - 1}\right) /2}
+\]
+
+\[
+< {2}^{\left( \begin{matrix} k \\  2 \end{matrix}\right) }\mathop{\sum }\limits_{{j = 1}}^{{k - t - 1}}{\left( k\left( n - k\right) {2}^{-\left( {k + t}\right) /2}\right) }^{j}
+\]
+
+In order to bound the right-hand side, we use the fact that \({k}^{ * } + {\log }_{2}{k}^{ * } - 1 \geq  2{\log }_{2}n\) (Exercise 13.2.11a) and hence that \({2}^{-k/2} < {\left( 2k + 4\right) }^{1/2}{n}^{-1}\) . We deduce that for \(n\) sufficiently large,
+
+\begin{tcolorbox}
+为限定右侧范围，我们利用 \({k}^{ * } + {\log }_{2}{k}^{ * } - 1 \geq  2{\log }_{2}n\) (习题13.2.11a)这一事实，从而得出 \({2}^{-k/2} < {\left( 2k + 4\right) }^{1/2}{n}^{-1}\) 。由此可推得当 \(n\) 足够大时，
+\end{tcolorbox}
+
+\[
+k\left( {n - k}\right) {2}^{-\left( {k + t}\right) /2} < k\left( {n - k}\right) {\left( 2k + 4\right) }^{1/2}{n}^{-1}{n}^{-c/2} \leq  1
+\]
+
+and so
+
+\begin{tcolorbox}
+因此
+\end{tcolorbox}
+
+\[
+\mathop{\sum }\limits_{{i = t + 1}}^{{k - 1}}g\left( i\right)  < {2}^{\left( \begin{array}{l} k \\  2 \end{array}\right) }\left( {k - t - 1}\right)
+\]
+
+Using the bound (13.9) on \(f\left( k\right)\) , we now have:
+
+\begin{tcolorbox}
+基于 \(f\left( k\right)\) 的界(13.9)，现可得:
+\end{tcolorbox}
+
+\[
+{\left( \begin{array}{l} n \\  k \end{array}\right) }^{-1}\mathop{\sum }\limits_{{i = t + 1}}^{{k - 1}}g\left( i\right)  < {\left( \begin{array}{l} n \\  k \end{array}\right) }^{-1}{2}^{\left( \begin{array}{l} k \\  2 \end{array}\right) }\left( {k - t - 1}\right)  = \frac{\left( k - t - 1\right) }{f\left( k\right) } \rightarrow  0\text{ as }n \rightarrow  \infty  \tag{13.12}
+\]
+
+The limits (13.11) and (13.12) imply (13.10).
+
+\begin{tcolorbox}
+极限(13.11)与(13.12)蕴含(13.10)成立。
+\end{tcolorbox}
+
+Theorem 13.9, striking though it is, can be sharpened still further, to a 'two-point' concentration theorem (Exercise 13.3.2).
+
+\begin{tcolorbox}
+定理13.9虽然引人注目，但可进一步精炼为"两点"集中定理(习题13.3.2)。
+\end{tcolorbox}
+
+Corollary 13.10 Let \(G \in  {\mathcal{G}}_{n,1/2}\) , and let \(f\) and \({k}^{ * }\) be as defined in Theorem 13.9. Then either:
+
+\begin{tcolorbox}
+推论13.10 设 \(G \in  {\mathcal{G}}_{n,1/2}\) ，且令 \(f\) 与 \({k}^{ * }\) 如定理13.9所定义。则要么:
+\end{tcolorbox}
+
+1. \(f\left( {k}^{ * }\right)  \ll  1\) , in which case almost surely \(\alpha \left( G\right)\) is equal to either \({k}^{ * } - 2\) or \({k}^{ * } - 1\) , or
+
+\begin{tcolorbox}
+1. \(f\left( {k}^{ * }\right)  \ll  1\) ，此时几乎必然地 \(\alpha \left( G\right)\) 等于 \({k}^{ * } - 2\) 或 \({k}^{ * } - 1\) ；要么
+\end{tcolorbox}
+
+2. \(f\left( {{k}^{ * } - 1}\right)  \gg  1\) , in which case almost surely \(\alpha \left( G\right)\) is equal to either \({k}^{ * } - 1\) or \({k}^{ * }\) .
+
+\begin{tcolorbox}
+2. \(f\left( {{k}^{ * } - 1}\right)  \gg  1\) ，此时几乎必然地 \(\alpha \left( G\right)\) 等于 \({k}^{ * } - 1\) 或 \({k}^{ * }\) 。
+\end{tcolorbox}
+
+Observe that if \(f\left( {k}^{ * }\right)  \ll  1\) and \(f\left( {{k}^{ * } - 1}\right)  \gg  1\) , then Corollary 13.10(i) and (ii) together imply that almost surely \(\alpha \left( G\right)  = {k}^{ * } - 1\) . This is indeed the case for most values of \(n\) .
+
+\begin{tcolorbox}
+注意到若 \(f\left( {k}^{ * }\right)  \ll  1\) 且 \(f\left( {{k}^{ * } - 1}\right)  \gg  1\) ，则推论13.10(i)与(ii)共同表明几乎必然地 \(\alpha \left( G\right)  = {k}^{ * } - 1\) 。这对 \(n\) 的大多数取值确实成立。
+\end{tcolorbox}
+
+\section*{Exercises}
+
+\begin{comment}
+
+\(\star  \mathbf{{13}.3.1}\) Let \(X = \mathop{\sum }\limits_{{i = 1}}^{n}{X}_{i}\) be a sum of random variables.
+
+\begin{tcolorbox}
+\(\star  \mathbf{{13}.3.1}\) 设 \(X = \mathop{\sum }\limits_{{i = 1}}^{n}{X}_{i}\) 为随机变量之和。
+\end{tcolorbox}
+
+a) Show that \(V\left( X\right)  = \mathop{\sum }\limits_{{i = 1}}^{n}V\left( {X}_{i}\right)  + \mathop{\sum }\limits_{{i \neq  j}}C\left( {{X}_{i},{X}_{j}}\right)\) .
+
+\begin{tcolorbox}
+a) 证明 \(V\left( X\right)  = \mathop{\sum }\limits_{{i = 1}}^{n}V\left( {X}_{i}\right)  + \mathop{\sum }\limits_{{i \neq  j}}C\left( {{X}_{i},{X}_{j}}\right)\) 。
+\end{tcolorbox}
+
+b) Deduce that if the \({X}_{i}\) are indicator random variables, then \(V\left( X\right)  \leq  E\left( X\right)  +\)  \(\mathop{\sum }\limits_{{i \neq  j}}C\left( {{X}_{i},{X}_{j}}\right)\) .
+
+\begin{tcolorbox}
+b) 推导若 \({X}_{i}\) 为指示随机变量，则 \(V\left( X\right)  \leq  E\left( X\right)  +\)  \(\mathop{\sum }\limits_{{i \neq  j}}C\left( {{X}_{i},{X}_{j}}\right)\) 。
+\end{tcolorbox}
+
+*13.3.2 Using Exercise 13.2.11a(iii), deduce Corollary 13.10 from Theorem 13.9.
+
+\begin{tcolorbox}
+*13.3.2 利用习题13.2.11a(iii)，从定理13.9推导推论13.10。
+\end{tcolorbox}
+
+\[
+\text{ \_\_\_\_\_22\_\_\_\_\_ }
+\]
+
+\section*{13.3.3}
+
+a) Show that, for every positive integer \(n\) and every real number \(p \in  (0,1\rbrack\) , there exists a graph on \(n\) vertices with at most \({\left( np\right) }^{3}\) triangles and stability number at most \(\left\lceil  {2{p}^{-1}\log n}\right\rceil\) .
+
+\begin{tcolorbox}
+a) 证明对任意正整数 \(n\) 及实数 \(p \in  (0,1\rbrack\) ，存在顶点数不超过 \(n\) 、三角形数至多为 \({\left( np\right) }^{3}\) 且稳定数不超过 \(\left\lceil  {2{p}^{-1}\log n}\right\rceil\) 的图。
+\end{tcolorbox}
+
+b) Deduce that the Ramsey number \(r\left( {3,k}\right)\) satisfies the inequality \(r\left( {3,k}\right)  > n -\)  \({\left( np\right) }^{3}\) for every positive integer \(n\) and every real number \(p \in  (0,1\rbrack\) , where \(k = \left\lceil  {2{p}^{-1}\log n}\right\rceil   + 1.\)
+
+\begin{tcolorbox}
+b) 推导Ramsey数 \(r\left( {3,k}\right)\) 对任意正整数 \(n\) 及实数 \(p \in  (0,1\rbrack\) 满足不等式 \(r\left( {3,k}\right)  > n -\)  \({\left( np\right) }^{3}\) ，其中 \(k = \left\lceil  {2{p}^{-1}\log n}\right\rceil   + 1.\)
+\end{tcolorbox}
+
+c) Deduce, further, that \(r\left( {3,k}\right)  > {2n}/3\) , where \(k = \left\lceil  {2{p}^{-1}\log n}\right\rceil   + 1\) and \({p}^{-1} =\)  \({3}^{1/3}{n}^{2/3}\) .
+
+\begin{tcolorbox}
+c) 进一步推导出 \(r\left( {3,k}\right)  > {2n}/3\) ，其中 \(k = \left\lceil  {2{p}^{-1}\log n}\right\rceil   + 1\) 且 \({p}^{-1} =\)  \({3}^{1/3}{n}^{2/3}\) 。
+\end{tcolorbox}
+
+d) Conclude that \(r\left( {3,k}\right)  > c{\left( k/\log k\right) }^{3/2}\) for a suitable positive constant \(c\) .
+
+\begin{tcolorbox}
+d) 由此得出结论:对于某个合适的正常数 \(c\) ，有 \(r\left( {3,k}\right)  > c{\left( k/\log k\right) }^{3/2}\) 。
+\end{tcolorbox}
+
+(It is known that \({c}_{1}{k}^{2}/\log k < r\left( {3,k}\right)  < {c}_{2}{k}^{2}/\log k\) for suitable positive constants \({c}_{1}\) and \({c}_{2}\) . The lower bound is due to Kim (1995), the upper bound to Ajtai et al. (1980).)
+
+\begin{tcolorbox}
+(已知对于合适的正常数 \({c}_{1}\) 和 \({c}_{2}\) ，存在 \({c}_{1}{k}^{2}/\log k < r\left( {3,k}\right)  < {c}_{2}{k}^{2}/\log k\) 。下界由Kim(1995年)得出，上界由Ajtai等人(1980年)给出。)
+\end{tcolorbox}
+
+13.3.4 Chernoff's Inequality
+
+\begin{tcolorbox}
+13.3.4 切尔诺夫不等式
+\end{tcolorbox}
+
+Let \({X}_{i},1 \leq  i \leq  n\) , be independent random variables such that \(P\left( {{X}_{i} =  + 1}\right)  =\)  \(P\left( {{X}_{i} =  - 1}\right)  = 1/2,1 \leq  i \leq  n\) , and let \(X \mathrel{\text{ := }} \mathop{\sum }\limits_{{i = 1}}^{n}{X}_{i}\) .
+
+\begin{tcolorbox}
+设 \({X}_{i},1 \leq  i \leq  n\) 为独立随机变量，满足 \(P\left( {{X}_{i} =  + 1}\right)  =\)  \(P\left( {{X}_{i} =  - 1}\right)  = 1/2,1 \leq  i \leq  n\) ，并令 \(X \mathrel{\text{ := }} \mathop{\sum }\limits_{{i = 1}}^{n}{X}_{i}\) 。
+\end{tcolorbox}
+
+a) Show that:
+
+\begin{tcolorbox}
+a) 证明:
+\end{tcolorbox}
+
+i) for any real number \(\alpha\) , the random variables \({e}^{\alpha {X}_{i}},1 \leq  i \leq  n\) , are independent,
+
+\begin{tcolorbox}
+i) 对于任意实数 \(\alpha\) ，随机变量 \({e}^{\alpha {X}_{i}},1 \leq  i \leq  n\) 相互独立；
+\end{tcolorbox}
+
+ii) \(E\left( {e}^{\alpha {X}_{i}}\right)  \leq  {e}^{{\alpha }^{2}/2},1 \leq  i \leq  n\) .
+
+\begin{tcolorbox}
+ii) \(E\left( {e}^{\alpha {X}_{i}}\right)  \leq  {e}^{{\alpha }^{2}/2},1 \leq  i \leq  n\) 。
+\end{tcolorbox}
+
+b) Deduce that \(E\left( {e}^{\alpha X}\right)  \leq  {e}^{{\alpha }^{2}n/2}\) .
+
+\begin{tcolorbox}
+b) 由此推导出 \(E\left( {e}^{\alpha X}\right)  \leq  {e}^{{\alpha }^{2}n/2}\) 。
+\end{tcolorbox}
+
+c) By applying Markov’s Inequality and choosing an appropriate value of \(\alpha\) , derive the following concentration bound, valid for all \(t > 0\) , known as Chernoff’s Inequality.
+
+\begin{tcolorbox}
+c) 通过应用马尔可夫不等式并选取适当的 \(\alpha\) 值，推导出以下对所有 \(t > 0\) 成立的集中界，称为切尔诺夫不等式。
+\end{tcolorbox}
+
+\[
+P\left( {X \geq  t}\right)  \leq  {e}^{-{t}^{2}/{2n}}
+\]
+ (H. Chernoff)
+
+13.3.5 Let \(H \mathrel{\text{ := }} \left( {V,\mathcal{F}}\right)\) be a hypergraph. Given a 2-vertex-colouring \(c : V \rightarrow\)  \(\{  + 1, - 1\}\) of \(H\) , set \(c\left( F\right)  \mathrel{\text{ := }} \sum \{ c\left( v\right)  : v \in  F\} ,F \in  \mathcal{F}\) . The discrepancy of the colouring \(c\) is the maximum value of \(\left| {c\left( F\right) }\right|\) taken over all edges \(F\) of \(H\) . (The discrepancy is thus a measure of how far the colouring is from being 'balanced'.) By applying Chernoff's Inequality (Exercise 13.3.4), show that every hypergraph with \(n\) vertices and \(n\) edges has a 2-vertex-colouring whose discrepancy is at most \({\left( 2n\log 2n\right) }^{1/2}\) .
+
+\begin{tcolorbox}
+13.3.5 设 \(H \mathrel{\text{ := }} \left( {V,\mathcal{F}}\right)\) 为超图。给定 \(H\) 的2-顶点着色 \(c : V \rightarrow\)  \(\{  + 1, - 1\}\) ，定义 \(c\left( F\right)  \mathrel{\text{ := }} \sum \{ c\left( v\right)  : v \in  F\} ,F \in  \mathcal{F}\) 。着色 \(c\) 的差异度是指对所有 \(H\) 的边 \(F\) 取 \(\left| {c\left( F\right) }\right|\) 的最大值。(差异度因此衡量了着色与"平衡"状态的偏离程度。)通过应用切尔诺夫不等式(习题13.3.4)，证明每个具有 \(n\) 个顶点和 \(n\) 条边的超图都存在一个2-顶点着色，其差异度不超过 \({\left( 2n\log 2n\right) }^{1/2}\) 。
+\end{tcolorbox}
+
+13.3.6 Let \(T\) be a tournament with vertex set \(V \mathrel{\text{ := }} \{ 1,2,\ldots ,n\}\) . Given an ordering \(\sigma\) of \(V\) and an arc \(a = \left( {i,j}\right)\) of \(T\) , define \(f\left( {a,\sigma }\right)  \mathrel{\text{ := }}  + 1\) if \(\sigma \left( i\right)  < \sigma \left( j\right)\) and \(f\left( {a,\sigma }\right)  \mathrel{\text{ := }}  - 1\) if \(\sigma \left( i\right)  > \sigma \left( j\right)\) . Now set \(f\left( {T,\sigma }\right)  \mathrel{\text{ := }} \sum \{ f\left( {a,\sigma }\right)  : a \in  A\left( T\right) \}\) . The fit of \(T\) is the maximum value of \(f\left( {T,\sigma }\right)\) , taken over all orderings \(\sigma\) of \(V\) . (Thus the fit of a tournament is a measure of how close it is to being a transitive tournament, whose fit is equal to \(\left( \begin{array}{l} n \\  2 \end{array}\right)\) .) By applying Chernoff’s Inequality (Exercise 13.3.4), show that there is a tournament on \(n\) vertices whose fit is at most \({\left( {n}^{3}\log n\right) }^{1/2}\) . (J. SPENCER)
+
+\begin{tcolorbox}
+13.3.6 设 \(T\) 为顶点集为 \(V \mathrel{\text{ := }} \{ 1,2,\ldots ,n\}\) 的竞赛图。给定 \(V\) 的一个排序 \(\sigma\) 和 \(T\) 的一条弧 \(a = \left( {i,j}\right)\) ，当 \(\sigma \left( i\right)  < \sigma \left( j\right)\) 时定义 \(f\left( {a,\sigma }\right)  \mathrel{\text{ := }}  + 1\) ，当 \(\sigma \left( i\right)  > \sigma \left( j\right)\) 时定义 \(f\left( {a,\sigma }\right)  \mathrel{\text{ := }}  - 1\) 。现设 \(f\left( {T,\sigma }\right)  \mathrel{\text{ := }} \sum \{ f\left( {a,\sigma }\right)  : a \in  A\left( T\right) \}\) 。该竞赛图的适配度是 \(f\left( {T,\sigma }\right)\) 对所有 \(V\) 排序 \(\sigma\) 取到的最大值。(因此竞赛图的适配度是衡量其接近传递竞赛图程度的指标，传递竞赛图的适配度等于 \(\left( \begin{array}{l} n \\  2 \end{array}\right)\) 。)应用切尔诺夫不等式(练习13.3.4)，证明存在具有 \(n\) 个顶点的竞赛图，其适配度至多为 \({\left( {n}^{3}\log n\right) }^{1/2}\) 。(J. SPENCER)
+\end{tcolorbox}
+
+13.3.7 . Let \(G = G\left\lbrack  {X,Y}\right\rbrack\) be a random bipartite graph obtained by selecting each edge \({xy}\) with \(x \in  X\) and \(y \in  Y\) independently with probability \(p\) . Let \(\epsilon\) be a positive real number. Show that, almost surely:
+
+\begin{tcolorbox}
+13.3.7 设 \(G = G\left\lbrack  {X,Y}\right\rbrack\) 是通过以概率 \(p\) 独立选取每条边 \({xy}\) (其中 \(x \in  X\) 且 \(y \in  Y\) )得到的随机二分图。设 \(\epsilon\) 为正实数。证明:几乎必然地:
+\end{tcolorbox}
+
+a) \(\left| {d\left( {X,Y}\right)  - p}\right|  \leq  \epsilon\)
+
+b)(X, Y)is a regular pair (as defined in Section 12.4).
+
+\begin{tcolorbox}
+b)(X, Y)构成正则对(定义见第12.4节)。
+\end{tcolorbox}
+
+
+    
+\end{comment}
+\section{Evolution of Random Graphs【随机图的演化】}
+
+\section*{THRESHOLD FUNCTIONS}
+
+\begin{tcolorbox}
+\section*{阈值函数}
+\end{tcolorbox}
+
+We have seen that the behaviour of a random graph \(G \in  {\mathcal{G}}_{n,p}\) changes abruptly at the threshold \(p = {n}^{-1}\) : if \(p \ll  {n}^{-1}\) , then \(G\) almost surely has no triangles, whereas if \(p \gg  {n}^{-1}\) , then \(G\) almost surely has at least one triangle. The function \({n}^{-1}\) is called a threshold function for the property of containing a triangle. More generally, if \(\mathbf{P}\) is any monotone property of graphs (one which is preserved when edges are added), a threshold function for \(\mathbf{P}\) is a function \(f\left( n\right)\) such that:
+
+\begin{tcolorbox}
+我们观察到随机图 \(G \in  {\mathcal{G}}_{n,p}\) 在阈值 \(p = {n}^{-1}\) 处会发生突变:若 \(p \ll  {n}^{-1}\) ，则 \(G\) 几乎必然不包含三角形；而若 \(p \gg  {n}^{-1}\) ，则 \(G\) 几乎必然至少存在一个三角形。函数 \({n}^{-1}\) 被称为包含三角形性质的阈值函数。更一般地，若 \(\mathbf{P}\) 是图的任意单调性质(添加边时保持的性质)，则 \(\mathbf{P}\) 的阈值函数是满足以下条件的函数 \(f\left( n\right)\) :
+\end{tcolorbox}
+
+\(\vartriangleright\) if \(p \ll  f\left( n\right)\) , then \(G \in  {\mathcal{G}}_{n,p}\) almost surely does not have \(\mathbf{P}\) ,
+
+\begin{tcolorbox}
+\(\vartriangleright\) 若 \(p \ll  f\left( n\right)\) ，则 \(G \in  {\mathcal{G}}_{n,p}\) 几乎必然不具有 \(\mathbf{P}\) ；
+\end{tcolorbox}
+
+\(\vartriangleright\) if \(p \gg  f\left( n\right)\) , then \(G \in  {\mathcal{G}}_{n,p}\) almost surely has \(\mathbf{P}\) .
+
+\begin{tcolorbox}
+\(\vartriangleright\) 若 \(p \gg  f\left( n\right)\) ，则 \(G \in  {\mathcal{G}}_{n,p}\) 几乎必然具有 \(\mathbf{P}\) 。
+\end{tcolorbox}
+
+Note that we say ’ \(a\) threshold function’, and not ’the threshold function’. This is because the function is not unique. For example, \({10}^{10}{n}^{-1}\) and \({n}^{-1} + {n}^{-2}\) are also threshold functions for the property of containing a triangle.
+
+\begin{tcolorbox}
+注意我们称其为' \(a\) 阈值函数'而非'该阈值函数'，因为该函数不唯一。例如 \({10}^{10}{n}^{-1}\) 和 \({n}^{-1} + {n}^{-2}\) 也是包含三角形性质的阈值函数。
+\end{tcolorbox}
+
+\section*{BALANCED GRAPHS}
+
+\begin{tcolorbox}
+\section*{平衡图}
+\end{tcolorbox}
+
+It turns out that every monotone property of graphs has a threshold function (Exercise 13.4.1). For instance, if \(F\) is a fixed graph, there is a threshold function for the property of containing a copy of \(F\) as a subgraph. We determine such a function in the special case where \(F\) is balanced, that is, where the average degrees of the proper subgraphs of \(F\) do not exceed the average degree \(d\left( F\right)  = {2e}\left( F\right) /v\left( F\right)\) of the graph \(F\) itself. Balanced graphs can be recognized in polynomial time (see Exercise 21.4.5 and its hint). They include trees and regular graphs (for instance, cycles and complete graphs).
+
+\begin{tcolorbox}
+事实证明，图的每个单调性质都存在一个阈值函数(练习13.4.1)。例如，若 \(F\) 是固定图，则存在一个描述包含 \(F\) 作为子图性质的阈值函数。我们将在 \(F\) 为平衡图(即其真子图的平均度不超过图 \(F\) 自身的平均度 \(d\left( F\right)  = {2e}\left( F\right) /v\left( F\right)\) )的特殊情况下确定该函数。平衡图可在多项式时间内被识别(参见练习21.4.5及其提示)，包括树和正则图(如环和完全图)。
+\end{tcolorbox}
+
+The following theorem is due to Erdős and Rényi (1960). As in the case of triangles, the proof relies on both Markov's Inequality and Chebyshev's Inequality.
+
+\begin{tcolorbox}
+该定理由Erdős和Rényi(1960)提出。与三角形情形类似，证明同时运用了马尔可夫不等式和切比雪夫不等式。
+\end{tcolorbox}
+
+Theorem 13.11 Let \(F\) be a nonempty balanced graph with \(k\) vertices and \(l\) edges. Then \({n}^{-k/l}\) is a threshold function for the property of containing \(F\) as a subgraph.
+
+\begin{tcolorbox}
+定理13.11 设 \(F\) 是具有 \(k\) 个顶点和 \(l\) 条边的非空平衡图，则 \({n}^{-k/l}\) 是描述包含 \(F\) 作为子图性质的阈值函数。
+\end{tcolorbox}
+
+Proof Let \(G \in  {\mathcal{G}}_{n,p}\) . For each \(k\) -subset \(S\) of \(V\) , let \({A}_{S}\) be the event that \(G\left\lbrack  S\right\rbrack\) contains a copy of \(F\) , and let \({X}_{S}\) be the indicator random variable for \({A}_{S}\) . Set
+
+\begin{tcolorbox}
+证明 令 \(G \in  {\mathcal{G}}_{n,p}\) 。对 \(V\) 的每个 \(k\) 元子集 \(S\) ，设 \({A}_{S}\) 为 \(G\left\lbrack  S\right\rbrack\) 包含 \(F\) 副本的事件， \({X}_{S}\) 为 \({A}_{S}\) 的指示随机变量。定义
+\end{tcolorbox}
+
+\[
+X \mathrel{\text{ := }} \sum \left\{  {{X}_{S} : S \subseteq  V,\left| S\right|  = k}\right\}
+\]
+
+so that \(X\) is the number of \(k\) -subsets which span copies of \(F\) , and thus is no greater than the total number of copies of \(F\) in \(G\) .
+
+\begin{tcolorbox}
+因此 \(X\) 是生成 \(F\) 副本的 \(k\) 元子集数量，故不超过 \(G\) 中 \(F\) 副本总数。
+\end{tcolorbox}
+
+We first bound the expectation of \(X\) . Consider a \(k\) -subset \(S\) of \(V\) . If \(G\left\lbrack  S\right\rbrack\) contains a copy of \(F\) , there is a bijection \(f : V\left( F\right)  \rightarrow  S\) such that \(f\left( u\right) f\left( v\right)\) is an edge of \(G\left\lbrack  S\right\rbrack\) whenever \({uv}\) is an edge of \(F\) . The probability that all these \(l\) edges \(f\left( u\right) f\left( v\right)\) are present in \(G\left\lbrack  S\right\rbrack\) is \({p}^{l}\) . Thus \(E\left( {X}_{S}\right)  = P\left( {A}_{S}\right)  \geq  {p}^{l}\) . On the other hand, because there are \(k\) ! bijections \(f : V\left( F\right)  \rightarrow  S\) , hence \(k\) ! possible copies of \(F\) in \(G\left\lbrack  S\right\rbrack\) in all, \(E\left( {X}_{S}\right)  \leq  k!{p}^{l}\) . (The inequality arises here because copies of \(F\) in \(G\left\lbrack  S\right\rbrack\) may have edges in common, so are not independent.) By linearity of expectation and Exercise 13.2.1a, it follows that
+
+\begin{tcolorbox}
+首先界定 \(X\) 的期望。考虑 \(V\) 的 \(k\) 元子集 \(S\) 。若 \(G\left\lbrack  S\right\rbrack\) 包含 \(F\) 的副本，则存在双射 \(f : V\left( F\right)  \rightarrow  S\) 使得当 \({uv}\) 是 \(F\) 的边时， \(f\left( u\right) f\left( v\right)\) 是 \(G\left\lbrack  S\right\rbrack\) 的边。所有这些 \(l\) 条边 \(f\left( u\right) f\left( v\right)\) 存在于 \(G\left\lbrack  S\right\rbrack\) 的概率为 \({p}^{l}\) 。因此 \(E\left( {X}_{S}\right)  = P\left( {A}_{S}\right)  \geq  {p}^{l}\) 。另一方面，因存在 \(k\) !种双射 \(f : V\left( F\right)  \rightarrow  S\) ，故 \(G\left\lbrack  S\right\rbrack\) 中 \(F\) 的副本总数有 \(k\) !种可能， \(E\left( {X}_{S}\right)  \leq  k!{p}^{l}\) (不等式源于 \(G\left\lbrack  S\right\rbrack\) 中 \(F\) 的副本可能共享边，故不独立)。根据期望线性性质及练习13.2.1a可得
+\end{tcolorbox}
+
+\[
+\frac{{n}^{k}{p}^{l}}{{k}^{k}} \leq  \left( \begin{array}{l} n \\  k \end{array}\right) {p}^{l} \leq  E\left( X\right)  \leq  \left( \begin{array}{l} n \\  k \end{array}\right) k!{p}^{l} < {n}^{k}{p}^{l} \tag{13.13}
+\]
+
+If \(p \ll  {n}^{-k/l}\) , then \(E\left( X\right)  < {n}^{k}{p}^{l} \rightarrow  0\) as \(n \rightarrow  \infty\) and, by Markov’s Inequality, \(G\) almost surely contains no copy of \(F\) .
+
+\begin{tcolorbox}
+若 \(p \ll  {n}^{-k/l}\) ，则当 \(n \rightarrow  \infty\) 时 \(E\left( X\right)  < {n}^{k}{p}^{l} \rightarrow  0\) ，由马尔可夫不等式可知 \(G\) 几乎必然不包含 \(F\) 的副本。
+\end{tcolorbox}
+
+We now bound the variance of \(X\) with the aid of (13.8). As before, the value of \(C\left( {{X}_{S},{X}_{T}}\right)\) depends only on \(\left| {S \cap  T}\right|\) . If \(\left| {S \cap  T}\right|  = 0\) or \(\left| {S \cap  T}\right|  = 1\) , then again \(C\left( {{X}_{S},{X}_{T}}\right)  = 0\) . If \(\left| {S \cap  T}\right|  = i\) , where \(2 \leq  i \leq  k - 1\) , then each copy \({F}_{S}\) of \(F\) in \(G\left\lbrack  S\right\rbrack\) meets each copy \({F}_{T}\) of \(F\) in \(G\left\lbrack  T\right\rbrack\) in \(i\) vertices. Because \(F\) is balanced, the intersection \({F}_{S} \cap  {F}_{T}\) of these two copies of \(F\) has at most \({il}/k\) edges, so their union \({F}_{S} \cup  {F}_{T}\) has at least \({2l} - \left( {{il}/k}\right)\) edges. The probability that both copies are present in \(G\) is therefore at most \({p}^{{2l} - \left( {{il}/k}\right) }\) . Because there are \(k\) ! possible copies \({F}_{S}\) of \(F\) in \(G\left\lbrack  S\right\rbrack\) and \(k\) ! possible copies \({F}_{T}\) of \(F\) in \(G\left\lbrack  T\right\rbrack\) ,
+
+\begin{tcolorbox}
+现在借助(13.8)式界定 \(X\) 的方差。如前所述， \(C\left( {{X}_{S},{X}_{T}}\right)\) 的值仅取决于 \(\left| {S \cap  T}\right|\) 。若 \(\left| {S \cap  T}\right|  = 0\) 或 \(\left| {S \cap  T}\right|  = 1\) ，则再次 \(C\left( {{X}_{S},{X}_{T}}\right)  = 0\) 。当 \(\left| {S \cap  T}\right|  = i\) 且 \(2 \leq  i \leq  k - 1\) 时， \(G\left\lbrack  S\right\rbrack\) 中 \(F\) 的每个副本 \({F}_{S}\) 与 \(G\left\lbrack  T\right\rbrack\) 中 \(F\) 的每个副本 \({F}_{T}\) 会在 \(i\) 个顶点处相交。由于 \(F\) 是平衡的，这两个 \(F\) 副本的交集 \({F}_{S} \cap  {F}_{T}\) 至多包含条边，故其并集 \({F}_{S} \cup  {F}_{T}\) 至少有条边。因此这两个副本同时存在于的概率至多为。鉴于 \(G\left\lbrack  S\right\rbrack\) 中存在!个可能的 \(F\) 副本 \({F}_{S}\) ，且 \(G\left\lbrack  T\right\rbrack\) 中存在!个可能的 \(F\) 副本，
+\end{tcolorbox}
+
+\[
+C\left( {{X}_{S},{X}_{T}}\right)  \leq  E\left( {{X}_{S}{X}_{T}}\right)  = P\left( {{A}_{S} \cap  {A}_{T}}\right)  \leq  {\left( k!\right) }^{2}{p}^{{2l} - \left( {{il}/k}\right) }
+\]
+
+Altogether, there are \(\left( \begin{array}{l} n \\  k \end{array}\right) \left( \begin{array}{l} n - k \\  k - i \end{array}\right)\) pairs(S, T)of \(k\) -subsets with \(\left| {S \cap  T}\right|  = i\) . Since \(\left( \begin{array}{l} n \\  k \end{array}\right)  \leq  {n}^{k}\) and \(\left( \begin{matrix} n - k \\  k - i \end{matrix}\right)  \leq  {n}^{k - i}\)
+
+\begin{tcolorbox}
+总计存在 \(\left( \begin{array}{l} n \\  k \end{array}\right) \left( \begin{array}{l} n - k \\  k - i \end{array}\right)\) 对满足 \(\left| {S \cap  T}\right|  = i\) 的 \(k\) -子集(S, T)。由于 \(\left( \begin{array}{l} n \\  k \end{array}\right)  \leq  {n}^{k}\) 和 \(\left( \begin{matrix} n - k \\  k - i \end{matrix}\right)  \leq  {n}^{k - i}\)
+\end{tcolorbox}
+
+\[
+\mathop{\sum }\limits_{{S \neq  T}}C\left( {{X}_{S},{X}_{T}}\right)  \leq  \mathop{\sum }\limits_{{i = 2}}^{{k - 1}}{n}^{{2k} - i}{\left( k!\right) }^{2}{p}^{{2l} - \left( {{il}/k}\right) } = {\left( k!\right) }^{2}\mathop{\sum }\limits_{{i = 2}}^{{k - 1}}{\left( {n}^{k}{p}^{l}\right) }^{2}{\left( n{p}^{l/k}\right) }^{-i} \tag{13.14}
+\]
+
+If \(p \gg  {n}^{-k/l}\) , then \({\left( n{p}^{l/k}\right) }^{-i} \rightarrow  0\) for \(i \geq  1\) . Moreover, by (13.13), \(E\left( X\right)  \geq\)  \({n}^{k}{p}^{l}/{k}^{k} \rightarrow  \infty\) as \(n \rightarrow  \infty\) . Thus \(E\left( X\right)  \ll  {E}^{2}\left( X\right)\) and \({\left( {n}^{k}{p}^{l}\right) }^{2} \leq  {k}^{2k}{E}^{2}\left( X\right)\) . Inequalities (13.8) and (13.14) now yield:
+
+\begin{tcolorbox}
+若 \(p \gg  {n}^{-k/l}\) ，则当 \(i \geq  1\) 时 \({\left( n{p}^{l/k}\right) }^{-i} \rightarrow  0\) 。此外根据(13.13)式，当 \(n \rightarrow  \infty\) 时 \(E\left( X\right)  \geq\)  \({n}^{k}{p}^{l}/{k}^{k} \rightarrow  \infty\) 。因此 \(E\left( X\right)  \ll  {E}^{2}\left( X\right)\) 且 \({\left( {n}^{k}{p}^{l}\right) }^{2} \leq  {k}^{2k}{E}^{2}\left( X\right)\) 。结合不等式(13.8)和(13.14)可得:
+\end{tcolorbox}
+
+\[
+V\left( X\right)  \leq  E\left( X\right)  + \mathop{\sum }\limits_{{S \neq  T}}C\left( {{X}_{S},{X}_{T}}\right)  \ll  {E}^{2}\left( X\right)
+\]
+
+Applying Corollary 13.8, we conclude that the random graph \(G\) almost surely contains a copy of \(F\) .
+
+\begin{tcolorbox}
+应用推论13.8，可得出结论:随机图 \(G\) 几乎必然包含 \(F\) 的副本。
+\end{tcolorbox}
+
+\section*{THE GIANT COMPONENT}
+
+\begin{tcolorbox}
+\section*{巨连通分支}
+\end{tcolorbox}
+
+Erdős and Rényi (1960) showed that as the probability \(p \mathrel{\text{ := }} p\left( n\right)\) increases (while \(n\) stays fixed), a typical random graph \(G \in  {\mathcal{G}}_{n,p}\) passes through a number of critical phases during which its structure changes abruptly. Besides being very interesting in itself, an understanding of this behaviour can be of great help when applying the probabilistic method. We are content here to give a broad description of the phenomenon without entering into the intricate technical details.
+
+\begin{tcolorbox}
+Erdős和Rényi(1960)证明:当概率 \(p \mathrel{\text{ := }} p\left( n\right)\) 增大( \(n\) 保持不变)时，典型随机图 \(G \in  {\mathcal{G}}_{n,p}\) 会经历若干关键阶段，其结构会发生突变。理解这种行为不仅本身极具意义，在应用概率方法时也大有裨益。本文仅对这一现象进行宏观描述，不深入复杂的技术细节。
+\end{tcolorbox}
+
+Choosing \(F\) to be a tree on \(k\) vertices in Theorem 13.11, we see that \({n}^{-k/\left( {k - 1}\right) }\) is a threshold function for \(G\) to contain such a tree. Because the number of non-isomorphic trees on \(k\) vertices is certainly less than \({k}^{k - 2}\) (the number of labelled trees, Theorem 4.8), this implies that when \(p \ll  {n}^{-k/\left( {k - 1}\right) },G\) has no component on \(k\) or more vertices (as such a component would contain a tree on \(k\) vertices), but when \(p \gg  {n}^{-k/\left( {k - 1}\right) },G\) has such components. Moreover, these components are trees because, again by Theorem 13.11, cycles only appear at the threshold \(p = 1/n\) . Therefore, at \(p = {n}^{-k/\left( {k - 1}\right) },G\) is a forest all of whose components have at most \(k\) vertices. These components become larger and larger as \(k\) increases. By a more sophisticated probabilistic analysis using branching processes, one can show that when \(p = c/n\) with \(c < 1\) , the largest component of \(G\) has size roughly \(\log n\) , whereas at \(p = 1/n\) it already has size about \({n}^{2/3}\) , and there are many components of this size. When \(p = c/n\) with \(c > 1\) , another major transformation takes place, with the emergence of a ’giant component’ containing a positive fraction of all \(n\) vertices. This dramatic change at the threshold \(p = 1/n\) is referred to variously as the Double Jump or the Big Bang.
+
+\begin{tcolorbox}
+在定理13.11中选择 \(F\) 作为具有 \(k\) 个顶点的树时，我们发现 \({n}^{-k/\left( {k - 1}\right) }\) 是 \(G\) 包含此类树的阈值函数。由于 \(k\) 个顶点上的非同构树数量必然小于 \({k}^{k - 2}\) (标记树的数量，定理4.8)，这意味着当 \(p \ll  {n}^{-k/\left( {k - 1}\right) },G\) 不包含 \(k\) 个或更多顶点的连通分量时(因为这样的分量会包含 \(k\) 个顶点的树)，但当 \(p \gg  {n}^{-k/\left( {k - 1}\right) },G\) 存在此类分量时。此外，这些分量都是树，因为根据定理13.11，循环仅在阈值 \(p = 1/n\) 时出现。因此，在 \(p = {n}^{-k/\left( {k - 1}\right) },G\) 处是一个森林，其所有分量的顶点数最多为 \(k\) 个。随着 \(k\) 增大，这些分量会越来越大。通过使用分支过程进行更复杂的概率分析，可以证明当 \(p = c/n\) 且 \(c < 1\) 时， \(G\) 的最大分量大小约为 \(\log n\) ，而在 \(p = 1/n\) 时其大小已接近 \({n}^{2/3}\) ，并且存在许多此大小的分量。当 \(p = c/n\) 且 \(c > 1\) 时，会发生另一次重大转变，出现包含全部 \(n\) 顶点中正比例的"巨型分量"。阈值 \(p = 1/n\) 处的这一戏剧性变化被称为"双跃迁"或"大爆炸"。
+\end{tcolorbox}
+
+Another remarkable evolution occurs at the threshold \(p = \log n/n\) . At this stage, \(G\) may still have isolated vertices (Exercise 13.4.2). When these disappear, \(G\) becomes connected and then, almost immediately, hamiltonian (see Section 18.5).
+
+\begin{tcolorbox}
+另一个显著演变发生在阈值 \(p = \log n/n\) 处。此时， \(G\) 可能仍存在孤立顶点(练习13.4.2)。当这些消失后， \(G\) 变为连通图，随后几乎立即成为哈密顿图(参见第18.5节)。
+\end{tcolorbox}
+
+For a thorough account of the evolution of random graphs, we refer the reader to Bollobás (2001) or Janson et al. (2000).
+
+\begin{tcolorbox}
+关于随机图演变的全面论述，读者可参考Bollobás(2001年)或Janson等人(2000年)的著作。
+\end{tcolorbox}
+
+\section*{Exercises}
+
+\begin{comment}
+
+\[
+\text{ \_\_\_\_\_㉒━━━━ }
+\]
+
+13.4.1 Let \(\mathbf{P}\) be a monotone property of graphs. Assume that \(\mathbf{P}\) is nontrivial, so that for large \(n,\overline{{K}_{n}}\) does not have \(\mathbf{P}\) whereas \({K}_{n}\) does have \(\mathbf{P}\) .
+
+\begin{tcolorbox}
+13.4.1 设 \(\mathbf{P}\) 是图的单调性质。假设 \(\mathbf{P}\) 是非平凡的，因此对于较大的 \(n,\overline{{K}_{n}}\) ， \(\mathbf{P}\) 不成立，而 \({K}_{n}\) 则成立。
+\end{tcolorbox}
+
+a) Set \(P\left( p\right)  \mathrel{\text{ := }} P\left( {G \in  {G}_{n,p}}\right.\) has \(\left. \mathbf{P}\right)\) .
+
+\begin{tcolorbox}
+a) 设 \(P\left( p\right)  \mathrel{\text{ := }} P\left( {G \in  {G}_{n,p}}\right.\) 具有 \(\left. \mathbf{P}\right)\) 。
+\end{tcolorbox}
+
+i) Show that, for every fixed large \(n,P\left( p\right)\) is a monotone increasing polynomial in \(p\) satisfying \(P\left( 0\right)  = 0\) and \(P\left( 1\right)  = 1\) .
+
+\begin{tcolorbox}
+i) 证明对于每个固定的大 \(n,P\left( p\right)\) ， \(p\) 是单调递增多项式，满足 \(P\left( 0\right)  = 0\) 和 \(P\left( 1\right)  = 1\) 。
+\end{tcolorbox}
+
+ii) Deduce that, for every \(r,0 \leq  r \leq  1\) , there is a \(p,0 \leq  p \leq  1\) , such that \(P\left( p\right)  = r\) .
+
+\begin{tcolorbox}
+ii) 推导出对于每个 \(r,0 \leq  r \leq  1\) ，存在 \(p,0 \leq  p \leq  1\) ，使得 \(P\left( p\right)  = r\) 。
+\end{tcolorbox}
+
+b) Suppose that \(P\left( {G \in  {G}_{n,p}}\right.\) has \(\left. \mathbf{P}\right)  = r\) . Let \({G}_{i} \in  {G}_{n,p}\) be independent members of \({G}_{n,p},1 \leq  i \leq  k\) . Show that:
+
+\begin{tcolorbox}
+b) 假设 \(P\left( {G \in  {G}_{n,p}}\right.\) 具有 \(\left. \mathbf{P}\right)  = r\) 。令 \({G}_{i} \in  {G}_{n,p}\) 是 \({G}_{n,p},1 \leq  i \leq  k\) 的独立成员。证明:
+\end{tcolorbox}
+
+\[
+P\left( {G \in  {G}_{n,{kp}}\text{ has }\mathbf{P}}\right)  \geq  P\left( {{ \cup  }_{i = 1}^{k}{G}_{i}\text{ has }\mathbf{P}}\right)
+\]
+
+\[
+\geq  P\left( {G}_{i}\right. \text{ has }\mathbf{P}\text{ for some }\left. {i,1 \leq  i \leq  k}\right)  = 1 - {\left( 1 - r\right) }^{k}
+\]
+
+c) For large \(n\) , let \(f\left( n\right)\) satisfy \(P\left( {G \in  {G}_{n,f\left( n\right) }\text{ has }\mathbf{P}}\right)  = 1/2\) , and suppose that \(k\left( n\right)\) satisfies \(f\left( n\right) k\left( n\right)  \leq  1\) . Show that:
+
+\begin{tcolorbox}
+c) 对于较大的 \(n\) ，设 \(f\left( n\right)\) 满足 \(P\left( {G \in  {G}_{n,f\left( n\right) }\text{ has }\mathbf{P}}\right)  = 1/2\) ，并假设 \(k\left( n\right)\) 满足 \(f\left( n\right) k\left( n\right)  \leq  1\) 。证明:
+\end{tcolorbox}
+
+\[
+P\left( {G \in  {G}_{n,f\left( n\right) /k\left( n\right) }\text{ has }\mathbf{P}}\right)  \leq  1/k\left( n\right)
+\]
+
+and that
+
+\begin{tcolorbox}
+且
+\end{tcolorbox}
+
+\[
+P\left( {G \in  {G}_{n,f\left( n\right) k\left( n\right) }\text{ has }\mathbf{P}}\right)  \geq  1 - \frac{1}{{2}^{k}}
+\]
+
+d) Conclude that \(f\left( n\right)\) is a threshold function for \(\mathbf{P}\) .
+
+\begin{tcolorbox}
+d) 由此可证 \(f\left( n\right)\) 是 \(\mathbf{P}\) 的阈值函数。
+\end{tcolorbox}
+
+(N. Alon)
+
+13.4.2 Let \(G \in  \mathcal{G}\left( {n,p}\right)\) .
+
+\begin{tcolorbox}
+13.4.2 设 \(G \in  \mathcal{G}\left( {n,p}\right)\) 。
+\end{tcolorbox}
+
+a) Calculate \(E\left( X\right)\) and \(V\left( X\right)\) , where \(X\) is the number of isolated vertices of \(G\) .
+
+\begin{tcolorbox}
+a) 计算 \(E\left( X\right)\) 和 \(V\left( X\right)\) ，其中 \(X\) 表示 \(G\) 的孤立顶点数量。
+\end{tcolorbox}
+
+b) Suppose that \(p = \left( {\log n + f\left( n\right) }\right) /n\) , where \(f\left( n\right)  \rightarrow  \infty\) as \(n \rightarrow  \infty\) . Show that almost surely \(G\) has no isolated vertices.
+
+\begin{tcolorbox}
+b) 假设 \(p = \left( {\log n + f\left( n\right) }\right) /n\) ，其中当 \(n \rightarrow  \infty\) 时 \(f\left( n\right)  \rightarrow  \infty\) 。证明几乎必然地 \(G\) 不存在孤立顶点。
+\end{tcolorbox}
+
+c) Suppose that \(p = \left( {\log n - f\left( n\right) }\right) /n\) , where \(f\left( n\right)  \rightarrow  \infty\) as \(n \rightarrow  \infty\) . Show that almost surely \(G\) has at least one isolated vertex.
+
+\begin{tcolorbox}
+c) 假设 \(p = \left( {\log n - f\left( n\right) }\right) /n\) ，其中当 \(n \rightarrow  \infty\) 时 \(f\left( n\right)  \rightarrow  \infty\) 。证明几乎必然地 \(G\) 至少存在一个孤立顶点。
+\end{tcolorbox}
+
+d) Obtain similar estimates on \(p\) for the nonexistence or existence (almost surely) of vertices of degree one in \(G\) .
+
+\begin{tcolorbox}
+d) 对 \(G\) 中一度顶点的几乎必然不存在性或存在性，推导出关于 \(p\) 的类似估计。
+\end{tcolorbox}
+
+13.4.3 Let \(G \in  \mathcal{G}\left( {n,p}\right)\) .
+
+\begin{tcolorbox}
+13.4.3 设 \(G \in  \mathcal{G}\left( {n,p}\right)\) 。
+\end{tcolorbox}
+
+a) Calculate \(E\left( X\right)\) , where \(X\) is the number of spanning trees of \(G\) .
+
+\begin{tcolorbox}
+a) 计算 \(E\left( X\right)\) ，其中 \(X\) 表示 \(G\) 的生成树数量。
+\end{tcolorbox}
+
+b) Determine a function \(p \mathrel{\text{ := }} p\left( n\right)\) such that \(E\left( X\right)  \rightarrow  \infty\) and \(P\left( {X = 0}\right)  \rightarrow  1\) as \(n \rightarrow  \infty\) .
+
+\begin{tcolorbox}
+b) 确定函数 \(p \mathrel{\text{ := }} p\left( n\right)\) 使得 \(E\left( X\right)  \rightarrow  \infty\) 且当 \(n \rightarrow  \infty\) 时 \(P\left( {X = 0}\right)  \rightarrow  1\) 。
+\end{tcolorbox}
+
+c) Conclude that, for this function \(p\left( n\right) ,{E}^{2}\left( X\right)  \mathrel{\text{ \textbackslash sim  \textbackslash not } } E\left( {X}^{2}\right)\) .
+
+\begin{tcolorbox}
+c) 由此可证，对于该函数 \(p\left( n\right) ,{E}^{2}\left( X\right)  \mathrel{\text{ \textbackslash sim  \textbackslash not } } E\left( {X}^{2}\right)\) 。
+\end{tcolorbox}
+
+
+    
+\end{comment}
+\section{The Local Lemma【局部引理】}
+
+
+In this section, we discuss an important and much used probabilistic tool known as the Local Lemma. In order to motivate it, let us consider the problem of colouring a graph \(G\) in \(k\) colours. We would like to know if \(G\) has a proper \(k\) -colouring. A naive approach would be to randomly colour \(G\) in \(k\) colours and then examine whether this random \(k\) -colouring is a proper colouring. This will be the case if the ends of each edge of \(G\) receive distinct colours. Therefore, if we denote by \({A}_{e}\) the event that the ends of \(e\) are assigned the same colour, we are interested in the probability \(P\left( {{ \cap  }_{e \in  E}\overline{{A}_{e}}}\right)\) that none of these ’bad’ events occurs. If we can show that this probability is positive, we have a proof that \(G\) is \(k\) -colourable.
+
+\begin{tcolorbox}
+本节将讨论一种重要且广泛使用的概率工具——局部引理。为阐明其原理，考虑用 \(k\) 种颜色对图 \(G\) 着色的场景。我们需要判断 \(G\) 是否存在真 \(k\) -着色。一种朴素方法是随机着色后验证是否满足真着色条件，即 \(G\) 的每条边两端颜色相异。若用 \({A}_{e}\) 表示边 \(e\) 两端同色的事件，则我们关注这些"坏"事件都不发生的概率 \(P\left( {{ \cap  }_{e \in  E}\overline{{A}_{e}}}\right)\) 。若该概率为正，即可证明 \(G\) 具有 \(k\) -可着色性。
+\end{tcolorbox}
+
+More generally, let \(\left\{  {{A}_{i} : i \in  N}\right\}\) , be a set of events in a probability space \(\left( {\Omega ,P}\right)\) , where \(N \mathrel{\text{ := }} \{ 1,2,\ldots ,n\}\) . We regard these events as undesirable or ’bad’ events, and are interested in the probability that none of them occurs, namely \(P\left( {{ \cap  }_{i \in  N}\overline{{A}_{i}}}\right)\) . This probability will be positive if the events \({A}_{i}\) are independent and each occurs with probability less than one, because then (see Exercise 13.2.2)
+
+\begin{tcolorbox}
+更一般地，设概率空间 \(\left( {\Omega ,P}\right)\) 中的事件集 \(\left\{  {{A}_{i} : i \in  N}\right\}\) (其中 \(N \mathrel{\text{ := }} \{ 1,2,\ldots ,n\}\) )被视为不良事件。我们关注这些事件均不发生的概率 \(P\left( {{ \cap  }_{i \in  N}\overline{{A}_{i}}}\right)\) 。若事件 \({A}_{i}\) 相互独立且各自发生概率小于1，则该概率为正(参见练习13.2.2)。
+\end{tcolorbox}
+
+\[
+P\left( {{ \cap  }_{i \in  N}\overline{{A}_{i}}}\right)  = \mathop{\prod }\limits_{{i \in  N}}P\left( \overline{{A}_{i}}\right)  = \mathop{\prod }\limits_{{i \in  N}}\left( {1 - P\left( {A}_{i}\right) }\right)  > 0
+\]
+
+Usually, however, the events under consideration are not independent. In the above example, for instance, if \(e,f\) , and \(g\) are the edges of a triangle and \(k \geq  2\) ,
+
+\begin{tcolorbox}
+然而通常情况下，所考虑的事件并非相互独立。例如在上述例子中，若 \(e,f\) 、 \(g\) 是三角形的边且 \(k \geq  2\) ，
+\end{tcolorbox}
+
+\[
+P\left( {{A}_{e} \cap  {A}_{f} \cap  {A}_{g}}\right)  = {k}^{-2} > {k}^{-3} = P\left( {A}_{e}\right) P\left( {A}_{f}\right) P\left( {A}_{g}\right)
+\]
+
+But all is not lost. Erdős and Lovász (1975) showed that the probability \(P\left( {{ \cap  }_{i \in  N}\overline{{A}_{i}}}\right)\) will still be positive provided that the events \({A}_{i}\) occur with low probability and are, to a sufficient extent, independent of one another.
+
+\begin{tcolorbox}
+但并非全无希望。Erdős与Lovász(1975)证明:当事件 \({A}_{i}\) 发生概率较低且彼此具有足够程度的独立性时，概率 \(P\left( {{ \cap  }_{i \in  N}\overline{{A}_{i}}}\right)\) 仍将保持正值。
+\end{tcolorbox}
+
+It is convenient to adopt the following notation. If \(\left\{  {{A}_{i} : i \in  S}\right\}\) is a set of events, we denote their intersection \({ \cap  }_{i \in  S}{A}_{i}\) by \({A}_{S}\) . Using this notation, an event \({A}_{i}\) is independent of a set of events \(\left\{  {{A}_{j} : j \in  J}\right\}\) if, for all subsets \(S\) of \(J\) , \(P\left( {{A}_{i} \cap  {A}_{S}}\right)  = P\left( {A}_{i}\right) P\left( {A}_{S}\right) .\)
+
+\begin{tcolorbox}
+采用以下记法较为便利:若 \(\left\{  {{A}_{i} : i \in  S}\right\}\) 是事件集合，我们将其交集 \({ \cap  }_{i \in  S}{A}_{i}\) 记作 \({A}_{S}\) 。使用此记法，当对于 \(J\) 的所有子集 \(S\) 满足 \(P\left( {{A}_{i} \cap  {A}_{S}}\right)  = P\left( {A}_{i}\right) P\left( {A}_{S}\right) .\) 时，事件 \({A}_{i}\) 独立于事件集 \(\left\{  {{A}_{j} : j \in  J}\right\}\) 。
+\end{tcolorbox}
+
+Theorem 13.12 THE LOCAL LEMMA
+
+\begin{tcolorbox}
+定理13.12 局部引理
+\end{tcolorbox}
+
+Let \({A}_{i},i \in  N\) , be events in a probability space \(\left( {\Omega ,P}\right)\) , and let \({N}_{i},i \in  N\) , be subsets of \(N\) . Suppose that, for all \(i \in  N\) ,
+
+\begin{tcolorbox}
+设 \({A}_{i},i \in  N\) 是概率空间 \(\left( {\Omega ,P}\right)\) 中的事件， \({N}_{i},i \in  N\) 为 \(N\) 的子集。假设对于所有 \(i \in  N\) ，
+\end{tcolorbox}
+
+i) \({A}_{i}\) is independent of the set of events \(\left\{  {{A}_{j} : j \notin  {N}_{i}}\right\}\) ,
+
+\begin{tcolorbox}
+i) \({A}_{i}\) 独立于事件集 \(\left\{  {{A}_{j} : j \notin  {N}_{i}}\right\}\) ；
+\end{tcolorbox}
+
+ii) there exists a real number \({p}_{i}\) such that \(0 < {p}_{i} < 1\) and \(P\left( {A}_{i}\right)  \leq  {p}_{i}\mathop{\prod }\limits_{{j \in  {N}_{i}}}(1 -\)  \(\left. {p}_{j}\right)\) .
+
+\begin{tcolorbox}
+ii) 存在实数 \({p}_{i}\) 使得 \(0 < {p}_{i} < 1\) 且 \(P\left( {A}_{i}\right)  \leq  {p}_{i}\mathop{\prod }\limits_{{j \in  {N}_{i}}}(1 -\)  \(\left. {p}_{j}\right)\) 。
+\end{tcolorbox}
+
+Set \({B}_{i} \mathrel{\text{ := }} \overline{{A}_{i}},i \in  N\) . Then, for any two disjoint subsets \(R\) and \(S\) of \(N\) ,
+
+\begin{tcolorbox}
+令 \({B}_{i} \mathrel{\text{ := }} \overline{{A}_{i}},i \in  N\) 。则对于 \(N\) 的任意两个不相交子集 \(R\) 与 \(S\) ，
+\end{tcolorbox}
+
+\[
+P\left( {{B}_{R} \cap  {B}_{S}}\right)  \geq  P\left( {B}_{R}\right) \mathop{\prod }\limits_{{i \in  S}}\left( {1 - {p}_{i}}\right)  \tag{13.15}
+\]
+
+In particular (when \(R = \varnothing\) and \(S = N\) )
+
+\begin{tcolorbox}
+特别地(当 \(R = \varnothing\) 且 \(S = N\) 时)
+\end{tcolorbox}
+
+\[
+P\left( {{ \cap  }_{i \in  N}\overline{{A}_{i}}}\right)  \geq  \mathop{\prod }\limits_{{i \in  N}}\left( {1 - {p}_{i}}\right)  > 0 \tag{13.16}
+\]
+
+Remark 13.13 When the events \({A}_{i}\) are independent, the quantities \({p}_{i}\) in condition (ii) of the Local Lemma can be regarded as probabilities. When the \({A}_{i}\) are not independent, each such ’probability’ is reduced by a ’compensation factor’ \(\mathop{\prod }\limits_{{j \in  {N}_{i}}}\left( {1 - {p}_{j}}\right)\) , according to the ’probabilities’ \({p}_{j}\) of the events upon which \({A}_{i}\) is dependent.
+
+\begin{tcolorbox}
+注记13.13 当事件 \({A}_{i}\) 相互独立时，局部引理条件(ii)中的量 \({p}_{i}\) 可视为概率值。当 \({A}_{i}\) 不独立时，每个此类"概率"将根据 \({A}_{i}\) 所依赖事件的"概率" \({p}_{j}\) ，通过"补偿因子" \(\mathop{\prod }\limits_{{j \in  {N}_{i}}}\left( {1 - {p}_{j}}\right)\) 进行缩减。
+\end{tcolorbox}
+
+Proof We prove (13.15) by induction with respect to the lexicographic order of the pair \(\left( {\left| {R \cup  S}\right| ,\left| S\right| }\right)\) .
+
+\begin{tcolorbox}
+证明 我们按字典序对 \(\left( {\left| {R \cup  S}\right| ,\left| S\right| }\right)\) 进行归纳来证明(13.15)。
+\end{tcolorbox}
+
+If \(S = \varnothing\) , then \({B}_{S} = \Omega\) and \(\mathop{\prod }\limits_{{i \in  S}}\left( {1 - {p}_{i}}\right)  = 1\) , so
+
+\begin{tcolorbox}
+若 \(S = \varnothing\) ，则 \({B}_{S} = \Omega\) 且 \(\mathop{\prod }\limits_{{i \in  S}}\left( {1 - {p}_{i}}\right)  = 1\) ，故
+\end{tcolorbox}
+
+\[
+P\left( {{B}_{R} \cap  {B}_{S}}\right)  = P\left( {B}_{R}\right)  \geq  P\left( {B}_{R}\right) \mathop{\prod }\limits_{{i \in  S}}\left( {1 - {p}_{i}}\right)
+\]
+
+If \(S = \{ i\}\) , then \({B}_{S} = {B}_{i}\) and \(\mathop{\prod }\limits_{{j \in  S}}\left( {1 - {p}_{j}}\right)  = 1 - {p}_{i}\) . Setting \({R}_{1} \mathrel{\text{ := }} R \smallsetminus  {N}_{i}\) and \({S}_{1} \mathrel{\text{ := }} R \cap  {N}_{i}\) , we have:
+
+\begin{tcolorbox}
+若 \(S = \{ i\}\) ，则 \({B}_{S} = {B}_{i}\) 且 \(\mathop{\prod }\limits_{{j \in  S}}\left( {1 - {p}_{j}}\right)  = 1 - {p}_{i}\) 。设 \({R}_{1} \mathrel{\text{ := }} R \smallsetminus  {N}_{i}\) 且 \({S}_{1} \mathrel{\text{ := }} R \cap  {N}_{i}\) ，可得:
+\end{tcolorbox}
+
+\[
+P\left( {{A}_{i} \cap  {B}_{R}}\right)  \leq  P\left( {{A}_{i} \cap  {B}_{{R}_{1}}}\right)  = P\left( {A}_{i}\right) P\left( {B}_{{R}_{1}}\right)
+\]
+
+By assumption, and the fact that \({S}_{1} \subseteq  {N}_{i}\) ,
+
+\begin{tcolorbox}
+根据假设及 \({S}_{1} \subseteq  {N}_{i}\) 的事实，
+\end{tcolorbox}
+
+\[
+P\left( {A}_{i}\right)  \leq  {p}_{i}\mathop{\prod }\limits_{{j \in  {N}_{i}}}\left( {1 - {p}_{j}}\right)  \leq  {p}_{i}\mathop{\prod }\limits_{{j \in  {S}_{1}}}\left( {1 - {p}_{j}}\right)
+\]
+
+Because \(\left| {R}_{1}\right|  + \left| {S}_{1}\right|  = \left| R\right|  < \left| R\right|  + \left| S\right|\) , we have by induction,
+
+\begin{tcolorbox}
+因为 \(\left| {R}_{1}\right|  + \left| {S}_{1}\right|  = \left| R\right|  < \left| R\right|  + \left| S\right|\) ，根据归纳法可得
+\end{tcolorbox}
+
+\[
+P\left( {B}_{{R}_{1}}\right) \mathop{\prod }\limits_{{j \in  {S}_{1}}}\left( {1 - {p}_{j}}\right)  \leq  P\left( {{B}_{{R}_{1}} \cap  {B}_{{S}_{1}}}\right)
+\]
+
+Therefore,
+
+\begin{tcolorbox}
+因此
+\end{tcolorbox}
+
+\[
+P\left( {{A}_{i} \cap  {B}_{R}}\right)  \leq  {p}_{i}P\left( {{B}_{{R}_{1}} \cap  {B}_{{S}_{1}}}\right)  = {p}_{i}P\left( {B}_{R}\right)
+\]
+
+and so
+
+\begin{tcolorbox}
+故而
+\end{tcolorbox}
+
+\[
+P\left( {{B}_{R} \cap  {B}_{S}}\right)  = P\left( {{B}_{R} \cap  {B}_{i}}\right)  = P\left( {B}_{R}\right)  - P\left( {{A}_{i} \cap  {B}_{R}}\right)
+\]
+
+\[
+\geq  P\left( {B}_{R}\right)  - {p}_{i}P\left( {B}_{R}\right)  = P\left( {B}_{R}\right) \left( {1 - {p}_{i}}\right)
+\]
+
+If \(\left| S\right|  \geq  2\) , we set \({R}_{1} \cup  {S}_{1} \mathrel{\text{ := }} S\) , where \({R}_{1} \cap  {S}_{1} = \varnothing\) and \({R}_{1},{S}_{1} \neq  \varnothing\) . Then
+
+\begin{tcolorbox}
+若 \(\left| S\right|  \geq  2\) ，设 \({R}_{1} \cup  {S}_{1} \mathrel{\text{ := }} S\) ，其中 \({R}_{1} \cap  {S}_{1} = \varnothing\) 且 \({R}_{1},{S}_{1} \neq  \varnothing\) 。则
+\end{tcolorbox}
+
+\[
+P\left( {{B}_{R} \cap  {B}_{S}}\right)  = P\left( {{B}_{R} \cap  {B}_{{R}_{1} \cup  {S}_{1}}}\right)  = P\left( {{B}_{R} \cap  {B}_{{R}_{1}} \cap  {B}_{{S}_{1}}}\right)  = P\left( {{B}_{R \cup  {R}_{1}} \cap  {B}_{{S}_{1}}}\right)
+\]
+
+We now apply induction twice. Because \(\left| {S}_{1}\right|  < \left| S\right|\) ,
+
+\begin{tcolorbox}
+现对 \(\left| {S}_{1}\right|  < \left| S\right|\) 进行双重归纳
+\end{tcolorbox}
+
+\[
+P\left( {{B}_{R \cup  {R}_{1}} \cap  {B}_{{S}_{1}}}\right)  \geq  P\left( {B}_{R \cup  {R}_{1}}\right) \mathop{\prod }\limits_{{i \in  {S}_{1}}}\left( {1 - {p}_{i}}\right)  = P\left( {{B}_{R} \cap  {B}_{{R}_{1}}}\right) \mathop{\prod }\limits_{{i \in  {S}_{1}}}\left( {1 - {p}_{i}}\right)
+\]
+
+and since \(\left| {R \cup  {R}_{1}}\right|  < \left| {R \cup  S}\right|\) ,
+
+\begin{tcolorbox}
+由于 \(\left| {R \cup  {R}_{1}}\right|  < \left| {R \cup  S}\right|\)
+\end{tcolorbox}
+
+\[
+P\left( {{B}_{R} \cap  {B}_{{R}_{1}}}\right)  \geq  P\left( {B}_{R}\right) \mathop{\prod }\limits_{{i \in  {R}_{1}}}\left( {1 - {p}_{i}}\right)
+\]
+
+Therefore
+
+\begin{tcolorbox}
+故
+\end{tcolorbox}
+
+\[
+P\left( {{B}_{R} \cap  {B}_{S}}\right)  \geq  P\left( {B}_{R}\right) \mathop{\prod }\limits_{{i \in  {R}_{1}}}\left( {1 - {p}_{i}}\right) \mathop{\prod }\limits_{{i \in  {S}_{1}}}\left( {1 - {p}_{i}}\right)  = P\left( {B}_{R}\right) \mathop{\prod }\limits_{{i \in  S}}\left( {1 - {p}_{i}}\right)
+\]
+
+Given events \({A}_{i},i \in  N\) , in a probability space, and subsets \({N}_{i}\) of \(N\) such that \({A}_{i}\) is independent of \(\left\{  {{A}_{j} : j \notin  {N}_{i}}\right\}\) , one may form the digraph \(D\) with vertex set \(N\) and arc set \(\left\{  {\left( {i,j}\right)  : i \in  N,j \in  {N}_{i}}\right\}\) . Such a digraph is called a dependency digraph (or, if symmetric, a dependency graph) for \(\left\{  {{A}_{i} : i \in  N}\right\}\) . For instance, in our colouring example the event \({A}_{e}\) is clearly independent of \(\left\{  {{A}_{f} : f}\right.\) nonadjacent to \(\left. e\right\}\) . Thus the line graph of \(G\) is a dependency graph for \(\left\{  {{A}_{e} : e \in  E}\right\}\) . In general, there are many possible choices of dependency digraph (or graph) for a given set of events; usually, however, one natural choice presents itself, as in this illustration.
+
+\begin{tcolorbox}
+给定概率空间中的事件 \({A}_{i},i \in  N\) 及其子集 \({N}_{i}\) (满足 \({A}_{i}\) 独立于 \(\left\{  {{A}_{j} : j \notin  {N}_{i}}\right\}\) )，可构造有向图 \(D\) :顶点集为 \(N\) ，弧集为 \(\left\{  {\left( {i,j}\right)  : i \in  N,j \in  {N}_{i}}\right\}\) 。此有向图称为 \(\left\{  {{A}_{i} : i \in  N}\right\}\) 的依赖有向图(若对称则称依赖图)。例如着色案例中，事件 \({A}_{e}\) 显然独立于与 \(\left. e\right\}\) 不相邻的 \(\left\{  {{A}_{f} : f}\right.\) ，故 \(G\) 的线图即为 \(\left\{  {{A}_{e} : e \in  E}\right\}\) 的依赖图。通常，给定事件集存在多种依赖有向图(或图)选择方案，但如本例所示，往往存在自然选择。
+\end{tcolorbox}
+
+For many applications, the following simpler version of the Local Lemma, in which the probabilities of the events \({A}_{i}\) have a common upper bound, is sufficient. (Here \(e\) denotes the base of natural logarithms.)
+
+\begin{tcolorbox}
+多数应用场景下，采用局部引理的简化版本(要求事件 \({A}_{i}\) 概率有共同上界)即可满足需求。(此处 \(e\) 表示自然对数底数)
+\end{tcolorbox}
+
+Theorem 13.14 The Local Lemma - Symmetric Version
+
+\begin{tcolorbox}
+定理13.14 局部引理-对称形式
+\end{tcolorbox}
+
+Let \({A}_{i},i \in  N\) , be events in a probability space \(\left( {\Omega ,P}\right)\) having a dependency graph with maximum degree \(d\) . Suppose that \(P\left( {A}_{i}\right)  \leq  1/\left( {e\left( {d + 1}\right) }\right) ,i \in  N\) . Then \(P\left( {{ \cap  }_{i \in  N}\overline{{A}_{i}}}\right)  > 0\) .
+
+\begin{tcolorbox}
+设概率空间 \(\left( {\Omega ,P}\right)\) 中的事件 \({A}_{i},i \in  N\) 具有最大度为 \(d\) 的依赖图。若 \(P\left( {A}_{i}\right)  \leq  1/\left( {e\left( {d + 1}\right) }\right) ,i \in  N\) ，则 \(P\left( {{ \cap  }_{i \in  N}\overline{{A}_{i}}}\right)  > 0\) 。
+\end{tcolorbox}
+
+Proof Set \({p}_{i} \mathrel{\text{ := }} p,i \in  N\) , in the Local Lemma. Now set \(p \mathrel{\text{ := }} 1/\left( {d + 1}\right)\) in order to maximize \(p{\left( 1 - p\right) }^{d}\) and apply the inequality \({\left( d/\left( d + 1\right) \right) }^{d} = {\left( 1 - 1/\left( d + 1\right) \right) }^{d} > {e}^{-1}\) . Two-Colourable Hypergraphs
+
+\begin{tcolorbox}
+证 在局部引理中设 \({p}_{i} \mathrel{\text{ := }} p,i \in  N\) 。现取 \(p \mathrel{\text{ := }} 1/\left( {d + 1}\right)\) 使 \(p{\left( 1 - p\right) }^{d}\) 最大化并应用不等式 \({\left( d/\left( d + 1\right) \right) }^{d} = {\left( 1 - 1/\left( d + 1\right) \right) }^{d} > {e}^{-1}\) 。双色超图
+\end{tcolorbox}
+
+Although the proof of the Local Lemma is rather subtle, applying it is frequently a routine matter. We give three examples. Whereas the one below is straightforward (it was, in fact, one of the original applications of the lemma in Erdős and Lovász (1975)), the others require additional ideas.
+
+\begin{tcolorbox}
+尽管局部引理的证明颇为精妙，其应用往往程式化。兹举三例:下述案例直接明了(实为Erdős与Lovász(1975)的原始应用之一)，其余案例则需额外技巧。
+\end{tcolorbox}
+
+Theorem 13.15 Let \(H \mathrel{\text{ := }} \left( {V,\mathcal{F}}\right)\) be a hypergraph in which each edge has at least \(k\) elements and meets at most \(d\) other edges. If \(e\left( {d + 1}\right)  \leq  {2}^{k - 1}\) , then \(H\) is 2- colourable.
+
+\begin{tcolorbox}
+定理13.15 设 \(H \mathrel{\text{ := }} \left( {V,\mathcal{F}}\right)\) 为每条边至少包含 \(k\) 个元素且至多与 \(d\) 条其他边相交的超图。若 \(e\left( {d + 1}\right)  \leq  {2}^{k - 1}\) ，则 \(H\) 具有二色性。
+\end{tcolorbox}
+
+Proof Consider a random 2-colouring of \(V\) . For each edge \(F\) , denote by \({A}_{F}\) the event that \(F\) is monochromatic. Then \(P\left( {A}_{F}\right)  = 2 \cdot  {2}^{-k} = {2}^{1 - k}\) . The result now follows from Theorem 13.14.
+
+\begin{tcolorbox}
+证明 考虑 \(V\) 的随机二着色。对每条边 \(F\) ，用 \({A}_{F}\) 表示该边为单色的事件。则 \(P\left( {A}_{F}\right)  = 2 \cdot  {2}^{-k} = {2}^{1 - k}\) 。根据定理13.14即得结论。
+\end{tcolorbox}
+
+Corollary 13.16 Let \(H \mathrel{\text{ := }} \left( {V,\mathcal{F}}\right)\) be a k-uniform k-regular hypergraph, where \(k \geq  9\) . Then \(H\) is 2-colourable.
+
+\begin{tcolorbox}
+推论13.16 设 \(H \mathrel{\text{ := }} \left( {V,\mathcal{F}}\right)\) 为k-均匀k-正则超图，其中 \(k \geq  9\) 。则 \(H\) 具有二色性。
+\end{tcolorbox}
+
+Proof Set \(d \mathrel{\text{ := }} k\left( {k - 1}\right)\) in Theorem 13.15.
+
+\begin{tcolorbox}
+证明 在定理13.15中取 \(d \mathrel{\text{ := }} k\left( {k - 1}\right)\) 。
+\end{tcolorbox}
+
+\section*{EVEN CYCLES IN DIRECTED GRAPHS}
+
+\begin{tcolorbox}
+\section*{有向图中的偶环}
+\end{tcolorbox}
+
+The disarmingly simple question of which digraphs contain directed cycles of even length turns out to be surprisingly hard to answer. Indeed, it remained open for many years before being settled both by McCuaig (2000) and by Robertson et al. (1999). On the other hand, by a clever application of the Local Lemma, Alon and Linial (1989) showed very easily that all diregular digraphs of sufficiently high degree contain such cycles. (Note that the 3-diregular Koh-Tindell digraph of Figure 1.26a has no directed even cycles.)
+
+\begin{tcolorbox}
+关于哪些有向图包含偶数长度有向环的问题看似简单，实则极难解答。事实上，该问题悬而未决多年，最终由McCuaig(2000年)和Robertson等人(1999年)分别解决。另一方面，Alon和Linial(1989年)通过巧妙应用局部引理，非常简洁地证明了所有足够高阶的正则有向图都包含此类环。(注意图1.26a中3-正则的Koh-Tindell有向图不含任何有向偶环。)
+\end{tcolorbox}
+
+Theorem 13.17 Let \(D\) be a strict \(k\) -diregular digraph, where \(k \geq  8\) . Then \(D\) contains a directed even cycle.
+
+\begin{tcolorbox}
+定理13.17 设 \(D\) 为严格 \(k\) -正则有向图，其中 \(k \geq  8\) 。则 \(D\) 包含有向偶环。
+\end{tcolorbox}
+
+Proof Consider a random 2-colouring \(c\) of \(V\) . For each vertex \(v\) of \(D\) , denote by \({A}_{v}\) the event that \(c\left( u\right)  = c\left( v\right)\) for all \(u \in  {N}^{ + }\left( v\right)\) . For each colour \(i\) , we have \(P\left( {A}_{v}\right)  = P\left( {{A}_{v} \mid  c\left( v\right)  = i}\right)  = {2}^{-d}\) . Thus \({A}_{v}\) is independent of all \({A}_{u}\) such that \(\left( {\{ u\}  \cup  {N}^{ + }\left( u\right) }\right)  \cap  {N}^{ + }\left( v\right)  = \varnothing\) . Setting \(d \mathrel{\text{ := }} {k}^{2}\) in Theorem 13.14, it follows that there is a 2-colouring of \(V\) in which each vertex has an outneighbour of the opposite colour. With respect to this colouring, let \({uPv}\) be a maximal properly 2-coloured directed path, and let \(w\) be an outneighbour of \(v\) of the opposite colour. The directed cycle \({wPvw}\) is then a cycle of even length in \(D\) .
+
+\begin{tcolorbox}
+证明 考虑 \(V\) 的随机二着色 \(c\) 。对 \(D\) 的每个顶点 \(v\) ，用 \({A}_{v}\) 表示该顶点所有 \(u \in  {N}^{ + }\left( v\right)\) 均满足 \(c\left( u\right)  = c\left( v\right)\) 的事件。对每种颜色 \(i\) ，有 \(P\left( {A}_{v}\right)  = P\left( {{A}_{v} \mid  c\left( v\right)  = i}\right)  = {2}^{-d}\) 。因此 \({A}_{v}\) 与所有满足 \(\left( {\{ u\}  \cup  {N}^{ + }\left( u\right) }\right)  \cap  {N}^{ + }\left( v\right)  = \varnothing\) 的 \({A}_{u}\) 独立。在定理13.14中取 \(d \mathrel{\text{ := }} {k}^{2}\) ，可知存在 \(V\) 的二着色使得每个顶点都有异色外邻。在此着色下，设 \({uPv}\) 为极大真二色有向路径， \(w\) 为 \(v\) 的异色外邻。则有向环 \({wPvw}\) 即为 \(D\) 中的偶长度环。
+\end{tcolorbox}
+
+\section*{LINEAR ARBORICITY}
+
+\begin{tcolorbox}
+\section*{线性荫度}
+\end{tcolorbox}
+
+A linear forest in a graph \(G = \left( {V,E}\right)\) is a subgraph each component of which is a path. Particular instances are Hamilton paths and 1-factors. Our aim here is to decompose a graph \(G\) into as few linear forests as possible. This number is called the linear arboricity of \(G\) , denoted \(\operatorname{la}\left( G\right)\) . In the case of a complete graph \({K}_{2n}\) , the linear arboricity is equal to \(n\) , because \({K}_{2n}\) admits a decomposition into Hamilton paths (Exercise 2.4.5). For an arbitrary graph, the linear arboricity is bounded above by the edge chromatic number, the minimum number of 1-factors into which the graph can be decomposed. We show in Chapter 17 that this number is at most \(\Delta  + 1\) for any simple graph \(G\) . On the other hand, a lower bound for the linear arboricity can be obtained very simply, by counting edges. For example, if \(G\) is \({2r}\) -regular, then \(m = {rn}\) and, because no linear forest has more than \(n - 1\)
+
+\begin{tcolorbox}
+图中的线性森林(linear forest) \(G = \left( {V,E}\right)\) 是指每个连通分支均为路径的子图。典型特例包括哈密顿路径(Hamilton paths)和1-因子(1-factors)。本文旨在将图 \(G\) 分解为尽可能少的线性森林，该数量称为图的线性荫度(linear arboricity)，记作 \(\operatorname{la}\left( G\right)\) 。对于完全图 \({K}_{2n}\) ，其线性荫度等于 \(n\) ，因为 \({K}_{2n}\) 可分解为哈密顿路径(习题2.4.5)。对于任意图，线性荫度上界为边色数(edge chromatic number)，即图可分解为1-因子的最小数量。第17章将证明:对于任何简单图 \(G\) ，该数值至多为 \(\Delta  + 1\) 。另一方面，通过边数计算可简单获得线性荫度下界。例如，若 \(G\) 是 \({2r}\) -正则图，则 \(m = {rn}\) ，因为任何线性森林的边数不超过 \(n - 1\)
+\end{tcolorbox}
+
+edges,
+
+\begin{tcolorbox}
+边，
+\end{tcolorbox}
+
+\[
+\operatorname{la}\left( G\right)  \geq  \left\lceil  \frac{rn}{n - 1}\right\rceil   = r + 1 \tag{13.17}
+\]
+
+We shall apply the Local Lemma to show that this lower bound is tight for \({2r}\) - regular graphs of large enough girth. This result, due to Alon (1988), is based on the following lemma.
+
+\begin{tcolorbox}
+我们将应用局部引理(Local Lemma)证明:对于足够大围长的 \({2r}\) -正则图，该下界是紧的。这个由Alon(1988)提出的结论基于以下引理。
+\end{tcolorbox}
+
+Lemma 13.18 Let \(G = \left( {V,E}\right)\) be a simple graph, and let \(\left\{  {{V}_{1},{V}_{2},\ldots ,{V}_{k}}\right\}\) be a partition of \(V\) into \(k\) sets, each of cardinality at least \({2e\Delta }\) . Then there is a stable set \(S\) in \(G\) such that \(\left| {S \cap  {V}_{i}}\right|  = 1,1 \leq  i \leq  k\) .
+
+\begin{tcolorbox}
+引理13.18 设 \(G = \left( {V,E}\right)\) 为简单图， \(\left\{  {{V}_{1},{V}_{2},\ldots ,{V}_{k}}\right\}\) 是将 \(V\) 划分为 \(k\) 个基数不小于 \({2e\Delta }\) 的集合的分割。则存在 \(G\) 中的稳定集 \(S\) 满足 \(\left| {S \cap  {V}_{i}}\right|  = 1,1 \leq  i \leq  k\) 。
+\end{tcolorbox}
+
+Proof By deleting vertices from \(G\) if necessary, we may assume that \(\left| {V}_{i}\right|  = t \mathrel{\text{ := }}\)  \(\lceil {2e\Delta }\rceil ,1 \leq  i \leq  k\) . We select one vertex \({v}_{i}\) at random from each set \({V}_{i},1 \leq  i \leq  k\) , and set \(S \mathrel{\text{ := }} \left\{  {{v}_{1},{v}_{2},\ldots ,{v}_{n}}\right\}\) .
+
+\begin{tcolorbox}
+证明 必要时通过删除 \(G\) 的顶点，可设 \(\left| {V}_{i}\right|  = t \mathrel{\text{ := }}\)  \(\lceil {2e\Delta }\rceil ,1 \leq  i \leq  k\) 。我们从每个集合 \({V}_{i},1 \leq  i \leq  k\) 随机选取一个顶点 \({v}_{i}\) ，并令 \(S \mathrel{\text{ := }} \left\{  {{v}_{1},{v}_{2},\ldots ,{v}_{n}}\right\}\) 。
+\end{tcolorbox}
+
+For an edge \(e\) of \(G\) , let \({A}_{e}\) denote the event that both ends of \(e\) belong to \(S\) . Then \(P\left( {A}_{e}\right)  = 1/{t}^{2}\) for all \(e \in  E\) , and \({A}_{e}\) is dependent only on those events \({A}_{f}\) such that an end of \(f\) lies in the same set \({V}_{i}\) as an end of \(e\) . There are fewer than \({2t\Delta }\) such events. Setting \(d \mathrel{\text{ := }} {2t\Delta } - 1\) in Theorem 13.14, we see that with positive probability the set \(S\) is stable, provided that \(1/{t}^{2} \leq  1/\left( {e2t\Delta }\right)\) ; that is, \(t \geq  {2e\Delta }\) . Because \(t = \lceil {2e\Delta }\rceil\) , we conclude that there does indeed exist such a stable set \(S\) .
+
+\begin{tcolorbox}
+对于 \(G\) 的边 \(e\) ，用 \({A}_{e}\) 表示 \(e\) 两端点均属于 \(S\) 的事件。则对所有 \(e \in  E\) 有 \(P\left( {A}_{e}\right)  = 1/{t}^{2}\) ，且 \({A}_{e}\) 仅与满足 \(f\) 的端点与 \(e\) 的端点同属一个集合 \({V}_{i}\) 的事件 \({A}_{f}\) 相关。此类事件少于 \({2t\Delta }\) 个。在定理13.14中令 \(d \mathrel{\text{ := }} {2t\Delta } - 1\) ，当 \(1/{t}^{2} \leq  1/\left( {e2t\Delta }\right)\) 时，即 \(t \geq  {2e\Delta }\) 时，集合 \(S\) 以正概率为稳定集。由于 \(t = \lceil {2e\Delta }\rceil\) ，故确实存在这样的稳定集 \(S\) 。
+\end{tcolorbox}
+
+Theorem 13.19 Let \(G = \left( {V,E}\right)\) be a simple 2r-regular graph with girth at least \({2e}\left( {{4r} - 2}\right)\) . Then \(\operatorname{la}\left( G\right)  = r + 1\) .
+
+\begin{tcolorbox}
+定理13.19 设 \(G = \left( {V,E}\right)\) 为围长不小于 \({2e}\left( {{4r} - 2}\right)\) 的简单2r-正则图，则 \(\operatorname{la}\left( G\right)  = r + 1\) 。
+\end{tcolorbox}
+
+Proof By (13.17), we must show that \(\operatorname{la}\left( G\right)  \leq  r + 1\) . We make use of the fact that every regular graph of even degree admits a decomposition into 2-factors (see Exercise 16.4.16).
+
+\begin{tcolorbox}
+根据(13.17)式证明，需证得 \(\operatorname{la}\left( G\right)  \leq  r + 1\) 。我们利用每个偶数度正则图均可分解为2-因子(参见习题16.4.16)的性质。
+\end{tcolorbox}
+
+Consider such a decomposition \(\left\{  {{F}_{1},{F}_{2},\ldots ,{F}_{r}}\right\}\) of \(G\) , and let \({C}_{i},1 \leq  i \leq  k\) , be the constituent cycles of these 2-factors. Set \({V}_{i} \mathrel{\text{ := }} E\left( {C}_{i}\right) ,1 \leq  i \leq  k\) . The line graph \(H\) of \(G\) is(4r - 2)-regular. Because \(G\) has girth at least \({2e}\left( {{4r} - 2}\right) ,\left\{  {{V}_{1},{V}_{2},\ldots ,{V}_{k}}\right\}\) is a partition of \(V\left( H\right)\) into \(k\) sets, each of cardinality at least \({2e}\left( {{4r} - 2}\right)\) . Applying Lemma 13.18 to \(H\) , we deduce that \(H\) has a stable set \(S\) meeting each set \({V}_{i}\) in one vertex. The subgraphs \({L}_{i} \mathrel{\text{ := }} {F}_{i} \smallsetminus  M,1 \leq  i \leq  r\) , are therefore linear forests in \(G\) , as is \({L}_{0} \mathrel{\text{ := }} G\left\lbrack  M\right\rbrack\) , so \(\left\{  {{L}_{0},{L}_{1},\ldots ,{L}_{r}}\right\}\) is a decomposition of \(G\) into \(r + 1\) linear forests.
+
+\begin{tcolorbox}
+考虑 \(G\) 的此种分解 \(\left\{  {{F}_{1},{F}_{2},\ldots ,{F}_{r}}\right\}\) ，令 \({C}_{i},1 \leq  i \leq  k\) 为这些2-因子的构成圈。设 \({V}_{i} \mathrel{\text{ := }} E\left( {C}_{i}\right) ,1 \leq  i \leq  k\) 。 \(G\) 的线图 \(H\) 是(4r-2)-正则的。因 \(G\) 的围长至少为 \({2e}\left( {{4r} - 2}\right) ,\left\{  {{V}_{1},{V}_{2},\ldots ,{V}_{k}}\right\}\) ，故 \(V\left( H\right)\) 可划分为 \(k\) 个基数均不小于 \({2e}\left( {{4r} - 2}\right)\) 的集合。对 \(H\) 应用引理13.18，可推得 \(H\) 存在稳定集 \(S\) 与各集合 \({V}_{i}\) 交于单顶点。因此子图 \({L}_{i} \mathrel{\text{ := }} {F}_{i} \smallsetminus  M,1 \leq  i \leq  r\) 在 \(G\) 中为线性森林， \({L}_{0} \mathrel{\text{ := }} G\left\lbrack  M\right\rbrack\) 亦然，故 \(\left\{  {{L}_{0},{L}_{1},\ldots ,{L}_{r}}\right\}\) 构成 \(G\) 分解为 \(r + 1\) 个线性森林的分解。
+\end{tcolorbox}
+
+We present an application of the asymmetric version of the Local Lemma in Chapter 18.
+
+\begin{tcolorbox}
+我们将在第18章展示局部引理非对称版本的应用。
+\end{tcolorbox}
+
+\section*{Exercises}
+
+\begin{comment}
+
+\section*{13.5.1}
+
+a) Suppose that \(e\left( {\left( \begin{array}{l} k \\  2 \end{array}\right) \left( \begin{matrix} n \\  k - 2 \end{matrix}\right)  + 1}\right)  \leq  {2}^{\left( \begin{array}{l} k \\  2 \end{array}\right) } - 1\) . Show that \(r\left( {k,k}\right)  > n\) .
+
+\begin{tcolorbox}
+a) 假设 \(e\left( {\left( \begin{array}{l} k \\  2 \end{array}\right) \left( \begin{matrix} n \\  k - 2 \end{matrix}\right)  + 1}\right)  \leq  {2}^{\left( \begin{array}{l} k \\  2 \end{array}\right) } - 1\) 。证明 \(r\left( {k,k}\right)  > n\) 。
+\end{tcolorbox}
+
+b) Deduce that \(r\left( {k,k}\right)  > {ck}{2}^{\left( {k + 1}\right) /2}\) , where \(c \rightarrow  {e}^{-1}\) as \(k \rightarrow  \infty\) .
+
+\begin{tcolorbox}
+b) 推导得 \(r\left( {k,k}\right)  > {ck}{2}^{\left( {k + 1}\right) /2}\) ，其中 \(c \rightarrow  {e}^{-1}\) 当 \(k \rightarrow  \infty\) 时。
+\end{tcolorbox}
+
+\[
+\text{ \_\_\_\_\_22\_\_\_\_\_ }
+\]
+
+13.5.2 Let \(D\) be a strict digraph with maximum indegree \({\Delta }^{ - }\) and minimum out-degree \({\delta }^{ + }\) . Suppose that \(e\left( {{\Delta }^{ - }{\delta }^{ + } + 1}\right)  \leq  {\left( k/\left( k - 1\right) \right) }^{{\delta }^{ + }}\) . Show that \(D\) contains a directed cycle of length congruent to \(0\left( {\;\operatorname{mod}\;k}\right)\) . (N. ALON AND N. LINIAL)
+
+\begin{tcolorbox}
+13.5.2 设 \(D\) 为最大入度 \({\Delta }^{ - }\) 、最小出度 \({\delta }^{ + }\) 的严格有向图。若 \(e\left( {{\Delta }^{ - }{\delta }^{ + } + 1}\right)  \leq  {\left( k/\left( k - 1\right) \right) }^{{\delta }^{ + }}\) ，证明 \(D\) 包含长度同余于 \(0\left( {\;\operatorname{mod}\;k}\right)\) 的有向环。(N·阿隆与N·林尼阿尔)
+\end{tcolorbox}
+
+
+    
+\end{comment}
+\section{Related Reading【延伸阅读】}
+
+
+\section*{Probabilistic Models}
+
+\begin{tcolorbox}
+\section*{概率模型}
+\end{tcolorbox}
+
+In this chapter, we have focussed on properties of the probability space \({\mathcal{G}}_{n,p}\) , in which each edge is chosen independently with probability \(p\) . We have also encountered the model in which each vertex of a particular graph is chosen independently with a given probability \(p\) . There are several other natural models of random graphs. For instance, one may consider the space \({\mathcal{G}}_{n,m}\) consisting of all labelled graphs on \(n\) vertices and \(m\) edges, each such graph being equiprobable. This is the model studied by Erdős and Rényi (1959, 1960) in their pioneering work on the evolution of random graphs. As might be expected, there is a close connection between the properties of \({\mathcal{G}}_{n,m}\) and \({\mathcal{G}}_{n,p}\) when \(p = m/\left( \begin{array}{l} n \\  2 \end{array}\right)\) . Another much-studied model is that of random \(k\) -regular graphs, introduced by Bollobás (1980).
+
+\begin{tcolorbox}
+本章重点探讨了概率空间 \({\mathcal{G}}_{n,p}\) 的特性，其中每条边以 \(p\) 的概率独立选取。我们还研究了特定图中每个顶点以给定概率 \(p\) 独立选取的模型。随机图还存在其他几种自然模型，例如可考虑由 \(n\) 个顶点和 \(m\) 条边构成的所有标记图组成的空间 \({\mathcal{G}}_{n,m}\) ，其中每个图出现概率均等。这正是Erdős与Rényi(1959,1960)在研究随机图演化时提出的开创性模型。可以预见，当 \(p = m/\left( \begin{array}{l} n \\  2 \end{array}\right)\) 时， \({\mathcal{G}}_{n,m}\) 与 \({\mathcal{G}}_{n,p}\) 的性质存在紧密关联。另一广受研究的模型是Bollobás(1980)提出的随机 \(k\) 正则图。
+\end{tcolorbox}
+
+In discussing the evolution of random graphs, the concept of a graph process is illuminating. Here, one starts with an empty graph on \(n\) vertices, and edges are added one at a time, each potential new edge having the same probability of being chosen. One is then interested in the time (as measured by the number of edges) at which the evolving graph acquires a particular monotone property, such as being connected, or hamiltonian. This is a very fine measure of the evolution of a random graph. It can be shown, for example, that almost surely a graph becomes connected as soon as it loses its last isolated vertex, and becomes hamiltonian as soon as all of its vertices have degree two or more; see Bollobás (2001).
+
+\begin{tcolorbox}
+讨论随机图演化时，图过程的概念颇具启发性。该过程始于 \(n\) 个顶点的空图，每次以等概率添加一条边。研究者关注演化图获得特定单调性质(如连通性或哈密顿性)所需的边数时间。这是衡量随机图演化的精密尺度。例如可以证明，几乎必然地，一个图恰在失去最后一个孤立顶点时连通，并在所有顶点度数达到二时具备哈密顿性(参见Bollobás2001)。
+\end{tcolorbox}
+
+More recently, the Internet, molecular biology, and various other applied areas, have fuelled interest and research into diverse models of random graphs, designed specifically to reflect the particular structures and evolution of such Web graphs, biological networks and random geometric graphs; see, for example, Dousse et al. (2006), Kumar et al. (2000), or Leonardi (2004).
+
+\begin{tcolorbox}
+近年来，互联网、分子生物学等应用领域推动了对新型随机图模型的研究。这些模型专为反映网络图、生物网络和随机几何图的特殊结构与演化规律而设计，相关研究可参阅Dousse等(2006)、Kumar等(2000)及Leonardi(2004)。
+\end{tcolorbox}
+
+\section*{Sharp Threshold Functions}
+
+\begin{tcolorbox}
+\section*{锐阈值函数}
+\end{tcolorbox}
+
+In order to gain a clearer picture of the behaviour of a random graph \(G \in  {\mathcal{G}}_{n,p}\) at a critical threshold such as \(p = \left( {\log n}\right) /n\) , it is common to introduce and study sharper threshold functions. Erdős and Rényi (1960) showed, for example, that if \(p = \left( {\log n + c}\right) /n\) , where \(c \in  \mathbb{R}\) , then the probability that \(G\) is connected tends to \({e}^{-{e}^{-c}}\) as \(n\) tends to infinity. A thorough discussion of sharp threshold functions can be found in Bollobás (2001), Janson et al. (2000), or Palmer (1985).
+
+\begin{tcolorbox}
+为更清晰描述随机图 \(G \in  {\mathcal{G}}_{n,p}\) 在临界阈值(如 \(p = \left( {\log n}\right) /n\) )处的行为，研究者常引入锐阈值函数进行研究。Erdős和Rényi(1960)证明:若 \(p = \left( {\log n + c}\right) /n\) (其中 \(c \in  \mathbb{R}\) )，则当 \(n\) 趋近无穷时， \(G\) 连通概率收敛于 \({e}^{-{e}^{-c}}\) 。关于锐阈值函数的详细论述可参考Bollobás(2001)、Janson等(2000)及Palmer(1985)。
+\end{tcolorbox}
+
+\section*{CONCENTRATION INEQUALITIES}
+
+\begin{tcolorbox}
+\section*{集中不等式}
+\end{tcolorbox}
+
+We have discussed in this chapter the most basic concentration bound, namely Chebyshev's Inequality. Another such bound, Chernoff's Inequality, is described in Exercise 13.3.4. There exist several variants of these bounds, and indeed many further concentration inequalities, each designed to handle a certain class of problems. Azuma's Inequality and Talagrand's Inequality, for instance, are especially useful in connection with colouring problems. We refer the reader to Alon and Spencer (2000) or Molloy and Reed (2002) for the statements of these inequalities and examples of their application.
+
+\begin{tcolorbox}
+本章已讨论最基本的集中界限——切比雪夫不等式。练习13.3.4介绍了切尔诺夫不等式等其他界限。这些不等式存在多种变体及扩展形式，各自适用于特定问题类型。例如Azuma不等式和Talagrand不等式在着色问题中尤为有效，具体表述及应用案例可参阅Alon与Spencer(2000)或Molloy与Reed(2002)。
+\end{tcolorbox}

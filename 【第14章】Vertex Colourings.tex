@@ -1,0 +1,2696 @@
+\section{Chromatic Number【色数】}
+
+Recall that a \(k\) -vertex-colouring, or simply a \(k\) -colouring, of a graph \(G = \left( {V,E}\right)\) is a mapping \(c : V \rightarrow  S\) , where \(S\) is a set of \(k\) colours; thus, a \(k\) -colouring is an assignment of \(k\) colours to the vertices of \(G\) . Usually, the set \(S\) of colours is taken to be \(\{ 1,2,\ldots ,k\}\) . A colouring \(c\) is proper if no two adjacent vertices are assigned the same colour. Only loopless graphs admit proper colourings.
+
+\begin{tcolorbox}
+图 \(G = \left( {V,E}\right)\) 的 \(k\) 顶点着色(简称 \(k\) 着色)是指映射 \(c : V \rightarrow  S\) ，其中 \(S\) 是包含 \(k\) 种颜色的集合；因此， \(k\) 着色是将 \(k\) 种颜色分配给图 \(G\) 各顶点的过程。通常颜色集 \(S\) 取为 \(\{ 1,2,\ldots ,k\}\) 。若相邻顶点均不着相同颜色，则称着色 \(c\) 是正常的。仅无自环图才允许正常着色。
+\end{tcolorbox}
+
+Alternatively, \uline{a \(k\) -colouring may be viewed as a partition \(\left\{  {{V}_{1},{V}_{2},\ldots ,{V}_{k}}\right\}\) of \(V\) , where \({V}_{i}\) denotes the (possibly empty) set of vertices assigned colour \(i\) . The sets \({V}_{i}\) are called the \textbf{colour classes of the colouring}. A proper \(k\) -colouring is then a \(k\) -colouring in which each colour class is a stable set. }In this chapter, we are only concerned with proper colourings. It is convenient, therefore, to refer to a proper colouring as a ’colouring’ and to a proper \(k\) -colouring as a ’ \(k\) -colouring’.
+
+\begin{tcolorbox}
+或者，可以将 \(k\) 着色视为对 \(V\) 的一个划分 \(\left\{  {{V}_{1},{V}_{2},\ldots ,{V}_{k}}\right\}\) ，其中 \({V}_{i}\) 表示被分配颜色 \(i\) 的顶点(可能为空)集合。这些集合 \({V}_{i}\) 称为着色的颜色类。若每个颜色类都是稳定集，则该 \(k\) 着色称为正常着色。本章仅讨论正常着色，因此为简便起见，将正常着色简称为"着色"，将正常 \(k\) 着色简称为" \(k\) 着色"。
+\end{tcolorbox}
+
+A graph is \(k\) -colourable if it has \uline{a \(k\) -colouring. Thus a graph is 1-colourable if and only if it is empty, and 2-colourable if and only if it is bipartite} Clearly, a loopless graph is \(k\) -colourable if and only if its underlying simple graph is \(k\) - colourable. Therefore, in discussing vertex colourings, we restrict our attention to simple graphs.
+
+\begin{tcolorbox}
+若图存在 \(k\) 着色，则称其为 \(k\) 可着色。因此，图是1-可着色的当且仅当其为空图，是2-可着色的当且仅当其为二分图。显然，无环图是 \(k\) 可着色的当且仅当其基础简单图是 \(k\) 可着色的。故在讨论顶点着色时，我们仅需关注简单图。
+\end{tcolorbox}
+
+The minimum \(k\) for which a graph \(G\) is \(k\) -colourable is called its chromatic number, and denoted \(\chi \left( G\right)\) . If \(\chi \left( G\right)  = k\) , the graph \(G\) is said to be \(k\) -chromatic. The triangle, and indeed all odd cycles, are easily seen to be 3-colourable. On the other hand, they are not 2-colourable because they are not bipartite. They therefore have chromatic number three: they are 3-chromatic. A 4-chromatic graph known as the Hajós graph is shown in Figure 14.1. The complete graph \({K}_{n}\) has chromatic number \(n\) because no two vertices can receive the same colour. More generally, every graph \(G\) satisfies the inequality
+
+\begin{tcolorbox}
+使图 \(G\) 可着色的最小 \(k\) 值称为其色数，记作 \(\chi \left( G\right)\) 。若 \(\chi \left( G\right)  = k\) ，则称图 \(G\) 为 \(k\) 色图。三角形及所有奇数环显然都是3-可着色的，但由于它们不是二分图，故不是2-可着色的。因此这些图的色数为3，属于3-色图。图14.1展示了一个称为哈伊诺斯图的4-色图。完全图 \({K}_{n}\) 的色数为 \(n\) ，因为任意两个顶点不可同色。更一般地，任何图 \(G\) 都满足不等式
+\end{tcolorbox}
+
+\[
+\chi  \geq  \frac{n}{\alpha } \tag{14.1}
+\]
+
+because each colour class is a stable set, and therefore has at most \(\alpha\) vertices.
+
+\begin{tcolorbox}
+因为每个颜色类都是稳定集，其顶点数不超过 \(\alpha\) 。
+\end{tcolorbox}
+
+\begin{center}
+\includegraphics[width=0.4\textwidth]{images/bo_d31e24n7aajc738tfcjg_261_540_1125_454_225_0.jpg}
+\end{center}
+\hspace*{3em} 
+
+Fig. 14.1. The Hajós graph: a 4-chromatic graph
+
+\begin{tcolorbox}
+图14.1 哈伊诺斯图:一个4-色图
+\end{tcolorbox}
+
+Colouring problems arise naturally in many practical situations where it is required to partition a set of objects into groups in such a way that the members of each group are mutually compatible according to some criterion. We give two examples of such problems. Others will no doubt occur to the reader.
+
+\begin{tcolorbox}
+着色问题自然出现在许多实际场景中，这些场景需要将对象集合划分成若干组，且每组成员根据特定标准相互兼容。下面给出两个典型实例，读者必能联想到其他案例。
+\end{tcolorbox}
+
+\begin{proposition}{Example 14.1 EXAMINATION SCHEDULING【考试日程安排】}
+
+
+The students at a certain university have annual examinations in all the courses they take. Naturally, examinations in different courses cannot be held concurrently if the courses have students in common. How can all the examinations be organized in as few parallel sessions as possible? To find such a schedule, consider the graph \(G\) whose vertex set is the set of all courses, two courses being joined by an edge if they give rise to a conflict. Clearly, stable sets of \(G\) correspond to conflict-free groups of courses. Thus the required minimum number of parallel sessions is the chromatic number of \(G\) .
+
+\begin{tcolorbox}
+某大学所有修读课程都需进行年度考试。若不同课程有共同选修的学生，则这些课程的考试不能同时举行。如何用最少的并行场次安排所有考试？构建图 \(G\) :顶点集为所有课程，当两门课程存在冲突时用边连接。显然， \(G\) 的稳定集对应无冲突课程组，因此所需最少场次即为 \(G\) 的色数。
+\end{tcolorbox}
+\end{proposition}
+
+\begin{proposition}{Example 14.2 CHEMICAL STORAGE【化学品存储】}
+
+A company manufactures \(n\) chemicals \({C}_{1},{C}_{2},\ldots ,{C}_{n}\) . Certain pairs of these chemicals are incompatible and would cause explosions if brought into contact with each other. As a precautionary measure, the company wishes to divide its warehouse into compartments, and store incompatible chemicals in different compartments. What is the least number of compartments into which the warehouse should be partitioned? We obtain a graph \(G\) on the vertex set \(\left\{  {{v}_{1},{v}_{2},\ldots ,{v}_{n}}\right\}\) by joining two vertices \({v}_{i}\) and \({v}_{j}\) if and only if the chemicals \({C}_{i}\) and \({C}_{j}\) are incompatible. It is easy to see that the least number of compartments into which the warehouse should be partitioned is equal to the chromatic number of \(G\) .
+
+\begin{tcolorbox}
+某公司生产 \(n\) 种化学品 \({C}_{1},{C}_{2},\ldots ,{C}_{n}\) ，其中某些化学品互不相容，接触会导致爆炸。为确保安全，需将仓库划分为若干隔离区，使不相容化学品存储在不同区域。最少需要多少隔离区？构建顶点集为 \(\left\{  {{v}_{1},{v}_{2},\ldots ,{v}_{n}}\right\}\) 的图 \(G\) :当且仅当化学品 \({C}_{i}\) 与 \({C}_{j}\) 不相容时，用边连接顶点 \({v}_{i}\) 和 \({v}_{j}\) 。易见所需最少隔离区数等于 \(G\) 的色数。
+\end{tcolorbox}
+\end{proposition}
+
+If \(H\) is a subgraph of \(G\) and \(G\) is \(k\) -colourable, then so is \(H\) . Thus \(\chi \left( G\right)  \geq  \chi \left( H\right)\) . In particular, if \(G\) contains a copy of the complete graph \({K}_{r}\) , then \(\chi \left( G\right)  \geq  r\) . Therefore, for any graph \(G\) ,
+
+\begin{tcolorbox}
+若 \(H\) 是 \(G\) 的子图且 \(G\) 具有 \(k\) 可着色性，则 \(H\) 亦然。因此 \(\chi \left( G\right)  \geq  \chi \left( H\right)\) 。特别地，若 \(G\) 包含完全图 \({K}_{r}\) 的副本，则 \(\chi \left( G\right)  \geq  r\) 。故对于任意图 \(G\) ，
+\end{tcolorbox}
+
+\[
+\chi  \geq  \omega  \tag{14.2}
+\]
+
+The odd cycles of length five or more, for which \(\omega  = 2\) and \(\chi  = 3\) , show that this bound for the chromatic number is not sharp. More surprisingly, as we show in Section 14.3, there exist graphs with arbitrarily high girth and chromatic number.
+
+\begin{tcolorbox}
+长度为五及以上的奇数环(其中 \(\omega  = 2\) 和 \(\chi  = 3\) )表明该色数上界并非紧确。更惊人的是，如第14.3节所示，存在任意大围长与色数的图。
+\end{tcolorbox}
+
+\section*{A Greedy Colouring Heuristic}
+
+
+
+Because a graph is 2-colourable if and only if it is bipartite, there is a polynomial-time algorithm (for instance, using breadth-first search) for deciding whether a given graph is 2-colourable. In sharp contrast, the problem of 3-colourability is already \(\mathcal{{NP}}\) -complete. It follows that the problem of finding the chromatic number of a graph is \(\mathcal{N}\mathcal{P}\) -hard. In practical situations, one must therefore be content with efficient heuristic procedures which perform reasonably well. The most natural approach is to colour the vertices in a greedy fashion, as follows.
+
+\begin{tcolorbox}
+由于图具有2-可着色性当且仅当其为二分图，故存在多项式时间算法(如广度优先搜索)可判定给定图是否2-可着色。与之形成鲜明对比的是，3-可着色性问题已是 \(\mathcal{{NP}}\) 完全的。由此推知，求图色数问题是 \(\mathcal{N}\mathcal{P}\) 困难的。实际应用中，人们必须满足于表现良好的高效启发式算法，其中最自然的方法是如下贪心策略着色。
+\end{tcolorbox}
+
+\begin{proposition}
+Heuristic 14.3 The Greedy Colouring Heuristic
+
+INPUT: a graph \(G\)
+
+OUTPUT: a colouring of \(G\)
+
+1. Arrange the vertices of \(G\) in a linear order: \({v}_{1},{v}_{2},\ldots ,{v}_{n}\) .
+
+2. Colour the vertices one by one in this order, \textbf{\uline{assigning to \({v}_{i}\) the smallest positive integer not yet assigned to one of its already-coloured neighbours.}}
+
+\end{proposition}
+
+It should be stressed that the number of colours used by this \textbf{\uline{greedy colouring heuristic depends very much on the particular ordering chosen for the vertices. }}For example, if \({K}_{n,n}\) is a complete bipartite graph with parts \(X \mathrel{\text{ := }} \left\{  {{x}_{1},{x}_{2},\ldots ,{x}_{n}}\right\}\) and \(Y \mathrel{\text{ := }} \left\{  {{y}_{1},{y}_{2},\ldots ,{y}_{n}}\right\}\) , then the bipartite graph \(G\left\lbrack  {X,Y}\right\rbrack\) obtained from this graph by deleting the perfect matching \(\left\{  {{x}_{i}{y}_{i} : 1 \leq  i \leq  n}\right\}\) would require \(n\) colours if the vertices were listed in the order \({x}_{1},{y}_{1},{x}_{2},{y}_{2},\ldots ,{x}_{n},{y}_{n}\) . On the other hand, only two colours would be needed if the vertices were presented in the order \(\left\{  {{x}_{1},{x}_{2},\ldots ,{x}_{n},{y}_{1},{y}_{2},\ldots ,{y}_{n}}\right\}\) ; indeed there is always an ordering which yields an optimal colouring (Exercise 14.1.9). The problem is that it is hard to know in advance which orderings will produce optimal colourings.
+
+\begin{tcolorbox}
+需强调的是，该贪心算法使用的颜色数极大程度依赖于顶点排序选择。例如，若 \({K}_{n,n}\) 是部集为 \(X \mathrel{\text{ := }} \left\{  {{x}_{1},{x}_{2},\ldots ,{x}_{n}}\right\}\) 和 \(Y \mathrel{\text{ := }} \left\{  {{y}_{1},{y}_{2},\ldots ,{y}_{n}}\right\}\) 的完全二分图，则删除完美匹配 \(\left\{  {{x}_{i}{y}_{i} : 1 \leq  i \leq  n}\right\}\) 后所得二分图 \(G\left\lbrack  {X,Y}\right\rbrack\) 在顶点按 \({x}_{1},{y}_{1},{x}_{2},{y}_{2},\ldots ,{x}_{n},{y}_{n}\) 顺序排列时需要 \(n\) 种颜色。反之，若按 \(\left\{  {{x}_{1},{x}_{2},\ldots ,{x}_{n},{y}_{1},{y}_{2},\ldots ,{y}_{n}}\right\}\) 顺序排列则仅需两种颜色(事实上总存在能产生最优着色的排序，见习题14.1.9)。问题在于难以预知何种排序能产生最优着色。
+\end{tcolorbox}
+
+Nevertheless, the number of colours used by the greedy heuristic is never greater than \(\Delta  + 1\) , regardless of the order in which the vertices are presented. When a vertex \(v\) is about to be coloured, the number of its neighbours already coloured is clearly no greater than its degree \(d\left( v\right)\) , and this is no greater than the maximum degree, \(\Delta\) . Thus one of the colours \(1,2,\ldots ,\Delta  + 1\) will certainly be available for \(v\) . We conclude that, for any graph \(G\) ,
+
+\begin{tcolorbox}
+然而无论顶点如何排序，贪心算法所用颜色数总不超过 \(\Delta  + 1\) 。当顶点 \(v\) 待着色时，其已着色邻点数不超过其度数 \(d\left( v\right)\) ，亦即不超过最大度数 \(\Delta\) 。因此颜色集 \(1,2,\ldots ,\Delta  + 1\) 中必有 \(v\) 可用的颜色。由此可得:对任意图 \(G\) ，
+\end{tcolorbox}
+
+\[
+\chi  \leq  \Delta  + 1 \tag{14.3}
+\]
+
+In other words, every \(k\) -chromatic graph has a vertex of degree at least \(k - 1\) . In fact, every \(k\) -chromatic graph has at least \(k\) vertices of degree at least \(k - 1\) (Exercise 14.1.3b).
+
+\begin{tcolorbox}
+换言之，每个 \(k\) 色图至少存在一个度数不小于 \(k - 1\) 的顶点。事实上，每个 \(k\) 色图至少有 \(k\) 个度数不小于 \(k - 1\) 的顶点(习题14.1.3b)。
+\end{tcolorbox}
+
+The bound (14.3) on the chromatic number gives essentially no information on how many vertices of each colour there are in a \(\left( {\Delta  + 1}\right)\) -colouring. A far-reaching strengthening of inequality (14.3) was obtained by Hajnal and Szemerédi (1970), who showed that every graph \(G\) admits a balanced \(\left( {\Delta  + 1}\right)\) -colouring, that is, one in which the numbers of vertices of each colour differ by at most one. A shorter proof of this theorem was found by Kierstead and Kostochka (2006).
+
+\begin{tcolorbox}
+关于色数的界(14.3)式几乎无法提供 \(\left( {\Delta  + 1}\right)\) 着色中各颜色顶点数量的信息。Hajnal和Szemerédi(1970)获得了不等式(14.3)的深远强化，他们证明每个图 \(G\) 都存在平衡 \(\left( {\Delta  + 1}\right)\) 着色，即各颜色顶点数相差不超过1的着色。Kierstead与Kostochka(2006)给出了该定理的简明证明。
+\end{tcolorbox}
+
+\section*{Brooks’ Theorem}
+
+
+Although the bound (14.3) on the chromatic number is best possible, being attained by odd cycles and complete graphs, Brooks (1941) showed that these are the only connected graphs for which equality holds.
+
+\begin{tcolorbox}
+尽管色数界(14.3)式可由奇圈和完全图达到最优，但Brooks(1941)证明了这些是唯一使等式成立的连通图。
+\end{tcolorbox}
+
+Our proof of Brooks' Theorem is similar in spirit to one given by Lovász (1975b), but makes essential use of DFS-trees. In particular, we appeal to a result of Chartrand and Kronk (1968), who showed that cycles, complete graphs, and complete bipartite graphs whose parts are of equal size are the only graphs with the property that every DFS-tree is a Hamilton path rooted at one of its ends (see Exercise 6.1.10).
+
+\begin{tcolorbox}
+我们对布鲁克斯定理的证明与Lovász(1975b)的思路相似，但本质性地运用了DFS树。特别地，我们援引了Chartrand和Kronk(1968)的结果:只有圈、完全图及部集大小相等的完全二分图具有"每棵DFS树都是以其端点之一为根的哈密顿路径"的性质(参见练习6.1.10)。
+\end{tcolorbox}
+
+\begin{theorem}{Brooks' Theorem}
+
+If \(G\) is a connected graph, and is neither an odd cycle nor a complete graph, then \(\chi  \leq  \Delta\) .
+\end{theorem}
+\begin{proof}
+
+Proof Suppose first that \(G\) is not regular. Let \(x\) be a vertex of degree \(\delta\) and let \(T\) be a search tree of \(G\) rooted at \(x\) . We colour the vertices with the colours \(1,2,\ldots ,\Delta\) according to the greedy heuristic, selecting at each step a leaf of the subtree of \(T\) induced by the vertices not yet coloured, assigning to it the smallest available colour, and ending with the root \(x\) of \(T\) . When a vertex \(v\) different from \(x\) is about to be coloured, it is adjacent in \(T\) to at least one uncoloured vertex, and so is adjacent in \(G\) to at most \(d\left( v\right)  - 1 \leq  \Delta  - 1\) coloured vertices. It is therefore assigned one of the colours \(1,2,\ldots ,\Delta\) . Finally, when \(x\) is coloured, it, too, is assigned one of the colours \(1,2,\ldots ,\Delta\) , because \(d\left( x\right)  = \delta  \leq  \Delta  - 1\) . The greedy heuristic therefore produces a \(\Delta\) -colouring of \(G\) .
+
+\begin{tcolorbox}
+证明 先设 \(G\) 非正则图。令 \(x\) 为度 \(\delta\) 的顶点， \(T\) 是以 \(x\) 为根的搜索树。采用贪心算法用颜色 \(1,2,\ldots ,\Delta\) 着色:每一步选择 \(T\) 的未着色顶点导出子树中的叶子，赋予最小可用色，最后处理根节点 \(x\) 。当非根顶点 \(v\) 着色时，它在 \(T\) 中至少邻接一个未着色顶点，故在 \(G\) 中至多邻接 \(d\left( v\right)  - 1 \leq  \Delta  - 1\) 个已着色顶点，因而总能使用颜色 \(1,2,\ldots ,\Delta\) 之一。最终根节点 \(x\) 也因 \(d\left( x\right)  = \delta  \leq  \Delta  - 1\) 而获得颜色 \(1,2,\ldots ,\Delta\) 之一，故贪心算法产生 \(G\) 的 \(\Delta\) 着色。
+\end{tcolorbox}
+
+Suppose now that \(G\) is regular. If \(G\) has a cut vertex \(x\) , then \(G = {G}_{1} \cup  {G}_{2}\) , where \({G}_{1}\) and \({G}_{2}\) are connected and \({G}_{1} \cap  {G}_{2} = \{ x\}\) . Because the degree of \(x\) in \({G}_{i}\) is less than \(\Delta \left( G\right)\) , neither subgraph \({G}_{i}\) is regular, so \(\chi \left( {G}_{i}\right)  \leq  \Delta \left( {G}_{i}\right)  = \Delta \left( G\right)\) , \(i = 1,2\) , and \(\chi \left( G\right)  = \max \left\{  {\chi \left( {G}_{1}\right) ,\chi \left( {G}_{2}\right) }\right\}   \leq  \Delta \left( G\right)\) (Exercise 14.1.2). We may assume, therefore, that \(G\) is 2-connected.
+
+\begin{tcolorbox}
+现设 \(G\) 为正则图。若 \(G\) 存在割顶点 \(x\) ，则 \(G = {G}_{1} \cup  {G}_{2}\) ，其中 \({G}_{1}\) 与 \({G}_{2}\) 连通且 \({G}_{1} \cap  {G}_{2} = \{ x\}\) 。由于 \(x\) 在 \({G}_{i}\) 中的度小于 \(\Delta \left( G\right)\) ，子图 \({G}_{i}\) 均非正则，故 \(\chi \left( {G}_{i}\right)  \leq  \Delta \left( {G}_{i}\right)  = \Delta \left( G\right)\) 、 \(i = 1,2\) 且 \(\chi \left( G\right)  = \max \left\{  {\chi \left( {G}_{1}\right) ,\chi \left( {G}_{2}\right) }\right\}   \leq  \Delta \left( G\right)\) (练习14.1.2)。因此可假定 \(G\) 是2-连通图。
+\end{tcolorbox}
+
+If every depth-first search tree of \(G\) is a Hamilton path rooted at one of its ends, then \(G\) is a cycle, a complete graph, or a complete bipartite graph \({K}_{n,n}\) (Exercise 6.1.10). Since, by hypothesis, \(G\) is neither an odd cycle nor a complete graph, \(\chi \left( G\right)  = 2 \leq  \Delta \left( G\right)\) .
+
+\begin{tcolorbox}
+若 \(G\) 的每个深度优先搜索树都是以其一端为根的哈密顿路径，则 \(G\) 必为环、完全图或完全二分图 \({K}_{n,n}\) (习题6.1.10)。根据假设， \(G\) 既非奇环亦非完全图， \(\chi \left( G\right)  = 2 \leq  \Delta \left( G\right)\) 。
+\end{tcolorbox}
+
+Suppose, then, that \(T\) is a depth-first search tree of \(G\) , but not a path. Let \(x\) be a vertex of \(T\) with at least two children, \(y\) and \(z\) . Because \(G\) is 2-connected, both \(G - y\) and \(G - z\) are connected. Thus \(y\) and \(z\) are either leaves of \(T\) or have proper descendants which are joined to ancestors of \(x\) . It follows that \({G}^{\prime } \mathrel{\text{ := }} G - \{ y,z\}\) is connected. Consider a search tree \({T}^{\prime }\) with root \(x\) in \({G}^{\prime }\) . By colouring \(y\) and \(z\) with colour 1, and then the vertices of \({T}^{\prime }\) by the greedy heuristic as above, ending with the root \(x\) , we obtain a \(\Delta\) -colouring of \(G\) .
+
+\begin{tcolorbox}
+假设 \(T\) 是 \(G\) 的深度优先搜索树而非路径。设 \(x\) 为 \(T\) 中至少有两个子节点 \(y\) 和 \(z\) 的顶点。由于 \(G\) 是2-连通的， \(G - y\) 与 \(G - z\) 皆连通。因此 \(y\) 和 \(z\) 要么是 \(T\) 的叶节点，要么存在与 \(x\) 祖先相连的真后代节点。由此可得 \({G}^{\prime } \mathrel{\text{ := }} G - \{ y,z\}\) 连通。考虑 \({G}^{\prime }\) 中以 \(x\) 为根的搜索树 \({T}^{\prime }\) 。将 \(y\) 和 \(z\) 着色为颜色1，再按前述贪心启发式对 \({T}^{\prime }\) 顶点着色(以根节点 \(x\) 结尾)，即可得到 \(G\) 的 \(\Delta\) 着色方案。
+\end{tcolorbox}
+\end{proof}
+
+\section*{COLOURINGS OF DIGRAPHS}
+
+\begin{tcolorbox}
+\section*{有向图的着色}
+\end{tcolorbox}
+
+A (proper) vertex colouring of a digraph \(D\) is simply a vertex colouring of its underlying graph \(G\) , and its chromatic number \(\chi \left( D\right)\) is defined to be the chromatic number \(\chi \left( G\right)\) of \(G\) . Why, then, consider colourings of digraphs? It turns out that the chromatic number of a digraph provides interesting information about its subdigraphs. The following theorem of Gallai (1968a) and Roy (1967) tells us that digraphs with high chromatic number always have long directed paths. It can be viewed as a common generalization of a theorem about chains in posets (see Exercise 2.1.23) and Rédei's Theorem on directed Hamilton paths in tournaments (Theorem 2.3).
+
+\begin{tcolorbox}
+有向图 \(D\) 的(正常)顶点着色即为其基图 \(G\) 的顶点着色，其色数 \(\chi \left( D\right)\) 定义为 \(G\) 的色数 \(\chi \left( G\right)\) 。那么为何要研究有向图着色？因为有向图的色数能揭示其子图的重要特性。Gallai(1968a)与Roy(1967)的定理表明:高色数有向图必含长有向路径。该定理可视为偏序集链定理(见习题2.1.23)和Rédei关于锦标赛中有向哈密顿路径定理(定理2.3)的共同推广。
+\end{tcolorbox}
+
+\begin{theorem}{Theorem 14.5 The GALLAI-ROY THEOREM}
+
+Every digraph \(D\) contains a directed path with \(\chi\) vertices.
+
+\begin{tcolorbox}
+任何有向图 \(D\) 都包含含 \(\chi\) 个顶点的有向路径。
+\end{tcolorbox}
+\end{theorem}
+Proof Let \(k\) be the number of vertices in a longest directed path of \(D\) . Consider a maximal acyclic subdigraph \({D}^{\prime }\) of \(D\) . Because \({D}^{\prime }\) is a subdigraph of \(D\) , each directed path in \({D}^{\prime }\) has at most \(k\) vertices. We \(k\) -colour \(D\) by assigning to vertex \(v\) the colour \(c\left( v\right)\) , where \(c\left( v\right)\) is the number of vertices of a longest directed path in \({D}^{\prime }\) starting at \(v\) . Let us show that this colouring is proper.
+
+\begin{tcolorbox}
+证明 设 \(k\) 为 \(D\) 中最长有向路径的顶点数。取 \(D\) 的极大无环子图 \({D}^{\prime }\) 。因 \({D}^{\prime }\) 是 \(D\) 的子图，其中每条有向路径最多含 \(k\) 个顶点。我们对 \(D\) 进行 \(k\) 着色:令顶点 \(v\) 的颜色 \(c\left( v\right)\) 等于 \({D}^{\prime }\) 中从 \(v\) 出发的最长有向路径顶点数。下面证明此着色方案合法。
+\end{tcolorbox}
+
+Consider any arc(u, v)of \(D\) . If(u, v)is an arc of \({D}^{\prime }\) , let \({vPw}\) be a longest directed \(v\) -path in \({D}^{\prime }\) . Then \(u \notin  V\left( P\right)\) , otherwise \({vPuv}\) would be a directed cycle in \({D}^{\prime }\) . Thus \({uvPw}\) is a directed \(u\) -path in \({D}^{\prime }\) , implying that \(c\left( u\right)  > c\left( v\right)\) .
+
+\begin{tcolorbox}
+考虑 \(D\) 的任意弧(u, v)。若(u, v)属于 \({D}^{\prime }\) ，设 \({vPw}\) 为 \({D}^{\prime }\) 中最长的有向 \(v\) 路径。则 \(u \notin  V\left( P\right)\) ，否则 \({vPuv}\) 将在 \({D}^{\prime }\) 中形成有向环。因此 \({uvPw}\) 是 \({D}^{\prime }\) 中的有向 \(u\) 路径，故 \(c\left( u\right)  > c\left( v\right)\) 。
+\end{tcolorbox}
+
+If(u, v)is not an arc of \({D}^{\prime }\) , then \({D}^{\prime } + \left( {u,v}\right)\) contains a directed cycle, because the subdigraph \({D}^{\prime }\) is maximally acyclic, so \({D}^{\prime }\) contains a directed(v, u)-path \(P\) . Let \(Q\) be a longest directed \(u\) -path in \({D}^{\prime }\) . Because \({D}^{\prime }\) is acyclic, \(V\left( P\right)  \cap  V\left( Q\right)  = \{ u\}\) .
+
+\begin{tcolorbox}
+若(u, v)不是 \({D}^{\prime }\) 的弧，则 \({D}^{\prime } + \left( {u,v}\right)\) 包含有向环，因为子有向图 \({D}^{\prime }\) 是极大无环的，故 \({D}^{\prime }\) 中存在一条有向(v, u)-路径 \(P\) 。设 \(Q\) 为 \({D}^{\prime }\) 中最长的有向 \(u\) -路径。由于 \({D}^{\prime }\) 是无环的， \(V\left( P\right)  \cap  V\left( Q\right)  = \{ u\}\) 。
+\end{tcolorbox}
+
+Thus \({PQ}\) is a directed \(v\) -path in \({D}^{\prime }\) , implying that \(c\left( v\right)  > c\left( u\right)\) . In both cases, \(c\left( u\right)  \neq  c\left( v\right)\) .
+
+\begin{tcolorbox}
+因此 \({PQ}\) 是 \({D}^{\prime }\) 中的一条有向 \(v\) -路径，这意味着 \(c\left( v\right)  > c\left( u\right)\) 。在两种情况下， \(c\left( u\right)  \neq  c\left( v\right)\) 。
+\end{tcolorbox}
+
+\section*{Exercises}
+
+\begin{comment}
+\section*{14.1.1 CHVÁTAL GRAPH}
+
+\begin{tcolorbox}
+\section*{14.1.1 赫瓦塔尔图}
+\end{tcolorbox}
+
+The Chvátal graph, shown in Figure 14.2, is a 4-regular graph of girth four on twelve vertices. Show that this graph is 4-chromatic. (V. Chvátal)
+
+\begin{tcolorbox}
+如图14.2所示的赫瓦塔尔图(Chvátal graph)是十二个顶点上的四正则围长四图。证明该图是4-色图。(V. Chvátal)
+\end{tcolorbox}
+
+\begin{center}
+\includegraphics[width=0.3\textwidth]{images/bo_d31e24n7aajc738tfcjg_265_602_652_331_333_0.jpg}
+\end{center}
+\hspace*{3em} 
+
+Fig. 14.2. The Chvátal graph: a 4-chromatic 4-regular graph of girth four
+
+\begin{tcolorbox}
+图14.2. 赫瓦塔尔图:一个4-色四正则围长四图
+\end{tcolorbox}
+
+\section*{\(\star  \mathbf{{14}.1.2}\) Show that \(\chi \left( G\right)  = \max \{ \chi \left( B\right)  : B\) a block of \(G\}\) .}
+
+\begin{tcolorbox}
+\section*{\(\star  \mathbf{{14}.1.2}\) 证明 \(\chi \left( G\right)  = \max \{ \chi \left( B\right)  : B\) 是 \(G\}\) 的一个块。}
+\end{tcolorbox}
+
+\(\star  {14.1.3}\)
+
+a) In a \(k\) -colouring of a \(k\) -chromatic graph, show that there is a vertex of each colour which is adjacent to vertices of every other colour.
+
+\begin{tcolorbox}
+a) 在 \(k\) -色图的 \(k\) -着色中，证明存在每个颜色的顶点与所有其他颜色的顶点相邻。
+\end{tcolorbox}
+
+b) Deduce that every \(k\) -chromatic graph has at least \(k\) vertices of degree at least \(k - 1\) .
+
+\begin{tcolorbox}
+b) 推导出每个 \(k\) -色图至少有 \(k\) 个度数至少为 \(k - 1\) 的顶点。
+\end{tcolorbox}
+
+14.1.4 Show that \(\chi \left( G\right)  \leq  {k}_{1}{k}_{2}\) if and only if \(G = {G}_{1} + {G}_{2}\) , where \(\chi \left( {G}_{i}\right)  \leq  {k}_{i}\) , \(i = 1,2\) . (S.A. Burr)
+
+\begin{tcolorbox}
+14.1.4 证明 \(\chi \left( G\right)  \leq  {k}_{1}{k}_{2}\) 当且仅当 \(G = {G}_{1} + {G}_{2}\) ，其中 \(\chi \left( {G}_{i}\right)  \leq  {k}_{i}\) ， \(i = 1,2\) 。(S.A. Burr)
+\end{tcolorbox}
+
+14.1.5 \(k\) -DEGENERATE GRAPH
+
+\begin{tcolorbox}
+14.1.5 \(k\) -退化图
+\end{tcolorbox}
+
+A graph is \(k\) -degenerate if it can be reduced to \({K}_{1}\) by repeatedly deleting vertices of degree at most \(k\) .
+
+\begin{tcolorbox}
+若一个图可以通过反复删除最多 \(k\) 度的顶点而缩减为 \({K}_{1}\) ，则称其为 \(k\) -退化图。
+\end{tcolorbox}
+
+a) Show that a graph is \(k\) -degenerate if and only if every subgraph has a vertex of degree at most \(k\) .
+
+\begin{tcolorbox}
+a) 证明一个图是 \(k\) -退化的当且仅当每个子图都有一个度数最多为 \(k\) 的顶点。
+\end{tcolorbox}
+
+b) Characterize the 1-degenerate graphs.
+
+\begin{tcolorbox}
+b) 描述1-退化图的特征。
+\end{tcolorbox}
+
+c) Show that every \(k\) -degenerate graph is \(\left( {k + 1}\right)\) -colourable.
+
+\begin{tcolorbox}
+c) 证明每个 \(k\) -退化图都是 \(\left( {k + 1}\right)\) -可着色的。
+\end{tcolorbox}
+
+d) Using Exercise 14.1.4, deduce that the union of a \(k\) -degenerate graph and an \(\ell\) -degenerate graph is \(\left( {k + 1}\right) \left( {\ell  + 1}\right)\) -colourable.
+
+\begin{tcolorbox}
+d) 利用习题14.1.4，推导出 \(k\) -退化图与 \(\ell\) -退化图的并集是 \(\left( {k + 1}\right) \left( {\ell  + 1}\right)\) -可着色的。
+\end{tcolorbox}
+
+14.1.6 Establish the following bounds on the chromatic number of the Kneser graph \(K{G}_{m,n}\) .
+
+\begin{tcolorbox}
+14.1.6 建立克内瑟图 \(K{G}_{m,n}\) 色数的下列边界。
+\end{tcolorbox}
+
+\[
+\frac{n}{m} \leq  \chi \left( {K{G}_{m,n}}\right)  \leq  n - {2m} + 2
+\]
+
+(Lovász (1978) proved the conjecture of Kneser (1955) that the upper bound is sharp; see, also, Bárány (1978) and Greene (2002).)
+
+\begin{tcolorbox}
+(Lovász (1978) 证明了 Kneser (1955) 的猜想，即该上界是紧的；另见 Bárány (1978) 和 Greene (2002)。)
+\end{tcolorbox}
+
+14.1.7 Show that, for any graph \(G,\chi  \geq  {n}^{2}/\left( {{n}^{2} - {2m}}\right)\) .
+
+\begin{tcolorbox}
+14.1.7 证明对于任意图 \(G,\chi  \geq  {n}^{2}/\left( {{n}^{2} - {2m}}\right)\) 。
+\end{tcolorbox}
+
+14.1.8 Let \(G\) be a graph in which any two odd cycles intersect. Show that:
+
+\begin{tcolorbox}
+14.1.8 设 \(G\) 为任意两个奇圈都相交的图。证明:
+\end{tcolorbox}
+
+a) \(\chi  \leq  5\) ,
+
+b) if \(\chi  = 5\) , then \(G\) contains a copy of \({K}_{5}\) .
+
+\begin{tcolorbox}
+b) 若 \(\chi  = 5\) ，则 \(G\) 包含一个 \({K}_{5}\) 的副本。
+\end{tcolorbox}
+
+14.1.9 Given any graph \(G\) , show that there is an ordering of its vertices such that the greedy heuristic, applied to that ordering, yields a colouring with \(\chi\) colours.
+
+\begin{tcolorbox}
+14.1.9 给定任意图 \(G\) ，证明存在其顶点的一个排序，使得应用贪心启发式于该排序时，会产生一个使用 \(\chi\) 种颜色的着色。
+\end{tcolorbox}
+
+14.1.10 Let \(G\) have degree sequence \(\left( {{d}_{1},{d}_{2},\ldots ,{d}_{n}}\right)\) , where \({d}_{1} \geq  {d}_{2} \geq  \cdots  \geq  {d}_{n}\) .
+
+\begin{tcolorbox}
+14.1.10 设 \(G\) 的度序列为 \(\left( {{d}_{1},{d}_{2},\ldots ,{d}_{n}}\right)\) ，其中 \({d}_{1} \geq  {d}_{2} \geq  \cdots  \geq  {d}_{n}\) 。
+\end{tcolorbox}
+
+a) Using a greedy heuristic, show that \(\chi  \leq  \max \left\{  {\min \left\{  {{d}_{i} + 1,i}\right\}   : 1 \leq  i \leq  n}\right\}\) .
+
+\begin{tcolorbox}
+a) 使用贪心启发式，证明 \(\chi  \leq  \max \left\{  {\min \left\{  {{d}_{i} + 1,i}\right\}   : 1 \leq  i \leq  n}\right\}\) 。
+\end{tcolorbox}
+
+b) Deduce that \(\chi  \leq  \left\lceil  {\left( 2m\right) }^{1/2}\right\rceil\) . (D.J.A. WELSH AND M.B. Powell)
+
+\begin{tcolorbox}
+b) 推导出 \(\chi  \leq  \left\lceil  {\left( 2m\right) }^{1/2}\right\rceil\) 。(D.J.A. WELSH 和 M.B. Powell)
+\end{tcolorbox}
+
+14.1.11
+
+a) Show that \(\chi \left( G\right) \chi \left( \bar{G}\right)  \geq  n\) .
+
+\begin{tcolorbox}
+a) 证明 \(\chi \left( G\right) \chi \left( \bar{G}\right)  \geq  n\) 。
+\end{tcolorbox}
+
+b) Using Exercise 14.1.10, deduce that \(2\sqrt{n} \leq  \chi \left( G\right)  + \chi \left( \bar{G}\right)  \leq  n + 1\) .
+
+\begin{tcolorbox}
+b) 利用习题14.1.10，推导出 \(2\sqrt{n} \leq  \chi \left( G\right)  + \chi \left( \bar{G}\right)  \leq  n + 1\) 。
+\end{tcolorbox}
+
+(E.A. Nordhaus and J.W. Gaddud)
+
+\begin{tcolorbox}
+(E.A. Nordhaus 和 J.W. Gaddud)
+\end{tcolorbox}
+
+14.1.12 Let \(k\) be a positive integer, and let \(G\) be a graph which contains no cycle of length \(1\left( {\;\operatorname{mod}\;k}\right)\) . Show that \(G\) is \(k\) -colourable.
+
+\begin{tcolorbox}
+14.1.12 设 \(k\) 为正整数，且 \(G\) 为不包含长度为 \(1\left( {\;\operatorname{mod}\;k}\right)\) 的圈的图。证明 \(G\) 是 \(k\) 可着色的。
+\end{tcolorbox}
+
+\section*{14.1.13 Catlin Graph}
+
+\begin{tcolorbox}
+\section*{14.1.13 卡特林图}
+\end{tcolorbox}
+
+The composition \(G\left\lbrack  H\right\rbrack\) was defined in Exercise 12.3.9.
+
+\begin{tcolorbox}
+复合 \(G\left\lbrack  H\right\rbrack\) 的定义见习题12.3.9。
+\end{tcolorbox}
+
+a) Show that \(\chi \left( {G\left\lbrack  H\right\rbrack  }\right)  \leq  \chi \left( G\right) \chi \left( H\right)\) , for any two graphs \(G\) and \(H\) .
+
+\begin{tcolorbox}
+a) 证明对于任意两个图 \(G\) 和 \(H\) ，有 \(\chi \left( {G\left\lbrack  H\right\rbrack  }\right)  \leq  \chi \left( G\right) \chi \left( H\right)\) 。
+\end{tcolorbox}
+
+b) The graph \({C}_{5}\left\lbrack  {K}_{3}\right\rbrack\) shown in Figure 14.3 is known as the Catlin graph. Show that \(\chi \left( {{C}_{5}\left\lbrack  {K}_{3}\right\rbrack  }\right)  < \chi \left( {C}_{5}\right) \chi \left( {K}_{3}\right)\) . (P. CATLIN)
+
+\begin{tcolorbox}
+b) 图14.3所示的 \({C}_{5}\left\lbrack  {K}_{3}\right\rbrack\) 被称为卡特林图(Catlin graph)。证明 \(\chi \left( {{C}_{5}\left\lbrack  {K}_{3}\right\rbrack  }\right)  < \chi \left( {C}_{5}\right) \chi \left( {K}_{3}\right)\) 。(P. 卡特琳)
+\end{tcolorbox}
+
+14.1.14 Let \(G\) be the graph \({C}_{5}\left\lbrack  {K}_{n}\right\rbrack\) .
+
+\begin{tcolorbox}
+14.1.14 设 \(G\) 为图 \({C}_{5}\left\lbrack  {K}_{n}\right\rbrack\) 。
+\end{tcolorbox}
+
+a) Show that \(\chi  = \left\lceil  \frac{5n}{2}\right\rceil\) .
+
+\begin{tcolorbox}
+a) 证明 \(\chi  = \left\lceil  \frac{5n}{2}\right\rceil\) 。
+\end{tcolorbox}
+
+b) Deduce that \(\chi  = \lceil \left( {\omega  + \Delta  + 1}\right) /2\rceil\) . (A. Kostochka)
+
+\begin{tcolorbox}
+b) 推导出 \(\chi  = \lceil \left( {\omega  + \Delta  + 1}\right) /2\rceil\) 。(A. 科斯托奇卡)
+\end{tcolorbox}
+
+\(\star  {14.1.15}\)
+
+a) Show that every graph \(G\) has an orientation each of whose induced subdigraphs has a kernel.
+
+\begin{tcolorbox}
+a) 证明每个图 \(G\) 都存在一种定向方式，使得其每个诱导子有向图都具有核。
+\end{tcolorbox}
+
+b) Consider any such orientation \(D\) . Show that \(G\) is \(\left( {{\Delta }^{ + }\left( D\right)  + 1}\right)\) -colourable.
+
+\begin{tcolorbox}
+b) 考虑任意此类定向 \(D\) 。证明 \(G\) 是 \(\left( {{\Delta }^{ + }\left( D\right)  + 1}\right)\) 可着色的。
+\end{tcolorbox}
+
+c) Deduce inequality (14.3).
+
+\begin{tcolorbox}
+c) 推导不等式(14.3)。
+\end{tcolorbox}
+
+\begin{center}
+\includegraphics[width=0.5\textwidth]{images/bo_d31e24n7aajc738tfcjg_267_477_176_578_553_0.jpg}
+\end{center}
+\hspace*{3em} 
+
+Fig. 14.3. The Catlin graph \({C}_{5}\left\lbrack  {K}_{3}\right\rbrack\)
+
+\begin{tcolorbox}
+图14.3. 卡特林图 \({C}_{5}\left\lbrack  {K}_{3}\right\rbrack\)
+\end{tcolorbox}
+
+\section*{14.1.16 The Erdós-Szekeres Theorem}
+
+\begin{tcolorbox}
+\section*{14.1.16 厄尔多斯-塞凯赖斯定理(Erdós-Szekeres Theorem)}
+\end{tcolorbox}
+
+a) Let \(D\) be a digraph with \(\chi  \geq  {kl} + 1\) , and let \(f\) be a real-valued function defined on \(V\) . Show that \(D\) contains either a directed path \(\left( {{u}_{0},{u}_{1},\ldots ,{u}_{k}}\right)\) with \(f\left( {u}_{0}\right)  \leq  f\left( {u}_{1}\right)  \leq  \cdots  \leq  f\left( {u}_{k}\right)\) or a directed path \(\left( {{v}_{0},{v}_{1},\ldots ,{v}_{l}}\right)\) with \(f\left( {v}_{0}\right)  > f\left( {v}_{1}\right)  > \cdots  > f\left( {v}_{l}\right)\) . (V. Chyvátal and J. KomLós)
+
+\begin{tcolorbox}
+a) 设 \(D\) 是有 \(\chi  \geq  {kl} + 1\) 的有向图， \(f\) 是定义在 \(V\) 上的实值函数。证明 \(D\) 包含一个满足 \(f\left( {u}_{0}\right)  \leq  f\left( {u}_{1}\right)  \leq  \cdots  \leq  f\left( {u}_{k}\right)\) 的有向路径 \(\left( {{u}_{0},{u}_{1},\ldots ,{u}_{k}}\right)\) ，或一个满足 \(f\left( {v}_{0}\right)  > f\left( {v}_{1}\right)  > \cdots  > f\left( {v}_{l}\right)\) 的有向路径 \(\left( {{v}_{0},{v}_{1},\ldots ,{v}_{l}}\right)\) 。(V. 奇瓦塔尔与J. 科姆洛斯)
+\end{tcolorbox}
+
+b) Deduce that any sequence of \({kl} + 1\) distinct integers contains either an increasing subsequence of \(k + 1\) terms or a decreasing sequence of \(l + 1\) terms. (P. ERDÖs AND G. Szekeres)
+
+\begin{tcolorbox}
+b) 推导出任何 \({kl} + 1\) 个不同整数组成的序列，要么包含 \(k + 1\) 项的递增子序列，要么包含 \(l + 1\) 项的递减子序列。(P. 厄尔多斯与G. 塞凯赖斯)
+\end{tcolorbox}
+
+14.1.17 Let \(G\) be an undirected graph. Show that
+
+\begin{tcolorbox}
+14.1.17 设 \(G\) 为无向图。证明
+\end{tcolorbox}
+
+\[
+\chi \left( G\right)  = \min \{ \lambda \left( D\right)  : D\text{ an orientation of }G\}
+\]
+
+where \(\lambda \left( D\right)\) denotes the number of vertices in a longest directed path of \(D\) . 14.1.18 Weak Product
+
+\begin{tcolorbox}
+其中 \(\lambda \left( D\right)\) 表示 \(D\) 中最长有向路径的顶点数。14.1.18 弱积
+\end{tcolorbox}
+
+The weak product of graphs \(G\) and \(H\) is the graph \(G \times  H\) with vertex set \(V\left( G\right)  \times\)  \(V\left( H\right)\) and edge set \(\left\{  {\left( {\left( {u,{u}^{\prime }}\right) ,\left( {v,{v}^{\prime }}\right) }\right)  : \left( {u,v}\right)  \in  E\left( G\right) ,\left( {{u}^{\prime },{v}^{\prime }}\right)  \in  E\left( H\right) }\right\}\) . Show that, for any two graphs \(G\) and \(H,\chi \left( {G \times  H}\right)  \leq  \min \{ \chi \left( G\right) ,\chi \left( H\right) \}\) . (S. HEDETNIEMI)
+
+\begin{tcolorbox}
+图 \(G\) 与 \(H\) 的弱积是指顶点集为 \(V\left( G\right)  \times\)  \(V\left( H\right)\) 、边集为 \(\left\{  {\left( {\left( {u,{u}^{\prime }}\right) ,\left( {v,{v}^{\prime }}\right) }\right)  : \left( {u,v}\right)  \in  E\left( G\right) ,\left( {{u}^{\prime },{v}^{\prime }}\right)  \in  E\left( H\right) }\right\}\) 的图 \(G \times  H\) 。证明对于任意两个图 \(G\) 和 \(H,\chi \left( {G \times  H}\right)  \leq  \min \{ \chi \left( G\right) ,\chi \left( H\right) \}\) 。(S. 赫德涅米)
+\end{tcolorbox}
+
+\section*{14.1.19 Chromatic Number of a Hypergraph}
+
+\begin{tcolorbox}
+\section*{14.1.19 超图的色数(Chromatic Number of a Hypergraph)}
+\end{tcolorbox}
+
+The chromatic number \(\chi \left( H\right)\) of a hypergraph \(H \mathrel{\text{ := }} \left( {V,\mathcal{F}}\right)\) is the least number of colours needed to colour its vertices so that no edge of cardinality more than one is monochromatic. (This is one of several ways of defining the chromatic number of a hypergraph; it is often referred to as the weak chromatic number.) Determine the chromatic number of:
+
+\begin{tcolorbox}
+超图 \(H \mathrel{\text{ := }} \left( {V,\mathcal{F}}\right)\) 的色数 \(\chi \left( H\right)\) 是指对其顶点进行着色所需的最少颜色数，要求基数大于1的边均非单色。(这是定义超图色数的多种方式之一，常被称为弱色数。)试确定以下超图的色数:
+\end{tcolorbox}
+
+a) the Fano hypergraph (Figure 1.15a),
+
+\begin{tcolorbox}
+a) 法诺超图(图1.15a)，
+\end{tcolorbox}
+
+b) the Desargues hypergraph (Figure 1.15b).
+
+\begin{tcolorbox}
+b) 德扎格超图(图1.15b)。
+\end{tcolorbox}
+
+14.1.20
+
+a) Show that the Hajós graph (Figure 14.1) is a unit-distance graph.
+
+\begin{tcolorbox}
+a) 证明哈约什图(图14.1)是单位距离图。
+\end{tcolorbox}
+
+(P. O'Donnell has shown that there exists a 4-chromatic unit-distance graph of arbitrary girth.)
+
+\begin{tcolorbox}
+(P·奥唐纳已证明:存在任意围长的4色单位距离图。)
+\end{tcolorbox}
+
+b) Let \(G\) be a unit-distance graph. Show that \(\chi  \leq  7\) by considering a plane hexagonal lattice and finding a suitable 7-face colouring of it.
+
+\begin{tcolorbox}
+b) 设 \(G\) 为单位距离图。通过考虑平面六边形格点并寻找其合适的7面着色，证明 \(\chi  \leq  7\) 。
+\end{tcolorbox}
+
+\begin{center}
+\includegraphics[width=0.3\textwidth]{images/bo_d31e24n7aajc738tfcjg_268_571_490_395_50_0.jpg}
+\end{center}
+\hspace*{3em} 
+
+\section*{14.1.21 Show that:}
+
+\begin{tcolorbox}
+\section*{14.1.21 证明:}
+\end{tcolorbox}
+
+a) if \(\chi \left( G\right)  = {2k}\) , then \(G\) has a bipartite subgraph with at least \({mk}/\left( {{2k} - 1}\right)\) edges,
+
+\begin{tcolorbox}
+a) 若 \(\chi \left( G\right)  = {2k}\) ，则 \(G\) 存在至少含 \({mk}/\left( {{2k} - 1}\right)\) 条边的二分子图，
+\end{tcolorbox}
+
+b) if \(\chi \left( G\right)  = {2k} + 1\) , then \(G\) has a bipartite subgraph with at least \(m\left( {k + 1}\right) /\left( {{2k} + 1}\right)\) edges. (L.D. Andersen, D. Grant and N. Linial)
+
+\begin{tcolorbox}
+b) 若 \(\chi \left( G\right)  = {2k} + 1\) ，则 \(G\) 存在至少含 \(m\left( {k + 1}\right) /\left( {{2k} + 1}\right)\) 条边的二分子图。(L·D·安德森、D·格兰特与N·林尼亚尔)
+\end{tcolorbox}
+
+14.1.22 Let \(G \mathrel{\text{ := }} \left( {V,E}\right)\) be a graph, and let \(f\left( G\right)\) be the number of proper \(k\) - colourings of \(G\) . By applying the inequality of Exercise 13.2.3, show that
+
+\begin{tcolorbox}
+14.1.22 设 \(G \mathrel{\text{ := }} \left( {V,E}\right)\) 为图， \(f\left( G\right)\) 表示 \(G\) 的合法 \(k\) 着色方案数。应用练习13.2.3的不等式证明:
+\end{tcolorbox}
+
+\[
+{k}^{n}\left( {1 - \frac{m}{k}}\right)  \leq  f\left( G\right)  \leq  {k}^{n}\left( {1 - \frac{m}{k + m - 1}}\right)
+\]
+
+14.1.23 Let \(G\) be a 5-regular graph on \({4k}\) vertices, the union of a Hamilton cycle \(C\) and \(k\) disjoint copies \({G}_{1},{G}_{2},\ldots ,{G}_{k}\) of \({K}_{4}\) . Let \(F\) and \({F}^{\prime }\) be the two 1-factors of \(G\) contained in \(C\) , and let \({F}_{i}\) be a 1-factor of \({G}_{i},1 \leq  i \leq  k\) . By combining a 2-vertex colouring of \(F{ \cup  }_{i}{F}_{i}\) with a 2-vertex colouring of \({F}^{\prime }{ \cup  }_{i}{F}_{i}^{\prime }\) , where \({F}_{i}^{\prime }\) is an appropriately chosen 1-factor of \({G}_{i},1 \leq  i \leq  k\) , deduce that \(\chi \left( G\right)  = 4\) .
+
+\begin{tcolorbox}
+14.1.23 设 \(G\) 为 \({4k}\) 个顶点上的5正则图，由哈密顿圈 \(C\) 与 \(k\) 个不相交的 \({K}_{4}\) 副本 \({G}_{1},{G}_{2},\ldots ,{G}_{k}\) 构成。令 \(F\) 和 \({F}^{\prime }\) 为 \(C\) 包含的两个1因子， \({F}_{i}\) 为 \({G}_{i},1 \leq  i \leq  k\) 的1因子。通过将 \(F{ \cup  }_{i}{F}_{i}\) 的2顶点着色与 \({F}^{\prime }{ \cup  }_{i}{F}_{i}^{\prime }\) 的2顶点着色相结合(其中 \({F}_{i}^{\prime }\) 是 \({G}_{i},1 \leq  i \leq  k\) 的适当选择的1因子)，推导出 \(\chi \left( G\right)  = 4\) 。
+\end{tcolorbox}
+
+(N. Alon)
+
+\begin{tcolorbox}
+(N·阿隆)
+\end{tcolorbox}
+
+14.1.24 Let \(G\) be a 3-chromatic graph on \(n\) vertices. Show how to find, in polynomial time, a proper colouring of \(G\) using no more than \(3\sqrt{n}\) colours.
+
+\begin{tcolorbox}
+14.1.24 设 \(G\) 是含 \(n\) 个顶点的3-色图。请说明如何在多项式时间内找到使用不超过 \(3\sqrt{n}\) 种颜色的 \(G\) 的正常着色方案。
+\end{tcolorbox}
+
+(A. Wigderson)
+
+\begin{tcolorbox}
+(A·维格德森)
+\end{tcolorbox}
+
+(Blum and Karger (1997) have described a polynomial-time algorithm for colouring a 3-chromatic graph on \(n\) vertices using \(O\left( {n}^{3/{14}}\right)\) colours.)
+
+\begin{tcolorbox}
+(Blum和Karger于1997年提出了一种多项式时间算法，可为含 \(n\) 个顶点的3-色图进行 \(O\left( {n}^{3/{14}}\right)\) 种颜色的着色。)
+\end{tcolorbox}
+
+14.1.25 Let \(G\) be a simple connected claw-free graph with \(\alpha  \geq  3\) .
+
+\begin{tcolorbox}
+14.1.25 设 \(G\) 是含 \(\alpha  \geq  3\) 的简单连通无爪图。
+\end{tcolorbox}
+
+a) Show that \(\Delta  \leq  4\left( {\omega  - 1}\right)\) by induction on \(n\) , proceeding as follows.
+
+\begin{tcolorbox}
+a) 通过对 \(n\) 进行归纳法证明 \(\Delta  \leq  4\left( {\omega  - 1}\right)\) ，步骤如下。
+\end{tcolorbox}
+
+\(\vartriangleright\) If \(G\) is separable, apply induction.
+
+\begin{tcolorbox}
+\(\vartriangleright\) 若 \(G\) 可分离，应用归纳法。
+\end{tcolorbox}
+
+\begin{itemize}
+\item If \(G\) is 2-connected, let \(x\) be a vertex of degree \(\Delta\) and set \(X \mathrel{\text{ := }} N\left( x\right)  \cup  \{ x\}\) . Show that \(\alpha \left( {G\left\lbrack  X\right\rbrack  }\right)  = 2\) . Deduce that \(Y \mathrel{\text{ := }} V \smallsetminus  X \neq  \varnothing\) .
+\end{itemize}
+
+\begin{tcolorbox}
+\begin{itemize}
+\item 若 \(G\) 是2-连通图，设 \(x\) 为度数为 \(\Delta\) 的顶点，令 \(X \mathrel{\text{ := }} N\left( x\right)  \cup  \{ x\}\) 。证明 \(\alpha \left( {G\left\lbrack  X\right\rbrack  }\right)  = 2\) ，进而推导出 \(Y \mathrel{\text{ := }} V \smallsetminus  X \neq  \varnothing\) 。
+\end{itemize}
+\end{tcolorbox}
+
+\(\vartriangleright\) If \(\alpha \left( {G - v}\right)  \geq  3\) for some \(v \in  Y\) , apply induction.
+
+\begin{tcolorbox}
+\(\vartriangleright\) 若对某个 \(v \in  Y\) 有 \(\alpha \left( {G - v}\right)  \geq  3\) ，则应用归纳法。
+\end{tcolorbox}
+
+If \(\alpha \left( {G - v}\right)  = 2\) for all \(v \in  Y\) , show that \(Y\) consists either of a single vertex or of two nonadjacent vertices.
+
+\begin{tcolorbox}
+若对所有 \(v \in  Y\) 都有 \(\alpha \left( {G - v}\right)  = 2\) ，证明 \(Y\) 要么是单个顶点，要么是两个不相邻的顶点。
+\end{tcolorbox}
+
+\(\vartriangleright\) Show that, in the former case, \(N\left( x\right)\) is the union of four cliques, and in the latter case, the union of two cliques.
+
+\begin{tcolorbox}
+\(\vartriangleright\) 证明在前一种情况下， \(N\left( x\right)\) 是四个团的并集；在后一种情况下，是两个团的并集。
+\end{tcolorbox}
+
+\begin{itemize}
+\item Conclude.
+\end{itemize}
+
+\begin{tcolorbox}
+\begin{itemize}
+\item 得出结论。
+\end{itemize}
+\end{tcolorbox}
+
+b) Deduce that \(\chi  \leq  4\left( {\omega  - 1}\right)\) . (M. Chudnovsky and P.D. Seymour) (Chudnovsky and Seymour have in fact shown that \(\chi  \leq  {2\omega }\) .)
+
+\begin{tcolorbox}
+b) 由此推导 \(\chi  \leq  4\left( {\omega  - 1}\right)\) 。(M·丘德诺夫斯基与P·D·西摩)(事实上丘德诺夫斯基和西摩已证明 \(\chi  \leq  {2\omega }\) 。)
+\end{tcolorbox}
+
+\section*{14.1.26}
+
+a) Show that every digraph \(D\) contains a spanning branching forest \(F\) in which the sets of vertices at each level are stable sets of \(D\) (the vertices at level zero being the roots of the components of \(F\) ).
+
+\begin{tcolorbox}
+a) 证明每个有向图 \(D\) 都包含一个生成分支森林 \(F\) ，其中每层的顶点集都是 \(D\) 的稳定集(第零层顶点是 \(F\) 各分量的根)。
+\end{tcolorbox}
+
+b) Deduce the Gallai-Roy Theorem (14.5).
+
+\begin{tcolorbox}
+b) 由此推导Gallai-Roy定理(14.5)。
+\end{tcolorbox}
+
+c) A(k, l)-path is an oriented path of length \(k + l\) obtained by identifying the terminal vertices of a directed path of length \(k\) and a directed path of length \(l\) . Let \(D\) be a digraph and let \(k\) and \(l\) be positive integers such that \(k + l = \chi\) . Deduce from (a) that \(D\) contains either a(k, l - 1)-path or a(k - 1, l)-path. (A. El-Sahili and M. Kouider)
+
+\begin{tcolorbox}
+c) (k, l)-路径是指通过将长度 \(k\) 的有向路径与长度 \(l\) 的有向路径的终端顶点重合而得到的长度 \(k + l\) 的定向路径。设 \(D\) 是有向图， \(k\) 和 \(l\) 是满足 \(k + l = \chi\) 的正整数。根据(a)推导 \(D\) 中必存在(k, l-1)-路径或(k-1, l)-路径。(A·埃尔-萨希里与M·库伊德尔)
+\end{tcolorbox}
+
+14.1.27 Let \(k\) be a positive integer. Show that every infinite \(k\) -chromatic graph contains a finite \(k\) -chromatic subgraph. (N.G. De Bruijn and P. Erdós)
+
+\begin{tcolorbox}
+14.1.27 设 \(k\) 为正整数。证明每个无限 \(k\) -色图都包含一个有限 \(k\) -色子图。(N·G·德布鲁因与P·埃尔德什)
+\end{tcolorbox}
+
+
+    
+\end{comment}
+\section{Critical Graphs【临界图】}
+
+
+When dealing with colourings, it is helpful to study the properties of a special class of graphs called \underline{\textbf{colour-critical graphs}}. We say that a graph \(G\) is colour-critical if \(\chi \left( H\right)  < \chi \left( G\right)\) for every proper subgraph \(H\) of \(G\) . Such graphs were first investigated by Dirac (1951). Here, for simplicity, we abbreviate the term 'colour-critical’ to ‘critical’. A k-critical graph is one that is k-chromatic and critical. Note that a minimal \(k\) -chromatic subgraph of a \(k\) -chromatic graph is \(k\) -critical, so every \(k\) -chromatic graph has a \(k\) -critical subgraph. The Grötzsch graph, a 4-critical graph discovered independently by Grötzsch (1958/1959) and, independently by Mycielski (1955), is shown in Figure 14.4 (see Exercise 14.3.1).
+
+\begin{tcolorbox}
+研究着色问题时，探讨一类称为着色临界图的特殊图性质很有助益。若图 \(G\) 的每个真子图 \(H\) 都满足 \(\chi \left( H\right)  < \chi \left( G\right)\) ，则称该图为着色临界图。此类图最早由狄拉克(1951)研究。为简洁起见，本文将"着色临界"简称为"临界"。k-临界图是指k-色且临界的图。注意， \(k\) -色图中的极小 \(k\) -色子图必为 \(k\) -临界，故每个 \(k\) -色图都包含 \(k\) -临界子图。图14.4展示了格勒茨(Grötzsch，1958/1959)与米切尔斯基(Mycielski，1955)分别独立发现的4-临界图——格勒茨图(参见习题14.3.1)。
+\end{tcolorbox}
+
+\begin{center}
+\includegraphics[width=0.3\textwidth]{images/bo_d31e24n7aajc738tfcjg_269_570_1425_394_377_0.jpg}
+\end{center}
+\hspace*{3em} 
+
+Fig. 14.4. The Grötzsch graph: a 4-critical graph
+
+
+
+\begin{theorem}
+ If $G$ is $k$-critical, then $\delta \geq k - 1$.
+\end{theorem}
+
+\begin{proof}
+Proof By contradiction. Let \(G\) be a \(k\) -critical graph with \(\delta  < k - 1\) , and let \(v\) be a vertex of degree \(\delta\) in \(G\) . Because \(G\) is \(k\) -critical, \(G - v\) is(k - 1)-colourable. Let \(\left\{  {{V}_{1},{V}_{2},\ldots ,{V}_{k - 1}}\right\}\) be a(k - 1)-colouring of \(G - v\) . The vertex \(v\) is adjacent to \(\delta  < k - 1\) vertices. It therefore must be nonadjacent in \(G\) to every vertex in some \({V}_{j}\) . But then \(\left\{  {{V}_{1},{V}_{2},\ldots ,{V}_{j}\cup \{ v\} ,\ldots ,{V}_{k - 1}}\right\}\) is a(k - 1)-colouring of \(G\) , a contradiction. Thus \(\delta  \geq  k - 1\) .
+
+\begin{tcolorbox}
+反证法。设 \(G\) 是满足 \(\delta  < k - 1\) 的 \(k\) -临界图，令 \(v\) 为 \(G\) 中度为 \(\delta\) 的顶点。因 \(G\) 是 \(k\) -临界的， \(G - v\) 可(k-1)-着色。设 \(\left\{  {{V}_{1},{V}_{2},\ldots ,{V}_{k - 1}}\right\}\) 为 \(G - v\) 的(k-1)-着色方案。顶点 \(v\) 与 \(\delta  < k - 1\) 个顶点相邻，故在 \(G\) 中必与某 \({V}_{j}\) 的所有顶点不相邻。但此时 \(\left\{  {{V}_{1},{V}_{2},\ldots ,{V}_{j}\cup \{ v\} ,\ldots ,{V}_{k - 1}}\right\}\) 构成 \(G\) 的(k-1)-着色，矛盾。因此 \(\delta  \geq  k - 1\) 。
+\end{tcolorbox}
+\end{proof}
+
+Theorem 14.6 implies that \uline{every \(k\) -chromatic graph has at least \(k\) vertices of degree at least \(k - 1\) ,} as noted already in Section 14.1.
+
+\begin{tcolorbox}
+定理14.6表明，如14.1节所述，每个 \(k\) -色图至少包含 \(k\) 个度数不小于 \(k - 1\) 的顶点。
+\end{tcolorbox}
+
+Let \(S\) be a vertex cut of a connected graph \(G\) , and let the components of \(G - S\) have vertex sets \({V}_{1},{V}_{2},\ldots ,{V}_{t}\) . Recall that the subgraphs \({G}_{i} \mathrel{\text{ := }} G\left\lbrack  {{V}_{i} \cup  S}\right\rbrack\) are the \(S\) -components of \(G\) . We say that colourings of \({G}_{1},{G}_{2},\ldots ,{G}_{t}\) agree on \(S\) if, for every \(v \in  S\) , vertex \(v\) is assigned the same colour in each of the colourings.
+
+\begin{tcolorbox}
+设 \(S\) 为连通图 \(G\) 的顶点割，且 \(G - S\) 的分支具有顶点集 \({V}_{1},{V}_{2},\ldots ,{V}_{t}\) 。子图 \({G}_{i} \mathrel{\text{ := }} G\left\lbrack  {{V}_{i} \cup  S}\right\rbrack\) 称为 \(G\) 的 \(S\) -分支。若对于每个 \(v \in  S\) ，顶点 \(v\) 在各着色方案中颜色相同，则称 \({G}_{1},{G}_{2},\ldots ,{G}_{t}\) 的着色在 \(S\) 上一致。
+\end{tcolorbox}
+
+\begin{theorem}
+No critical graph has a clique cut.
+\begin{tcolorbox}
+定理14.7 临界图不存在团割。
+\end{tcolorbox}
+\end{theorem}
+
+\begin{proof}
+Proof By contradiction. Let \(G\) be a \(k\) -critical graph. Suppose that \(G\) has a clique cut \(S\) . Denote the \(S\) -components of \(G\) by \({G}_{1},{G}_{2},\ldots ,{G}_{t}\) . Because \(G\) is \(k\) -critical, each \({G}_{i}\) is(k - 1)-colourable. Furthermore, because \(S\) is a clique, the vertices of \(S\) receive distinct colours in any(k - 1)-colouring of \({G}_{i}\) . It follows that there are (k - 1)-colourings of \({G}_{1},{G}_{2},\ldots ,{G}_{t}\) which agree on \(S\) . These colourings may be combined to yield a(k - 1)-colouring of \(G\) , a contradiction.
+
+\begin{tcolorbox}
+反证法。设 \(G\) 为 \(k\) -临界图。假设 \(G\) 有团割 \(S\) ，其 \(S\) -分支记为 \({G}_{1},{G}_{2},\ldots ,{G}_{t}\) 。因 \(G\) 是 \(k\) -临界的，每个 \({G}_{i}\) 可(k-1)-着色。又因 \(S\) 是团，其顶点在 \({G}_{i}\) 的任何(k-1)-着色中颜色互异。故存在 \({G}_{1},{G}_{2},\ldots ,{G}_{t}\) 的(k-1)-着色在 \(S\) 上一致，这些着色可组合为 \(G\) 的(k-1)-着色，矛盾。
+\end{tcolorbox}
+\end{proof}
+
+\begin{corollary}
+Every critical graph is nonseparable.
+
+\begin{tcolorbox}
+推论14.8 每个临界图都是不可分离的。
+\end{tcolorbox}
+\end{corollary}
+
+By Theorem 14.7, \uline{if a \(k\) -critical graph has a 2-vertex cut \(\{ u,v\}\) , then \(u\) and \(v\) cannot be adjacent. We say that a \(\{ u,v\}\) -component \({G}_{i}\) of \(G\) is of \textbf{type 1} if every $(k - 1)$-colouring of \({G}_{i}\) assigns the same colour to \(u\) and \(v\) , and of \textbf{type 2} if every $(k - 1)$-colouring of \({G}_{i}\) assigns distinct colours to \(u\) and \(v\) .} Figure 14.5 depicts the \(\{ u,v\}\) -components of the Hajós graph with respect to a 2-vertex cut \(\{ u,v\}\) . Observe that there are just two \(\{ u,v\}\) -components, one of each type. Dirac (1953) showed that this is always so in critical graphs.
+
+\begin{tcolorbox}
+根据定理14.7，若 \(k\) 临界图存在2-顶点割 \(\{ u,v\}\) ，则 \(u\) 与 \(v\) 必不相邻。当 \(\{ u,v\}\) 分量 \({G}_{i}\) 的所有(k-1)着色方案均使 \(u\) 和 \(v\) 同色时，称其为类型1；若所有(k-1)着色方案均使二者异色，则称类型2。图14.5展示了Hajós图关于2-顶点割 \(\{ u,v\}\) 的分量结构，可见仅存在两个 \(\{ u,v\}\) 分量且各属不同类型。Dirac(1953)证明了临界图中这一性质具有普适性。
+\end{tcolorbox}
+
+\begin{center}
+\includegraphics[width=1.0\textwidth]{images/bo_d31e24n7aajc738tfcjg_270_196_1555_1143_359_0.jpg}
+\end{center}
+\hspace*{3em} 
+
+Fig. 14.5. (a) A 2-vertex cut \(\{ u,v\}\) of the Hajós graph,(b) its two \(\{ u,v\}\) -components
+
+\begin{tcolorbox}
+图14.5 (a)Hajós图的2-顶点割 \(\{ u,v\}\) ，(b)其两个 \(\{ u,v\}\) 分量
+\end{tcolorbox}
+
+\begin{theorem}
+Theorem 14.9 Let \(G\) be a \(k\) -critical graph with a 2-vertex cut \(\{ u,v\}\) , and let \(e\) be a new edge joining \(u\) and \(v\) . Then:
+
+
+1. \(G = {G}_{1} \cup  {G}_{2}\) , where \({G}_{i}\) is a \(\{ u,v\}\) -component of \(G\) of type \(i,i = 1,2\) ,
+
+2. both \({H}_{1} \mathrel{\text{ := }} {G}_{1} + e\) and \({H}_{2} \mathrel{\text{ := }} {G}_{2}/\{ u,v\}\) are \(k\) -critical.
+
+
+\end{theorem}
+
+\begin{proof}
+
+
+1. Because \(G\) is critical, each \(\{ u,v\}\) -component of \(G\) is(k - 1)-colourable. Now there cannot exist(k - 1)-colourings of these \(\{ u,v\}\) -components all of which agree on \(\{ u,v\}\) , as such colourings would together yield a(k - 1)-colouring of \(G\) . Therefore there are two \(\{ u,v\}\) -components \({G}_{1}\) and \({G}_{2}\) such that no(k - 1)-colouring of \({G}_{1}\) agrees with any(k - 1)-colouring of \({G}_{2}\) . Clearly one, say \({G}_{1}\) , must be of type 1, and the other, \({G}_{2}\) , of type 2. Because \({G}_{1}\) and \({G}_{2}\) are of different types, the subgraph \({G}_{1} \cup  {G}_{2}\) of \(G\) is not(k - 1)-colourable. The graph \(G\) being critical, we deduce that \(G = {G}_{1} \cup  {G}_{2}\) .
+
+\begin{tcolorbox}
+1. 由临界图性质， \(G\) 的每个 \(\{ u,v\}\) 分量均可(k-1)着色。若存在所有 \(\{ u,v\}\) 分量在 \(\{ u,v\}\) 处着色一致的(k-1)着色方案，则可组合成 \(G\) 的(k-1)着色方案，故必存在两个 \(\{ u,v\}\) 分量 \({G}_{1}\) 与 \({G}_{2}\) ，其任何(k-1)着色方案均不相容。显然其中 \({G}_{1}\) 必为类型1， \({G}_{2}\) 为类型2。因二者类型相异， \(G\) 的子图 \({G}_{1} \cup  {G}_{2}\) 不可(k-1)着色。根据临界图定义，可推得 \(G = {G}_{1} \cup  {G}_{2}\) 。
+\end{tcolorbox}
+
+2. Because \({G}_{1}\) is of type \(1,{H}_{1}\) is \(k\) -chromatic. We prove that \({H}_{1}\) is critical by showing that, for every edge \(f\) of \({H}_{1}\) , the subgraph \({H}_{1} \smallsetminus  f\) is(k - 1)-colourable. This is clearly so if \(f = e\) , since in this case \({H}_{1} \smallsetminus  e = {G}_{1}\) . Let \(f\) be some other edge of \({H}_{1}\) . In any(k - 1)-colouring of \(G \smallsetminus  f\) , the vertices \(u\) and \(v\) receive different colours, because \({G}_{2}\) is a subgraph of \(G \smallsetminus  f\) . The restriction of such a colouring to the vertices of \({G}_{1}\) is a(k - 1)-colouring of \({H}_{1} \smallsetminus  f\) . Thus \({H}_{1}\) is \(k\) -critical. An analogous argument shows that \({H}_{2}\) is \(k\) -critical.
+
+\begin{tcolorbox}
+2. 由于 \({G}_{1}\) 属于 \(1,{H}_{1}\) 类型，因此它是 \(k\) -色度的。我们通过证明对于 \({H}_{1}\) 的每条边 \(f\) ，子图 \({H}_{1} \smallsetminus  f\) 都可(k-1)着色，从而证明 \({H}_{1}\) 是临界图。若 \(f = e\) ，此结论显然成立，因为此时 \({H}_{1} \smallsetminus  e = {G}_{1}\) 。设 \(f\) 为 \({H}_{1}\) 的另一条边。在 \(G \smallsetminus  f\) 的任何(k-1)着色方案中，顶点 \(u\) 和 \(v\) 会呈现不同颜色，因为 \({G}_{2}\) 是 \(G \smallsetminus  f\) 的子图。将该着色方案限制在 \({G}_{1}\) 的顶点上，即得到 \({H}_{1} \smallsetminus  f\) 的(k-1)着色方案。因此 \({H}_{1}\) 是 \(k\) -临界的。类似论证可证 \({H}_{2}\) 也是 \(k\) -临界的。
+\end{tcolorbox}
+\end{proof}
+\section*{Exercises}
+
+
+\begin{comment}
+14.2.1 Show that \(\chi \left( G\right)  \leq  1 + \max \{ \delta \left( F\right)  : F \subseteq  G\}\) .
+
+\begin{tcolorbox}
+14.2.1 证明 \(\chi \left( G\right)  \leq  1 + \max \{ \delta \left( F\right)  : F \subseteq  G\}\) 。
+\end{tcolorbox}
+
+14.2.2 Show that the only 1-critical graph is \({K}_{1}\) , the only 2-critical graph is \({K}_{2}\) , and the only 3-critical graphs are the odd cycles of length three or more.
+
+\begin{tcolorbox}
+14.2.2 证明唯一的1-临界图是 \({K}_{1}\) ，唯一的2-临界图是 \({K}_{2}\) ，而唯一的3-临界图是长度大于等于3的奇环。
+\end{tcolorbox}
+
+14.2.3 Show that the Chvátal graph (Figure 14.2) is 4-critical.
+
+\begin{tcolorbox}
+14.2.3 证明Chvátal图(图14.2)是4-临界的。
+\end{tcolorbox}
+
+14.2.4 Let \(G\) be the 4-regular graph derived from the cartesian product of a triangle \({x}_{1}{x}_{2}{x}_{3}{x}_{1}\) and a path \({y}_{1}{y}_{2}{y}_{3}{y}_{4}{y}_{5}\) by identifying the vertices \(\left( {{x}_{1},{y}_{1}}\right)\) and \(\left( {{x}_{1},{y}_{5}}\right)\) , \(\left( {{x}_{2},{y}_{1}}\right)\) and \(\left( {{x}_{3},{y}_{5}}\right)\) , and \(\left( {{x}_{3},{y}_{1}}\right)\) and \(\left( {{x}_{2},{y}_{5}}\right)\) . Show that \(G\) is 4-critical.
+
+\begin{tcolorbox}
+14.2.4 设 \(G\) 是由三角形 \({x}_{1}{x}_{2}{x}_{3}{x}_{1}\) 与路径 \({y}_{1}{y}_{2}{y}_{3}{y}_{4}{y}_{5}\) 的笛卡尔积导出的4-正则图，其中顶点 \(\left( {{x}_{1},{y}_{1}}\right)\) 与 \(\left( {{x}_{1},{y}_{5}}\right)\) 、 \(\left( {{x}_{2},{y}_{1}}\right)\) 与 \(\left( {{x}_{3},{y}_{5}}\right)\) 、 \(\left( {{x}_{3},{y}_{1}}\right)\) 与 \(\left( {{x}_{2},{y}_{5}}\right)\) 分别重合。证明 \(G\) 是4-临界的。
+\end{tcolorbox}
+
+(T. GALLAI)
+
+\begin{tcolorbox}
+(T. GALLAI)
+\end{tcolorbox}
+
+14.2.5 Let \(G = \mathrm{{CG}}\left( {{\mathbb{Z}}_{n},S}\right)\) be a circulant, where \(n \equiv  1\left( {\;\operatorname{mod}\;3}\right) ,\left| S\right|  = k,1 \in  S\) , and \(i \equiv  2\left( {\;\operatorname{mod}\;3}\right)\) for all \(i \in  S,i \neq  1\) . Show that \(G\) is a 4-critical \(k\) -regular \(k\) -connected graph. (L.S. MELNIKOV)
+
+\begin{tcolorbox}
+14.2.5 设 \(G = \mathrm{{CG}}\left( {{\mathbb{Z}}_{n},S}\right)\) 为循环图，其中 \(n \equiv  1\left( {\;\operatorname{mod}\;3}\right) ,\left| S\right|  = k,1 \in  S\) ，且对所有 \(i \in  S,i \neq  1\) 有 \(i \equiv  2\left( {\;\operatorname{mod}\;3}\right)\) 。证明 \(G\) 是4-临界 \(k\) -正则 \(k\) -连通图。(L.S. MELNIKOV)
+\end{tcolorbox}
+
+\section*{14.2.6 Uniquely Colourable Graph}
+
+\begin{tcolorbox}
+\section*{14.2.6 唯一可着色图}
+\end{tcolorbox}
+
+A \(k\) -chromatic graph \(G\) is uniquely \(k\) -colourable, or simply uniquely colourable, if any two \(k\) -colourings of \(G\) induce the same partition of \(V\) .
+
+\begin{tcolorbox}
+若 \(k\) -色度图 \(G\) 的任意两种 \(k\) 着色方案都能诱导出相同的 \(V\) 划分，则称该图是唯一 \(k\) -可着色的，简称唯一可着色。
+\end{tcolorbox}
+
+a) Determine the uniquely 2-colourable graphs.
+
+\begin{tcolorbox}
+a) 确定所有唯一2-可着色图。
+\end{tcolorbox}
+
+b) Generalize Theorem 14.7 by showing that no vertex cut of a critical graph induces a uniquely colourable subgraph.
+
+\begin{tcolorbox}
+b) 推广定理14.7:证明临界图的任何顶点割都不能诱导出唯一可着色子图。
+\end{tcolorbox}
+
+\section*{14.2 .7}
+
+a) Show that if \(u\) and \(v\) are two vertices of a critical graph \(G\) , then \(N\left( u\right)  \nsubseteq  N\left( v\right)\) . b) Deduce that no \(k\) -critical graph has exactly \(k + 1\) vertices.
+
+\begin{tcolorbox}
+a) 证明若 \(u\) 和 \(v\) 是临界图 \(G\) 的两个顶点，则 \(N\left( u\right)  \nsubseteq  N\left( v\right)\) 。 b) 推导出不存在恰好具有 \(k + 1\) 个顶点的 \(k\) -临界图。
+\end{tcolorbox}
+
+14.2.8 Show that:
+
+\begin{tcolorbox}
+14.2.8 证明:
+\end{tcolorbox}
+
+a) \(\chi \left( {{G}_{1} \vee  {G}_{2}}\right)  = \chi \left( {G}_{1}\right)  + \chi \left( {G}_{2}\right)\) ,
+
+b) \({G}_{1} \vee  {G}_{2}\) is critical if and only if both \({G}_{1}\) and \({G}_{2}\) are critical.
+
+\begin{tcolorbox}
+b) 当且仅当 \({G}_{1}\) 和 \({G}_{2}\) 均为临界时， \({G}_{1} \vee  {G}_{2}\) 才具有临界性。
+\end{tcolorbox}
+
+14.2.9 HAJÓS JOIN
+
+\begin{tcolorbox}
+14.2.9 哈尧什并图
+\end{tcolorbox}
+
+Let \({G}_{1}\) and \({G}_{2}\) be disjoint graphs, and let \({e}_{1} \mathrel{\text{ := }} {u}_{1}{v}_{1}\) and \({e}_{2} \mathrel{\text{ := }} {u}_{2}{v}_{2}\) be edges of \({G}_{1}\) and \({G}_{2}\) , respectively. The graph obtained from \({G}_{1}\) and \({G}_{2}\) by identifying \({u}_{1}\) and \({u}_{2}\) , deleting \({e}_{1}\) and \({e}_{2}\) , and adding a new edge \({v}_{1}{v}_{2}\) is called a Hajós join of \({G}_{1}\) and \({G}_{2}\) . Show that the Hajós join of two graphs is \(k\) -critical if and only if both graphs are \(k\) -critical. (G. HAJós)
+
+\begin{tcolorbox}
+设 \({G}_{1}\) 与 \({G}_{2}\) 为不相交图， \({e}_{1} \mathrel{\text{ := }} {u}_{1}{v}_{1}\) 和 \({e}_{2} \mathrel{\text{ := }} {u}_{2}{v}_{2}\) 分别为 \({G}_{1}\) 与 \({G}_{2}\) 的边。通过将 \({u}_{1}\) 与 \({u}_{2}\) 等同、删除 \({e}_{1}\) 和 \({e}_{2}\) 并添加新边 \({v}_{1}{v}_{2}\) 所得到的图，称为 \({G}_{1}\) 与 \({G}_{2}\) 的哈尧什并图。证明两个图的哈尧什并图是 \(k\) -临界的，当且仅当这两个图都是 \(k\) -临界的。(G. 哈尧什)
+\end{tcolorbox}
+
+14.2.10 For \(n = 4\) and all \(n \geq  6\) , construct a 4-critical graph on \(n\) vertices.
+
+\begin{tcolorbox}
+14.2.10 对于 \(n = 4\) 及所有 \(n \geq  6\) ，构造一个具有 \(n\) 个顶点的4-临界图。
+\end{tcolorbox}
+
+\section*{14.2.11 Schrijver Graph}
+
+\begin{tcolorbox}
+\section*{14.2.11 斯莱杰弗图}
+\end{tcolorbox}
+
+Let \(S \mathrel{\text{ := }} \{ 1,2,\ldots ,n\}\) . The Schrijver graph \(S{G}_{m,n}\) is the subgraph of the Kneser graph \(K{G}_{m,n}\) induced by the \(m\) -subsets of \(S\) which contain no two consecutive elements in the cyclic order \(\left( {1,2,\ldots ,n,1}\right)\) .
+
+\begin{tcolorbox}
+设 \(S \mathrel{\text{ := }} \{ 1,2,\ldots ,n\}\) 。斯莱杰弗图 \(S{G}_{m,n}\) 是克内泽图 \(K{G}_{m,n}\) 的子图，由 \(S\) 中不包含循环序 \(\left( {1,2,\ldots ,n,1}\right)\) 内连续两个元素的 \(m\) -子集诱导生成。
+\end{tcolorbox}
+
+a) Draw the Schrijver graph \(S{G}_{3,8}\) .
+
+\begin{tcolorbox}
+a) 绘制斯莱杰弗图 \(S{G}_{3,8}\) 。
+\end{tcolorbox}
+
+b) Show that this graph is 4-chromatic, whereas every vertex-deleted subgraph of it is 3-chromatic.
+
+\begin{tcolorbox}
+b) 证明该图是4-色图，但其任意顶点删除子图均为3-色图。
+\end{tcolorbox}
+
+(Schrijver (1978) has shown that \(S{G}_{m,n}\) is \(\left( {n - {2m} + 2}\right)\) -chromatic, and that every vertex-deleted subgraph of it is \(\left( {n - {2m} + 1}\right)\) -chromatic.)
+
+\begin{tcolorbox}
+(斯莱杰弗(1978)证明了 \(S{G}_{m,n}\) 是 \(\left( {n - {2m} + 2}\right)\) -色图，且其所有顶点删除子图都是 \(\left( {n - {2m} + 1}\right)\) -色图。)
+\end{tcolorbox}
+
+\section*{14.2 . 12}
+
+a) Let \(G\) be a \(k\) -critical graph with a 2-vertex cut \(\{ u,v\}\) . Show that \(d\left( u\right)  + d\left( v\right)  \geq\)  \({3k} - 5\) .
+
+\begin{tcolorbox}
+a) 设 \(G\) 为具有2-顶点割 \(\{ u,v\}\) 的 \(k\) -临界图，证明 \(d\left( u\right)  + d\left( v\right)  \geq\)  \({3k} - 5\) 。
+\end{tcolorbox}
+
+b) Deduce Brooks’ Theorem (14.4) for graphs with 2-vertex cuts.
+
+\begin{tcolorbox}
+b) 推导出含2-顶点割图的布鲁克斯定理(14.4)。
+\end{tcolorbox}
+
+14.2.13 Show that Brooks' Theorem (14.4) is equivalent to the following statement: if \(G\) is \(k\) -critical \(\left( {k \geq  4}\right)\) and not complete, then \({2m} \geq  \left( {k - 1}\right) n + 1\) .
+
+\begin{tcolorbox}
+14.2.13 证明布鲁克斯定理(14.4)等价于以下命题:若 \(G\) 是 \(k\) -临界 \(\left( {k \geq  4}\right)\) 且非完全图，则 \({2m} \geq  \left( {k - 1}\right) n + 1\) 。
+\end{tcolorbox}
+
+(Dirac (1957) sharpened this bound to \({2m} \geq  \left( {k - 1}\right) n + \left( {k - 3}\right)\) .)
+
+\begin{tcolorbox}
+(狄拉克(1957)将此界改进为 \({2m} \geq  \left( {k - 1}\right) n + \left( {k - 3}\right)\) 。)
+\end{tcolorbox}
+
+14.2.14 A hypergraph \(H\) is \(k\) -critical if \(\chi \left( H\right)  = k\) , but \(\chi \left( {H}^{\prime }\right)  < k\) for every proper subhypergraph \({H}^{\prime }\) of \(H\) . Show that:
+
+\begin{tcolorbox}
+14.2.14 若超图 \(H\) 满足 \(\chi \left( H\right)  = k\) ，但对 \(H\) 的任意真子超图 \({H}^{\prime }\) 都有 \(\chi \left( {H}^{\prime }\right)  < k\) ，则称其为 \(k\) -临界。证明:
+\end{tcolorbox}
+
+a) the only 2 -critical hypergraph is \({K}_{2}\) ,
+
+\begin{tcolorbox}
+a) 唯一的2-临界超图是 \({K}_{2}\) ，
+\end{tcolorbox}
+
+b) the Fano hypergraph (depicted in Figure 1.15a) is 3-critical.
+
+\begin{tcolorbox}
+b) 法诺超图(如图1.15a所示)是3-临界的。
+\end{tcolorbox}
+
+14.2.15 Let \(H \mathrel{\text{ := }} \left( {V,\mathcal{F}}\right)\) be a 3-critical hypergraph, where \(V \mathrel{\text{ := }} \left\{  {{v}_{1},{v}_{2},\ldots ,{v}_{n}}\right\}\) and \(\mathcal{F} \mathrel{\text{ := }} \left\{  {{F}_{1},{F}_{2},\ldots ,{F}_{m}}\right\}\) , and let \(\mathbf{M}\) be the incidence matrix of \(H\) .
+
+\begin{tcolorbox}
+14.2.15 设 \(H \mathrel{\text{ := }} \left( {V,\mathcal{F}}\right)\) 为3-临界超图，其中 \(V \mathrel{\text{ := }} \left\{  {{v}_{1},{v}_{2},\ldots ,{v}_{n}}\right\}\) 且 \(\mathcal{F} \mathrel{\text{ := }} \left\{  {{F}_{1},{F}_{2},\ldots ,{F}_{m}}\right\}\) ，令 \(\mathbf{M}\) 表示 \(H\) 的关联矩阵。
+\end{tcolorbox}
+
+a) Suppose that the rows of \(\mathbf{M}\) are linearly dependent, so that there are real numbers \({\lambda }_{i},1 \leq  i \leq  n\) , not all zero, such that \(\sum \left\{  {{\lambda }_{i} : {v}_{i} \in  {F}_{j}}\right\}   = 0,1 \leq  j \leq  m\) .
+
+\begin{tcolorbox}
+a) 假设 \(\mathbf{M}\) 的行向量线性相关，则存在不全为零的实数 \({\lambda }_{i},1 \leq  i \leq  n\) 使得 \(\sum \left\{  {{\lambda }_{i} : {v}_{i} \in  {F}_{j}}\right\}   = 0,1 \leq  j \leq  m\) 。
+\end{tcolorbox}
+
+Set \(Z \mathrel{\text{ := }} \left\{  {i : {\lambda }_{i} = 0}\right\}  ,P \mathrel{\text{ := }} \left\{  {i : {\lambda }_{i} > 0}\right\}\) , and \(N \mathrel{\text{ := }} \left\{  {i : {\lambda }_{i} < 0}\right\}\) . Show that:
+
+\begin{tcolorbox}
+设 \(Z \mathrel{\text{ := }} \left\{  {i : {\lambda }_{i} = 0}\right\}  ,P \mathrel{\text{ := }} \left\{  {i : {\lambda }_{i} > 0}\right\}\) ，且 \(N \mathrel{\text{ := }} \left\{  {i : {\lambda }_{i} < 0}\right\}\) 。证明:
+\end{tcolorbox}
+
+i) \({H}^{\prime } \mathrel{\text{ := }} H\left\lbrack  Z\right\rbrack\) has a 2-colouring \(\{ R,B\}\) ,
+
+\begin{tcolorbox}
+i) \({H}^{\prime } \mathrel{\text{ := }} H\left\lbrack  Z\right\rbrack\) 存在2-着色 \(\{ R,B\}\)
+\end{tcolorbox}
+
+ii) \(H\) has the 2 -colouring \(\{ R \cup  P,B \cup  N\}\) .
+
+\begin{tcolorbox}
+ii) \(H\) 具有2-着色 \(\{ R \cup  P,B \cup  N\}\)
+\end{tcolorbox}
+
+b) Deduce that the rows of \(\mathbf{M}\) are linearly independent.
+
+\begin{tcolorbox}
+b) 由此推出 \(\mathbf{M}\) 的行向量线性无关。
+\end{tcolorbox}
+
+c) Conclude that \(\left| \mathcal{F}\right|  \geq  \left| V\right|\) . (P.D. SEYMOUR)
+
+\begin{tcolorbox}
+c) 最终可得 \(\left| \mathcal{F}\right|  \geq  \left| V\right|\) 。(P.D.西摩)
+\end{tcolorbox}
+
+\begin{center}
+\includegraphics[width=0.3\textwidth]{images/bo_d31e24n7aajc738tfcjg_273_570_614_394_53_0.jpg}
+\end{center}
+\hspace*{3em} 
+
+14.2.16 Let \(G\) be a \(k\) -chromatic graph which has a colouring in which each colour is assigned to at least two vertices. Show that \(G\) has a \(k\) -colouring with this property. (T. GALLAI)
+
+\begin{tcolorbox}
+14.2.16 设 \(G\) 为 \(k\) -色图，若存在着色方案使每种颜色至少分配给两个顶点。证明 \(G\) 具有该性质的 \(k\) -着色。(T.加莱)
+\end{tcolorbox}
+
+\section*{14.2 .17}
+
+a) By appealing to Theorem 2.5, show that a bipartite graph with average degree \({2k}\) or more contains a path of length \({2k} + 1\) . (A. GYarFás AND J. LEHEL)
+
+\begin{tcolorbox}
+a) 根据定理2.5，证明平均度不小于 \({2k}\) 的二部图必包含长度为 \({2k} + 1\) 的路径。(A.吉拉法什与J.莱赫尔)
+\end{tcolorbox}
+
+b) Using Exercise 14.1.21, deduce that every digraph \(D\) contains an antidirected path of length at least \(\chi /4\) .
+
+\begin{tcolorbox}
+b) 利用练习14.1.21，推导任何有向图 \(D\) 都包含长度至少为 \(\chi /4\) 的逆向路径。
+\end{tcolorbox}
+
+14.2.18 An antidirected cycle in a digraph is a cycle of even length whose edges alternate in direction. a) Find a tournament on five vertices which contains no antidirected cycle. b) Show that every 8-chromatic digraph contains an antidirected cycle.
+
+\begin{tcolorbox}
+14.2.18 有向图中的逆向环是指边方向交替的偶数长度环。a) 构造一个五顶点竞赛图不含逆向环 b) 证明所有8-色有向图都包含逆向环。
+\end{tcolorbox}
+
+(D. Grant, F. Jaeger, and C. Payan)
+
+\begin{tcolorbox}
+(D.格兰特，F.耶格，C.帕扬)
+\end{tcolorbox}
+
+
+    
+\end{comment}
+\section{Girth and Chromatic Number【围长与色数】}
+
+
+As we noted in the previous section, a graph which contains a large clique necessarily has a high chromatic number. On the other hand, and somewhat surprisingly, there exist triangle-free graphs with arbitrarily high chromatic number. Recursive constructions of such graphs were first described by (Blanche) Descartes (see Un-gar and Descartes (1954) and Exercise 14.3.3). Later, Erdős (1961a) applied the probabilistic method to demonstrate the existence of graphs with arbitrarily high girth and chromatic number.
+
+\begin{tcolorbox}
+如前节所述，含大团集的图必然具有高色数。但出人意料的是，存在不含三角形却具有任意高色数的图。这类图的递归构造最早由(布兰奇)笛卡尔描述(见昂加尔与笛卡尔1954年论文及练习14.3.3)。后来，埃尔德什(1961a)运用概率方法证明了具有任意大围长和色数的图存在。
+\end{tcolorbox}
+
+\begin{theorem}
+Theorem 14.10 For each positive integer \(k\) , there exists a graph with girth at least \(k\) and chromatic number at least \(k\) .
+
+\begin{tcolorbox}
+定理14.10 对任意正整数 \(k\) ，存在围长至少为 \(k\) 且色数至少为 \(k\) 的图。
+\end{tcolorbox}
+\end{theorem}
+
+Proof Consider \(G \in  {\mathcal{G}}_{n,p}\) , and set \(t \mathrel{\text{ := }} \left\lceil  {2{p}^{-1}\log n}\right\rceil\) . By Theorem 13.6, almost surely \(\alpha \left( G\right)  \leq  t\) . Let \(X\) be the number of cycles of \(G\) of length less than \(k\) . By linearity of expectation (13.4),
+
+\begin{tcolorbox}
+证明 考虑 \(G \in  {\mathcal{G}}_{n,p}\) ，设 \(t \mathrel{\text{ := }} \left\lceil  {2{p}^{-1}\log n}\right\rceil\) 。根据定理13.6，几乎必然 \(\alpha \left( G\right)  \leq  t\) 。令 \(X\) 表示 \(G\) 中长度小于 \(k\) 的环数量，由期望线性性(13.4)可得
+\end{tcolorbox}
+
+\[
+E\left( X\right)  = \mathop{\sum }\limits_{{i = 3}}^{{k - 1}}\frac{{\left( n\right) }_{i}}{2i}{p}^{i} < \mathop{\sum }\limits_{{i = 0}}^{{k - 1}}{\left( np\right) }^{i} = \frac{{\left( np\right) }^{k} - 1}{{np} - 1}
+\]
+
+where \({\left( n\right) }_{i}\) denotes the falling factorial \(n\left( {n - 1}\right) \cdots \left( {n - i + 1}\right)\) . Markov’s Inequality (13.4) now yields:
+
+\begin{tcolorbox}
+其中 \({\left( n\right) }_{i}\) 表示下降阶乘 \(n\left( {n - 1}\right) \cdots \left( {n - i + 1}\right)\) 。马尔可夫不等式(13.4)现可推出:
+\end{tcolorbox}
+
+\[
+P\left( {X > n/2}\right)  < \frac{E\left( X\right) }{n/2} < \frac{2\left( {{\left( np\right) }^{k} - 1}\right) }{n\left( {{np} - 1}\right) }
+\]
+
+Therefore, if \(p \mathrel{\text{ := }} {n}^{-\left( {k - 1}\right) /k}\) ,
+
+\begin{tcolorbox}
+因此，若 \(p \mathrel{\text{ := }} {n}^{-\left( {k - 1}\right) /k}\) ，
+\end{tcolorbox}
+
+\[
+P\left( {X > n/2}\right)  < \frac{2\left( {n - 1}\right) }{n\left( {{n}^{1/k} - 1}\right) } \rightarrow  0\text{ as }n \rightarrow  \infty
+\]
+
+in other words, \(G\) almost surely has no more than \(n/2\) cycles of length less than \(k\) .
+
+\begin{tcolorbox}
+换言之， \(G\) 几乎必然不超过 \(n/2\) 个长度小于 \(k\) 的循环。
+\end{tcolorbox}
+
+It follows that, for \(n\) sufficiently large, there exists a graph \(G\) on \(n\) vertices with stability number at most \(t\) and no more than \(n/2\) cycles of length less than \(k\) . By deleting one vertex of \(G\) from each cycle of length less than \(k\) , we obtain a graph \({G}^{\prime }\) on at least \(n/2\) vertices with girth at least \(k\) and stability number at most \(t\) . By inequality (14.1),
+
+\begin{tcolorbox}
+由此可得，当 \(n\) 足够大时，存在一个具有 \(n\) 个顶点的图 \(G\) ，其稳定数至多为 \(t\) 且长度小于 \(k\) 的循环不超过 \(n/2\) 个。通过从每个长度小于 \(k\) 的循环中删除 \(G\) 的一个顶点，我们得到至少具有 \(n/2\) 个顶点的图 \({G}^{\prime }\) ，其围长至少为 \(k\) 且稳定数至多为 \(t\) 。根据不等式(14.1)，
+\end{tcolorbox}
+
+\[
+\chi \left( {G}^{\prime }\right)  \geq  \frac{v\left( {G}^{\prime }\right) }{\alpha \left( {G}^{\prime }\right) } \geq  \frac{n}{2t} \sim  \frac{{n}^{1/k}}{8\log n}
+\]
+
+It suffices, now, to choose \(n\) large enough to guarantee that \(\chi \left( {G}^{\prime }\right)  \geq  k\) .
+
+\begin{tcolorbox}
+现在只需选择足够大的 \(n\) 以确保 \(\chi \left( {G}^{\prime }\right)  \geq  k\) 。
+\end{tcolorbox}
+
+\section*{Mycielski's Construction}
+
+\begin{tcolorbox}
+\section*{米谢尔斯基构造法}
+\end{tcolorbox}
+
+Note that the above proof is nonconstructive: it merely asserts the existence of graphs with arbitrarily high girth and chromatic number. Recursive constructions of such graphs were given by Lovász (1968a) and also by Nešetřil and Rödl (1979). We describe here a simpler construction of triangle-free \(k\) -chromatic graphs, due to Mycielski (1955).
+
+\begin{tcolorbox}
+需注意上述证明是非构造性的:它仅断言了存在具有任意大围长和色数的图。此类图的递归构造由Lovász(1968a)以及Nešetřil和Rödl(1979)给出。此处我们描述米谢尔斯基(1955)提出的更简单的无三角形 \(k\) 色图构造方法。
+\end{tcolorbox}
+
+\begin{theorem}
+Theorem 14.11 For any positive integer \(k\) , there exists a triangle-free \(k\) -chromatic graph.
+
+\begin{tcolorbox}
+定理14.11 对于任意正整数 \(k\) ，存在无三角形的 \(k\) 色图。
+\end{tcolorbox}
+\end{theorem}
+
+Proof For \(k = 1\) and \(k = 2\) , the graphs \({K}_{1}\) and \({K}_{2}\) have the required property. We proceed by induction on \(k\) . Suppose that we have already constructed a triangle-free graph \({G}_{k}\) with chromatic number \(k \geq  2\) . Let the vertices of \({G}_{k}\) be \({v}_{1},{v}_{2},\ldots ,{v}_{n}\) . Form the graph \({G}_{k + 1}\) from \({G}_{k}\) as follows: add \(n + 1\) new vertices \({u}_{1},{u}_{2},\ldots ,{u}_{n},v\) , and then, for \(1 \leq  i \leq  n\) , join \({u}_{i}\) to the neighbours of \({v}_{i}\) in \({G}_{k}\) , and also to \(v\) . For example, if \({G}_{2} \mathrel{\text{ := }} {K}_{2}\) , then \({G}_{3}\) is the 5 -cycle and \({G}_{4}\) the Grötzsch graph (see Figure 14.6).
+
+\begin{tcolorbox}
+证明 当 \(k = 1\) 和 \(k = 2\) 时，图 \({K}_{1}\) 和 \({K}_{2}\) 已满足要求。我们对 \(k\) 进行归纳。假设已构造出无三角形图 \({G}_{k}\) ，其色数为 \(k \geq  2\) 。令 \({G}_{k}\) 的顶点为 \({v}_{1},{v}_{2},\ldots ,{v}_{n}\) 。按如下方式从 \({G}_{k}\) 构造图 \({G}_{k + 1}\) :添加 \(n + 1\) 个新顶点 \({u}_{1},{u}_{2},\ldots ,{u}_{n},v\) ，然后对于 \(1 \leq  i \leq  n\) ，将 \({u}_{i}\) 连接到 \({v}_{i}\) 在 \({G}_{k}\) 中的邻点，并连接到 \(v\) 。例如若 \({G}_{2} \mathrel{\text{ := }} {K}_{2}\) ，则 \({G}_{3}\) 为5-圈，而 \({G}_{4}\) 为Grötzsch图(见图14.6)。
+\end{tcolorbox}
+
+The graph \({G}_{k + 1}\) certainly has no triangles. For, because \({u}_{1},{u}_{2},\ldots ,{u}_{n}\) is a stable set in \({G}_{k + 1}\) , no triangle can contain more than one \({u}_{i}\) ; and if \({u}_{i}{v}_{j}{v}_{k}{u}_{i}\) were a triangle in \({G}_{k + 1}\) , then \({v}_{i}{v}_{j}{v}_{k}{v}_{i}\) would be a triangle in \({G}_{k}\) , contrary to our assumption.
+
+\begin{tcolorbox}
+图 \({G}_{k + 1}\) 显然不含三角形。因为 \({u}_{1},{u}_{2},\ldots ,{u}_{n}\) 是 \({G}_{k + 1}\) 中的稳定集，任何三角形至多包含一个 \({u}_{i}\) ；若 \({u}_{i}{v}_{j}{v}_{k}{u}_{i}\) 是 \({G}_{k + 1}\) 中的三角形，则 \({v}_{i}{v}_{j}{v}_{k}{v}_{i}\) 将成为 \({G}_{k}\) 中的三角形，这与我们的假设矛盾。
+\end{tcolorbox}
+
+\begin{center}
+\includegraphics[width=0.9\textwidth]{images/bo_d31e24n7aajc738tfcjg_275_257_172_1030_502_0.jpg}
+\end{center}
+\hspace*{3em} 
+
+Fig. 14.6. Mycielski's construction
+
+\begin{tcolorbox}
+图14.6. 米谢尔斯基构造法
+\end{tcolorbox}
+
+We now show that \({G}_{k + 1}\) is \(\left( {k + 1}\right)\) -chromatic. Note, first, that \({G}_{k + 1}\) is \(\left( {k + 1}\right)\) - colourable, because any \(k\) -colouring of \({G}_{k}\) can be extended to a \(\left( {k + 1}\right)\) -colouring of \({G}_{k + 1}\) by assigning the colour of \({v}_{i}\) to \({u}_{i},1 \leq  i \leq  n\) , and then assigning a new colour to \(v\) . Therefore, it remains to show that \({G}_{k + 1}\) is not \(k\) -colourable.
+
+\begin{tcolorbox}
+我们现在证明 \({G}_{k + 1}\) 是 \(\left( {k + 1}\right)\) 色图。首先注意， \({G}_{k + 1}\) 是 \(\left( {k + 1}\right)\) 可着色的，因为任何 \({G}_{k}\) 的 \(k\) 着色都可以通过将 \({v}_{i}\) 的颜色赋予 \({u}_{i},1 \leq  i \leq  n\) ，再为 \(v\) 分配新颜色，从而扩展为 \({G}_{k + 1}\) 的 \(\left( {k + 1}\right)\) 着色。因此，只需证明 \({G}_{k + 1}\) 不是 \(k\) 可着色的。
+\end{tcolorbox}
+
+Suppose that \({G}_{k + 1}\) has a \(k\) -colouring. This colouring, when restricted to \(\left\{  {{v}_{1},{v}_{2},\ldots ,{v}_{n}}\right\}\) , is a \(k\) -colouring of the \(k\) -chromatic graph \({G}_{k}\) . By Exercise 14.1.3, for each colour \(j\) , there exists a vertex \({v}_{i}\) of colour \(j\) which is adjacent in \({G}_{k}\) to vertices of every other colour. Because \({u}_{i}\) has precisely the same neighbours in \({G}_{k}\) as \({v}_{i}\) , the vertex \({u}_{i}\) must also have colour \(j\) . Therefore, each of the \(k\) colours appears on at least one of the vertices \({u}_{i}\) . But no colour is now available for the vertex \(v\) , a contradiction. We infer that \({G}_{k + 1}\) is indeed \(\left( {k + 1}\right)\) -chromatic, and the theorem follows by induction.
+
+\begin{tcolorbox}
+假设 \({G}_{k + 1}\) 具有 \(k\) 着色方案。该着色方案限制在 \(\left\{  {{v}_{1},{v}_{2},\ldots ,{v}_{n}}\right\}\) 上时，就是 \(k\) 色图 \({G}_{k}\) 的 \(k\) 着色。根据习题14.1.3，对于每种颜色 \(j\) ，都存在一个颜色为 \(j\) 的顶点 \({v}_{i}\) ，该顶点在 \({G}_{k}\) 中与所有其他颜色的顶点相邻。由于 \({u}_{i}\) 在 \({G}_{k}\) 中的邻域与 \({v}_{i}\) 完全相同，顶点 \({u}_{i}\) 也必须具有颜色 \(j\) 。因此，每种 \(k\) 颜色都至少出现在顶点 \({u}_{i}\) 之一上。但此时没有颜色可分配给顶点 \(v\) ，导致矛盾。我们推断 \({G}_{k + 1}\) 确实是 \(\left( {k + 1}\right)\) 色图，该定理通过归纳法得证。
+\end{tcolorbox}
+
+Other examples of triangle-free graphs with arbitrarily high chromatic number are the shift graphs (see Exercise 14.3.2).
+
+\begin{tcolorbox}
+具有任意高色数的无三角形图的其他例子是移位图(参见习题14.3.2)。
+\end{tcolorbox}
+
+\section*{Exercises}
+
+
+\begin{comment}
+\begin{center}
+\includegraphics[width=0.3\textwidth]{images/bo_d31e24n7aajc738tfcjg_275_571_1673_390_50_0.jpg}
+\end{center}
+\hspace*{3em} 
+
+14.3.1 Let \({G}_{2} \mathrel{\text{ := }} {K}_{2}\) , and let \({G}_{k}\) be the graph obtained from \({G}_{k - 1}\) by Mycielski’s construction, \(k \geq  3\) . Show that \({G}_{k}\) is a \(k\) -critical graph on \(3 \cdot  {2}^{k - 2} - 1\) vertices.
+
+\begin{tcolorbox}
+14.3.1 设 \({G}_{2} \mathrel{\text{ := }} {K}_{2}\) ，令 \({G}_{k}\) 是通过Mycielski构造从 \({G}_{k - 1}\) 得到的图， \(k \geq  3\) 。证明 \({G}_{k}\) 是具有 \(3 \cdot  {2}^{k - 2} - 1\) 个顶点的 \(k\) 临界图。
+\end{tcolorbox}
+
+\section*{14.3.2 SHIFT GRAPH}
+
+\begin{tcolorbox}
+\section*{14.3.2 移位图}
+\end{tcolorbox}
+
+The shift graph \({\mathrm{{SG}}}_{n}\) is the graph whose vertex set is the set of 2-subsets of \(\{ 1,2,\ldots ,n\}\) , there being an edge joining two pairs \(\{ i,j\}\) and \(\{ k,l\}\) , where \(i < j\) and \(k < l\) , if and only if \(j = k\) . Show that \({\mathrm{{SG}}}_{n}\) is a triangle-free graph of chromatic number \(\left\lceil  {{\log }_{2}n}\right\rceil\) . (P. ERDÖs AND A. HAJNAL)
+
+\begin{tcolorbox}
+移位图 \({\mathrm{{SG}}}_{n}\) 是指顶点集为 \(\{ 1,2,\ldots ,n\}\) 的所有二元子集构成的图，其中当且仅当满足 \(j = k\) 条件时，两个顶点对 \(\{ i,j\}\) 与 \(\{ k,l\}\) (其中 \(i < j\) 且 \(k < l\) )之间才存在边相连。证明 \({\mathrm{{SG}}}_{n}\) 是一个无三角形且色数为 \(\left\lceil  {{\log }_{2}n}\right\rceil\) 的图。(P·埃尔德什与A·哈伊纳尔)
+\end{tcolorbox}
+
+14.3.3 Let \(G\) be a \(k\) -chromatic graph on \(n\) vertices with girth at least six, where \(k \geq  2\) . Form a new graph \(H\) as follows.
+
+\begin{tcolorbox}
+14.3.3 设 \(G\) 是 \(n\) 个顶点、围长至少为六的 \(k\) 色图，其中 \(k \geq  2\) 。按如下方式构造新图 \(H\) :
+\end{tcolorbox}
+
+\(\vartriangleright\) Take \(\left( \begin{matrix} {kn} \\  n \end{matrix}\right)\) disjoint copies of \(G\) and a set \(S\) of \({kn}\) new vertices, and set up a one-to-one correspondence between the copies of \(G\) and the \(n\) -element subsets of \(S\) .
+
+\begin{tcolorbox}
+\(\vartriangleright\) 取 \(\left( \begin{matrix} {kn} \\  n \end{matrix}\right)\) 个 \(G\) 的不相交副本与包含 \({kn}\) 个新顶点的集合 \(S\) ，并在这些副本与 \(S\) 的 \(n\) 元子集之间建立一一对应关系。
+\end{tcolorbox}
+
+\(\vartriangleright\) For each copy of \(G\) , pair up its vertices with the members of the corresponding \(n\) -element subset of \(S\) and join each pair by an edge.
+
+\begin{tcolorbox}
+\(\vartriangleright\) 对于每个 \(G\) 的副本，将其顶点与对应 \(S\) 的 \(n\) 元子集中的元素配对，并通过边连接每对顶点。
+\end{tcolorbox}
+
+Show that \(H\) has chromatic number at least \(k + 1\) and girth at least six. (B. DESCARTES)
+
+\begin{tcolorbox}
+证明 \(H\) 的色数至少为 \(k + 1\) 且围长至少为六。(B·笛卡尔)
+\end{tcolorbox}
+
+    
+\end{comment}
+\section{Perfect Graphs【完美图】}
+
+
+Inequality (14.2), which states that \(\chi  \geq  \omega\) , leads one to ask which graphs \(G\) satisfy it with equality. One soon realizes, however, that this question as it stands is not particularly interesting, because if \(H\) is any \(k\) -colourable graph and \(G\) is the disjoint union of \(H\) and \({K}_{k}\) , then \(\chi \left( G\right)  = \omega \left( G\right)  = k\) . Berge (1963) noted that such artificial examples may be avoided by insisting that inequality (14.2) hold not only for \(G\) but also for all of its induced subgraphs. He called such graphs \(G\) ’perfect’, and observed that the graphs satisfying this property include many basic families of graphs, such as bipartite graphs, line graphs of bipartite graphs, chordal graphs, and comparability graphs. He also noted that well-known min-max theorems concerning these seemingly disparate families of graphs simply amount to saying that they are perfect.
+
+\begin{tcolorbox}
+不等式(14.2)表明 \(\chi  \geq  \omega\) ，这促使人们探究哪些图 \(G\) 能使其取等号。然而很快会发现，该问题本身并不特别有趣——因为若 \(H\) 是任意 \(k\) 可着色图，而 \(G\) 是 \(H\) 与 \({K}_{k}\) 的不交并，则 \(\chi \left( G\right)  = \omega \left( G\right)  = k\) 。贝尔热(1963)指出，通过要求不等式(14.2)不仅对 \(G\) 成立，还对其所有诱导子图成立，可避免这类人为构造。他称此类图为"完美图"，并观察到该性质涵盖了二分图、二分图的线图、弦图及可比图等基本图族。他还指出，关于这些看似迥异图族的著名最小-最大定理，本质上都是在声明它们具有完美性。
+\end{tcolorbox}
+
+A graph \(G\) is perfect if \(\chi \left( H\right)  = \omega \left( H\right)\) for every induced subgraph \(H\) of \(G\) ; otherwise, it is imperfect. An imperfect graph is minimally imperfect if each of its proper induced subgraphs is perfect. The triangular prism and the octahedron are examples of perfect graphs (Exercise 14.4.1), whereas the odd cycles of length five or more, as well as their complements, are minimally imperfect (Exercise 14.4.2). The cycle \({C}_{7}\) and its complement \(\overline{{C}_{7}}\) are shown in Figure 14.7.
+
+\begin{tcolorbox}
+若图 \(G\) 的每个诱导子图 \(H\) 都满足 \(\chi \left( H\right)  = \omega \left( H\right)\) ，则称其为完美图；否则为不完美图。极小不完美图是指所有真诱导子图皆完美的不完美图。三角棱柱和八面体是完美图的例子(习题14.4.1)，而长度≥5的奇圈及其补图则是极小不完美图(习题14.4.2)。图14.7展示了 \({C}_{7}\) 圈及其补图 \(\overline{{C}_{7}}\) 。
+\end{tcolorbox}
+
+\begin{center}
+\includegraphics[width=0.8\textwidth]{images/bo_d31e24n7aajc738tfcjg_276_320_1544_897_401_0.jpg}
+\end{center}
+\hspace*{3em} 
+
+Fig. 14.7. The minimally imperfect graphs (a) \({C}_{7}\) , and (b) \(\overline{{C}_{7}}\)
+
+\begin{tcolorbox}
+图14.7. 极小不完美图:(a) \({C}_{7}\) ，(b) \(\overline{{C}_{7}}\)
+\end{tcolorbox}
+
+Being 2-colourable, bipartite graphs are clearly perfect. The fact that their line graphs are perfect is a consequence of a theorem concerning edge colourings of bipartite graphs (see Exercise 17.1.17). By Theorem 9.20, every chordal graph has a simplicial decomposition, and this property can be used to show that chordal graphs are perfect (Exercise 14.4.3). Comparability graphs are perfect too. That this is so may be deduced from a basic property of partially ordered sets (see Exercise 14.4.4).
+
+\begin{tcolorbox}
+二分图显然都是完美图(因其2-可着色性)。其线图的完美性可由二分图边着色定理导出(见习题17.1.17)。根据定理9.20，所有弦图都具有单纯分解性质，该性质可用来证明弦图是完美的(习题14.4.3)。可比图同样完美，这可通过偏序集的基本性质推导得出(见习题14.4.4)。
+\end{tcolorbox}
+
+\section*{The Perfect Graph Theorem}
+
+\begin{tcolorbox}
+\section*{完美图定理}
+\end{tcolorbox}
+
+Berge (1963) observed that all the perfect graphs in the above classes also have perfect complements. For example, the König-Rado Theorem (8.30) implies that the complement of a bipartite graph is perfect, and Dilworth's Theorem (19.5) implies that the complement of a comparability graph is perfect. Based on this empirical evidence, Berge (1963) conjectured that a graph is perfect if and only if its complement is perfect. This conjecture was verified by Lovász (1972b), resulting in what is now known as the Perfect Graph Theorem.
+
+\begin{tcolorbox}
+Berge(1963)观察到上述各类完美图均具有完美补图。例如，König-Rado定理(8.30)表明二分图的补图是完美的，Dilworth定理(19.5)则证明可比图的补图也是完美的。基于这些实证依据，Berge(1963)提出猜想:一个图是完美的当且仅当其补图是完美的。该猜想由Lovász(1972b)证实，最终形成了现在所称的完美图定理。
+\end{tcolorbox}
+
+\begin{theorem}{The Perfect Graph Theorem}
+
+A graph is perfect if and only if its complement is perfect.
+
+\begin{tcolorbox}
+一个图是完美的当且仅当其补图是完美的。
+\end{tcolorbox}
+\end{theorem}
+Shortly thereafter, A. Hajnal (see Lovász (1972a)) proposed the following beautiful characterization of perfect graphs. This, too, was confirmed by Lovász (1972a).
+
+\begin{tcolorbox}
+不久后，A. Hajnal(见Lovász(1972a))提出了关于完美图的优美刻画。这一结论同样被Lovász(1972a)所证实。
+\end{tcolorbox}
+
+\begin{theorem}
+Theorem 14.13 A graph \(G\) is perfect if and only if every induced subgraph \(H\) of \(G\) satisfies the inequality
+
+\begin{tcolorbox}
+定理14.13 图 \(G\) 是完美的当且仅当其每个诱导子图 \(H\) 都满足不等式
+\end{tcolorbox}
+
+\[
+v\left( H\right)  \leq  \alpha \left( H\right) \omega \left( H\right)
+\]
+\end{theorem}
+
+Observe that the above inequality is invariant under complementation, because \(v\left( \bar{H}\right)  = v\left( H\right) ,\alpha \left( \bar{H}\right)  = \omega \left( H\right)\) , and \(\omega \left( \bar{H}\right)  = \alpha \left( H\right)\) . Theorem 14.13 thus implies the Perfect Graph Theorem (14.12).
+
+\begin{tcolorbox}
+注意到该不等式在补图操作下保持不变，因为 \(v\left( \bar{H}\right)  = v\left( H\right) ,\alpha \left( \bar{H}\right)  = \omega \left( H\right)\) 且 \(\omega \left( \bar{H}\right)  = \alpha \left( H\right)\) 。因此定理14.13蕴含了完美图定理(14.12)。
+\end{tcolorbox}
+
+The proof that we present of Theorem 14.13 is due to Gasparian (1996). It relies on an elementary rank argument (the proof technique of Linear Independence discussed in Section 2.4). We need the following property of minimally imperfect graphs.
+
+\begin{tcolorbox}
+我们给出的定理14.13证明来自Gasparian(1996)，其基于基本的秩论证(参见第2.4节讨论的线性无关证明技术)。需要用到极小不完美图的以下性质。
+\end{tcolorbox}
+
+\begin{proposition}
+Proposition 14.14 Let \(S\) be a stable set in a minimally imperfect graph \(G\) . Then \(\omega \left( {G - S}\right)  = \omega \left( G\right) .\)
+
+\begin{tcolorbox}
+命题14.14 设 \(S\) 是极小不完美图 \(G\) 中的稳定集，则 \(\omega \left( {G - S}\right)  = \omega \left( G\right) .\)
+\end{tcolorbox}
+\end{proposition}
+
+Proof We have the following string of inequalities (Exercise 14.4.5).
+
+\begin{tcolorbox}
+证明 我们有以下不等式链(练习14.4.5)。
+\end{tcolorbox}
+
+\[
+\omega \left( {G - S}\right)  \leq  \omega \left( G\right)  \leq  \chi \left( G\right)  - 1 \leq  \chi \left( {G - S}\right)  = \omega \left( {G - S}\right)
+\]
+
+Because the left and right members are the same, equality holds throughout. In particular, \(\omega \left( {G - S}\right)  = \omega \left( G\right)\) .
+
+\begin{tcolorbox}
+由于左右两端相等，故所有不等式均取等。特别地， \(\omega \left( {G - S}\right)  = \omega \left( G\right)\) 。
+\end{tcolorbox}
+
+We can now establish a result on the structure of minimally imperfect graphs. This plays a key role in the proof of Theorem 14.13.
+
+\begin{tcolorbox}
+现在可以建立关于极小不完美图结构的结果，这对定理14.13的证明至关重要。
+\end{tcolorbox}
+
+\begin{lemma}
+Lemma 14.15 Let \(G\) be a minimally imperfect graph with stability number \(\alpha\) and clique number \(\omega\) . Then \(G\) contains \({\alpha \omega } + 1\) stable sets \({S}_{0},{S}_{1},\ldots ,{S}_{\alpha \omega }\) and \({\alpha \omega } + 1\) cliques \({C}_{0},{C}_{1},\ldots ,{C}_{\alpha \omega }\) such that:
+
+\begin{tcolorbox}
+引理14.15 设 \(G\) 是稳定数为 \(\alpha\) 、团数为 \(\omega\) 的极小不完美图，则 \(G\) 包含 \({\alpha \omega } + 1\) 个稳定集 \({S}_{0},{S}_{1},\ldots ,{S}_{\alpha \omega }\) 和 \({\alpha \omega } + 1\) 个团 \({C}_{0},{C}_{1},\ldots ,{C}_{\alpha \omega }\) 满足:
+\end{tcolorbox}
+
+\(>\) each vertex of \(G\) belongs to precisely \(\alpha\) of the stable sets \({S}_{i}\) ,
+
+\begin{tcolorbox}
+\(>\) 图 \(G\) 的每个顶点恰好属于 \(\alpha\) 个稳定集 \({S}_{i}\) ，
+\end{tcolorbox}
+
+each clique \({C}_{i}\) has \(\omega\) vertices,
+
+\begin{tcolorbox}
+每个团 \({C}_{i}\) 包含 \(\omega\) 个顶点，
+\end{tcolorbox}
+
+\({C}_{i} \cap  {S}_{i} = \varnothing\) , for \(0 \leq  i \leq  {\alpha \omega }\) ,
+
+\begin{tcolorbox}
+\({C}_{i} \cap  {S}_{i} = \varnothing\) ，其中 \(0 \leq  i \leq  {\alpha \omega }\) ，
+\end{tcolorbox}
+
+\(\left| {{C}_{i} \cap  {S}_{j}}\right|  = 1\) , for \(0 \leq  i < j \leq  {\alpha \omega }\) .
+
+\begin{tcolorbox}
+\(\left| {{C}_{i} \cap  {S}_{j}}\right|  = 1\) ，其中 \(0 \leq  i < j \leq  {\alpha \omega }\) 。
+\end{tcolorbox}
+\end{lemma}
+
+Proof Let \({S}_{0}\) be a stable set of \(\alpha\) vertices of \(G\) , and let \(v \in  {S}_{0}\) . The graph \(G - v\) is perfect because \(G\) is minimally imperfect. Thus \(\chi \left( {G - v}\right)  = \omega \left( {G - v}\right)  \leq  \omega \left( G\right)\) . This means that for any \(v \in  {S}_{0}\) , the set \(V \smallsetminus  \{ v\}\) can be partitioned into a family \({\mathcal{S}}_{v}\) of \(\omega\) stable sets. Denoting \(\left\{  {\cup {\mathcal{S}}_{v} : v \in  {S}_{0}}\right\}\) by \(\left\{  {{S}_{1},{S}_{2},\ldots ,{S}_{\alpha \omega }}\right\}\) , it can be seen that \(\left\{  {{S}_{0},{S}_{1},\ldots ,{S}_{\alpha \omega }}\right\}\) is a family of \({\alpha \omega } + 1\) stable sets of \(G\) satisfying the first property above.
+
+\begin{tcolorbox}
+证明 设 \({S}_{0}\) 是 \(G\) 的一个由 \(\alpha\) 个顶点构成的稳定集，令 \(v \in  {S}_{0}\) 。由于 \(G\) 是极小不完美图，故 \(G - v\) 是完美图。因此 \(\chi \left( {G - v}\right)  = \omega \left( {G - v}\right)  \leq  \omega \left( G\right)\) 。这意味着对于任意 \(v \in  {S}_{0}\) ，集合 \(V \smallsetminus  \{ v\}\) 可划分为 \(\omega\) 个稳定集构成的族 \({\mathcal{S}}_{v}\) 。将 \(\left\{  {\cup {\mathcal{S}}_{v} : v \in  {S}_{0}}\right\}\) 记作 \(\left\{  {{S}_{1},{S}_{2},\ldots ,{S}_{\alpha \omega }}\right\}\) ，可见 \(\left\{  {{S}_{0},{S}_{1},\ldots ,{S}_{\alpha \omega }}\right\}\) 是满足上述第一条性质的 \(G\) 的 \({\alpha \omega } + 1\) 个稳定集构成的族。
+\end{tcolorbox}
+
+By Proposition 14.14, \(\omega \left( {G - {S}_{i}}\right)  = \omega \left( G\right) ,0 \leq  i \leq  {\alpha \omega }\) . Therefore there exists a maximum clique \({C}_{i}\) of \(G\) that is disjoint from \({S}_{i}\) . Because each of the \(\omega\) vertices in \({C}_{i}\) lies in \(\alpha\) of the stable sets \({S}_{j},0 \leq  i \leq  {\alpha \omega }\) , and because no two vertices of \({C}_{i}\) can belong to a common stable set, \(\left| {{C}_{i} \cap  {S}_{j}}\right|  = 1\) , for \(0 \leq  i < j \leq  {\alpha \omega }\) .
+
+\begin{tcolorbox}
+根据命题14.14， \(\omega \left( {G - {S}_{i}}\right)  = \omega \left( G\right) ,0 \leq  i \leq  {\alpha \omega }\) 。因此存在 \(G\) 的一个与 \({S}_{i}\) 不相交的最大团 \({C}_{i}\) 。由于 \({C}_{i}\) 中的每个 \(\omega\) 顶点都位于稳定集族 \({S}_{j},0 \leq  i \leq  {\alpha \omega }\) 的 \(\alpha\) 个集合中，且 \({C}_{i}\) 的任意两个顶点不能同属一个稳定集，故对 \(0 \leq  i < j \leq  {\alpha \omega }\) 有 \(\left| {{C}_{i} \cap  {S}_{j}}\right|  = 1\) 。
+\end{tcolorbox}
+
+Let us illustrate Lemma 14.15 by taking \(G\) to be the minimally imperfect graph \(\overline{{C}_{7}}\) , labelled as shown in Figure 14.7b. Here \(\alpha  = 2\) and \(\omega  = 3\) . Applying the procedure described in the proof of the lemma, we obtain the following seven stable sets and seven cliques.
+
+\begin{tcolorbox}
+以图14.7b标注的极小不完美图 \(\overline{{C}_{7}}\) 为例说明引理14.15，令 \(G\) 为该图。此处 \(\alpha  = 2\) 且 \(\omega  = 3\) 。应用引理证明中描述的步骤，我们得到以下七个稳定集和七个团。
+\end{tcolorbox}
+
+\[
+{S}_{0} = {12},\;{S}_{1} = {23},\;{S}_{2} = {45},\;{S}_{3} = {67},\;{S}_{4} = {34},\;{S}_{5} = {56},\;{S}_{6} = {17}
+\]
+
+\[
+{C}_{0} = {357},\;{C}_{1} = {146},\;{C}_{2} = {136},\;{C}_{3} = {135},\;{C}_{4} = {257},\;{C}_{5} = {247},\;{C}_{6} = {246}
+\]
+
+(where we write 12 for the set \(\{ 1,2\}\) , and so on.) The incidence matrices \(\mathbf{S}\) and \(\mathbf{C}\) of these families are shown in Figure 14.8.
+
+\begin{tcolorbox}
+(此处用12表示集合 \(\{ 1,2\}\) ，以此类推。)这些族的关联矩阵 \(\mathbf{S}\) 和 \(\mathbf{C}\) 如图14.8所示。
+\end{tcolorbox}
+
+\begin{center}
+\includegraphics[width=0.9\textwidth]{images/bo_d31e24n7aajc738tfcjg_278_227_1430_1079_334_0.jpg}
+\end{center}
+\hspace*{3em} 
+
+Fig. 14.8. Incidence matrices of families of stable sets and cliques of \(\overline{{C}_{7}}\)
+
+\begin{tcolorbox}
+图14.8 \(\overline{{C}_{7}}\) 的稳定集族与团族的关联矩阵
+\end{tcolorbox}
+
+We are now ready to prove Theorem 14.13.
+
+\begin{tcolorbox}
+现在我们可以证明定理14.13了。
+\end{tcolorbox}
+
+Proof Suppose that \(G\) is perfect, and let \(H\) be an induced subgraph of \(G\) . Because \(G\) is perfect, \(H\) is \(\omega \left( H\right)\) -colourable, implying that \(v\left( H\right)  \leq  \alpha \left( H\right) \omega \left( H\right)\) . We prove the converse by showing that if \(G\) is minimally imperfect, then \(v\left( G\right)  \geq  \alpha \left( G\right) \omega \left( G\right)  + 1\) .
+
+\begin{tcolorbox}
+证明 假设 \(G\) 是完美图，令 \(H\) 为 \(G\) 的导出子图。由于 \(G\) 完美， \(H\) 是 \(\omega \left( H\right)\) 可着色的，故 \(v\left( H\right)  \leq  \alpha \left( H\right) \omega \left( H\right)\) 。我们通过证明若 \(G\) 是极小不完美图则 \(v\left( G\right)  \geq  \alpha \left( G\right) \omega \left( G\right)  + 1\) ，来证明其逆命题。
+\end{tcolorbox}
+
+Consider the families \(\left\{  {{S}_{i} : 0 \leq  i \leq  {\alpha \omega }}\right\}\) and \(\left\{  {{C}_{i} : 0 \leq  i \leq  {\alpha \omega }}\right\}\) of stable sets and cliques described in Lemma 14.15. Let \(\mathbf{S}\) and \(\mathbf{C}\) be the \(n \times  \left( {{\alpha \omega } + 1}\right)\) incidence matrices of these families. It follows from Lemma 14.15 that \({\mathbf{S}}^{t}\mathbf{C} = \mathbf{J} - \mathbf{I}\) , where \(\mathbf{J}\) is the square matrix of order \({\alpha \omega } + 1\) all of whose entries are 1 and \(\mathbf{I}\) is the identity matrix of order \({\alpha \omega } + 1\) . Now \(\mathbf{J} - \mathbf{I}\) is a nonsingular matrix (with inverse \(\left( {1/{\alpha \omega }}\right) \mathbf{J} - \mathbf{I})\) . Its rank is thus equal to its order, \({\alpha \omega } + 1\) . Hence both \(\mathbf{S}\) and \(\mathbf{C}\) are also of rank \({\alpha \omega } + 1\) . But these matrices have \(n\) rows, so \(n \geq  {\alpha \omega } + 1\) .
+
+\begin{tcolorbox}
+考虑引理14.15中描述的稳定集族 \(\left\{  {{S}_{i} : 0 \leq  i \leq  {\alpha \omega }}\right\}\) 与团族 \(\left\{  {{C}_{i} : 0 \leq  i \leq  {\alpha \omega }}\right\}\) 。设 \(\mathbf{S}\) 和 \(\mathbf{C}\) 为这两个族的 \(n \times  \left( {{\alpha \omega } + 1}\right)\) 关联矩阵。由引理14.15可得 \({\mathbf{S}}^{t}\mathbf{C} = \mathbf{J} - \mathbf{I}\) ，其中 \(\mathbf{J}\) 是阶数为 \({\alpha \omega } + 1\) 的全1方阵， \(\mathbf{I}\) 是阶数为 \({\alpha \omega } + 1\) 的单位矩阵。由于 \(\mathbf{J} - \mathbf{I}\) 是非奇异矩阵(其逆矩阵为 \(\left( {1/{\alpha \omega }}\right) \mathbf{J} - \mathbf{I})\) )，其秩等于阶数 \({\alpha \omega } + 1\) 。因此 \(\mathbf{S}\) 与 \(\mathbf{C}\) 的秩也都是 \({\alpha \omega } + 1\) 。但这两个矩阵有 \(n\) 行，故 \(n \geq  {\alpha \omega } + 1\) 。
+\end{tcolorbox}
+
+Two consequences of the Perfect Graph Theorem are (Exercise 14.4.6):
+
+\begin{tcolorbox}
+完美图定理的两个推论如下(练习14.4.6):
+\end{tcolorbox}
+
+\begin{corollary}
+Corollary 14.16 A graph \(G\) is perfect if and only if, for any induced subgraph \(H\) of \(G\) , the maximum number of vertices in a stable set of \(H\) is equal to the minimum number of cliques required to cover all the vertices of \(H\) .
+
+\begin{tcolorbox}
+推论14.16 图 \(G\) 是完美图当且仅当，对于 \(G\) 的任意导出子图 \(H\) ， \(H\) 中稳定集的最大顶点数等于覆盖 \(H\) 所有顶点所需的最小团数。
+\end{tcolorbox}
+\end{corollary}
+
+\begin{corollary}
+Corollary 14.17 The Shannon capacity of a perfect graph \(G\) is equal to its stability number: \(\Theta \left( G\right)  = \alpha \left( G\right)\) .
+
+\begin{tcolorbox}
+推论14.17 完美图 \(G\) 的香农容量等于其稳定数: \(\Theta \left( G\right)  = \alpha \left( G\right)\) 。
+\end{tcolorbox}
+\end{corollary}
+
+Corollary 14.17 prompts the problem of determining the Shannon capacities of the minimally imperfect graphs. Of these, only \(\Theta \left( {C}_{5}\right)\) is known (see Exercise 12.1.14). It would be interesting to determine \(\Theta \left( {C}_{7}\right)\) .
+
+\begin{tcolorbox}
+推论14.17引出了确定极小非完美图香农容量的问题。其中仅 \(\Theta \left( {C}_{5}\right)\) 的香农容量已知(见练习12.1.14)。确定 \(\Theta \left( {C}_{7}\right)\) 将具有研究价值。
+\end{tcolorbox}
+
+\section*{The Strong Perfect Graph Theorem}
+
+\begin{tcolorbox}
+\section*{强完美图定理}
+\end{tcolorbox}
+
+If a graph is perfect, then so are all of its induced subgraphs. This means that one can characterize perfect graphs by describing all minimally imperfect graphs. We have remarked that the odd cycles of length five or more are minimally imperfect, as are their complements. Berge (1963) proposed the conjecture that these are the only minimally imperfect graphs; equivalently, that a graph is perfect if and only if it contains no odd cycle of length at least five, or its complement, as an induced subgraph. He named this conjecture, whose truth would imply the Perfect Graph Theorem, the Strong Perfect Graph Conjecture. Some forty years later, it was proved by Chudnovsky et al. (2006).
+
+\begin{tcolorbox}
+若某图是完美图，则其所有导出子图亦然。这意味着可以通过描述所有极小非完美图来刻画完美图。前文已指出长度≥5的奇圈及其补图都是极小非完美图。Berge(1963)提出猜想:这些是仅有的极小非完美图；等价地说，图是完美图当且仅当它不包含长度≥5的奇圈或其补图作为导出子图。该猜想被命名为强完美图猜想，其成立将蕴含完美图定理。约四十年后，Chudnovsky等人(2006)证明了该猜想。
+\end{tcolorbox}
+
+\begin{theorem}{The Strong Perfect Graph Theorem}
+A graph is perfect if and only if it contains no odd cycle of length at least five, or its complement, as an induced subgraph.
+
+\begin{tcolorbox}
+图是完美图当且仅当它不包含长度≥5的奇圈或其补图作为导出子图。
+\end{tcolorbox}
+\end{theorem}
+
+This theorem was a major achievement, as much effort had been expended over the years on attempts to settle the Strong Perfect Graph Conjecture. Furthermore, a polynomial-time recognition algorithm for perfect graphs was developed shortly thereafter by Chudnovsky et al. (2005).
+
+\begin{tcolorbox}
+该定理是重大突破，多年来研究者为证明强完美图猜想付出巨大努力。此外，Chudnovsky等人(2005)随后很快开发出了完美图的多项式时间识别算法。
+\end{tcolorbox}
+
+Perfect graphs play an important role in combinatorial optimization and polyhedral combinatorics. Schrijver (2003) dedicates three chapters of his scholarly treatise to this widely studied area. The survey article by Chudnovsky et al. (2003) includes an excellent account of some of the recent developments in the subject. The original motivations for the study of perfect graphs, and its early history, are described by Berge (1996, 1997).
+
+\begin{tcolorbox}
+完美图在组合优化和多面体组合学中具有重要地位。Schrijver(2003)在其学术专著中用三章篇幅论述这一广受关注的领域。Chudnovsky等人(2003)的综述文章精辟阐述了该主题的若干最新进展。Berge(1996，1997)则阐述了完美图研究的原始动机与早期历史。
+\end{tcolorbox}
+
+\section*{Exercises}
+
+\begin{comment}
+
+
+
+14.4.1 Show that the triangular prism and the octahedron are perfect graphs.
+
+\begin{tcolorbox}
+14.4.1 证明三角棱柱和八面体都是完美图。
+\end{tcolorbox}
+
+14.4.2 For each \(k \geq  2\) , show that both \({C}_{{2k} + 1}\) and \(\overline{{C}_{{2k} + 1}}\) are minimally imperfect graphs.
+
+\begin{tcolorbox}
+14.4.2 对于每个 \(k \geq  2\) ，证明 \({C}_{{2k} + 1}\) 和 \(\overline{{C}_{{2k} + 1}}\) 都是极小不完美图。
+\end{tcolorbox}
+
+14.4.3
+
+a) Let \(G\) be a chordal graph and \(\left( {{X}_{1},{X}_{2},\ldots ,{X}_{k}}\right)\) a simplicial decomposition of \(G\) . Show that \(\chi  = \max \left\{  {\left| {X}_{i}\right|  : 1 \leq  i \leq  k}\right\}\) .
+
+\begin{tcolorbox}
+a) 设 \(G\) 为弦图， \(\left( {{X}_{1},{X}_{2},\ldots ,{X}_{k}}\right)\) 是 \(G\) 的单纯分解。证明 \(\chi  = \max \left\{  {\left| {X}_{i}\right|  : 1 \leq  i \leq  k}\right\}\) 。
+\end{tcolorbox}
+
+b) Deduce that every chordal graph is perfect.
+
+\begin{tcolorbox}
+b) 由此推导出所有弦图都是完美图。
+\end{tcolorbox}
+
+14.4.4 Using the result stated in Exercise 2.1.23, show that every comparability graph is perfect.
+
+\begin{tcolorbox}
+14.4.4 运用习题2.1.23的结论，证明所有可比图都是完美图。
+\end{tcolorbox}
+
+\(\star  \mathbf{{14.4}.5}\) Verify the three inequalities in the proof of Proposition 14.14.
+
+\begin{tcolorbox}
+\(\star  \mathbf{{14.4}.5}\) 验证命题14.14证明中的三个不等式。
+\end{tcolorbox}
+
+14.4.6 Prove Corollaries 14.16 and 14.17.
+
+\begin{tcolorbox}
+14.4.6 证明推论14.16和14.17。
+\end{tcolorbox}
+
+\begin{center}
+\includegraphics[width=0.3\textwidth]{images/bo_d31e24n7aajc738tfcjg_280_571_938_393_51_0.jpg}
+\end{center}
+\hspace*{3em} 
+
+14.4.7 Without appealing to the Strong Perfect Graph Theorem, show that every minimally imperfect graph \(G\) satisfies the relation \(n = {\alpha \omega } + 1\) .
+
+\begin{tcolorbox}
+14.4.7 不借助强完美图定理，证明每个极小不完美图 \(G\) 都满足关系式 \(n = {\alpha \omega } + 1\) 。
+\end{tcolorbox}
+
+14.4.8 Deduce from Theorem 14.13 that the problem of recognizing perfect graphs belongs to co- \(\mathcal{{NP}}\) . (K. Caheron; V. Chvátal)
+
+\begin{tcolorbox}
+14.4.8 由定理14.13推导出:完美图识别问题属于co- \(\mathcal{{NP}}\) 类。(K. Caheron; V. Chvátal)
+\end{tcolorbox}
+\end{comment}
+\section{List Colourings【列表着色】}
+
+
+In most practical colouring problems, there are restrictions on the colours that may be assigned to certain vertices. For example, in the chemical storage problem of Example 14.2, radioactive substances might require special storage facilities. Thus in the corresponding graph there is a list of colours (appropriate storage compartments) associated with each vertex (chemical). In an admissible colouring (assignment of compartments to chemicals), the colour of a vertex must be chosen from its list. This leads to the notion of list colouring.
+
+\begin{tcolorbox}
+在大多数实际着色问题中，某些顶点可分配的颜色会受到限制。例如在例14.2的化学品存储问题中，放射性物质可能需要特殊存储设施。因此在对应图中，每个顶点(化学品)都关联着一个颜色列表(合适的存储隔间)。在容许着色(将隔间分配给化学品)时，顶点颜色必须从其列表中选择。这引出了列表着色的概念。
+\end{tcolorbox}
+
+Let \(G\) be a graph and let \(L\) be a function which assigns to each vertex \(v\) of \(G\) a set \(L\left( v\right)\) of positive integers, called the list of \(v\) . A colouring \(c : V \rightarrow  \mathbb{N}\) such that \(c\left( v\right)  \in  L\left( v\right)\) for all \(v \in  V\) is called a list colouring of \(G\) with respect to \(L\) , or an \(L\) - colouring, and we say that \(G\) is \(L\) -colourable. Observe that if \(L\left( v\right)  = \{ 1,2,\ldots ,k\}\) for all \(v \in  V\) , an \(L\) -colouring is simply a \(k\) -colouring. For instance, if \(G\) is a bipartite graph and \(L\left( v\right)  = \{ 1,2\}\) for all vertices \(v\) , then \(G\) has the \(L\) -colouring which assigns colour 1 to all vertices in one part and colour 2 to all vertices in the other part. Observe, also, that assigning a list of length one to a vertex amounts to precolouring the vertex with that colour.
+
+\begin{tcolorbox}
+设 \(G\) 为图， \(L\) 是将每个顶点 \(v\) 映射到正整数集合 \(L\left( v\right)\) (称为 \(v\) 的列表)的函数。若着色 \(c : V \rightarrow  \mathbb{N}\) 满足对所有 \(v \in  V\) 都有 \(c\left( v\right)  \in  L\left( v\right)\) ，则称为 \(G\) 关于 \(L\) 的列表着色(或称 \(L\) -着色)，此时称 \(G\) 是 \(L\) -可着色的。注意若对所有 \(v \in  V\) 都有 \(L\left( v\right)  = \{ 1,2,\ldots ,k\}\) ，则 \(L\) -着色就是 \(k\) -着色。例如当 \(G\) 是二部图且所有顶点 \(v\) 满足 \(L\left( v\right)  = \{ 1,2\}\) 时， \(G\) 存在将第一分部所有顶点着颜色1、第二分部着颜色2的 \(L\) -着色。还需注意，给顶点分配单元素列表等价于对该顶点进行预着色。
+\end{tcolorbox}
+
+\begin{center}
+\includegraphics[width=0.3\textwidth]{images/bo_d31e24n7aajc738tfcjg_281_574_176_420_294_0.jpg}
+\end{center}
+\hspace*{3em} 
+
+Fig. 14.9. A bipartite graph whose list chromatic number is three
+
+\begin{tcolorbox}
+图14.9 列表色数为三的二部图
+\end{tcolorbox}
+
+\section*{LIST CHROMATIC NUMBER}
+
+\begin{tcolorbox}
+\section*{列表色数}
+\end{tcolorbox}
+
+At first glance, one might believe that a \(k\) -chromatic graph in which each list \(L\left( v\right)\) is of length at least \(k\) necessarily has an \(L\) -colouring. However, this is not so. It can be checked that the bipartite graph shown in Figure 14.9 has no list colouring with respect to the indicated lists. On the other hand, if arbitrary lists of length three are assigned to the vertices of this graph, it will have a compatible list colouring (Exercise 14.5.1).
+
+\begin{tcolorbox}
+初看可能认为:若 \(k\) -色图中每个列表 \(L\left( v\right)\) 长度至少为 \(k\) ，则必存在 \(L\) -着色。但事实并非如此。可以验证图14.9所示二部图对于标定的列表不存在列表着色。然而若给该图顶点任意分配长度为三的列表，则存在兼容的列表着色(习题14.5.1)。
+\end{tcolorbox}
+
+A graph \(G\) is said to be \(k\) -list-colourable if it has a list colouring whenever all the lists have length \(k\) . Every graph \(G\) is clearly \(n\) -list-colourable. The smallest value of \(k\) for which \(G\) is \(k\) -list-colourable is called the list chromatic number of \(G\) , denoted \({\chi }_{L}\left( G\right)\) . For example, the list chromatic number of the graph shown in Figure 14.9 is equal to three, whereas its chromatic number is two. (More generally, there exist 2-chromatic graphs whose list chromatic number is arbitrarily large, see Exercise 14.5.5.)
+
+\begin{tcolorbox}
+若图 \(G\) 在所有颜色列表长度为 \(k\) 时都存在列表着色，则称其为 \(k\) -列表可着色的。显然每个图 \(G\) 都是 \(n\) -列表可着色的。使 \(G\) 成为 \(k\) -列表可着色的最小 \(k\) 值称为 \(G\) 的列表色数，记作 \({\chi }_{L}\left( G\right)\) 。例如，图14.9所示图的列表色数为3，而其普通色数为2。(更一般地，存在普通色数为2但列表色数任意大的图，参见习题14.5.5。)
+\end{tcolorbox}
+
+Bounds on the list chromatic numbers of certain graphs can be found by means of kernels. This might seem odd at first, because the kernel (introduced in Section 12.1) is a notion concerning directed graphs, whereas the list chromatic number is one concerning undirected graphs. The following theorem (a strengthening of Exercise 14.1.15) provides a link between kernels and list colourings.
+
+\begin{tcolorbox}
+某些图的列表色数界限可通过核(kernel)理论确定。初看可能令人诧异，因为核(见12.1节定义)是有向图概念，而列表色数属于无向图范畴。以下定理(习题14.1.15的强化形式)建立了核与列表着色之间的关联。
+\end{tcolorbox}
+
+\begin{theorem}
+Theorem 14.19 Let \(G\) be a graph, and let \(D\) be an orientation of \(G\) each of whose induced subdigraphs has a kernel. For \(v \in  V\) , let \(L\left( v\right)\) be an arbitrary list of at least \({d}_{D}^{ + }\left( v\right)  + 1\) colours. Then \(G\) admits an \(L\) -colouring.
+
+\begin{tcolorbox}
+定理14.19 设 \(G\) 为无向图， \(D\) 是其满足每个诱导子有向图均含核的定向。对于 \(v \in  V\) ，令 \(L\left( v\right)\) 为至少含 \({d}_{D}^{ + }\left( v\right)  + 1\) 种颜色的任意列表，则 \(G\) 存在 \(L\) -着色。
+\end{tcolorbox}
+\end{theorem}
+
+Proof By induction on \(n\) , the statement being trivial for \(n = 1\) . Let \({V}_{1}\) be the set of vertices of \(D\) whose lists include colour 1 . (We may assume that \({V}_{1} \neq  \varnothing\) by renaming colours if necessary.) By assumption, \(D\left\lbrack  {V}_{1}\right\rbrack\) has a kernel \({S}_{1}\) . Colour the vertices of \({S}_{1}\) with colour 1, and set \({G}^{\prime } \mathrel{\text{ := }} G - {S}_{1},{D}^{\prime } \mathrel{\text{ := }} D - {S}_{1}\) and \({L}^{\prime }\left( v\right)  \mathrel{\text{ := }}\)  \(L\left( v\right)  \smallsetminus  \{ 1\} ,v \in  V\left( {D}^{\prime }\right)\) . For any vertex \(v\) of \({D}^{\prime }\) whose list did not contain colour 1,
+
+\begin{tcolorbox}
+证明 对 \(n\) 进行归纳，当 \(n = 1\) 时结论显然成立。设 \({V}_{1}\) 为 \(D\) 中颜色列表包含颜色1的顶点集(必要时可通过重命名颜色确保 \({V}_{1} \neq  \varnothing\) )。根据假设， \(D\left\lbrack  {V}_{1}\right\rbrack\) 存在核 \({S}_{1}\) 。将 \({S}_{1}\) 的顶点着为颜色1，并设 \({G}^{\prime } \mathrel{\text{ := }} G - {S}_{1},{D}^{\prime } \mathrel{\text{ := }} D - {S}_{1}\) 与 \({L}^{\prime }\left( v\right)  \mathrel{\text{ := }}\)  \(L\left( v\right)  \smallsetminus  \{ 1\} ,v \in  V\left( {D}^{\prime }\right)\) 。对于 \({D}^{\prime }\) 中颜色列表不包含颜色1的任一顶点 \(v\)
+\end{tcolorbox}
+
+\[
+\left| {{L}^{\prime }\left( v\right) }\right|  = \left| {L\left( v\right) }\right|  \geq  {d}_{D}^{ + }\left( v\right)  + 1 \geq  {d}_{{D}^{\prime }}^{ + }\left( v\right)  + 1
+\]
+
+and for any vertex \(v\) of \({D}^{\prime }\) whose list did contain colour 1,
+
+\begin{tcolorbox}
+以及 \({D}^{\prime }\) 中颜色列表包含颜色1的任一顶点 \(v\)
+\end{tcolorbox}
+
+\[
+\left| {{L}^{\prime }\left( v\right) }\right|  = \left| {L\left( v\right) }\right|  - 1 \geq  {d}_{D}^{ + }\left( v\right)  \geq  {d}_{{D}^{\prime }}^{ + }\left( v\right)  + 1
+\]
+
+The last inequality holds because, in \(D\) , the vertex \(v\) dominates some vertex of the kernel \({S}_{1}\) , so its outdegree in \({D}^{\prime }\) is smaller than in \(D\) . By induction, \({G}^{\prime }\) has an \({L}^{\prime }\) -colouring. When combined with the colouring of \({S}_{1}\) , this yields an \(L\) -colouring of \(G\) .
+
+\begin{tcolorbox}
+末不等式成立是因为在 \(D\) 中，顶点 \(v\) 支配了核 \({S}_{1}\) 的某顶点，故其在 \({D}^{\prime }\) 中的出度小于 \(D\) 中的出度。由归纳法， \({G}^{\prime }\) 存在 \({L}^{\prime }\) -着色。与 \({S}_{1}\) 的着色方案结合后，即得 \(G\) 的 \(L\) -着色。
+\end{tcolorbox}
+
+As a simple illustration of Theorem 14.19, consider the case where \(D\) is an acyclic orientation of \(G\) . Because every acyclic digraph has a kernel (Exercise 12.1.10b), \(D\) satisfies the hypothesis of the theorem. Clearly, \({d}_{D}^{ + }\left( v\right)  \leq\)  \({\Delta }^{ + }\left( D\right)  \leq  \Delta \left( G\right)\) . Theorem 14.19 therefore tells us that \(G\) has a list colouring whenever each list is comprised of \(\Delta  + 1\) colours.
+
+\begin{tcolorbox}
+作为定理14.19的简单示例，考虑 \(G\) 的无环定向 \(D\) 。由于每个无环有向图都有核(习题12.1.10b)， \(D\) 满足定理条件。显然 \({d}_{D}^{ + }\left( v\right)  \leq\)  \({\Delta }^{ + }\left( D\right)  \leq  \Delta \left( G\right)\) ，因此定理14.19表明:当每个颜色列表包含 \(\Delta  + 1\) 种颜色时， \(G\) 必存在列表着色。
+\end{tcolorbox}
+
+A similar approach can be applied to list colourings of interval graphs. Woodall (2001) showed that every interval graph \(G\) has an acyclic orientation \(D\) with \({\Delta }^{ + } \leq\)  \(\omega  - 1\) (Exercise 14.5.10). Appealing to Theorem 14.19 yields the following result.
+
+\begin{tcolorbox}
+类似方法可应用于区间图的列表着色。Woodall(2001)证明每个区间图 \(G\) 都存在满足 \({\Delta }^{ + } \leq\)  \(\omega  - 1\) 的无环定向 \(D\) (习题14.5.10)。结合定理14.19可得如下结论。
+\end{tcolorbox}
+
+\begin{corollary}
+Corollary 14.20 Every interval graph \(G\) has list chromatic number \(\omega\) .
+
+\begin{tcolorbox}
+推论14.20 每个区间图 \(G\) 的列表色数 \(\omega\) 。
+\end{tcolorbox}
+\end{corollary}
+
+\section*{Exercises}
+
+\begin{comment}
+    
+
+
+\(\star  \mathbf{{14.5}.1}\) Show that the list chromatic number of the graph shown in Figure 14.9 is equal to three.
+
+\begin{tcolorbox}
+\(\star  \mathbf{{14.5}.1}\) 证明图14.9所示图的列表色数等于3。
+\end{tcolorbox}
+
+14.5.2
+
+a) Show that \({\chi }_{L}\left( {K}_{3,3}\right)  = 3\) .
+
+\begin{tcolorbox}
+a) 证明 \({\chi }_{L}\left( {K}_{3,3}\right)  = 3\) 。
+\end{tcolorbox}
+
+b) Using the Fano plane, obtain an assignment of lists to the vertices of \({K}_{7,7}\) which shows that \({\chi }_{L}\left( {K}_{7,7}\right)  > 3\) .
+
+\begin{tcolorbox}
+b) 利用法诺平面，构造 \({K}_{7,7}\) 顶点列表的分配方案，证明 \({\chi }_{L}\left( {K}_{7,7}\right)  > 3\) 。
+\end{tcolorbox}
+
+14.5.3 Generalize Brooks’ Theorem (14.4) by proving that if \(G\) is a connected graph, and is neither an odd cycle nor a complete graph, then \(G\) is \(\Delta\) -list-colourable. (P. ERDÖs, A.L. Rubin, And H. Taylor; V.G. Vizing)
+
+\begin{tcolorbox}
+14.5.3 推广布鲁克斯定理(14.4):若 \(G\) 是连通图，且既非奇环也非完全图，则 \(G\) 具有 \(\Delta\) -列表可着色性。(P·埃尔德什，A·L·鲁宾，H·泰勒；V·G·维津)
+\end{tcolorbox}
+
+14.5.4 Show that \({K}_{m,n}\) is \(k\) -list-colourable for all \(k \geq  \min \{ m,n\}  + 1\) .
+
+\begin{tcolorbox}
+14.5.4 证明对所有 \(k \geq  \min \{ m,n\}  + 1\) ， \({K}_{m,n}\) 是 \(k\) -列表可着色的。
+\end{tcolorbox}
+
+\(\star  \mathbf{{14.5}.5}\) Show that \({\chi }_{L}\left( {K}_{n,{n}^{n}}\right)  = n + 1\) . (N. Alon and M. Tarsi)
+
+\begin{tcolorbox}
+\(\star  \mathbf{{14.5}.5}\) 证明 \({\chi }_{L}\left( {K}_{n,{n}^{n}}\right)  = n + 1\) 。(N·阿隆，M·塔尔西)
+\end{tcolorbox}
+
+14.5.6 By choosing as lists the edges of the non-2-colourable hypergraph whose existence was established in Exercise 13.2.15, show that \({\chi }_{L}\left( {K}_{n,n}\right)  \geq  {c}_{n}{\log }_{2}n\) , where \({c}_{n} \sim  1\) .
+
+\begin{tcolorbox}
+14.5.6 通过选择练习13.2.15证实的不可2着色超图的边作为列表，证明 \({\chi }_{L}\left( {K}_{n,n}\right)  \geq  {c}_{n}{\log }_{2}n\) ，其中 \({c}_{n} \sim  1\) 。
+\end{tcolorbox}
+
+14.5.7 Let \(S\) be a set of cardinality \({2k} - 1\) , where \(k \geq  1\) . Consider the complete bipartite graph \({K}_{n,n}\) , where \(n = \left( \begin{matrix} {2k} - 1 \\  k \end{matrix}\right)\) , in which the lists attached to the vertices in each part are the \(k\) -subsets of \(S\) . Show that \({K}_{n,n}\) has no list colouring with this assignment of lists. (P. ERDÖs, A.L. Rubin, And H. Taylor)
+
+\begin{tcolorbox}
+14.5.7 设 \(S\) 为基数 \({2k} - 1\) 的集合(其中 \(k \geq  1\) )，考虑完全二部图 \({K}_{n,n}\) (其中 \(n = \left( \begin{matrix} {2k} - 1 \\  k \end{matrix}\right)\) )，其各部分顶点所附列表为 \(S\) 的 \(k\) -子集。证明 \({K}_{n,n}\) 在此列表分配下无列表着色。(P·埃尔德什，A·L·鲁宾，H·泰勒)
+\end{tcolorbox}
+
+\[
+\text{ \_\_\_\_\_22\_\_\_\_\_ }
+\]
+
+14.5.8 A theta graph \({\mathrm{{TG}}}_{k,l,m}\) is a graph obtained by joining two vertices by three internally disjoint paths of lengths \(k,l\) , and \(m\) . Show that:
+
+\begin{tcolorbox}
+14.5.8 θ图 \({\mathrm{{TG}}}_{k,l,m}\) 是通过三条内部不交的长度分别为 \(k,l\) 、 \(m\) 的路径连接两个顶点得到的图。证明:
+\end{tcolorbox}
+
+a) \({\mathrm{{TG}}}_{2,2,{2k}}\) is 2-list-colourable for all \(k \geq  1\) ,
+
+\begin{tcolorbox}
+a) 对所有 \(k \geq  1\) ， \({\mathrm{{TG}}}_{2,2,{2k}}\) 是2-列表可着色的；
+\end{tcolorbox}
+
+b) a connected simple graph is 2-list-colourable if and only if the subgraph obtained by recursively deleting vertices of degree one is an isolated vertex, an even cycle, or a theta graph \({\mathrm{{TG}}}_{2,2,{2k}}\) , where \(k \geq  1\) .
+
+\begin{tcolorbox}
+b) 连通简单图是2-列表可着色的当且仅当递归删除度数为1的顶点后得到的子图是孤立点、偶环或θ图 \({\mathrm{{TG}}}_{2,2,{2k}}\) (其中 \(k \geq  1\) )。
+\end{tcolorbox}
+
+(P. ERDÖs, A.L. Rubin, And H. Taylor)
+
+\begin{tcolorbox}
+(P·埃尔德什，A·L·鲁宾，H·泰勒)
+\end{tcolorbox}
+
+14.5.9 Let \(G = \left( {V,E}\right)\) be a simple graph. For \(v \in  V\) , let \(L\left( v\right)\) be a list of \(k\) or more colours. Suppose that, for each vertex \(v\) and each colour in \(L\left( v\right)\) , no more than \(k/{2e}\) neighbours of \(v\) have that same colour in their lists (where \(e\) is the base of natural logarithms). By applying the Local Lemma (Theorem 13.12), show that \(G\) has a list colouring with respect to \(L\) . (B.A. Reed)
+
+\begin{tcolorbox}
+14.5.9 设 \(G = \left( {V,E}\right)\) 为简单图。对 \(v \in  V\) ，令 \(L\left( v\right)\) 为 \(k\) 或更多颜色的列表。假设对每个顶点 \(v\) 及其列表 \(L\left( v\right)\) 中的颜色，具有该颜色的邻点不超过 \(k/{2e}\) 个(其中 \(e\) 为自然对数的底)。应用局部引理(定理13.12)，证明 \(G\) 关于 \(L\) 存在列表着色。(B·A·里德)
+\end{tcolorbox}
+
+\(\star  \mathbf{{14.5}.{10}}\) Let \(G\) be an interval graph.
+
+\begin{tcolorbox}
+\(\star  \mathbf{{14.5}.{10}}\) 设 \(G\) 为区间图。
+\end{tcolorbox}
+
+a) Show that \(G\) has an acyclic orientation \(D\) with \({\Delta }^{ + } = \omega  - 1\) .
+
+\begin{tcolorbox}
+a) 证明 \(G\) 存在一个无环定向 \(D\) 满足 \({\Delta }^{ + } = \omega  - 1\) 。
+\end{tcolorbox}
+
+b) Deduce that \({\chi }_{L} = \chi  = \omega\) . (D.R. Woodall)
+
+\begin{tcolorbox}
+b) 由此推导出 \({\chi }_{L} = \chi  = \omega\) 。(D.R. Woodall)
+\end{tcolorbox}
+\end{comment}
+\section{The Adjacency Polynomial【邻接多项式】}
+
+
+We have already seen how linear algebraic techniques can be used to prove results in graph theory, for instance by means of rank arguments (see the inset in Chapter 2) or by studying the eigenvalues of the adjacency matrix of the graph (see the inset in Chapter 3). In this section, we develop yet another algebraic tool, this time related to polynomials, and apply it to obtain results on list colouring. To this end, we define a natural polynomial associated with a graph, indeed so natural that it is often referred to as the graph polynomial.
+
+\begin{tcolorbox}
+我们已见识过线性代数技术在图论证明中的应用，例如通过秩论证(见第2章插页)或研究图的邻接矩阵特征值(见第3章插页)。本节将开发另一种与多项式相关的代数工具，用于列表着色问题的研究。为此，我们定义一个与图自然关联的多项式——其自然程度之高，常被直接称为图多项式。
+\end{tcolorbox}
+
+Let \(G\) be a graph with vertex set \(V \mathrel{\text{ := }} \left\{  {{v}_{1},{v}_{2},\ldots ,{v}_{n}}\right\}\) . Set \(\mathbf{x} \mathrel{\text{ := }} \left( {{x}_{1},{x}_{2},\ldots ,{x}_{n}}\right)\) . The adjacency polynomial of \(G\) is the multivariate polynomial
+
+\begin{tcolorbox}
+设 \(G\) 是顶点集为 \(V \mathrel{\text{ := }} \left\{  {{v}_{1},{v}_{2},\ldots ,{v}_{n}}\right\}\) 的图。令 \(\mathbf{x} \mathrel{\text{ := }} \left( {{x}_{1},{x}_{2},\ldots ,{x}_{n}}\right)\) 。 \(G\) 的邻接多项式定义为多元多项式
+\end{tcolorbox}
+
+\[
+A\left( {G,\mathbf{x}}\right)  \mathrel{\text{ := }} \mathop{\prod }\limits_{{i < j}}\left\{  {\left( {{x}_{i} - {x}_{j}}\right)  : {v}_{i}{v}_{j} \in  E}\right\}
+\]
+
+Upon expanding \(A\left( {G,\mathbf{x}}\right)\) we obtain \({2}^{m}\) monomials (some of which might cancel out). Each of these monomials is obtained by selecting exactly one variable from every factor \({x}_{i} - {x}_{j}\) , and thus corresponds to an orientation of \(G\) : we orient the edge \({v}_{i}{v}_{j}\) of \(G\) in such a way that the vertex corresponding to the chosen variable is designated to be the tail of the resulting arc.
+
+\begin{tcolorbox}
+展开 \(A\left( {G,\mathbf{x}}\right)\) 后得到 \({2}^{m}\) 个单项式(部分可能相消)。每个单项式通过从每个因子 \({x}_{i} - {x}_{j}\) 中选取一个变量生成，因而对应 \(G\) 的一个定向:我们将边 \({v}_{i}{v}_{j}\) 定向，使得所选变量对应的顶点成为弧的尾端。
+\end{tcolorbox}
+
+For example, if \(G\) is the graph shown in Figure 14.10, its adjacency polynomial is given by
+
+\begin{tcolorbox}
+例如，若 \(G\) 为图14.10所示之图，其邻接多项式为
+\end{tcolorbox}
+
+\[
+A\left( {G,\mathbf{x}}\right)  = \left( {{x}_{1} - {x}_{2}}\right) \left( {{x}_{1} - {x}_{3}}\right) \left( {{x}_{1} - {x}_{4}}\right) \left( {{x}_{2} - {x}_{3}}\right) \left( {{x}_{3} - {x}_{4}}\right)  \tag{14.4}
+\]
+
+There are \({2}^{5} = {32}\) terms in the expansion of this expression before cancellation, whereas after cancellation only 24 terms remain:
+
+\begin{tcolorbox}
+该表达式展开后有 \({2}^{5} = {32}\) 项未消去，相消后仅余24项:
+\end{tcolorbox}
+
+\[
+A\left( {G,\mathbf{x}}\right)  = {x}_{1}^{3}{x}_{2}{x}_{3} - {x}_{1}^{3}{x}_{2}{x}_{4} - {x}_{1}^{3}{x}_{3}^{2} + {x}_{1}^{3}{x}_{3}{x}_{4} - {x}_{1}^{2}{x}_{2}^{2}{x}_{3} + {x}_{1}^{2}{x}_{2}^{2}{x}_{4}
+\]
+
+\[
+- {x}_{1}^{2}{x}_{2}{x}_{3}{x}_{4} + {x}_{1}^{2}{x}_{2}{x}_{4}^{2} + {x}_{1}^{2}{x}_{3}^{3} - {x}_{1}^{2}{x}_{3}{x}_{4}^{2} + {x}_{1}{x}_{2}^{2}{x}_{3}^{2} - {x}_{1}{x}_{2}^{2}{x}_{4}^{2}
+\]
+
+\[
+- {x}_{1}{x}_{2}{x}_{3}^{3} + {x}_{1}{x}_{2}{x}_{3}^{2}{x}_{4} - {x}_{1}{x}_{3}^{3}{x}_{4} + {x}_{1}{x}_{3}^{2}{x}_{4}^{2} - {x}_{2}^{2}{x}_{3}^{2}{x}_{4} + {x}_{2}^{2}{x}_{3}{x}_{4}^{2}
+\]
+
+\[
++ {x}_{2}{x}_{3}^{3}{x}_{4} - {x}_{2}{x}_{3}^{2}{x}_{4}^{2} + {x}_{2}{x}_{3}{x}_{4}^{3} - {x}_{2}{x}_{4}^{4} - {x}_{3}^{2}{x}_{4}^{3} + {x}_{3}{x}_{4}^{4}
+\]
+
+\begin{center}
+\includegraphics[width=1.0\textwidth]{images/bo_d31e24n7aajc738tfcjg_284_196_177_1146_323_0.jpg}
+\end{center}
+\hspace*{3em} 
+
+Fig. 14.10. A labelled graph \(G\) and the three orientations corresponding to the term \({x}_{1}^{2}{x}_{2}{x}_{3}{x}_{4}\) of its adjacency polynomial
+
+\begin{tcolorbox}
+图14.10 标号图 \(G\) 及其邻接多项式中对应项 \({x}_{1}^{2}{x}_{2}{x}_{3}{x}_{4}\) 的三种定向
+\end{tcolorbox}
+
+The graph \(G\) has the three orientations with outdegree sequence(2,1,1,1)shown in Figure 14.10. These orientations are precisely the ones which correspond to the monomial \({x}_{1}^{2}{x}_{2}{x}_{3}{x}_{4}\) . Observe that the coefficient of this term in \(\mathrm{A}\left( {\mathrm{G},\mathbf{x}}\right)\) is-1. This is because two of the three terms in the expansion of the product (14.4) have a negative sign, whereas the remaining one has a positive sign.
+
+\begin{tcolorbox}
+该图 \(G\) 具有图14.10所示的三种出度序列为(2,1,1,1)的定向，这些定向恰好对应单项式 \({x}_{1}^{2}{x}_{2}{x}_{3}{x}_{4}\) 。注意该项在 \(\mathrm{A}\left( {\mathrm{G},\mathbf{x}}\right)\) 中的系数为-1，这是因为乘积(14.4)展开后的三项中两项为负号，一项为正号。
+\end{tcolorbox}
+
+As a second example, consider the complete graph \({K}_{n}\) . We have
+
+\begin{tcolorbox}
+第二个例子考虑完全图 \({K}_{n}\) ，我们有
+\end{tcolorbox}
+
+\[
+A\left( {{K}_{n},\mathbf{x}}\right)  = \mathop{\prod }\limits_{{1 \leq  i < j \leq  n}}\left( {{x}_{i} - {x}_{j}}\right)  = \left| \begin{matrix} {x}_{1}^{n - 1} & {x}_{2}^{n - 1} & \ldots & {x}_{n}^{n - 1} \\  {x}_{1}^{n - 2} & {x}_{2}^{n - 2} & \ldots & {x}_{n}^{n - 2} \\   \cdot  &  \cdot  & \ldots &  \cdot  \\   \cdot  &  \cdot  & \ldots &  \cdot  \\  {x}_{1} & {x}_{2} & \ldots & {x}_{n} \\  1 & 1 & \ldots & 1 \end{matrix}\right|
+\]
+
+The number of monomials in the expansion of this Vandermonde determinant is \(n\) ! (Exercise 14.6.1) which is much smaller (due to cancellation of terms) than \({2}^{\left( \begin{array}{l} n \\  2 \end{array}\right) }\) , the number of monomials in the expansion of the adjacency polynomial.
+
+\begin{tcolorbox}
+该范德蒙德行列式展开式中的单项式数量为 \(n\) ！(习题14.6.1)，由于项相消的缘故，其数值远小于邻接多项式展开式中的单项式数量 \({2}^{\left( \begin{array}{l} n \\  2 \end{array}\right) }\) 。
+\end{tcolorbox}
+
+In order to express the adjacency polynomial of a graph in terms of its orientations, we need a little notation. In the expansion of \(A\left( {G,\mathbf{x}}\right)\) , each monomial occurs with a given sign. We associate this same sign with the corresponding orientation \(D\) of \(G\) by defining
+
+\begin{tcolorbox}
+为了用图的定向表示邻接多项式，我们需要引入一些记号。在 \(A\left( {G,\mathbf{x}}\right)\) 的展开式中，每个单项式都带有特定符号。我们通过定义将这个符号关联到 \(G\) 的对应定向 \(D\) 上:
+\end{tcolorbox}
+
+\[
+\sigma \left( D\right)  \mathrel{\text{ := }} \prod \{ \sigma \left( e\right)  : a \in  A\left( D\right) \}
+\]
+
+where
+
+\begin{tcolorbox}
+其中
+\end{tcolorbox}
+
+\[
+\sigma \left( a\right)  \mathrel{\text{ := }} \left\{  \begin{array}{l}  + 1\text{ if }a = \left( {{v}_{i},{v}_{j}}\right) \text{ with }i < j \\   - 1\text{ if }a = \left( {{v}_{i},{v}_{j}}\right) \text{ with }i > j \end{array}\right.
+\]
+
+For example, the three orientations of the graph \(G\) in Figure 14.10 have the signs indicated.
+
+\begin{tcolorbox}
+例如，图14.10中 \(G\) 的三种定向均标有相应符号。
+\end{tcolorbox}
+
+Now let \(\mathbf{d} \mathrel{\text{ := }} \left( {{d}_{1},{d}_{2},\ldots ,{d}_{n}}\right)\) be a sequence of nonnegative integers whose sum is \(m\) . We define the weight of \(\mathbf{d}\) by
+
+\begin{tcolorbox}
+现设 \(\mathbf{d} \mathrel{\text{ := }} \left( {{d}_{1},{d}_{2},\ldots ,{d}_{n}}\right)\) 为和为 \(m\) 的非负整数序列。我们通过下式定义 \(\mathbf{d}\) 的权重:
+\end{tcolorbox}
+
+\[
+w\left( \mathbf{d}\right)  \mathrel{\text{ := }} \sum \sigma \left( D\right)
+\]
+
+where the sum is taken over all orientations \(D\) of \(G\) whose outdegree sequence is d. Setting
+
+\begin{tcolorbox}
+其中求和范围是所有出度序列为d的 \(G\) 定向 \(D\) 。令
+\end{tcolorbox}
+
+\[
+{\mathbf{x}}^{\mathbf{d}} \mathrel{\text{ := }} \mathop{\prod }\limits_{{i = 1}}^{n}{x}_{i}^{{d}_{i}}
+\]
+
+we can now express the adjacency polynomial as:
+
+\begin{tcolorbox}
+现可将邻接多项式表示为:
+\end{tcolorbox}
+
+\[
+A\left( {G,\mathbf{x}}\right)  = \mathop{\sum }\limits_{\mathbf{d}}w\left( \mathbf{d}\right) {\mathbf{x}}^{\mathbf{d}}
+\]
+
+In order to understand the relevance of the latter expression to list colourings, we need an algebraic tool developed by Alon (1999) and known as the Combinatorial Nullstellensatz, by analogy with a celebrated theorem of D. Hilbert.
+
+\begin{tcolorbox}
+要理解该表达式与列表着色的关联性，需要运用Alon(1999)发展的代数工具——组合零点定理(Combinatorial Nullstellensatz)，该定理与D.Hilbert的著名定理形成类比。
+\end{tcolorbox}
+
+\section*{Proof Technique: The Combinatorial Nullestellensatz}
+
+\begin{tcolorbox}
+\section*{证明技巧:组合零点定理}
+\end{tcolorbox}
+
+The Combinatorial Nullstellensatz is based on the following proposition, a generalization to \(n\) variables of the fact that a polynomial of degree \(d\) in one variable has at most \(d\) distinct roots.
+
+\begin{tcolorbox}
+组合零点定理基于以下命题:将单变量 \(d\) 次多项式最多有 \(d\) 个不同根的结论推广到 \(n\) 个变量的情形。
+\end{tcolorbox}
+
+\begin{proposition}
+Proposition 14.21 Let \(f\) be a nonzero polynomial over a field \(F\) in the variables \(\mathbf{x} = \left( {{x}_{1},{x}_{2},\ldots ,{x}_{n}}\right)\) , of degree \({d}_{i}\) in \({x}_{i},1 \leq  i \leq  n\) . Let \({L}_{i}\) be a set of \({d}_{i} + 1\) elements of \(F,1 \leq  i \leq  n\) . Then there exists \(\mathbf{t} \in  {L}_{1} \times  {L}_{2} \times  \cdots  \times  {L}_{n}\) such that \(f\left( \mathbf{t}\right)  \neq  0\) .
+
+\begin{tcolorbox}
+命题14.21 设 \(f\) 是域 \(F\) 上关于变量 \(\mathbf{x} = \left( {{x}_{1},{x}_{2},\ldots ,{x}_{n}}\right)\) 的非零多项式，其中 \({x}_{i},1 \leq  i \leq  n\) 的次数为 \({d}_{i}\) 。若 \({L}_{i}\) 是 \(F,1 \leq  i \leq  n\) 的 \({d}_{i} + 1\) 元子集，则存在 \(\mathbf{t} \in  {L}_{1} \times  {L}_{2} \times  \cdots  \times  {L}_{n}\) 使得 \(f\left( \mathbf{t}\right)  \neq  0\) 。
+\end{tcolorbox}
+\end{proposition}
+
+Proof As noted above, the case \(n = 1\) simply expresses the fact that a polynomial of degree \(d\) in one variable has at most \(d\) distinct roots. We proceed by induction on \(n\) , where \(n \geq  2\) .
+
+\begin{tcolorbox}
+证明 如前所述， \(n = 1\) 的情形即表明单变量 \(d\) 次多项式最多有 \(d\) 个不同根。现对 \(n\) 进行归纳，其中 \(n \geq  2\) 。
+\end{tcolorbox}
+
+We first express \(f\) as a polynomial in \({x}_{n}\) whose coefficients \({f}_{j}\) are polynomials in the variables \({x}_{1},{x}_{2},\ldots ,{x}_{n - 1}\) :
+
+\begin{tcolorbox}
+首先将 \(f\) 表示为 \({x}_{n}\) 的多项式，其系数 \({f}_{j}\) 是关于变量 \({x}_{1},{x}_{2},\ldots ,{x}_{n - 1}\) 的多项式:
+\end{tcolorbox}
+
+\[
+f = \mathop{\sum }\limits_{{j = 0}}^{{d}_{n}}{f}_{j}{x}_{n}^{j}
+\]
+
+Because \(f\) is nonzero by hypothesis, \({f}_{j}\) is nonzero for some \(j,0 \leq  j \leq  {d}_{n}\) . By induction, there exist \({t}_{i} \in  {L}_{i},1 \leq  i \leq  n - 1\) , such that \({f}_{j}\left( {{t}_{1},{t}_{2},\ldots ,{t}_{n - 1}}\right)  \neq  0\) . Therefore the polynomial \(\mathop{\sum }\limits_{{j = 0}}^{{d}_{n}}{f}_{j}\left( {{t}_{1},{t}_{2},\ldots ,{t}_{n - 1}}\right) {x}_{n}^{j}\) is nonzero. Applying the case \(n = 1\) to this polynomial, we deduce that \(f\left( {{t}_{1},{t}_{2},\ldots ,{t}_{n}}\right)  \neq  0\) for some \({t}_{n} \in  {L}_{n}\) .
+
+\begin{tcolorbox}
+根据假设 \(f\) 非零，故存在 \(j,0 \leq  j \leq  {d}_{n}\) 使 \({f}_{j}\) 非零。由归纳法可知存在 \({t}_{i} \in  {L}_{i},1 \leq  i \leq  n - 1\) 使得 \({f}_{j}\left( {{t}_{1},{t}_{2},\ldots ,{t}_{n - 1}}\right)  \neq  0\) ，因此多项式 \(\mathop{\sum }\limits_{{j = 0}}^{{d}_{n}}{f}_{j}\left( {{t}_{1},{t}_{2},\ldots ,{t}_{n - 1}}\right) {x}_{n}^{j}\) 非零。对此多项式应用 \(n = 1\) 的情形，可推得存在 \({t}_{n} \in  {L}_{n}\) 使 \(f\left( {{t}_{1},{t}_{2},\ldots ,{t}_{n}}\right)  \neq  0\) 成立。
+\end{tcolorbox}
+
+The Combinatorial Nullestellensatz (continued)
+
+\begin{tcolorbox}
+组合零点定理(续)
+\end{tcolorbox}
+
+\begin{theorem}{The Combinatorial NulLSTELLENSATZ}
+Let \(f\) be a polynomial over a field \(F\) in the variables \(\mathbf{x} = \left( {{x}_{1},{x}_{2},\ldots ,{x}_{n}}\right)\) . Suppose that the total degree of \(f\) is \(\mathop{\sum }\limits_{{1 = 1}}^{n}{d}_{i}\) and that the coefficient in \(f\) of \(\mathop{\prod }\limits_{{i = 1}}^{n}{x}_{i}^{{d}_{i}}\) is nonzero. Let \({L}_{i}\) be a set of \({d}_{i} + 1\) elements of \(F,1 \leq  i \leq  n\) . Then there exists \(\mathbf{t} \in  {L}_{1} \times  {L}_{2} \times  \cdots  \times  {L}_{n}\) such that \(f\left( \mathbf{t}\right)  \neq  0\) .
+
+\begin{tcolorbox}
+设 \(f\) 为域 \(F\) 上关于变量 \(\mathbf{x} = \left( {{x}_{1},{x}_{2},\ldots ,{x}_{n}}\right)\) 的多项式。假设 \(f\) 的总次数为 \(\mathop{\sum }\limits_{{1 = 1}}^{n}{d}_{i}\) ，且 \(f\) 中 \(\mathop{\prod }\limits_{{i = 1}}^{n}{x}_{i}^{{d}_{i}}\) 项的系数非零。令 \({L}_{i}\) 为 \(F,1 \leq  i \leq  n\) 的 \({d}_{i} + 1\) 个元素构成的集合，则存在 \(\mathbf{t} \in  {L}_{1} \times  {L}_{2} \times  \cdots  \times  {L}_{n}\) 使得 \(f\left( \mathbf{t}\right)  \neq  0\) 。
+\end{tcolorbox}
+\end{theorem}
+
+Proof For \(1 \leq  i \leq  n\) , set
+
+\begin{tcolorbox}
+证明 对于 \(1 \leq  i \leq  n\) ，令
+\end{tcolorbox}
+
+\[
+{f}_{i} \mathrel{\text{ := }} \mathop{\prod }\limits_{{t \in  {L}_{i}}}\left( {{x}_{i} - t}\right)
+\]
+
+Then \({f}_{i}\) is a polynomial of degree \(\left| {L}_{i}\right|  = {d}_{i} + 1\) , with leading term \({x}_{i}^{{d}_{i} + 1}\) , so we may write \({f}_{i} = {g}_{i} + {x}_{i}^{{d}_{i} + 1}\) , where \({g}_{i}\) is a polynomial in \({x}_{i}\) of degree at most \({d}_{i}\) . By repeatedly substituting \(- {g}_{i}\) for \({x}_{i}^{{d}_{i} + 1}\) in the polynomial \(f\) , we obtain a new polynomial in which the degree of \({x}_{i}\) does not exceed \({d}_{i}\) . Performing this substitution operation for all \(i,1 \leq  i \leq  n\) , results in a polynomial \(g\) of degree at most \({d}_{i}\) in \({x}_{i},1 \leq  i \leq  n\) .
+
+\begin{tcolorbox}
+则 \({f}_{i}\) 是次数为 \(\left| {L}_{i}\right|  = {d}_{i} + 1\) 的多项式，其首项为 \({x}_{i}^{{d}_{i} + 1}\) ，故可表示为 \({f}_{i} = {g}_{i} + {x}_{i}^{{d}_{i} + 1}\) ，其中 \({g}_{i}\) 是 \({x}_{i}\) 上次数不超过 \({d}_{i}\) 的多项式。通过在多项式 \(f\) 中反复用 \(- {g}_{i}\) 替换 \({x}_{i}^{{d}_{i} + 1}\) ，我们得到一个新多项式，其中 \({x}_{i}\) 的次数不超过 \({d}_{i}\) 。对所有 \(i,1 \leq  i \leq  n\) 执行此替换操作后，最终得到 \({x}_{i},1 \leq  i \leq  n\) 上次数不超过 \({d}_{i}\) 的多项式 \(g\) 。
+\end{tcolorbox}
+
+Moreover, because \({f}_{i}\left( t\right)  = 0\) for all \(t \in  {L}_{i}\) , we have \({t}^{{d}_{i} + 1} =  - {g}_{i}\left( t\right)\) for all \(t \in  {L}_{i},1 \leq  i \leq  n\) . It follows that
+
+\begin{tcolorbox}
+此外，由于对所有 \(t \in  {L}_{i}\) 都有 \({f}_{i}\left( t\right)  = 0\) ，故对所有 \(t \in  {L}_{i},1 \leq  i \leq  n\) 都有 \({t}^{{d}_{i} + 1} =  - {g}_{i}\left( t\right)\) 。由此可得
+\end{tcolorbox}
+
+\[
+g\left( \mathbf{t}\right)  = f\left( \mathbf{t}\right) \;\text{ for all }\mathbf{t} \in  {L}_{1} \times  {L}_{2} \times  \cdots  \times  {L}_{n}
+\]
+
+Observe that every monomial of \(g\) is of total degree strictly less than \(\mathop{\sum }\limits_{{1 = 1}}^{n}{d}_{i}\) , apart from the monomial \(\mathop{\prod }\limits_{{i = 1}}^{n}{x}_{i}^{{d}_{i}}\) , which is unchanged. Thus \(g\) is nonzero. By Proposition 14.21, applied to \(g\) , there exists \(\mathbf{t} \in  {L}_{1} \times  {L}_{2} \times  \cdots  \times  {L}_{n}\) such that \(g\left( \mathbf{t}\right)  \neq  0\) . This implies that \(f\left( \mathbf{t}\right)  \neq  0\) .
+
+\begin{tcolorbox}
+注意到除未变化的单项式 \(\mathop{\prod }\limits_{{i = 1}}^{n}{x}_{i}^{{d}_{i}}\) 外， \(g\) 的每个单项式总次数严格小于 \(\mathop{\sum }\limits_{{1 = 1}}^{n}{d}_{i}\) 。因此 \(g\) 非零。根据命题14.21应用于 \(g\) ，存在 \(\mathbf{t} \in  {L}_{1} \times  {L}_{2} \times  \cdots  \times  {L}_{n}\) 使得 \(g\left( \mathbf{t}\right)  \neq  0\) 。这意味着 \(f\left( \mathbf{t}\right)  \neq  0\) 。
+\end{tcolorbox}
+
+\begin{corollary}
+Corollary 14.23 Let \(G\) be a graph, and let \(D\) be an orientation of \(G\) without directed odd cycles. Then \(G\) is \(\left( {\mathbf{d} + \mathbf{1}}\right)\) -list-colourable, where \(\mathbf{d}\) is the outdegree sequence of \(D\) .
+
+\begin{tcolorbox}
+推论14.23 设 \(G\) 为图， \(D\) 是 \(G\) 的无有向奇环定向。则 \(G\) 具有 \(\left( {\mathbf{d} + \mathbf{1}}\right)\) -列表可着色性，其中 \(\mathbf{d}\) 为 \(D\) 的出度序列。
+\end{tcolorbox}
+\end{corollary}
+
+Proof Every orientation of \(G\) with outdegree sequence \(\mathbf{d}\) has the same sign as \(D\) (Exercise 14.6.2a). Therefore \(w\left( \mathbf{d}\right)  \neq  0\) . The result follows on applying Theorem 14.22 with \(f\left( \mathbf{x}\right)  = A\left( {G,\mathbf{x}}\right)\) .
+
+\begin{tcolorbox}
+证明 具有出度序列 \(\mathbf{d}\) 的 \(G\) 的所有定向都与 \(D\) 同号(习题14.6.2a)。因此 \(w\left( \mathbf{d}\right)  \neq  0\) 。将定理14.22应用于 \(f\left( \mathbf{x}\right)  = A\left( {G,\mathbf{x}}\right)\) 即得结论。
+\end{tcolorbox}
+
+\begin{corollary}
+Corollary 14.24 If \(G\) has an odd number of orientations \(D\) with outdegree sequence \(\mathbf{d}\) , then \(G\) is \(\left( {\mathbf{d} + \mathbf{1}}\right)\) -list-colourable.
+
+\begin{tcolorbox}
+推论14.24 若 \(G\) 具有奇数个出度序列为 \(\mathbf{d}\) 的定向 \(D\) ，则 \(G\) 是 \(\left( {\mathbf{d} + \mathbf{1}}\right)\) -可列表着色的。
+\end{tcolorbox}
+
+\end{corollary}
+Proof In this case \(w\left( \mathbf{d}\right)\) is also odd, thus nonzero.
+
+\begin{tcolorbox}
+证明 此时 \(w\left( \mathbf{d}\right)\) 亦为奇数，故非零。
+\end{tcolorbox}
+
+Further applications of the Combinatorial Nullstellensatz are given in the exercises which follow.
+
+\begin{tcolorbox}
+组合零点定理的进一步应用将在后续习题中给出。
+\end{tcolorbox}
+
+\section*{Exercises}
+
+\begin{comment}
+    
+
+
+14.6.1 Show that the number of monomials in the expansion of the Vandermonde determinant of order \(n\) is \(n\) !
+
+\begin{tcolorbox}
+14.6.1 证明 \(n\) 阶范德蒙德行列式展开式中的单项式数量为 \(n\) !。
+\end{tcolorbox}
+
+14.6.2
+
+a) Let \(G\) be a graph, and let \(D\) be an orientation of \(G\) with outdegree sequence d.
+
+\begin{tcolorbox}
+a) 设 \(G\) 为图， \(D\) 是 \(G\) 的一个出度序列为d的定向。
+\end{tcolorbox}
+
+i) If \({D}^{\prime }\) is an orientation of \(G\) with outdegree sequence \(\mathbf{d}\) , show that \(\sigma \left( {D}^{\prime }\right)  =\)  \(\sigma \left( D\right)\) if and only if \(\left| {A\left( D\right)  \smallsetminus  A\left( {D}^{\prime }\right) }\right|\) is even.
+
+\begin{tcolorbox}
+i) 若 \({D}^{\prime }\) 是 \(G\) 的出度序列为 \(\mathbf{d}\) 的定向，证明 \(\sigma \left( {D}^{\prime }\right)  =\)  \(\sigma \left( D\right)\) 当且仅当 \(\left| {A\left( D\right)  \smallsetminus  A\left( {D}^{\prime }\right) }\right|\) 为偶数。
+\end{tcolorbox}
+
+ii) Deduce that if \(D\) has no directed odd cycles, then all orientations of \(G\) with outdegree sequence \(\mathbf{d}\) have the same sign.
+
+\begin{tcolorbox}
+ii) 推导若 \(D\) 无有向奇圈，则 \(G\) 所有出度序列为 \(\mathbf{d}\) 的定向均具有相同符号。
+\end{tcolorbox}
+
+b) For a graph \(G\) , denote by \(G\left( \mathbf{d}\right)\) the graph whose vertices are the orientations of \(G\) with outdegree sequence \(\mathbf{d}\) , two such orientations \(D\) and \({D}^{\prime }\) being adjacent in \(G\left( \mathbf{d}\right)\) if and only if \(A\left( D\right)  \smallsetminus  A\left( {D}^{\prime }\right)\) is the arc set of a directed cycle. Denote by \(B\left( \mathbf{d}\right)\) the spanning subgraph of \(G\left( \mathbf{d}\right)\) whose edges correspond to directed odd cycles. Show that:
+
+\begin{tcolorbox}
+b) 对图 \(G\) ，记 \(G\left( \mathbf{d}\right)\) 为其顶点为 \(G\) 出度序列 \(\mathbf{d}\) 的定向的图，其中两个定向 \(D\) 与 \({D}^{\prime }\) 在 \(G\left( \mathbf{d}\right)\) 中相邻当且仅当 \(A\left( D\right)  \smallsetminus  A\left( {D}^{\prime }\right)\) 构成有向圈的弧集。记 \(B\left( \mathbf{d}\right)\) 为 \(G\left( \mathbf{d}\right)\) 的生成子图，其边对应有向奇圈。证明:
+\end{tcolorbox}
+
+i) \(G\left( \mathbf{d}\right)\) is connected,
+
+\begin{tcolorbox}
+i) \(G\left( \mathbf{d}\right)\) 连通，
+\end{tcolorbox}
+
+ii) \(B\left( \mathbf{d}\right)\) is bipartite.
+
+\begin{tcolorbox}
+ii) \(B\left( \mathbf{d}\right)\) 为二分图。
+\end{tcolorbox}
+
+14.6.3 Let \(T\) be a transitive tournament on \(n\) vertices with outdegree sequence \(\mathbf{d} \mathrel{\text{ := }} \left( {{d}_{1},{d}_{2},\ldots ,{d}_{n}}\right)\) , where \({d}_{1} \leq  {d}_{2} \leq  \cdots  \leq  {d}_{n}\) .
+
+\begin{tcolorbox}
+14.6.3 设 \(T\) 为 \(n\) 个顶点上的传递竞赛图，其出度序列为 \(\mathbf{d} \mathrel{\text{ := }} \left( {{d}_{1},{d}_{2},\ldots ,{d}_{n}}\right)\) ，其中 \({d}_{1} \leq  {d}_{2} \leq  \cdots  \leq  {d}_{n}\) 。
+\end{tcolorbox}
+
+a) Express the number of directed triangles of \(T\) in terms of \(n\) and \(d\) .
+
+\begin{tcolorbox}
+a) 用 \(n\) 和 \(d\) 表示 \(T\) 的有向三角形数量。
+\end{tcolorbox}
+
+b) Deduce that if \(G = {K}_{n}\) and \(\mathbf{d} \neq  \left( {0,1,2,\ldots ,n - 1}\right)\) , then the bipartite graph \(B\left( \mathbf{d}\right)\) (defined in Exercise 14.6.2) has parts of equal size.
+
+\begin{tcolorbox}
+b) 推导若 \(G = {K}_{n}\) 且 \(\mathbf{d} \neq  \left( {0,1,2,\ldots ,n - 1}\right)\) ，则二分图 \(B\left( \mathbf{d}\right)\) (定义见习题14.6.2)各部分大小相等。
+\end{tcolorbox}
+
+c) Deduce that \(\left( {0,1,2,\ldots ,n - 1}\right)\) is the only sequence \(\mathbf{d}\) such that \(w\left( \mathbf{d}\right)  \neq  0\) .
+
+\begin{tcolorbox}
+c) 推导 \(\left( {0,1,2,\ldots ,n - 1}\right)\) 是唯一满足 \(w\left( \mathbf{d}\right)  \neq  0\) 的序列 \(\mathbf{d}\) 。
+\end{tcolorbox}
+
+14.6.4 Let \(G\left( {x,y}\right)\) be a graph, where \(N\left( x\right)  \smallsetminus  \{ y\}  = N\left( y\right)  \smallsetminus  \{ x\}\) , and let \(D\) be an orientation of \(G\) with \({d}^{ + }\left( x\right)  = {d}^{ + }\left( y\right)\) . Show that \(w\left( \mathbf{d}\right)  = 0\) , where \(\mathbf{d}\) is the outdegree sequence of \(D\) . (S. CEROI)
+
+\begin{tcolorbox}
+14.6.4 设 \(G\left( {x,y}\right)\) 为满足 \(N\left( x\right)  \smallsetminus  \{ y\}  = N\left( y\right)  \smallsetminus  \{ x\}\) 的图， \(D\) 是 \(G\) 的定向且 \({d}^{ + }\left( x\right)  = {d}^{ + }\left( y\right)\) 。证明 \(w\left( \mathbf{d}\right)  = 0\) ，其中 \(\mathbf{d}\) 是 \(D\) 的出度序列。(S.切罗伊)
+\end{tcolorbox}
+
+14.6.5 The Fleischner-Stiebitz Theorem
+
+\begin{tcolorbox}
+14.6.5 弗莱什纳-施蒂比茨定理
+\end{tcolorbox}
+
+Let \(G\) be a 4-regular graph on \({3k}\) vertices, the union of a cycle of length \({3k}\) and \(k\) pairwise disjoint triangles.
+
+\begin{tcolorbox}
+设 \(G\) 为具有 \({3k}\) 个顶点的4-正则图，由长度为 \({3k}\) 的环与 \(k\) 个两两不相交的三角形组成。
+\end{tcolorbox}
+
+a) Show that the number of eulerian orientations of \(G\) with a given sign is even.
+
+\begin{tcolorbox}
+a) 证明具有给定符号的 \(G\) 的欧拉定向数目为偶数。
+\end{tcolorbox}
+
+b) Fleischner and Stiebitz (1992) have shown (by induction on \(n\) ) that the total number of eulerian orientations of \(G\) is congruent to \(2\left( {\;\operatorname{mod}\;4}\right)\) . Deduce that \(G\) is 3-list-colourable and thus 3-colourable.
+
+\begin{tcolorbox}
+b) 弗莱什纳和施蒂比茨(1992年)通过 \(n\) 的归纳法证明， \(G\) 的欧拉定向总数模 \(2\left( {\;\operatorname{mod}\;4}\right)\) 同余。由此推导 \(G\) 是3-列表可着色的，因此也是3-可着色的。
+\end{tcolorbox}
+
+(H. Fleischner and M. Stiebitz)
+
+\begin{tcolorbox}
+(H. 弗莱什纳 和 M. 施蒂比茨)
+\end{tcolorbox}
+
+(Sachs (1993) has shown that the number of 3-colourings of \(G\) is odd.)
+
+\begin{tcolorbox}
+(萨克斯(1993年)证明了 \(G\) 的3-着色数目为奇数。)
+\end{tcolorbox}
+
+\section*{14.6.6}
+
+a) For a graph \(G\) , as in Exercise 21.4.5, define \({d}^{ * }\left( G\right)  \mathrel{\text{ := }} \max \{ d\left( F\right)  : F \subseteq  G\}\) , the maximum of the average degrees of the subgraphs of \(G\) . Show that every bipartite graph \(G\) is \(\left( {\left\lceil  {{d}^{ * }/2}\right\rceil   + 1}\right)\) -list-colourable. b) Deduce that every planar bipartite graph is 3-list-colourable. c) Find a planar bipartite graph whose list chromatic number is three.
+
+\begin{tcolorbox}
+a) 对于如习题21.4.5所述的图 \(G\) ，定义 \({d}^{ * }\left( G\right)  \mathrel{\text{ := }} \max \{ d\left( F\right)  : F \subseteq  G\}\) 为 \(G\) 子图平均度数的最大值。证明每个二部图 \(G\) 都是 \(\left( {\left\lceil  {{d}^{ * }/2}\right\rceil   + 1}\right)\) -列表可着色的。 b) 推导每个平面二部图都是3-列表可着色的。 c) 找出一个列表色数为3的平面二部图。
+\end{tcolorbox}
+
+(N. Alon and M. Tarsi)
+
+\begin{tcolorbox}
+(N. 阿隆 和 M. 塔西)
+\end{tcolorbox}
+
+\[
+\text{ \_\_\_\_\_22\_\_\_\_\_ }
+\]
+
+\section*{14.6.7 The Cauchy-Davenport Theorem}
+
+\begin{tcolorbox}
+\section*{14.6.7 柯西-达文波特定理}
+\end{tcolorbox}
+
+Let \(A\) and \(B\) be nonempty subsets of \({\mathbb{Z}}_{p}\) , where \(p\) is a prime. Define the \(\operatorname{sum}A + B\) of \(A\) and \(B\) by \(A + B \mathrel{\text{ := }} \{ a + b : a \in  A,b \in  B\}\) .
+
+\begin{tcolorbox}
+设 \(A\) 和 \(B\) 是 \({\mathbb{Z}}_{p}\) 的非空子集，其中 \(p\) 为素数。定义 \(A\) 与 \(B\) 的 \(\operatorname{sum}A + B\) 为 \(A + B \mathrel{\text{ := }} \{ a + b : a \in  A,b \in  B\}\) 。
+\end{tcolorbox}
+
+a) If \(\left| A\right|  + \left| B\right|  > p\) , show that \(A + B = {\mathbb{Z}}_{p}\) .
+
+\begin{tcolorbox}
+a) 若 \(\left| A\right|  + \left| B\right|  > p\) ，证明 \(A + B = {\mathbb{Z}}_{p}\) 。
+\end{tcolorbox}
+
+b) Suppose that \(\left| A\right|  + \left| B\right|  \leq  p\) and also that \(\left| {A + B}\right|  \leq  \left| A\right|  + \left| B\right|  - 2\) . Let \(C\) be a set of \(\left| A\right|  + \left| B\right|  - 2\) elements of \({\mathbb{Z}}_{p}\) that contains \(A + B\) . Consider the polynomial \(f\left( {x,y}\right)  \mathrel{\text{ := }} \mathop{\prod }\limits_{{c \in  C}}\left( {x + y - c}\right)\) . Show that:
+
+\begin{tcolorbox}
+b) 假设 \(\left| A\right|  + \left| B\right|  \leq  p\) 且 \(\left| {A + B}\right|  \leq  \left| A\right|  + \left| B\right|  - 2\) 。设 \(C\) 为包含 \(A + B\) 的 \({\mathbb{Z}}_{p}\) 的 \(\left| A\right|  + \left| B\right|  - 2\) 个元素组成的集合。考虑多项式 \(f\left( {x,y}\right)  \mathrel{\text{ := }} \mathop{\prod }\limits_{{c \in  C}}\left( {x + y - c}\right)\) 。证明:
+\end{tcolorbox}
+
+i) \(f\left( {a,b}\right)  = 0\) for all \(a \in  A\) and all \(b \in  B\) ,
+
+\begin{tcolorbox}
+i) 对所有 \(a \in  A\) 和 \(b \in  B\) ， \(f\left( {a,b}\right)  = 0\) ；
+\end{tcolorbox}
+
+ii) the coefficient of \({x}^{\left| A\right|  - 1}{y}^{\left| B\right|  - 1}\) in \(f\left( {x,y}\right)\) is nonzero.
+
+\begin{tcolorbox}
+ii) \(f\left( {x,y}\right)\) 中 \({x}^{\left| A\right|  - 1}{y}^{\left| B\right|  - 1}\) 项的系数非零。
+\end{tcolorbox}
+
+c) By applying the Combinatorial Nullstellensatz, deduce the Cauchy-Davenport Theorem: if \(A\) and \(B\) are nonempty subsets of \({\mathbb{Z}}_{p}\) , where \(p\) is a prime, then either \(A + B = {\mathbb{Z}}_{p}\) or \(\left| {A + B}\right|  \geq  \left| A\right|  + \left| B\right|  - 1\) .
+
+\begin{tcolorbox}
+c) 应用组合零点定理，推导柯西-达文波特定理:若 \(A\) 和 \(B\) 是素数 \(p\) 的 \({\mathbb{Z}}_{p}\) 的非空子集，则要么 \(A + B = {\mathbb{Z}}_{p}\) ，要么 \(\left| {A + B}\right|  \geq  \left| A\right|  + \left| B\right|  - 1\) 。
+\end{tcolorbox}
+
+(N. Alon, M.B. Nathanson, and I.Z. Rusza)
+
+\begin{tcolorbox}
+(N. 阿隆, M.B. 纳坦松, 和 I.Z. 鲁萨)
+\end{tcolorbox}
+
+14.6.8 Let \(G = \left( {V,E}\right)\) be a loopless graph with average degree greater than \({2p} - 2\) and maximum degree at most \({2p} - 1\) , where \(p\) is a prime. Show that \(G\) has a \(p\) -regular subgraph by proceeding as follows.
+
+\begin{tcolorbox}
+14.6.8 设 \(G = \left( {V,E}\right)\) 为无环图，其平均度大于 \({2p} - 2\) 且最大度不超过 \({2p} - 1\) ，其中 \(p\) 为素数。通过以下步骤证明 \(G\) 存在 \(p\) -正则子图。
+\end{tcolorbox}
+
+Consider the polynomial \(f\) over \({\mathbb{Z}}_{p}\) in the variables \(\mathbf{x} = \left( {{x}_{e} : e \in  E}\right)\) defined by
+
+\begin{tcolorbox}
+考虑定义在变量 \(\mathbf{x} = \left( {{x}_{e} : e \in  E}\right)\) 上的 \({\mathbb{Z}}_{p}\) 域多项式 \(f\) :
+\end{tcolorbox}
+
+\[
+f\left( \mathbf{x}\right)  \mathrel{\text{ := }} \mathop{\prod }\limits_{{v \in  V}}\left( {1 - {\left( \mathop{\sum }\limits_{{e \in  E}}{m}_{ve}{x}_{e}\right) }^{p - 1}}\right)  - \mathop{\prod }\limits_{{e \in  E}}\left( {1 - {x}_{e}}\right)
+\]
+
+a) Show that:
+
+\begin{tcolorbox}
+a) 证明:
+\end{tcolorbox}
+
+i) the degree of \(f\) is \(e\left( G\right)\) ,
+
+\begin{tcolorbox}
+i) \(f\) 的次数为 \(e\left( G\right)\) ，
+\end{tcolorbox}
+
+ii) the coefficient of \(\mathop{\prod }\limits_{{e \in  E}}{x}_{e}\) in \(f\) is nonzero.
+
+\begin{tcolorbox}
+ii) \(f\) 中 \(\mathop{\prod }\limits_{{e \in  E}}{x}_{e}\) 项的系数非零。
+\end{tcolorbox}
+
+b) Deduce from the Combinatorial Nullstellensatz that \(f\left( \mathbf{c}\right)  \neq  0\) for some vector \(\mathbf{c} = \left( {{c}_{e} : e \in  E}\right)  \in  \{ 0,1{\} }^{E}\) .
+
+\begin{tcolorbox}
+b) 根据组合零点定理推导出:存在向量 \(\mathbf{c} = \left( {{c}_{e} : e \in  E}\right)  \in  \{ 0,1{\} }^{E}\) 使得 \(f\left( \mathbf{c}\right)  \neq  0\) 。
+\end{tcolorbox}
+
+c) Show that \(\mathbf{c} \neq  \mathbf{0}\) and \(\mathbf{{Mc}} = \mathbf{0}\) .
+
+\begin{tcolorbox}
+c) 证明 \(\mathbf{c} \neq  \mathbf{0}\) 且 \(\mathbf{{Mc}} = \mathbf{0}\) 。
+\end{tcolorbox}
+
+d) By considering the spanning subgraph of \(G\) with edge set \(\left\{  {e \in  E : {c}_{e} = 1}\right\}\) , deduce that \(G\) has a \(p\) -regular subgraph.
+
+\begin{tcolorbox}
+d) 通过考察 \(G\) 以边集 \(\left\{  {e \in  E : {c}_{e} = 1}\right\}\) 为支撑的子图，推导出 \(G\) 存在 \(p\) -正则子图。
+\end{tcolorbox}
+
+e) Deduce, in particular, that every 4-regular loopless graph with one additional link contains a 3-regular subgraph.
+
+\begin{tcolorbox}
+e) 特别地可推得:每条增加一条边的4-正则无环图都包含3-正则子图。
+\end{tcolorbox}
+
+(N. Alon, S. Friedland, and G. Kalal) (Tashkinov (1984) proved that every 4-regular simple graph contains a 3- regular subgraph.)
+
+\begin{tcolorbox}
+(N·阿隆、S·弗里德兰与G·卡拉尔)(塔什基诺夫(1984)证明了每个4-正则简单图都包含3-正则子图。)
+\end{tcolorbox}
+\end{comment}
+\section{The Chromatic Polynomial【色多项式】}
+
+
+We have seen how the adjacency polyomial provides insight into the complex topic of graph colouring. Here, we discuss another polynomial related to graph colouring, the chromatic polynomial. In this final section, we permit loops and parallel edges.
+
+\begin{tcolorbox}
+我们已了解邻接多项式如何揭示图着色这一复杂主题。本节将讨论另一种与图着色相关的多项式——色多项式。在本节最后部分，我们允许存在自环和平行边。
+\end{tcolorbox}
+
+In the study of colourings, some insight can be gained by considering not only the existence of \(k\) -colourings but the number of such colourings; this approach was developed by Birkhoff \(\left( {{1912}/{13}}\right)\) as a possible means of attacking the Four-Colour Conjecture.
+
+\begin{tcolorbox}
+在研究着色问题时，不仅考虑 \(k\) -着色的存在性，还考察此类着色的数量，这种方法由伯克霍夫 \(\left( {{1912}/{13}}\right)\) 提出，作为攻克四色猜想的一种可能途径。
+\end{tcolorbox}
+
+We denote the number of distinct \(k\) -colourings \(c : V \rightarrow  \{ 1,2,\ldots ,k\}\) of a graph \(G\) by \(C\left( {G,k}\right)\) . Thus \(C\left( {G,k}\right)  > 0\) if and only if \(G\) is \(k\) -colourable. In particular, if \(G\) has a loop then \(C\left( {G,k}\right)  = 0\) . Two colourings are to be regarded as distinct if some vertex is assigned different colours in the two colourings; in other words, if \(\left\{  {{V}_{1},{V}_{2},\ldots ,{V}_{k}}\right\}\) and \(\left\{  {{V}_{1}^{\prime },{V}_{2}^{\prime },\ldots ,{V}_{k}^{\prime }}\right\}\) are two \(k\) -colourings, then \(\left\{  {{V}_{1},{V}_{2},\ldots ,{V}_{k}}\right\}   =\)  \(\left\{  {{V}_{1}^{\prime },{V}_{2}^{\prime },\ldots ,{V}_{k}^{\prime }}\right\}\) if and only if \({V}_{i} = {V}_{i}^{\prime }\) for \(1 \leq  i \leq  k\) . A triangle, for example, has six distinct 3-colourings.
+
+\begin{tcolorbox}
+用 \(C\left( {G,k}\right)\) 表示图 \(G\) 的不同 \(k\) -着色 \(c : V \rightarrow  \{ 1,2,\ldots ,k\}\) 的数量。因此 \(C\left( {G,k}\right)  > 0\) 当且仅当 \(G\) 是 \(k\) -可着色的。特别地，若 \(G\) 含自环则 \(C\left( {G,k}\right)  = 0\) 。若某顶点在两个着色中被赋予不同颜色，则视为不同着色；换言之，若 \(\left\{  {{V}_{1},{V}_{2},\ldots ,{V}_{k}}\right\}\) 与 \(\left\{  {{V}_{1}^{\prime },{V}_{2}^{\prime },\ldots ,{V}_{k}^{\prime }}\right\}\) 是两个 \(k\) -着色，则 \(\left\{  {{V}_{1},{V}_{2},\ldots ,{V}_{k}}\right\}   =\)  \(\left\{  {{V}_{1}^{\prime },{V}_{2}^{\prime },\ldots ,{V}_{k}^{\prime }}\right\}\) 当且仅当对 \(1 \leq  i \leq  k\) 有 \({V}_{i} = {V}_{i}^{\prime }\) 。例如，三角形有六种不同的3-着色方案。
+\end{tcolorbox}
+
+If \(G\) is empty, then each vertex can be independently assigned any one of the \(k\) available colours, so \(C\left( {G,k}\right)  = {k}^{n}\) . On the other hand, if \(G\) is complete, then there are \(k\) choices of colour for the first vertex, \(k - 1\) choices for the second, \(k - 2\) for the third, and so on. Thus, in this case, \(C\left( {G,k}\right)  = k\left( {k - 1}\right) \cdots \left( {k - n + 1}\right)\) .
+
+\begin{tcolorbox}
+若 \(G\) 为空集，则每个顶点可独立分配 \(k\) 种可用颜色中的任意一种，因此 \(C\left( {G,k}\right)  = {k}^{n}\) 。反之，若 \(G\) 为完全图，则首个顶点有 \(k\) 种颜色选择，第二个顶点有 \(k - 1\) 种，第三个顶点有 \(k - 2\) 种，依此类推。故在此情形下， \(C\left( {G,k}\right)  = k\left( {k - 1}\right) \cdots \left( {k - n + 1}\right)\) 。
+\end{tcolorbox}
+
+There is a simple recursion formula for \(C\left( {G,k}\right)\) , namely:
+
+\begin{tcolorbox}
+对于 \(C\left( {G,k}\right)\) 存在一个简单的递归公式，即:
+\end{tcolorbox}
+
+\[
+C\left( {G,k}\right)  = C\left( {G \smallsetminus  e,k}\right)  - C\left( {G/e,k}\right)  \tag{14.5}
+\]
+
+where \(e\) is any link of \(G\) . Formula (14.5) bears a close resemblance to the recursion formula for \(t\left( G\right)\) , the number of spanning trees of \(G\) (Proposition 4.9). We leave its proof as an exercise (14.7.1). The formula gives rise to the following theorem.
+
+\begin{tcolorbox}
+其中 \(e\) 是 \(G\) 的任意连边。公式(14.5)与 \(G\) 的生成树数目 \(t\left( G\right)\) 的递归公式(命题4.9)高度相似。其证明留作练习(14.7.1)。该公式引出了以下定理。
+\end{tcolorbox}
+
+\begin{theorem}
+Theorem 14.25 For any loopless graph \(G\) , there exists a polynomial \(P\left( {G,x}\right)\) such that \(P\left( {G,k}\right)  = C\left( {G,k}\right)\) for all nonnegative integers \(k\) . Moreover, if \(G\) is simple and \(e\) is any edge of \(G\) , then \(P\left( {G,x}\right)\) satisfies the recursion formula:
+
+\begin{tcolorbox}
+定理14.25 对于任何无自环图 \(G\) ，存在多项式 \(P\left( {G,x}\right)\) 使得对所有非负整数 \(k\) 都有 \(P\left( {G,k}\right)  = C\left( {G,k}\right)\) 。此外，若 \(G\) 是简单图且 \(e\) 是 \(G\) 的任意边，则 \(P\left( {G,x}\right)\) 满足递归公式:
+\end{tcolorbox}
+
+\[
+P\left( {G,x}\right)  = P\left( {G \smallsetminus  e,x}\right)  - P\left( {G/e,x}\right)  \tag{14.6}
+\]
+
+The polynomial \(P\left( {G,x}\right)\) is of degree \(n\) , with integer coefficients which alternate in sign, leading term \({x}^{n}\) , and constant term zero.
+
+\begin{tcolorbox}
+多项式 \(P\left( {G,x}\right)\) 的次数为 \(n\) ，其整数系数符号交替变化，首项为 \({x}^{n}\) ，常数项为零。
+\end{tcolorbox}
+
+\end{theorem}
+Proof By induction on \(m\) . If \(m = 0\) , then \(C\left( {G,k}\right)  = {k}^{n}\) , and the polynomial \(P\left( {G,x}\right)  = {x}^{n}\) satisfies the conditions of the theorem trivially.
+
+\begin{tcolorbox}
+证明 对 \(m\) 进行归纳。若 \(m = 0\) ，则 \(C\left( {G,k}\right)  = {k}^{n}\) ，此时多项式 \(P\left( {G,x}\right)  = {x}^{n}\) 显然满足定理条件。
+\end{tcolorbox}
+
+Suppose that the theorem holds for all graphs with fewer than \(m\) edges, where \(m \geq  1\) , and let \(G\) be a loopless graph with \(m\) edges. If \(G\) is not simple, define \(P\left( {G,x}\right)  \mathrel{\text{ := }} P\left( {H,x}\right)\) , where \(H\) is the underlying simple graph of \(G\) . By induction, \(H\) satisfies the conditions of the theorem, so \(G\) does also. If \(G\) is simple, let \(e\) be an edge of \(G\) . Both \(G \smallsetminus  e\) and \(G/e\) have \(m - 1\) edges and are loopless. By induction, there exist polynomials \(P\left( {G \smallsetminus  e,x}\right)\) and \(P\left( {G/e,x}\right)\) such that, for all nonnegative integers \(k\) ,
+
+\begin{tcolorbox}
+假设定理对所有边数少于 \(m\) 的图成立(其中 \(m \geq  1\) )，设 \(G\) 为具有 \(m\) 条边的无自环图。若 \(G\) 非简单图，定义 \(P\left( {G,x}\right)  \mathrel{\text{ := }} P\left( {H,x}\right)\) ，其中 \(H\) 是 \(G\) 的基础简单图。由归纳法， \(H\) 满足定理条件，故 \(G\) 亦然。若 \(G\) 是简单图，设 \(e\) 为其一条边。 \(G \smallsetminus  e\) 与 \(G/e\) 均具有 \(m - 1\) 条边且无自环。根据归纳假设，存在多项式 \(P\left( {G \smallsetminus  e,x}\right)\) 和 \(P\left( {G/e,x}\right)\) 使得对所有非负整数 \(k\) 满足:
+\end{tcolorbox}
+
+\[
+P\left( {G \smallsetminus  e,k}\right)  = C\left( {G \smallsetminus  e,k}\right) \;\text{ and }\;P\left( {G/e,k}\right)  = C\left( {G/e,k}\right)  \tag{14.7}
+\]
+
+Furthermore, there are nonnegative integers \({a}_{1},{a}_{2},\ldots ,{a}_{n - 1}\) and \({b}_{1},{b}_{2},\ldots ,{b}_{n - 1}\) such that:
+
+\begin{tcolorbox}
+此外，存在非负整数 \({a}_{1},{a}_{2},\ldots ,{a}_{n - 1}\) 和 \({b}_{1},{b}_{2},\ldots ,{b}_{n - 1}\) 使得:
+\end{tcolorbox}
+
+\[
+P\left( {G \smallsetminus  e,x}\right)  = \mathop{\sum }\limits_{{i = 1}}^{{n - 1}}{\left( -1\right) }^{n - i}{a}_{i}{x}^{i} + {x}^{n}\;\text{ and }\;P\left( {G/e,x}\right)  = \mathop{\sum }\limits_{{i = 1}}^{{n - 1}}{\left( -1\right) }^{n - i - 1}{b}_{i}{x}^{i} \tag{14.8}
+\]
+
+Define \(P\left( {G,x}\right)  \mathrel{\text{ := }} P\left( {G \smallsetminus  e,x}\right)  - P\left( {G/e,x}\right)\) , so that the desired recursion (14.6) holds. Applying (14.6), (14.7), and (14.5), we have:
+
+\begin{tcolorbox}
+定义 \(P\left( {G,x}\right)  \mathrel{\text{ := }} P\left( {G \smallsetminus  e,x}\right)  - P\left( {G/e,x}\right)\) 以使所需递归式(14.6)成立。联立(14.6)、(14.7)与(14.5)可得:
+\end{tcolorbox}
+
+\[
+P\left( {G,k}\right)  = P\left( {G \smallsetminus  e,k}\right)  - P\left( {G/e,k}\right)  = C\left( {G \smallsetminus  e,k}\right)  - C\left( {G/e,k}\right)  = C\left( {G,k}\right)
+\]
+
+and applying (14.6) and (14.8) yields
+
+\begin{tcolorbox}
+结合(14.6)与(14.8)式可得
+\end{tcolorbox}
+
+\[
+P\left( {G,x}\right)  = P\left( {G \smallsetminus  e,x}\right)  - P\left( {G/e,x}\right)  = \mathop{\sum }\limits_{{i = 1}}^{{n - 1}}{\left( -1\right) }^{n - i}\left( {{a}_{i} + {b}_{i}}\right) {x}^{i} + {x}^{n}
+\]
+
+Thus \(P\left( {G,x}\right)\) satisfies the stated conditions.
+
+\begin{tcolorbox}
+因此 \(P\left( {G,x}\right)\) 满足所述条件。
+\end{tcolorbox}
+
+The polynomial \(P\left( {G,x}\right)\) is called the chromatic polynomial of \(G\) . Formula (14.6) provides a means of calculating chromatic polynomials recursively. It can be used in either of two ways:
+
+\begin{tcolorbox}
+多项式 \(P\left( {G,x}\right)\) 称为 \(G\) 的色多项式。公式(14.6)提供了递归计算色多项式的方法，可通过以下两种方式之一实现:
+\end{tcolorbox}
+
+i) by repeatedly applying the recursion \(P\left( {G,x}\right)  = P\left( {G \smallsetminus  e,x}\right)  - P\left( {G/e,x}\right)\) , thereby expressing \(P\left( {G,x}\right)\) as an integer linear combination of chromatic polynomials of empty graphs,
+
+\begin{tcolorbox}
+i) 通过重复应用递推关系 \(P\left( {G,x}\right)  = P\left( {G \smallsetminus  e,x}\right)  - P\left( {G/e,x}\right)\) ，将 \(P\left( {G,x}\right)\) 表示为空图色多项式的整数线性组合，
+\end{tcolorbox}
+
+ii) by repeatedly applying the recursion \(P\left( {G \smallsetminus  e,x}\right)  = P\left( {G,x}\right)  + P\left( {G/e,x}\right)\) , thereby expressing \(P\left( {G,x}\right)\) as an integer linear combination of chromatic polynomials of complete graphs.
+
+\begin{tcolorbox}
+ii) 通过重复应用递推关系 \(P\left( {G \smallsetminus  e,x}\right)  = P\left( {G,x}\right)  + P\left( {G/e,x}\right)\) ，将 \(P\left( {G,x}\right)\) 表示为完全图色多项式的整数线性组合。
+\end{tcolorbox}
+
+Method (i) is more suited to graphs with few edges, whereas (ii) can be applied more efficiently to graphs with many edges (see Exercise 14.7.2).
+
+\begin{tcolorbox}
+方法(i)更适用于边数较少的图，而方法(ii)能更高效地应用于边数较多的图(参见练习14.7.2)。
+\end{tcolorbox}
+
+The calculation of chromatic polynomials can sometimes be facilitated by the use of a number of formulae relating the chromatic polynomial of a graph to the chromatic polynomials of certain subgraphs (see Exercises 14.7.6a, 14.7.7, and 14.7.8). However, no polynomial-time algorithm is known for finding the chromatic polynomial of a graph. (Such an algorithm would clearly provide a polynomial-time algorithm for computing the chromatic number.)
+
+\begin{tcolorbox}
+通过使用将图的色多项式与特定子图的色多项式相关联的若干公式，有时可以简化色多项式的计算(参见练习14.7.6a、14.7.7和14.7.8)。然而，目前尚未发现计算图色多项式的多项式时间算法。(此类算法显然能为计算色数提供多项式时间解法。)
+\end{tcolorbox}
+
+Although many properties of chromatic polynomials have been found, no one has yet discovered which polynomials are chromatic. It has been conjectured by Read (1968) that the sequence of coefficients in any chromatic polynomial must first rise in absolute value and then fall; in other words, that no coefficient may be flanked by two coefficients having greater absolute value. But even if true, this property together with the properties listed in Theorem 14.25 would not be enough to characterize chromatic polynomials. For example, the polynomial \({x}^{4} - 3{x}^{3} + 3{x}^{2}\) satisfies all of these properties but is not the chromatic polynomial of any graph (Exercise 14.7.3b).
+
+\begin{tcolorbox}
+尽管已发现色多项式的许多性质，但尚未有人能判定哪些多项式是色多项式。Read(1968)猜想任何色多项式的系数序列绝对值必先升后降，即不存在某系数两侧系数绝对值均大于它的情形。但即便该猜想成立，此性质与定理14.25所列性质仍不足以表征色多项式。例如，多项式 \({x}^{4} - 3{x}^{3} + 3{x}^{2}\) 满足所有这些性质，却非任何图的色多项式(练习14.7.3b)。
+\end{tcolorbox}
+
+By definition, the value of the chromatic polynomial \(P\left( {G,x}\right)\) at a positive integer \(k\) is the number of \(k\) -colourings of \(G\) . Surprisingly, evaluations of the polynomial at certain other special values of \(x\) also have interesting interpretations. For example, it was shown by Stanley (1973) that \({\left( -1\right) }^{n}P\left( {G, - 1}\right)\) is the number of acyclic orientations of \(G\) (Exercise 14.7.11).
+
+\begin{tcolorbox}
+根据定义，色多项式 \(P\left( {G,x}\right)\) 在正整数 \(k\) 处的值是 \(G\) 的 \(k\) 着色方案数。令人惊讶的是，该多项式在 \(x\) 其他特殊值处的求值也具有有趣解释。例如，Stanley(1973)证明 \({\left( -1\right) }^{n}P\left( {G, - 1}\right)\) 表示 \(G\) 的无环定向数量(练习14.7.11)。
+\end{tcolorbox}
+
+Roots of chromatic polynomials, or chromatic roots, exhibit a rather curious behaviour. Using the recursion (14.6), one can show that 0 is the only real chromatic root less than 1 (Exercise 14.7.9); note that 0 is a chromatic root of every graph and 1 is a chromatic root of every nonempty loopless graph. Jackson (1993b) extended these observations by proving that no chromatic polynomial can have a root in the interval \((1,{32}/{27}\rbrack\) . Furthermore, Thomassen (1997c) showed that the only real intervals that are free of chromatic roots are \(\left( {-\infty ,0}\right) ,\left( {0,1}\right)\) , and \((1,{32}/{27}\rbrack\) . Thomassen (2000) also established an unexpected link between chromatic roots and Hamilton paths.
+
+\begin{tcolorbox}
+色多项式的根(或称色根)展现出相当奇特的行为。利用递推式(14.6)可证明0是唯一小于1的实数色根(练习14.7.9)；需注意0是所有图的色根，1是所有非空无环图的色根。Jackson(1993b)进一步证明色多项式在区间 \((1,{32}/{27}\rbrack\) 内无根。Thomassen(1997c)则指出仅有的实数无色根区间是 \(\left( {-\infty ,0}\right) ,\left( {0,1}\right)\) 和 \((1,{32}/{27}\rbrack\) 。Thomassen(2000)还揭示了色根与哈密顿路径之间的意外关联。
+\end{tcolorbox}
+
+In the context of plane triangulations, the values of \(P\left( {G,x}\right)\) at the Beraha numbers \({B}_{k} \mathrel{\text{ := }} 2 + 2\cos \left( {{2\pi }/k}\right) ,k \geq  1\) , are remarkably small, suggesting that the polynomial might have roots close to these numbers (see Tutte (1970)).
+
+\begin{tcolorbox}
+在平面三角剖分情形下， \(P\left( {G,x}\right)\) 在Beraha数 \({B}_{k} \mathrel{\text{ := }} 2 + 2\cos \left( {{2\pi }/k}\right) ,k \geq  1\) 处的取值异常小，暗示该多项式可能在这些数附近存在根(参见Tutte(1970))。
+\end{tcolorbox}
+
+For a survey of this intriguing topic, we refer the reader to Read and Tutte (1988).
+
+\begin{tcolorbox}
+关于这一引人入胜主题的综述，请参阅Read和Tutte(1988)的论述。
+\end{tcolorbox}
+
+\section*{Exercises}
+
+\begin{comment}
+
+
+\(\star  \mathbf{{14.7}.1}\) Prove the recursion formula (14.5).
+
+\begin{tcolorbox}
+\(\star  \mathbf{{14.7}.1}\) 证明递推公式(14.5)。
+\end{tcolorbox}
+
+\section*{14.7.2}
+
+a) Calculate the chromatic polynomial of the 3-star \({K}_{1,3}\) by using the recursion \(P\left( {G,x}\right)  = P\left( {G \smallsetminus  e,x}\right)  - P\left( {G/e,x}\right)\) to express it as an integer linear combination of chromatic polynomials of empty graphs.
+
+\begin{tcolorbox}
+a) 使用递推式 \(P\left( {G,x}\right)  = P\left( {G \smallsetminus  e,x}\right)  - P\left( {G/e,x}\right)\) 计算3-星图 \({K}_{1,3}\) 的色多项式，将其表示为空图色多项式的整数线性组合。
+\end{tcolorbox}
+
+b) Calculate the chromatic polynomial of the 4-cycle \({C}_{4}\) by using the recursion \(P\left( {G \smallsetminus  e,x}\right)  = P\left( {G,x}\right)  + P\left( {G/e,x}\right)\) to express it as an integer linear combination of chromatic polynomials of complete graphs.
+
+\begin{tcolorbox}
+b) 通过运用递推关系 \(P\left( {G \smallsetminus  e,x}\right)  = P\left( {G,x}\right)  + P\left( {G/e,x}\right)\) ，将4-环图 \({C}_{4}\) 的色多项式表示为完全图色多项式的整数线性组合。
+\end{tcolorbox}
+
+\section*{14.7.3}
+
+a) Show that if \(G\) is simple, then the coefficient of \({x}^{n - 1}\) in \(P\left( {G,x}\right)\) is \(- m\) .
+
+\begin{tcolorbox}
+a) 证明若 \(G\) 是简单图，则 \(P\left( {G,x}\right)\) 中 \({x}^{n - 1}\) 项的系数为 \(- m\) 。
+\end{tcolorbox}
+
+b) Deduce that no graph has chromatic polynomial \({x}^{4} - 3{x}^{3} + 3{x}^{2}\) .
+
+\begin{tcolorbox}
+b) 由此推导出不存在色多项式为 \({x}^{4} - 3{x}^{3} + 3{x}^{2}\) 的图。
+\end{tcolorbox}
+
+\section*{14.7.4 Show that:}
+
+\begin{tcolorbox}
+\section*{14.7.4 证明:}
+\end{tcolorbox}
+
+a) if \(G\) is a tree, then \(P\left( {G,x}\right)  = x{\left( x - 1\right) }^{n - 1}\) ,
+
+\begin{tcolorbox}
+a) 若 \(G\) 是树，则 \(P\left( {G,x}\right)  = x{\left( x - 1\right) }^{n - 1}\) ；
+\end{tcolorbox}
+
+b) if \(G\) is connected and \(P\left( {G,x}\right)  = x{\left( x - 1\right) }^{n - 1}\) , then \(G\) is a tree.
+
+\begin{tcolorbox}
+b) 若 \(G\) 连通且 \(P\left( {G,x}\right)  = x{\left( x - 1\right) }^{n - 1}\) ，则 \(G\) 是树。
+\end{tcolorbox}
+
+14.7.5 Show that if \(G\) is a cycle of length \(n\) , then \(P\left( {G,x}\right)  = {\left( x - 1\right) }^{n} + {\left( -1\right) }^{n}\left( {x - 1}\right)\) .
+
+\begin{tcolorbox}
+14.7.5 证明若 \(G\) 是长度为 \(n\) 的环，则 \(P\left( {G,x}\right)  = {\left( x - 1\right) }^{n} + {\left( -1\right) }^{n}\left( {x - 1}\right)\) 。
+\end{tcolorbox}
+
+14.7.6
+
+a) Show that \(P\left( {G \vee  {K}_{1},x}\right)  = {xP}\left( {G,x - 1}\right)\) .
+
+\begin{tcolorbox}
+a) 证明 \(P\left( {G \vee  {K}_{1},x}\right)  = {xP}\left( {G,x - 1}\right)\) 。
+\end{tcolorbox}
+
+b) Using (a) and Exercise 14.7.5, show that if \(G\) is a wheel with \(n\) spokes, then \(P\left( {G,x}\right)  = x{\left( x - 2\right) }^{n} + {\left( -1\right) }^{n}x\left( {x - 2}\right) .\)
+
+\begin{tcolorbox}
+b) 利用(a)和习题14.7.5，证明若 \(G\) 是带有 \(n\) 条辐条的轮图，则 \(P\left( {G,x}\right)  = x{\left( x - 2\right) }^{n} + {\left( -1\right) }^{n}x\left( {x - 2}\right) .\)
+\end{tcolorbox}
+
+14.7.7
+
+a) Show that if \(G\) and \(H\) are disjoint, then \(P\left( {G \cup  H,x}\right)  = P\left( {G,x}\right) P\left( {H,x}\right)\) .
+
+\begin{tcolorbox}
+a) 证明若 \(G\) 与 \(H\) 不相交，则 \(P\left( {G \cup  H,x}\right)  = P\left( {G,x}\right) P\left( {H,x}\right)\) 。
+\end{tcolorbox}
+
+b) Deduce that the chromatic polynomial of a graph is equal to the product of the chromatic polynomials of its components.
+
+\begin{tcolorbox}
+b) 推导出图的色多项式等于其各连通分支色多项式的乘积。
+\end{tcolorbox}
+
+14.7.8 If \(G \cap  H\) is complete, show that \(P\left( {G \cup  H,x}\right) P\left( {G \cap  H,x}\right)  = P\left( {G,x}\right) P\left( {H,x}\right)\) .
+
+\begin{tcolorbox}
+14.7.8 若 \(G \cap  H\) 是完全图，证明 \(P\left( {G \cup  H,x}\right) P\left( {G \cap  H,x}\right)  = P\left( {G,x}\right) P\left( {H,x}\right)\) 。
+\end{tcolorbox}
+
+14.7.9 Show that zero is the only real root of \(P\left( {G,x}\right)\) smaller than one.
+
+\begin{tcolorbox}
+14.7.9 证明零是 \(P\left( {G,x}\right)\) 唯一小于一的实根。
+\end{tcolorbox}
+
+\[
+\text{ \_\_\_\_\_ }
+\]
+
+14.7.10 Show that no real root of \(P\left( {G,x}\right)\) can exceed \(n\) .
+
+\begin{tcolorbox}
+14.7.10 证明 \(P\left( {G,x}\right)\) 的实根均不超过 \(n\) 。
+\end{tcolorbox}
+
+(L. Lovász)
+
+\(\star  \mathbf{{14.7.11}}\) Show that the number of acyclic orientations of a graph \(G\) is equal to \({\left( -1\right) }^{n}P\left( {G, - 1}\right)\) . (R.P. STANLEY)
+
+\begin{tcolorbox}
+\(\star  \mathbf{{14.7.11}}\) 证明图 \(G\) 的无环定向数等于 \({\left( -1\right) }^{n}P\left( {G, - 1}\right)\) 。(R.P.斯坦利)
+\end{tcolorbox}
+
+\(\star  \mathbf{{14.7.12}}\) Let \(G\) be a graph. For a subset \(S\) of \(E\) , denote by \(c\left( S\right)\) the number of components of the spanning subgraph of \(G\) with edge set \(S\) . Show that \(P\left( {G,x}\right)  =\)  \(\mathop{\sum }\limits_{{S \subseteq  E}}{\left( -1\right) }^{\left| S\right| }{x}^{c\left( S\right) }\) . (H. Whitney)
+
+\begin{tcolorbox}
+\(\star  \mathbf{{14.7.12}}\) 设 \(G\) 为图。对于 \(E\) 的子集 \(S\) ，用 \(c\left( S\right)\) 表示以 \(S\) 为边集的生成子图的连通分支数。证明 \(P\left( {G,x}\right)  =\)  \(\mathop{\sum }\limits_{{S \subseteq  E}}{\left( -1\right) }^{\left| S\right| }{x}^{c\left( S\right) }\) 。(H.惠特尼)
+\end{tcolorbox}
+    
+\end{comment}
+\section{Related Reading【延伸阅读】}
+
+
+FRACTIONAL COLOURINGS
+
+\begin{tcolorbox}
+分数着色
+\end{tcolorbox}
+
+A vertex colouring \(\left\{  {{V}_{1},{V}_{2},\ldots ,{V}_{k}}\right\}\) of a graph \(G = \left( {V,E}\right)\) can be viewed as expressing the incidence vector \(\mathbf{1} \mathrel{\text{ := }} \left( {1,1,\ldots ,1}\right)\) of \(V\) as the sum of the incidence vectors of the stable sets \({V}_{1},{V}_{2},\ldots ,{V}_{k}\) . This suggests the following relaxation of the notion of vertex colouring.
+
+\begin{tcolorbox}
+图 \(G = \left( {V,E}\right)\) 的顶点着色 \(\left\{  {{V}_{1},{V}_{2},\ldots ,{V}_{k}}\right\}\) 可视为将 \(V\) 的关联向量 \(\mathbf{1} \mathrel{\text{ := }} \left( {1,1,\ldots ,1}\right)\) 表示为稳定集 \({V}_{1},{V}_{2},\ldots ,{V}_{k}\) 关联向量之和。这引出了对顶点着色概念的如下松弛。
+\end{tcolorbox}
+
+A fractional colouring of a graph \(G = \left( {V,E}\right)\) is an expression of1as a nonnegative rational linear combination of incidence vectors of stable sets of \(G\) . The least sum of the coefficients in such an expression is called the fractional chromatic number of \(G\) , denoted \({\chi }^{ * }\left( G\right)\) . Thus
+
+\begin{tcolorbox}
+图的分数着色是将1表示为 \(G = \left( {V,E}\right)\) 的稳定集关联向量的非负有理线性组合。该表达式中系数的最小和称为 \(G\) 的分数色数，记作 \({\chi }^{ * }\left( G\right)\) 。因此
+\end{tcolorbox}
+
+\[
+{\chi }^{ * } \mathrel{\text{ := }} \min \left\{  {\sum {\lambda }_{S} : \sum {\lambda }_{S}{f}_{S} = \mathbf{1}}\right\}
+\]
+
+where the sums are taken over all stable sets \(S\) of \(G\) . The fractional chromatic number is clearly a lower bound on the chromatic number. However, it is still \(\mathcal{{NP}}\) -hard to compute this parameter.
+
+\begin{tcolorbox}
+其中求和范围覆盖 \(G\) 的所有稳定集 \(S\) 。分数色数显然是色数的下界，但计算该参数仍属于 \(\mathcal{{NP}}\) 困难问题。
+\end{tcolorbox}
+
+By applying linear programming duality and using the fact that the stable sets of a graph \(G\) are the cliques of its complement \(\bar{G}\) , it can be shown that \({\chi }^{ * }\left( G\right)  = {\alpha }^{* * }\left( \bar{G}\right)\) . Thus \({\chi }^{ * }\left( G\right)\) is an upper bound for the Shannon capacity of \(\bar{G}\) (see (12.2)).
+
+\begin{tcolorbox}
+通过应用线性规划对偶性，并利用图 \(G\) 的稳定集即其补图 \(\bar{G}\) 的团集这一性质，可证得 \({\chi }^{ * }\left( G\right)  = {\alpha }^{* * }\left( \bar{G}\right)\) 。因此 \({\chi }^{ * }\left( G\right)\) 构成了 \(\bar{G}\) 的香农容量的上界(参见(12.2))。
+\end{tcolorbox}
+
+The fractional chromatic number is linked to list colourings in a simple way. A graph \(G\) is(k, l)-list-colourable if, from arbitrary lists \(L\left( v\right)\) of \(k\) colours, sets \(C\left( v\right)\) of \(l\) colours can be chosen so that \(C\left( u\right)  \cap  C\left( v\right)  = \varnothing\) whenever \({uv} \in  E\) . It was shown by Alon et al. (1997) that \({\chi }^{ * } = \inf \{ k/l : G\) is(k, l)-list-colourable \(\}\) .
+
+\begin{tcolorbox}
+分数色数与列表着色存在简单关联:若从任意 \(k\) 色列表 \(L\left( v\right)\) 中总能选出 \(l\) 色子集 \(C\left( v\right)\) 使得 \({uv} \in  E\) 时满足 \(C\left( u\right)  \cap  C\left( v\right)  = \varnothing\) ，则称图 \(G\) 是(k, l)-可列表着色的。Alon等人(1997)证明了 \({\chi }^{ * } = \inf \{ k/l : G\) 可(k, l)-列表着色 \(\}\) 。
+\end{tcolorbox}
+
+Further properties of the fractional chromatic number can be found in Schein-erman and Ullman (1997) and Schrijver (2003).
+
+\begin{tcolorbox}
+分数色数的更多性质详见Scheinerman与Ullman(1997)及Schrijver(2003)的论述。
+\end{tcolorbox}
+
+\section*{HOMOMORPHISMS AND CIRCULAR COLOURINGS}
+
+\begin{tcolorbox}
+\section*{同态与圆形着色}
+\end{tcolorbox}
+
+A homomorphism of a graph \(G\) into another graph \(H\) is a mapping \(f : V\left( G\right)  \rightarrow\)  \(V\left( H\right)\) such that \(f\left( u\right) f\left( v\right)  \in  E\left( H\right)\) for all \({uv} \in  E\left( G\right)\) . When \(H\) is the complete graph \({K}_{k}\) , a homomorphism from \(G\) into \(H\) is simply a \(k\) -colouring of \(G\) . Thus the concept of a homomorphism may be regarded as a generalization of the notion of vertex colouring studied in this chapter. Many intriguing unsolved problems arise when one considers homomorphisms of graphs into graphs which are not necessarily complete (see Hell and Nešetřil (2004)). One particularly interesting instance is described below.
+
+\begin{tcolorbox}
+图 \(G\) 到图 \(H\) 的同态是指映射 \(f : V\left( G\right)  \rightarrow\)  \(V\left( H\right)\) ，使得对所有 \({uv} \in  E\left( G\right)\) 满足 \(f\left( u\right) f\left( v\right)  \in  E\left( H\right)\) 。当 \(H\) 为完全图 \({K}_{k}\) 时， \(G\) 到 \(H\) 的同态即 \(G\) 的 \(k\) 着色。因此同态概念可视为本章研究的顶点着色理论的推广。当考虑图到非完全图的同态时，会产生许多引人入胜的未解之谜(参见Hell与Nešetřil(2004))，下文将描述其中一个特别有趣的案例。
+\end{tcolorbox}
+
+Let \(k\) and \(d\) be two positive integers such that \(k \geq  {2d}\) . A(k, d)-colouring of a graph \(G\) is a function \(f : V \rightarrow  \{ 1,2,\ldots ,k\}\) such that \(d \leq  \left| {f\left( u\right)  - f\left( v\right) }\right|  \leq  k - d\) for all \({uv} \in  E\) . Thus a(k,1)-colouring of a graph is simply a proper \(k\) -colouring, and a(k, d)-colouring is a homomorphism from the graph into \(\overline{{C}_{k}^{d - 1}}\) , the complement of the(d - 1)st power of a \(k\) -cycle. Vince (1988) (see also Bondy and Hell (1990)) showed that, for any graph \(G,\min \{ k/d : G\) has a(k, d)-colouring \(\}\) exists. This minimum, denoted by \({\chi }_{c}\left( G\right)\) , is known as the circular chromatic number of \(G\) . (The name of this parameter derives from an alternative definition, due to \(\mathrm{X}\) . Zhu, in which the vertices are associated with arcs of a circle, adjacent vertices corresponding to disjoint arcs.) One can easily show that \(\chi \left( G\right)  - 1 < {\chi }_{c}\left( G\right)  \leq\)  \(\chi \left( G\right)\) , so \(\chi \left( G\right)  = \left\lceil  {{\chi }_{c}\left( G\right) }\right\rceil\) . However, there are graphs whose chromatic numbers are the same but whose circular chromatic numbers are different. For example, \({\chi }_{c}\left( {K}_{3}\right)  = 3\) whereas \({\chi }_{c}\left( {C}_{5}\right)  = 5/2\) . One challenging unsolved problem in this area is to characterize the graphs for which these two parameters are equal. This question remains unsolved even for planar graphs. The comprehensive survey by Zhu (2001) contains many other intriguing problems.
+
+\begin{tcolorbox}
+设 \(k\) 和 \(d\) 为两个正整数，满足 \(k \geq  {2d}\) 。图 \(G\) 的(k, d)-着色是指函数 \(f : V \rightarrow  \{ 1,2,\ldots ,k\}\) 使得对所有 \({uv} \in  E\) 都有 \(d \leq  \left| {f\left( u\right)  - f\left( v\right) }\right|  \leq  k - d\) 。因此(k,1)-着色就是普通的 \(k\) -正常着色，而(k, d)-着色则是将图映射到 \(\overline{{C}_{k}^{d - 1}}\) (即 \(k\) -循环图的(d-1)次幂补图)的同态。Vince(1988)(另见Bondy和Hell(1990))证明，对于任意图 \(G,\min \{ k/d : G\) ，当且仅当 \(\}\) 存在时，该图具有(k, d)-着色。这个最小值记作 \({\chi }_{c}\left( G\right)\) ，称为图 \(G\) 的圆色数。(该参数名称源自 \(\mathrm{X}\) 提出的另一种定义方式，其中顶点对应于圆周上的弧，相邻顶点对应不相交的弧。)易证 \(\chi \left( G\right)  - 1 < {\chi }_{c}\left( G\right)  \leq\)  \(\chi \left( G\right)\) ，故 \(\chi \left( G\right)  = \left\lceil  {{\chi }_{c}\left( G\right) }\right\rceil\) 。然而存在色数相同但圆色数不同的图，例如 \({\chi }_{c}\left( {K}_{3}\right)  = 3\) 而 \({\chi }_{c}\left( {C}_{5}\right)  = 5/2\) 。该领域一个具有挑战性的未解问题是刻画这两个参数相等的图类特征，即便对于平面图该问题仍未解决。Zhu(2001)的综述中还包含许多其他引人入胜的问题。
+\end{tcolorbox}

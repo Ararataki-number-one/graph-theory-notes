@@ -1,0 +1,1506 @@
+
+\section{Tree-Search【树搜索】}
+
+
+Let \(T\) be a tree in a graph \(G\) . If \(V\left( T\right)  = V\left( G\right)\) , then \(T\) is a spanning tree of \(G\) and we may conclude, by Theorem 4.6, that \(G\) is connected. But if \(V\left( T\right)  \subset  V\left( G\right)\) , two possibilities arise: either \(\partial \left( T\right)  = \varnothing\) , in which case \(G\) is disconnected, or \(\partial \left( T\right)  \neq  \varnothing\) . In the latter case, for any edge \({xy} \in  \partial \left( T\right)\) , where \(x \in  V\left( T\right)\) and \(y \in  V\left( G\right)  \smallsetminus  V\left( T\right)\) , the subgraph of \(G\) obtained by adding the vertex \(y\) and the edge \({xy}\) to \(T\) is again a tree in \(G\) (see Figure 6.1).
+
+\begin{tcolorbox}
+设 \(T\) 是图 \(G\) 中的一棵树。若 \(V\left( T\right)  = V\left( G\right)\) ，则 \(T\) 是 \(G\) 的生成树，根据定理4.6可判定 \(G\) 连通。但当 \(V\left( T\right)  \subset  V\left( G\right)\) 时，存在两种可能:要么 \(\partial \left( T\right)  = \varnothing\) (此时 \(G\) 不连通)，要么 \(\partial \left( T\right)  \neq  \varnothing\) 。后者情况下，对于任意满足 \(x \in  V\left( T\right)\) 且 \(y \in  V\left( G\right)  \smallsetminus  V\left( T\right)\) 的边 \({xy} \in  \partial \left( T\right)\) ，通过在 \(T\) 中添加顶点 \(y\) 和边 \({xy}\) 得到的子图仍是 \(G\) 中的树(见图6.1)。
+\end{tcolorbox}
+
+\begin{center}
+\includegraphics[width=0.7\textwidth]{images/bo_d31e24n7aajc738tfcjg_42_383_332_773_373_0.jpg}
+\end{center}
+\hspace*{3em} 
+
+\begin{center}{\textbf{Fig. 6.1.} Growing a tree in a graph}\end{center}
+
+
+Using the above idea, one may generate a sequence of rooted trees in \(G\) , starting with the trivial tree consisting of a single root vertex \(r\) , and terminating either with a spanning tree of the graph or with a nonspanning tree whose associated edge cut is empty. (In practice, this involves scanning the adjacency lists of the vertices already in the tree, one by one, to determine which vertex and edge to add to the tree.) We refer to such a procedure as a tree-search and the resulting tree as a search tree.
+
+\begin{tcolorbox}
+基于上述思路，可以从仅含单个根顶点 \(r\) 的平凡树开始，在 \(G\) 中生成一系列有根树，最终要么得到图的生成树，要么得到关联边割集为空集的非生成树。(实际操作中，这需要逐个扫描已纳入树的顶点邻接表，以确定添加至树的顶点和边。)我们将此流程称为树搜索，最终得到的树称为搜索树。
+\end{tcolorbox}
+
+If our objective is just to determine whether a graph is connected, any tree-search will do. In other words, the order in which the adjacency lists are considered is immaterial. However, tree-searches in which specific criteria are used to determine this order can provide additional information on the structure of the graph. For example, a tree-search known as breadth-first search may be used to find the distances in a graph, and another, depth-first search, to find the cut vertices of a graph.
+
+\begin{tcolorbox}
+若仅需判断图的连通性，任何树搜索方法均可胜任。换言之，邻接表的处理顺序无关紧要。但采用特定顺序判定标准的树搜索能提供更多图结构信息。例如，广度优先搜索可用于计算图距离，而深度优先搜索则能找出图的割顶点。
+\end{tcolorbox}
+
+The following terminology is useful in describing the properties of search trees. Recall that an \(r\) -tree is a tree with root \(r\) . Let \(T\) be such a tree. The level of a vertex \(v\) in \(T\) is the length of the path \({rTv}\) . Each edge of \(T\) joins vertices on consecutive levels, and it is convenient to think of these edges as being oriented from the lower to the higher level, so as to form a branching. Several other terms customarily used in the study of rooted trees are borrowed from genealogy. For instance, each vertex on the path \({rTv}\) , including the vertex \(v\) itself, is called an ancestor of \(v\) , and each vertex of which \(v\) is an ancestor is a descendant of \(v\) . An ancestor or descendant of a vertex is proper if it is not the vertex itself. Two vertices are related in \(T\) if one is an ancestor of the other. The immediate proper ancestor of a vertex \(v\) other than the root is its predecessor or parent, denoted \(p\left( v\right)\) , and the vertices whose predecessor is \(v\) are its successors or children. Note that the (oriented) edge set of a rooted tree \(T \mathrel{\text{ := }} \left( {V\left( T\right) ,E\left( T\right) }\right)\) is determined by its predecessor function \(p\) , and conversely
+
+\begin{tcolorbox}
+以下术语有助于描述搜索树的性质。回顾 \(r\) 树是指以 \(r\) 为根的树。设 \(T\) 为这样一棵树。顶点 \(v\) 在 \(T\) 中的层级是指路径 \({rTv}\) 的长度。 \(T\) 的每条边都连接相邻层级的顶点，为便于理解，可将这些边视为从低层级指向高层级，从而形成分支结构。研究有根树时常用的其他术语源自谱系学。例如，路径 \({rTv}\) 上的每个顶点(包括 \(v\) 本身)都称为 \(v\) 的祖先，而 \(v\) 作为祖先的每个顶点都是 \(v\) 的后代。若某顶点的祖先或后代不是其自身，则称为真祖先或真后代。若两顶点中一个是另一个的祖先，则称它们在 \(T\) 中相关。非根顶点 \(v\) 的直接真祖先称为其前驱或父节点，记作 \(p\left( v\right)\) ，而前驱为 \(v\) 的顶点称为其后继或子节点。注意有根树 \(T \mathrel{\text{ := }} \left( {V\left( T\right) ,E\left( T\right) }\right)\) 的(定向)边集由其前驱函数 \(p\) 决定，反之亦然
+\end{tcolorbox}
+
+\[
+E\left( T\right)  = \{ \left( {p\left( v\right) ,v}\right)  : v \in  V\left( T\right)  \smallsetminus  \{ r\} \}
+\]
+
+where \(r\) is the root of \(T\) . We often find it convenient to describe a rooted tree by specifying its vertex set and predecessor function.
+
+\begin{tcolorbox}
+其中 \(r\) 是 \(T\) 的根。我们通常通过指定顶点集和前驱函数来描述有根树更为便捷。
+\end{tcolorbox}
+
+For the sake of simplicity, we assume throughout this chapter that our graphs and digraphs are connected. This assumption results in no real loss of generality. We may suppose that the components have already been found by means of a tree-search. Each component may then be treated individually. We also assume that our graphs and digraphs are free of loops, which play an insignificant role here.
+
+\begin{tcolorbox}
+为简化起见，本章始终假设所讨论的图与有向图都是连通的。该假设不会影响一般性。我们可以认为已通过树搜索找到各连通分量，随后可分别处理每个分量。同时假设图与有向图不含自环，因其在此作用甚微。
+\end{tcolorbox}
+
+\section*{BREADTH-FIRST SEARCH AND SHORTEST PATHS【广度优先搜索与最短路径】}
+
+
+In most types of tree-search, the criterion for selecting a vertex to be added to the tree depends on the order in which the vertices already in the tree \(T\) were added. A tree-search in which the adjacency lists of the vertices of \(T\) are considered on a first-come first-served basis, that is, in increasing order of their time of incorporation into \(T\) , is known as breadth-first search. In order to implement this algorithm efficiently, vertices in the tree are kept in a queue; this is just a list \(Q\) which is updated either by adding a new element to one end (the tail of \(Q\) ) or removing an element from the other end (the head of \(Q\) ). At any moment, the queue \(Q\) comprises all vertices from which the current tree could potentially be grown.
+
+\begin{tcolorbox}
+在多数树搜索类型中，选择加入树的顶点取决于树中现有顶点 \(T\) 的加入顺序。若按先进先出原则(即根据加入 \(T\) 的时间顺序)处理顶点邻接表，此类搜索称为广度优先搜索。为实现高效算法，树中顶点保存在队列中——即列表 \(Q\) ，通过在一端(队尾)添加新元素或在另一端(队首)移除元素来更新。队列 \(Q\) 始终包含当前树可能扩展的所有顶点。
+\end{tcolorbox}
+
+Initially, at time \(t = 0\) , the queue \(Q\) is empty. Whenever a new vertex is added to the tree, it joins \(Q\) . At each stage, the adjacency list of the vertex at the head of \(Q\) is scanned for a neighbour to add to the tree. If every neighbour is already in the tree, this vertex is removed from \(Q\) . The algorithm terminates when \(Q\) is once more empty. It returns not only the tree (given by its predecessor function \(p\) ), but also a function \(\ell  : V \rightarrow  \mathbb{N}\) , which records the level of each vertex in the tree and, more importantly, their distances from \(r\) in \(G\) . It also returns a function \(t : V \rightarrow  \mathbb{N}\) which records the time of incorporation of each vertex into the tree \(T\) . We keep track of the vertices in \(T\) by colouring them black. The notation \(G\left( x\right)\) signifies a graph \(G\) with a specified vertex (or root) \(x\) . Recall that an \(x\) -tree is a tree rooted at vertex \(x\) .
+
+\begin{tcolorbox}
+初始时刻 \(t = 0\) ，队列 \(Q\) 为空。每当新顶点加入树时，它即进入 \(Q\) 。每阶段扫描队首顶点的邻接表寻找待加入树的邻居。若所有邻居已在树中，则将该顶点移出 \(Q\) 。当 \(Q\) 再次为空时算法终止。它不仅返回树(通过前驱函数 \(p\) 描述)，还返回记录各顶点层级的函数 \(\ell  : V \rightarrow  \mathbb{N}\) (更重要的是它们在 \(G\) 中距 \(r\) 的距离)，以及记录顶点加入树 \(T\) 时间的函数 \(t : V \rightarrow  \mathbb{N}\) 。通过将顶点标记为黑色来跟踪 \(T\) 中的顶点。记号 \(G\left( x\right)\) 表示指定根顶点 \(x\) 的图 \(G\) 。注意 \(x\) 树是以 \(x\) 为根的树。
+\end{tcolorbox}
+
+\section*{BREADTH-FIRST SEARCH (BFS)【广度优先搜索】}
+
+\begin{proposition}[BREADTH-FIRST SEARCH (BFS)【广度优先搜索】]
+\begin{algorithmic}[1]
+  \Require a connected graph $G(r)$
+  \Ensure an $r$-tree $T$ in $G$ with predecessor function $p$, a level function $\ell$ such that $\ell(v)=d_G(r,v)$ for all $v\in V$, and a time function $t$
+  \State set $i \mathrel{:=} 0$ and $Q \mathrel{:=} \varnothing$
+  \State increment $i$ by 1
+  \State colour $r$ black
+  \State set $\ell(r) \mathrel{:=} 0$ and $t(r) \mathrel{:=} i$
+  \State append $r$ to $Q$
+  \While{$Q$ is nonempty}
+    \State consider the head $x$ of $Q$
+    \If{$x$ has an uncoloured neighbour $y$}
+      \State increment $i$ by 1
+      \State colour $y$ black
+      \State set $p(y) \mathrel{:=} x,\ \ell(y) \mathrel{:=} \ell(x) + 1$ and $t(y) \mathrel{:=} i$
+      \State append $y$ to $Q$
+    \Else
+      \State remove $x$ from $Q$
+    \EndIf
+  \EndWhile
+  \State \Return $(p,\ell,t)$
+\end{algorithmic}
+\end{proposition}
+
+
+
+The spanning tree \(T\) returned by BFS is called a breadth-first search tree, or \({BFS}\) -tree, of \(G\) . An example of a BFS-tree in a connected graph is shown in Figure 6.2. The labels of the vertices in Figure 6.2a indicate the times at which they were added to the tree. The distance function \(\ell\) is shown in Figure 6.2b. The evolution of the queue \(Q\) is as follows, the vertices being indicated by their times.
+
+\begin{tcolorbox}
+由广度优先搜索(BFS)生成的生成树 \(T\) 称为广度优先搜索树，简称 \({BFS}\) -树。图6.2展示了一个连通图中的BFS树实例。图6.2a中顶点的标签表示它们被加入树中的时间顺序，距离函数 \(\ell\) 如图6.2b所示。队列 \(Q\) 的变化过程如下，顶点通过其加入时间标识。
+\end{tcolorbox}
+
+\[
+\varnothing  \rightarrow  1 \rightarrow  {12} \rightarrow  {123} \rightarrow  {1234} \rightarrow  {12345} \rightarrow  {2345} \rightarrow  {23456}
+\]
+\[
+\rightarrow  {234567} \rightarrow  {34567} \rightarrow  {345678} \rightarrow  {3456789} \rightarrow  {456789}
+\]
+\[
+\rightarrow  {45678910} \rightarrow  {5678910} \rightarrow  {567891011} \rightarrow  {67891011}
+\]
+\[
+\rightarrow  {6789101112} \rightarrow  {789101112} \rightarrow  {89101112} \rightarrow  {9101112}
+\]
+\[
+\rightarrow  9\;{10}\;{11}\;{12}\;{13} \rightarrow  {10}\;{11}\;{12}\;{13} \rightarrow  {11}\;{12}\;{13} \rightarrow  {12}\;{13} \rightarrow  {13} \rightarrow  \varnothing
+\]
+
+\begin{center}
+\includegraphics[width=1.0\textwidth]{images/bo_d31e24n7aajc738tfcjg_44_136_1151_1271_404_0.jpg}
+\end{center}
+\hspace*{3em} 
+
+Fig. 6.2. A breadth-first search tree in a connected graph: (a) the time function \(t\) , and (b) the level function \(\ell\)
+
+\begin{tcolorbox}
+图6.2 连通图中的广度优先搜索树:(a)时间函数 \(t\) ，(b)层级函数 \(\ell\)
+\end{tcolorbox}
+
+BFS-trees have two basic properties, the first of which justifies our referring to \(\ell\) as a level function.
+
+\begin{tcolorbox}
+BFS树具有两个基本特性，其中第一个特性验证了我们称 \(\ell\) 为层级函数的合理性。
+\end{tcolorbox}
+
+\begin{theorem}
+ Let \(T\) be a BFS-tree of a connected graph \(G\) , with root \(r\) . Then:
+
+a) for every vertex \(v\) of \(G,\ell \left( v\right)  = {d}_{T}\left( {r,v}\right)\) , the level of \(v\) in \(T\) ,
+
+b) every edge of \(G\) joins vertices on the same or consecutive levels of \(T\) ; that is,
+\[
+\left| {\ell \left( u\right)  - \ell \left( v\right) }\right|  \leq  1,\text{ for all }{uv} \in  E
+\]
+
+\end{theorem}
+
+\begin{proof}
+ The proof of (a) is left to the reader (Exercise 6.1.1). To establish (b), it suffices to prove that if \({uv} \in  E\) and \(\ell \left( u\right)  < \ell \left( v\right)\) , then \(\ell \left( u\right)  = \ell \left( v\right)  - 1\) .
+
+\begin{tcolorbox}
+证明 (a)部分留予读者自证(习题6.1.1)。为证明(b)，只需证若 \({uv} \in  E\) 且 \(\ell \left( u\right)  < \ell \left( v\right)\) ，则 \(\ell \left( u\right)  = \ell \left( v\right)  - 1\) 。
+\end{tcolorbox}
+
+We first establish, by induction on \(\ell \left( u\right)\) , that if \(u\) and \(v\) are any two vertices such that \(\ell \left( u\right)  < \ell \left( v\right)\) , then \(u\) joined \(Q\) before \(v\) . This is evident if \(\ell \left( u\right)  = 0\) , because \(u\) is then the root of \(T\) . Suppose that the assertion is true whenever \(\ell \left( u\right)  < k\) , and consider the case \(\ell \left( u\right)  = k\) , where \(k > 0\) . Setting \(x \mathrel{\text{ := }} p\left( u\right)\) and \(y \mathrel{\text{ := }} p\left( v\right)\) , it follows from line 11 of BFS (Algorithm 6.1) that \(\ell \left( x\right)  = \ell \left( u\right)  - 1 < \ell \left( v\right)  - 1 = \ell \left( y\right)\) . By induction, \(x\) joined \(Q\) before \(y\) . Therefore \(u\) , being a neighbour of \(x\) , joined \(Q\) before \(v\) .
+
+\begin{tcolorbox}
+我们首先通过对 \(\ell \left( u\right)\) 的归纳证明:若 \(u\) 与 \(v\) 是满足 \(\ell \left( u\right)  < \ell \left( v\right)\) 的任意两顶点，则 \(u\) 会比 \(v\) 更早加入 \(Q\) 。当 \(\ell \left( u\right)  = 0\) 时结论显然成立，因为此时 \(u\) 是 \(T\) 的根节点。假设当 \(\ell \left( u\right)  < k\) 时命题成立，现考察 \(\ell \left( u\right)  = k\) 情形(其中 \(k > 0\) )。令 \(x \mathrel{\text{ := }} p\left( u\right)\) 且 \(y \mathrel{\text{ := }} p\left( v\right)\) ，根据BFS算法(算法6.1)第11行可得 \(\ell \left( x\right)  = \ell \left( u\right)  - 1 < \ell \left( v\right)  - 1 = \ell \left( y\right)\) 。由归纳假设， \(x\) 比 \(y\) 更早加入 \(Q\) 。因此作为 \(x\) 的邻居， \(u\) 会比 \(v\) 更早加入 \(Q\) 。
+\end{tcolorbox}
+
+Now suppose that \({uv} \in  E\) and \(\ell \left( u\right)  < \ell \left( v\right)\) . If \(u = p\left( v\right)\) , then \(\ell \left( u\right)  = \ell \left( v\right)  - 1\) , again by line 11 of the algorithm. If not, set \(y \mathrel{\text{ := }} p\left( v\right)\) . Because \(v\) was added to \(T\) by the edge \({yv}\) , and not by the edge \({uv}\) , the vertex \(y\) joined \(Q\) before \(u\) , hence \(\ell \left( y\right)  \leq  \ell \left( u\right)\) by the claim established above. Therefore \(\ell \left( v\right)  - 1 = \ell \left( y\right)  \leq  \ell \left( u\right)  \leq\)  \(\ell \left( v\right)  - 1\) , which implies that \(\ell \left( u\right)  = \ell \left( v\right)  - 1\) .
+
+\begin{tcolorbox}
+现假设 \({uv} \in  E\) 且 \(\ell \left( u\right)  < \ell \left( v\right)\) 。若 \(u = p\left( v\right)\) ，则根据算法第11行仍有 \(\ell \left( u\right)  = \ell \left( v\right)  - 1\) 。否则设 \(y \mathrel{\text{ := }} p\left( v\right)\) 。由于 \(v\) 是通过边 \({yv}\) (而非边 \({uv}\) )加入 \(T\) 的，顶点 \(y\) 会比 \(u\) 更早加入 \(Q\) ，故由前述结论可得 \(\ell \left( y\right)  \leq  \ell \left( u\right)\) 。因此 \(\ell \left( v\right)  - 1 = \ell \left( y\right)  \leq  \ell \left( u\right)  \leq\)  \(\ell \left( v\right)  - 1\) ，这意味着 \(\ell \left( u\right)  = \ell \left( v\right)  - 1\) 。
+\end{tcolorbox}
+\end{proof}
+
+The following theorem shows that BFS runs correctly.
+
+\begin{tcolorbox}
+以下定理证明BFS算法的正确性。
+\end{tcolorbox}
+
+\begin{theorem}
+ Let \(G\) be a connected graph. Then the values of the level function \(\ell\) returned by BFS are the distances in \(G\) from the root \(r\) :
+
+\begin{tcolorbox}
+定理6.3 设 \(G\) 为连通图，则BFS返回的层级函数 \(\ell\) 之值即为 \(G\) 中各顶点距根节点 \(r\) 的距离:
+\end{tcolorbox}
+
+\[
+\ell \left( v\right)  = {d}_{G}\left( {r,v}\right) ,\text{ for all }v \in  V
+\]
+\end{theorem}
+
+ \begin{proof}
+ By Theorem 6.2a, \(\ell \left( v\right)  = {d}_{T}\left( {r,v}\right)\) . Moreover, \({d}_{T}\left( {r,v}\right)  \geq  {d}_{G}\left( {r,v}\right)\) because \(T\) is a subgraph of \(G\) . Thus \(\ell \left( v\right)  \geq  {d}_{G}\left( {r,v}\right)\) . We establish the opposite inequality by induction on the length of a shortest(r, v)-path.
+
+\begin{tcolorbox}
+证明 根据定理6.2a， \(\ell \left( v\right)  = {d}_{T}\left( {r,v}\right)\) 。又因 \(T\) 是 \(G\) 的子图，故 \({d}_{T}\left( {r,v}\right)  \geq  {d}_{G}\left( {r,v}\right)\) 。因此 \(\ell \left( v\right)  \geq  {d}_{G}\left( {r,v}\right)\) 。我们通过对最短(r, v)路径长度的归纳来证明反向不等式。
+\end{tcolorbox}
+
+Let \(P\) be a shortest(r, v)-path in \(G\) , where \(v \neq  r\) , and let \(u\) be the predecessor of \(v\) on \(P\) . Then \({rPu}\) is a shortest(r, u)-path, and \({d}_{G}\left( {r,u}\right)  = {d}_{G}\left( {r,v}\right)  - 1\) . By induction, \(\ell \left( u\right)  \leq  {d}_{G}\left( {r,u}\right)\) , and by Theorem 6.2b, \(\ell \left( v\right)  - \ell \left( u\right)  \leq  1\) . Therefore
+
+\begin{tcolorbox}
+设 \(P\) 为 \(G\) 中最短的(r, v)路径，其中 \(v \neq  r\) ，令 \(u\) 为 \(P\) 上 \(v\) 的前驱节点。则 \({rPu}\) 是最短(r, u)路径，且 \({d}_{G}\left( {r,u}\right)  = {d}_{G}\left( {r,v}\right)  - 1\) 。由归纳假设得 \(\ell \left( u\right)  \leq  {d}_{G}\left( {r,u}\right)\) ，根据定理6.2b有 \(\ell \left( v\right)  - \ell \left( u\right)  \leq  1\) 。因此
+\end{tcolorbox}
+
+\[
+\ell \left( v\right)  \leq  \ell \left( u\right)  + 1 \leq  {d}_{G}\left( {r,u}\right)  + 1 = {d}_{G}\left( {r,v}\right)
+\]
+\end{proof}
+
+Alternative proofs of Theorems 6.2 and 6.3 are outlined in Exercise 6.1.2.
+
+\begin{tcolorbox}
+定理6.2与6.3的替代证明详见练习6.1.2。
+\end{tcolorbox}
+
+\section*{Depth-Finst Search【深度优先搜索】}
+
+
+Depth-first search is a tree-search in which the vertex added to the tree \(T\) at each stage is one which is a neighbour of as recent an addition to \(T\) as possible. In other words, we first scan the adjacency list of the most recently added vertex \(x\) for a neighbour not in \(T\) . If there is such a neighbour, we add it to \(T\) . If not, we backtrack to the vertex which was added to \(T\) just before \(x\) and examine its neighbours, and so on. The resulting spanning tree is called a depth-first search tree or DFS-tree.
+
+\begin{tcolorbox}
+深度优先搜索是一种树搜索算法，每阶段添加到树 \(T\) 的顶点总是尽可能选择最近加入顶点的邻接顶点。具体而言，我们首先扫描最近添加顶点 \(x\) 的邻接表，寻找尚未加入 \(T\) 的邻接顶点。若存在这样的顶点，则将其加入 \(T\) ；否则回溯到 \(x\) 之前加入的顶点并检查其邻接顶点，以此类推。由此生成的生成树称为深度优先搜索树或DFS树。
+\end{tcolorbox}
+
+This algorithm may be implemented efficiently by maintaining the vertices of \(T\) whose adjacency lists have yet to be fully scanned, not in a queue as we did for breadth-first search, but in a stack. A stack is simply a list, one end of which is identified as its top; it may be updated either by adding a new element as its top or else by removing its top element. In depth-first search, the stack \(S\) is initially empty. Whenever a new vertex is added to the tree \(T\) , it is added to \(S\) . At each stage, the adjacency list of the top vertex is scanned for a neighbour to add to \(T\) . If all of its neighbours are found to be already in \(T\) , this vertex is removed from \(S\) . The algorithm terminates when \(S\) is once again empty. As in breadth-first search, we keep track of the vertices in \(T\) by colouring them black.
+
+\begin{tcolorbox}
+该算法可通过栈结构高效实现:将那些邻接表尚未完全扫描的 \(T\) 顶点存入栈而非广度优先搜索所用的队列。栈是仅允许在顶端插入或删除元素的线性表。深度优先搜索中，栈 \(S\) 初始为空。每当新顶点加入树 \(T\) 时，同时压入栈顶。每阶段扫描栈顶顶点的邻接表以寻找待添加顶点，若其所有邻接顶点均已存在于 \(T\) ，则将该顶点弹出栈。当 \(S\) 再次为空时算法终止。与广度优先搜索类似，我们通过将顶点标记为黑色来跟踪 \(T\) 中的顶点。
+\end{tcolorbox}
+
+Associated with each vertex \(v\) of \(G\) are two times: the time \(f\left( v\right)\) when \(v\) is incorporated into \(T\) (that is, added to the stack \(S\) ), and the time \(l\left( v\right)\) when all the neighbours of \(v\) are found to be already in \(T\) , the vertex \(v\) is removed from \(S\) , and the algorithm backtracks to \(p\left( v\right)\) , the predecessor of \(v\) in \(T\) . (The time function \(l\left( v\right)\) is not to be confused with the level function \(\ell \left( v\right)\) of BFS.) The time increments by one with each change in the stack \(S\) . In particular, \(f\left( r\right)  = 1,l\left( v\right)  = f\left( v\right)  + 1\) for every leaf \(v\) of \(T\) , and \(l\left( r\right)  = {2n}\) .
+
+\begin{tcolorbox}
+对于 \(G\) 的每个顶点 \(v\) 关联两个时间戳: \(f\left( v\right)\) 表示 \(v\) 被纳入 \(T\) (即压入栈 \(S\) )的时刻， \(l\left( v\right)\) 表示当 \(v\) 的所有邻接顶点均已被发现存在于 \(T\) 时，该顶点从 \(S\) 弹出并回溯至 \(T\) 中 \(v\) 的前驱节点 \(p\left( v\right)\) 的时刻。(注意时间函数 \(l\left( v\right)\) 与BFS的层级函数 \(\ell \left( v\right)\) 不同。)栈 \(S\) 每次变化时时间戳递增1。特别地，对于 \(T\) 的每个叶节点 \(v\) 有 \(f\left( r\right)  = 1,l\left( v\right)  = f\left( v\right)  + 1\) ，且 \(l\left( r\right)  = {2n}\) 。
+\end{tcolorbox}
+
+\section*{Algorithm 6.4 Depth-FIRST SEARCH (DFS)【深度优先搜索】}
+
+\begin{proposition}[DEPTH-FIRST SEARCH (DFS)【深度优先搜索】]
+\begin{algorithmic}[1]
+  \Require a connected graph $G$
+  \Ensure a rooted spanning tree of $G$ with predecessor function $p$, and two time functions $f$ and $l$
+  \State set $i \mathrel{:=} 0$ and $S \mathrel{:=} \varnothing$
+  \State choose any vertex $r$ (as root)
+  \State increment $i$ by 1
+  \State colour $r$ black
+  \State set $f(r) \mathrel{:=} i$
+  \State add $r$ to $S$
+  \While{$S$ is nonempty}
+    \State consider the top vertex $x$ of $S$
+    \State increment $i$ by 1
+    \If{$x$ has an uncoloured neighbour $y$}
+      \State colour $y$ black
+      \State set $p(y) \mathrel{:=} x$ and $f(y) \mathrel{:=} i$
+      \State add $y$ to the top of $S$
+    \Else
+      \State set $l(x) \mathrel{:=} i$
+      \State remove $x$ from $S$
+    \EndIf
+  \EndWhile
+  \State \Return $(p,f,l)$
+\end{algorithmic}
+\end{proposition}
+
+A DFS-tree of a connected graph is shown in Figure 6.3; the tree is indicated by solid lines and each vertex \(v\) of the tree is labelled by the pair \(\left( {f\left( v\right) ,l\left( v\right) }\right)\) . The evolution of the stack \(S\) is as follows, the vertices being indicated by their times of incorporation into \(T\) .
+
+\begin{tcolorbox}
+图6.3展示了一个连通图的DFS树(深度优先搜索树)，其中实线表示树边，每个顶点 \(v\) 被标记为有序对 \(\left( {f\left( v\right) ,l\left( v\right) }\right)\) 。栈 \(S\) 的变化过程如下，顶点按其被纳入 \(T\) 的时间顺序表示。
+\end{tcolorbox}
+
+\[
+\varnothing  \rightarrow  1 \rightarrow  {12} \rightarrow  {123} \rightarrow  {1234} \rightarrow  {12345} \rightarrow  {123456} \rightarrow  {1234567}
+\]
+
+\[
+\rightarrow  {12345678} \rightarrow  {1234567} \rightarrow  {123456710} \rightarrow  {12345671011}
+\]
+
+\[
+\rightarrow  {123456710} \rightarrow  {1234567} \rightarrow  {123456} \rightarrow  {12345} \rightarrow  {1234} \rightarrow  {123417}
+\]
+
+\[
+\rightarrow  {12341718} \rightarrow  {1234171819} \rightarrow  {12341718} \rightarrow  {123417} \rightarrow  {1234} \rightarrow  {123}
+\]
+
+\[
+\rightarrow  {12} \rightarrow  1 \rightarrow  \varnothing
+\]
+
+\begin{center}
+\includegraphics[width=1.0\textwidth]{images/bo_d31e24n7aajc738tfcjg_47_129_175_1285_693_0.jpg}
+\end{center}
+\hspace*{3em} 
+
+Fig. 6.3. (a) A depth-first search tree of a connected graph, and (b) another drawing of this tree
+
+\begin{tcolorbox}
+图6.3 (a)连通图的深度优先搜索树，(b)该树的另一种绘制形式
+\end{tcolorbox}
+
+The following proposition provides a link between the input graph \(G\) , its DFS-tree \(T\) , and the two time functions \(f\) and \(l\) returned by DFS.
+
+\begin{tcolorbox}
+以下命题建立了输入图 \(G\) 、其DFS树 \(T\) 与DFS算法返回的两个时间函数 \(f\) 和 \(l\) 之间的联系。
+\end{tcolorbox}
+
+\begin{proposition}
+Let \(u\) and \(v\) be two vertices of \(G\) , with \(f\left( u\right)  < f\left( v\right)\) .
+
+\begin{tcolorbox}
+命题6.5 设 \(u\) 和 \(v\) 是图 \(G\) 的两个顶点，且满足 \(f\left( u\right)  < f\left( v\right)\) 。
+\end{tcolorbox}
+
+a) If \(u\) and \(v\) are adjacent in \(G\) , then \(l\left( v\right)  < l\left( u\right)\) .
+
+\begin{tcolorbox}
+a) 若 \(u\) 与 \(v\) 在 \(G\) 中邻接，则 \(l\left( v\right)  < l\left( u\right)\) 。
+\end{tcolorbox}
+
+b) \(u\) is an ancestor of \(v\) in \(T\) if and only if \(l\left( v\right)  < l\left( u\right)\) .
+
+\begin{tcolorbox}
+b) \(u\) 是 \(v\) 在 \(T\) 中的祖先当且仅当 \(l\left( v\right)  < l\left( u\right)\) 。
+\end{tcolorbox}
+\end{proposition}
+\begin{proof}
+a) According to lines 8-12 of DFS, the vertex \(u\) is removed from the stack \(S\) only after all potential children (uncoloured neighbours) have been considered for addition to \(S\) . One of these neighbours is \(v\) , because \(f\left( u\right)  < f\left( v\right)\) . Thus \(v\) is added to the stack \(S\) while \(u\) is still in \(S\) , and \(u\) cannot be removed from \(S\) before \(v\) is removed. It follows that \(l\left( v\right)  < l\left( u\right)\) .
+
+\begin{tcolorbox}
+a) 根据DFS算法第8-12行，顶点 \(u\) 仅当所有潜在子节点(未着色的邻接点)都被考虑加入 \(S\) 后才会从栈中移除。由于 \(f\left( u\right)  < f\left( v\right)\) ， \(v\) 必为这些邻接点之一。因此当 \(u\) 仍在栈 \(S\) 中时， \(v\) 被压入栈，且在 \(v\) 弹出前 \(u\) 不会被移除。由此可得 \(l\left( v\right)  < l\left( u\right)\) 。
+\end{tcolorbox}
+
+b) Suppose that \(u\) is an ancestor of \(v\) in \(T\) . By lines 9 and 12 of DFS, the values of \(f\) increase along the path \({uTv}\) . Applying (a) to each edge of this path yields the inequality \(l\left( v\right)  < l\left( u\right)\) .
+
+\begin{tcolorbox}
+b) 假设 \(u\) 是 \(v\) 在 \(T\) 中的祖先。根据DFS第9和12行， \(f\) 的值沿路径 \({uTv}\) 递增。对该路径每条边应用(a)部分可推出不等式 \(l\left( v\right)  < l\left( u\right)\) 。
+\end{tcolorbox}
+
+Now suppose that \(u\) is not an ancestor of \(v\) in \(T\) . Because \(f\left( u\right)  < f\left( v\right) ,v\) is not an ancestor of \(u\) either. Thus \(u\) does not lie on the path \({rTv}\) and \(v\) does not lie on the path \({rTu}\) . Let \(s\) be the last common vertex of these two paths. Again, because \(f\left( u\right)  < f\left( v\right)\) , the proper descendants of \(s\) on the path \({rTv}\) could have been added to the stack \(S\) only after all the proper descendants of \(s\) on the path \({rTu}\) had been removed from it (thereby leaving \(s\) as top vertex). In particular, \(v\) could only have been added to \(S\) after \(u\) had been removed, so \(l\left( u\right)  < f\left( v\right)\) . Because \(f\left( v\right)  < l\left( v\right)\) , we conclude that \(l\left( u\right)  < l\left( v\right)\) .
+
+\begin{tcolorbox}
+现假设 \(u\) 不是 \(v\) 在 \(T\) 中的祖先。由于 \(f\left( u\right)  < f\left( v\right) ,v\) 也不是 \(u\) 的祖先，故 \(u\) 不在路径 \({rTv}\) 上， \(v\) 也不在路径 \({rTu}\) 上。设 \(s\) 为这两条路径最后的公共顶点。同理因 \(f\left( u\right)  < f\left( v\right)\) ，路径 \({rTv}\) 上 \(s\) 的真后代只有在路径 \({rTu}\) 上 \(s\) 的所有真后代都从栈 \(S\) 移除后(此时 \(s\) 成为栈顶)才可能入栈。特别地， \(v\) 只能在 \(u\) 移除后被加入 \(S\) ，故 \(l\left( u\right)  < f\left( v\right)\) 。结合 \(f\left( v\right)  < l\left( v\right)\) ，我们得出 \(l\left( u\right)  < l\left( v\right)\) 。
+\end{tcolorbox}
+\end{proof}
+
+We saw earlier (in Theorem 6.2b) that BFS-trees are characterized by the property that every edge of the graph joins vertices on the same or consecutive levels. The quintessential property of DFS-trees is described in the following theorem.
+
+\begin{tcolorbox}
+前文(定理6.2b)指出BFS树的特征在于图的每条边都连接同层或相邻层顶点。而DFS树的本质特性由以下定理描述。
+\end{tcolorbox}
+
+\begin{theorem}
+ Let \(T\) be a DFS-tree of a graph \(G\) . Then every edge of \(G\) joins vertices which are related in \(T\) .
+
+\begin{tcolorbox}
+定理6.6 设 \(T\) 是图 \(G\) 的DFS树，则 \(G\) 的每条边都连接在 \(T\) 中具有直系关系的顶点。
+\end{tcolorbox}
+
+\end{theorem}
+\begin{proof}
+ This follows almost immediately from Proposition 6.5. Let \({uv}\) be an edge of \(G\) . Without loss of generality, suppose that \(f\left( u\right)  < f\left( v\right)\) . By Proposition 6.5a, \(l\left( v\right)  < l\left( u\right)\) . Now Proposition 6.5b implies that \(u\) is an ancestor of \(v\) , so \(u\) and \(v\) are related in \(T\) .
+
+\begin{tcolorbox}
+证明 该结论几乎直接由命题6.5得出。设 \({uv}\) 为 \(G\) 的一条边。不失一般性，假设 \(f\left( u\right)  < f\left( v\right)\) 。根据命题6.5a， \(l\left( v\right)  < l\left( u\right)\) 。现由命题6.5b可知 \(u\) 是 \(v\) 的祖先，因此 \(u\) 与 \(v\) 在 \(T\) 中存在关联。
+\end{tcolorbox}
+\end{proof}
+
+Finding the Cut Vertices and Blocks of a Graph
+
+\begin{tcolorbox}
+寻找图的割点与块
+\end{tcolorbox}
+
+In a graph which represents a communications network, the cut vertices of the graph correspond to centres whose breakdown would disrupt communications. It is thus important to identify these sites, so that precautions may be taken to reduce the vulnerability of the network. Tarjan (1972) showed how this problem can be solved efficiently by means of depth-first search.
+
+\begin{tcolorbox}
+在表示通信网络的图中，割点对应着一旦故障就会中断通信的关键节点。因此识别这些站点至关重要，以便采取预防措施降低网络脆弱性。Tarjan(1972年)证明了如何通过深度优先搜索高效解决该问题。
+\end{tcolorbox}
+
+While performing a depth-first search of a graph \(G\) , it is convenient to orient the edges of \(G\) with respect to the DFS-tree \(T\) . We orient each tree edge from parent to child, and each nontree edge (whose ends are related in \(T\) , by Theorem 6.6) from descendant to ancestor. The latter edges are called back edges. The following characterization of cut vertices is an immediate consequence of Theorem 6.6.
+
+\begin{tcolorbox}
+对图 \(G\) 进行深度优先搜索时，适宜根据DFS树 \(T\) 对边进行定向:将树边定向为从父节点指向子节点，非树边(根据定理6.6其端点相关)定向为从后代指向祖先。后者称为后向边。以下割点特征可直接由定理6.6得出。
+\end{tcolorbox}
+
+\begin{theorem}
+ Let \(T\) be a DFS-tree of a connected graph \(G\) . The root of \(T\) is a cut vertex of \(G\) if and only if it has at least two children. Any other vertex of \(T\) is a cut vertex of \(G\) if and only if it has a child no descendant of which dominates (by a back edge) a proper ancestor of the vertex.
+
+\begin{tcolorbox}
+定理6.7 设 \(T\) 是连通图 \(G\) 的DFS树。当且仅当根节点至少有两个子节点时，它才是 \(G\) 的割点。对于其他顶点，当且仅当其存在某个子节点，且该子节点的所有后代均不能(通过后向边)支配该顶点的真祖先时，该顶点才是割点。
+\end{tcolorbox}
+\end{theorem}
+
+Let us see how depth-first search may be used to find the cut vertices and blocks of a (connected) graph in linear time; that is, in time proportional to the number of edges of the graph.
+
+\begin{tcolorbox}
+我们将展示如何运用深度优先搜索在线性时间内(即时间复杂度与图的边数成正比)找出(连通)图的割点与块。
+\end{tcolorbox}
+
+Let \(T\) be a DFS-tree of a connected graph \(G\) , and let \(B\) be a block of \(G\) . Then \(T \cap  B\) is a tree in \(G\) (Exercise 5.2.8b). Moreover, because \(T\) is a rooted tree, we may associate with \(B\) a unique vertex, the root of the tree \(T \cap  B\) . We call this vertex the root of \(B\) with respect to \(T\) . It is the first vertex of \(B\) to be incorporated into \(T\) . Note that the cut vertices of \(G\) are just the roots of blocks (with the exception of \(r\) , if it happens to be the root of a single block). Thus, in order to determine the cut vertices and blocks of \(G\) , it suffices to identify these roots. It turns out that one can do so during the execution of depth-first search.
+
+\begin{tcolorbox}
+设 \(T\) 是连通图 \(G\) 的DFS树， \(B\) 为 \(G\) 的一个块。则 \(T \cap  B\) 在 \(G\) 中形成树结构(习题5.2.8b)。由于 \(T\) 是有根树，可为 \(B\) 指定唯一顶点——树 \(T \cap  B\) 的根节点，称为该块相对于 \(T\) 的根。这是 \(B\) 中最先被纳入 \(T\) 的顶点。注意 \(G\) 的割点正是各块的根节点(若 \(r\) 恰为单一块的根则除外)。因此确定割点与块只需识别这些根节点，而这可在深度优先搜索过程中完成。
+\end{tcolorbox}
+
+To this end, we consider the function \({f}^{ * } : V \rightarrow  \mathbb{N}\) defined as follows. If some proper ancestor of \(v\) can be reached from \(v\) by means of a directed path consisting of tree edges (possibly none) followed by one back edge, \({f}^{ * }\left( v\right)\) is defined to be the least \(f\) -value of such an ancestor; if not, we set \({f}^{ * }\left( v\right)  \mathrel{\text{ := }} f\left( v\right)\) . Observe, now, that a vertex \(v\) is the root of a block if and only if it has a child \(w\) such that \({f}^{ * }\left( w\right)  \geq  f\left( v\right)\) .
+
+\begin{tcolorbox}
+为此我们定义函数 \({f}^{ * } : V \rightarrow  \mathbb{N}\) :若顶点 \(v\) 可通过由树边(或无)加一条后向边构成的有向路径到达其某个真祖先，则 \({f}^{ * }\left( v\right)\) 取这些祖先的最小 \(f\) 值；否则设 \({f}^{ * }\left( v\right)  \mathrel{\text{ := }} f\left( v\right)\) 。易证顶点 \(v\) 是块根当且仅当存在子节点 \(w\) 满足 \({f}^{ * }\left( w\right)  \geq  f\left( v\right)\) 。
+\end{tcolorbox}
+
+The function \({f}^{ * }\) can be computed while executing depth-first search (see Exercise 6.1.12), and the criterion for roots of blocks may be checked at the same time. Thus the roots of the blocks of \(G\) , as well as the blocks themselves, can be determined in linear time.
+
+\begin{tcolorbox}
+函数 \({f}^{ * }\) 可在深度优先搜索时同步计算(见习题6.1.12)，块根的判定条件亦可同时检验。因此图的块根及块本身均可在线性时间内确定。
+\end{tcolorbox}
+
+The roots of the blocks of a graph with respect to a DFS-tree are shown in Figure 6.4. The pair \(\left( {f\left( v\right) ,l\left( v\right) }\right)\) is given for each vertex \(v\) . We leave it to the reader to orient the edges of \(G\) as described above, and to compute the function \({f}^{ * }\) .
+
+\begin{tcolorbox}
+图6.4展示了图相对于DFS树的各块根节点。每个顶点 \(v\) 标注了序对 \(\left( {f\left( v\right) ,l\left( v\right) }\right)\) 。请读者根据前述方法对 \(G\) 的边进行定向，并计算函数 \({f}^{ * }\) 。
+\end{tcolorbox}
+
+\begin{center}
+\includegraphics[width=0.8\textwidth]{images/bo_d31e24n7aajc738tfcjg_49_323_993_924_449_0.jpg}
+\end{center}
+\hspace*{3em} 
+
+Fig. 6.4. Finding the cut vertices and blocks of a graph by depth-first search
+
+\begin{tcolorbox}
+图6.4 通过深度优先搜索寻找图的割点与块
+\end{tcolorbox}
+
+\section*{Exercises}
+
+\begin{comment}
+  
+
+
+\(\star\) 6.1.1 Let \(T\) be a BFS-tree of a connected graph \(G\) . Show that \(\ell \left( v\right)  = {d}_{T}\left( {r,v}\right)\) , for all \(v \in  V\) .
+
+\begin{tcolorbox}
+\(\star\) 6.1.1 设 \(T\) 是连通图 \(G\) 的BFS树。证明对所有 \(v \in  V\) 都有 \(\ell \left( v\right)  = {d}_{T}\left( {r,v}\right)\) 。
+\end{tcolorbox}
+
+\section*{6.1.2}
+
+a) Let \(T\) be a BFS-tree of a connected graph \(G\) and let \(z\) denote the last vertex to enter \(T\) . Show that \(T - z\) is a BFS-tree of \(G - z\) .
+
+\begin{tcolorbox}
+a) 设 \(T\) 是连通图 \(G\) 的BFS树，令 \(z\) 表示最后加入 \(T\) 的顶点。证明 \(T - z\) 是 \(G - z\) 的BFS树。
+\end{tcolorbox}
+
+b) Using (a), give inductive proofs of Theorems 6.2 and 6.3.
+
+\begin{tcolorbox}
+b) 利用(a)部分，给出定理6.2和定理6.3的归纳证明。
+\end{tcolorbox}
+
+6.1.3 Refine Algorithm 6.1 (breadth-first search) so that it returns either a bipartition of the graph (if the graph is bipartite) or an odd cycle (if it is not).
+
+\begin{tcolorbox}
+6.1.3 改进算法6.1(广度优先搜索)，使其能返回图的二分划(若图为二分图)或奇环(若非二分图)。
+\end{tcolorbox}
+
+6.1.4 Describe an algorithm based on breadth-first search for finding a shortest odd cycle in a graph.
+
+\begin{tcolorbox}
+6.1.4 描述基于广度优先搜索的算法，用于寻找图中的最短奇环。
+\end{tcolorbox}
+
+6.1.5 Let \(G\) be a Moore graph (defined in Exercise 3.1.12). Show that all BFS-trees of \(G\) are isomorphic.
+
+\begin{tcolorbox}
+6.1.5 设 \(G\) 为摩尔图(定义见习题3.1.12)。证明 \(G\) 的所有BFS树都同构。
+\end{tcolorbox}
+
+6.1.6 Let \(T\) be a DFS-tree of a nontrivial connected simple graph \(G\) , and let \(v\) be the root of a block \(B\) of \(G\) . Show that the degree of \(v\) in \(T \cap  B\) is one.
+
+\begin{tcolorbox}
+6.1.6 设 \(T\) 是非平凡连通简单图 \(G\) 的DFS树， \(v\) 是 \(G\) 的块 \(B\) 的根顶点。证明 \(v\) 在 \(T \cap  B\) 中的度为1。
+\end{tcolorbox}
+
+\[
+\text{ \_\_\_\_\_22\_\_\_\_\_ }
+\]
+
+6.1.7 For a connected graph \(G\) , define \(\sigma \left( G\right)  \mathrel{\text{ := }} \sum \{ d\left( {u,v}\right)  : u,v \in  V\}\) .
+
+\begin{tcolorbox}
+6.1.7 对连通图 \(G\) ，定义 \(\sigma \left( G\right)  \mathrel{\text{ := }} \sum \{ d\left( {u,v}\right)  : u,v \in  V\}\) 。
+\end{tcolorbox}
+
+a) Let \(G\) be a connected graph. For \(v \in  V\) , let \({T}_{v}\) be a breadth-first search tree of \(G\) rooted at \(v\) . Show that \(\mathop{\sum }\limits_{{v \in  V}}\sigma \left( {T}_{v}\right)  = 2\left( {n - 1}\right) \sigma \left( G\right)\) .
+
+\begin{tcolorbox}
+a) 设 \(G\) 为连通图。对 \(v \in  V\) ，令 \({T}_{v}\) 是以 \(v\) 为根的 \(G\) 的广度优先搜索树。证明 \(\mathop{\sum }\limits_{{v \in  V}}\sigma \left( {T}_{v}\right)  = 2\left( {n - 1}\right) \sigma \left( G\right)\) 。
+\end{tcolorbox}
+
+b) Deduce that every connected graph \(G\) has a spanning tree \(T\) such that \(\sigma \left( T\right)  \leq\)  \(2\left( {1 - \frac{1}{n}}\right) \sigma \left( G\right)\) . (R.C. Entringer, D.J. Kleiftman and L. Székely)
+
+\begin{tcolorbox}
+b) 推导出每个连通图 \(G\) 都存在生成树 \(T\) 满足 \(\sigma \left( T\right)  \leq\)  \(2\left( {1 - \frac{1}{n}}\right) \sigma \left( G\right)\) 。(R.C.恩特林格、D.J.克莱夫特曼与L.塞凯利)
+\end{tcolorbox}
+
+6.1.8 Let \(T\) be a rooted tree. Two breadth-first searches of \(T\) (starting at its root) are distinct if their time functions \(t\) differ. Likewise, two depth-first searches of \(T\) are distinct if at least one of their time functions \(f\) and \(l\) differ. Show that the number of distinct breadth-first searches of the tree \(T\) is equal to the number of distinct depth-first searches of \(T\) , and that this number is precisely \(\prod \{ n\left( v\right) ! : v \in\)  \(V\left( T\right) \}\) , where \(n\left( v\right)\) is the number of children of \(v\) in \(T\) (and \(0! = 1\) ).
+
+\begin{tcolorbox}
+6.1.8 设 \(T\) 为有根树。若时间函数 \(t\) 不同，则称 \(T\) 的两次广度优先搜索(从根出发)相异；同理，若时间函数 \(f\) 与 \(l\) 至少其一不同，则称两次深度优先搜索相异。证明树 \(T\) 的相异广度优先搜索数等于相异深度优先搜索数，且该数值恰为 \(\prod \{ n\left( v\right) ! : v \in\)  \(V\left( T\right) \}\) ，其中 \(n\left( v\right)\) 表示 \(v\) 在 \(T\) 中的子节点数(且 \(0! = 1\) )。
+\end{tcolorbox}
+
+6.1.9 Let \(G\) be a connected graph, let \(x\) be a vertex of \(G\) , and let \(T\) be a spanning tree of \(G\) which maximizes the function \(\sum \left\{  {{d}_{T}\left( {x,v}\right)  : v \in  V}\right\}\) . Show that \(T\) is a DFS-tree of \(G\) . (Zs. Tuza)
+
+\begin{tcolorbox}
+6.1.9 设 \(G\) 为连通图， \(x\) 是 \(G\) 的顶点， \(T\) 是使函数 \(\sum \left\{  {{d}_{T}\left( {x,v}\right)  : v \in  V}\right\}\) 最大化的 \(G\) 的生成树。证明 \(T\) 是 \(G\) 的DFS树。(Zs.图扎)
+\end{tcolorbox}
+
+\(\star  \mathbf{{6.1.10}}\) Let \(G\) be a connected graph in which every DFS-tree is a Hamilton path (rooted at one end). Show that \(G\) is a cycle, a complete graph, or a complete bipartite graph in which both parts have the same number of vertices.
+
+\begin{tcolorbox}
+\(\star  \mathbf{{6.1.10}}\) 设 \(G\) 是每个DFS树均为哈密顿路径(以一端为根)的连通图。证明 \(G\) 是环、完全图或两部顶点数相等的完全二分图。
+\end{tcolorbox}
+
+(G. Chartrand and H.V. Kronk)
+
+\begin{tcolorbox}
+(G.沙特朗与H.V.克朗克)
+\end{tcolorbox}
+
+6.1.11 Chord of a Cycle
+
+\begin{tcolorbox}
+6.1.11 环的弦(Chord of a Cycle)
+\end{tcolorbox}
+
+A chord of a cycle \(C\) in a graph \(G\) is an edge in \(E\left( G\right)  \smallsetminus  E\left( C\right)\) both of whose ends lie on \(C\) . Let \(G\) be a simple graph with \(m \geq  {2n} - 3\) , where \(n \geq  4\) . Show that \(G\) contains a cycle with at least one chord.
+
+\begin{tcolorbox}
+图(graph) \(G\) 中环(cycle) \(C\) 的弦(chord)是指 \(E\left( G\right)  \smallsetminus  E\left( C\right)\) 中两端点均位于 \(C\) 上的边(edge)。设 \(G\) 为具有 \(m \geq  {2n} - 3\) 的简单图(simple graph)，其中 \(n \geq  4\) 。证明 \(G\) 包含至少有一条弦的环。
+\end{tcolorbox}
+
+(L. Pósa)
+
+\(* {6.1.12}\)
+
+a) Let \(G\) be a connected graph and \(T\) a DFS-tree of \(G\) , where the edges of \(T\) are oriented from parent to child, and the back edges from descendant to ancestor. For \(v \in  V\) , set:
+
+\begin{tcolorbox}
+a) 设 \(G\) 为连通图(connected graph)， \(T\) 是 \(G\) 的DFS树(DFS-tree)，其中 \(T\) 的边(edge)按父到子方向定向，回边(back edge)按后代到祖先方向定向。对于 \(v \in  V\) ，设定:
+\end{tcolorbox}
+
+\[
+g\left( v\right)  \mathrel{\text{ := }} \min \{ f\left( w\right)  : \left( {v,w}\right)  \in  E\left( G\right)  \smallsetminus  E\left( T\right) \}
+\]
+
+\[
+h\left( v\right)  \mathrel{\text{ := }} \min \left\{  {{f}^{ * }\left( w\right)  : \left( {v,w}\right)  \in  E\left( T\right) }\right\}
+\]
+
+Show that:
+
+\begin{tcolorbox}
+证明:
+\end{tcolorbox}
+
+i) the function \({f}^{ * }\) may be computed recursively by the formula
+
+\begin{tcolorbox}
+i) 函数 \({f}^{ * }\) 可通过以下公式递归计算
+\end{tcolorbox}
+
+\[
+{f}^{ * }\left( v\right)  = \min \{ f\left( v\right) ,g\left( v\right) ,h\left( v\right) \}
+\]
+
+ii) a nonroot vertex \(v\) of \(T\) is a cut vertex of \(G\) if and only if \(f\left( v\right)  \leq  h\left( v\right)\) . b) Refine Algorithm 6.4 (Depth-First Search) so that it returns the cut vertices and the blocks of a connected graph. (R.E. TARJAN)
+
+\begin{tcolorbox}
+ii) \(T\) 的非根顶点(nonroot vertex) \(v\) 是 \(G\) 的割点(cut vertex)当且仅当 \(f\left( v\right)  \leq  h\left( v\right)\) 。b) 改进算法6.4(深度优先搜索/Depth-First Search)，使其能返回连通图的割点和块。(R.E. 塔扬/TARJAN)
+\end{tcolorbox}
+
+6.1.13 Let \(G\) be a simple connected graph, and let \(w : V \rightarrow  \mathbb{Z}\) be a weight function on \(V\) such that \(\mathop{\sum }\limits_{{v \in  V}}w\left( v\right)  \geq  m - n + 1\) . For \(X \subset  V\) , the move \({M}_{X}\) consists of distributing a unit weight from each vertex of \(X\) to each of its neighbours in \(V \smallsetminus  X\) (so that the weight of a vertex \(v\) of \(V \smallsetminus  X\) increases by \({d}_{X}\left( v\right)\) ).
+
+\begin{tcolorbox}
+6.1.13 设 \(G\) 为简单连通图， \(w : V \rightarrow  \mathbb{Z}\) 为 \(V\) 上的权重函数，满足 \(\mathop{\sum }\limits_{{v \in  V}}w\left( v\right)  \geq  m - n + 1\) 。对于 \(X \subset  V\) ，移动操作 \({M}_{X}\) 指将 \(X\) 中每个顶点的单位权重分配给其在 \(V \smallsetminus  X\) 中的每个邻点(因此 \(V \smallsetminus  X\) 中顶点 \(v\) 的权重将增加 \({d}_{X}\left( v\right)\) )。
+\end{tcolorbox}
+
+a) Show that the weight can be made nonnegative at each vertex by means of a sequence of moves.
+
+\begin{tcolorbox}
+a) 证明通过一系列移动操作可使各顶点权重均变为非负值。
+\end{tcolorbox}
+
+b) Show that this is no longer necessarily true if \(\mathop{\sum }\limits_{{v \in  V}}w\left( v\right)  \leq  m - n\) .
+
+\begin{tcolorbox}
+b) 证明当 \(\mathop{\sum }\limits_{{v \in  V}}w\left( v\right)  \leq  m - n\) 时，上述结论未必成立。
+\end{tcolorbox}
+
+(M. Baker and S. Norine)
+
+\begin{tcolorbox}
+(M.贝克与S.诺瑞恩)
+\end{tcolorbox}
+\end{comment}
+\section{Minimum-Weight Spanning Trees【最小权重生成树】}
+
+
+An electric grid is to be set up in China, linking the cities of Beijing, Chongqing, Guangdong, Nanjing, Shanghai, Tianjin, and Wuhan to the Three Gorges generating station situated at Yichang. The locations of these cities and the distances (in kilometres) between them are given in Figure 6.5. How should the grid be constructed so that the total connection distance is as small as possible?
+
+\begin{tcolorbox}
+需在中国建设连接北京、重庆、广东、南京、上海、天津和武汉等城市至宜昌三峡发电站的电网。各城市位置及其间距(公里)如图6.5所示。应如何规划电网才能使总连接距离最短？
+\end{tcolorbox}
+
+\begin{center}
+\includegraphics[width=1.0\textwidth]{images/bo_d31e24n7aajc738tfcjg_51_211_1336_1120_583_0.jpg}
+\end{center}
+\hspace*{3em} 
+
+Fig. 6.5. The China hydro-electric grid problem
+
+\begin{tcolorbox}
+图6.5 中国水电电网规划问题
+\end{tcolorbox}
+
+The table in Figure 6.5 determines a weighted complete graph with vertices \(B\) , \(C,G,N,S,T,W\) , and \(Y\) . Our problem amounts to finding, in this graph, a connected spanning subgraph of minimum weight. Because the weights are positive, this subgraph will be a spanning tree.
+
+\begin{tcolorbox}
+图6.5表格定义了以 \(B\) 、 \(C,G,N,S,T,W\) 和 \(Y\) 为顶点的带权完全图。本问题等价于在该图中寻找具有最小权重的连通支撑子图。由于权重均为正，该子图必为生成树。
+\end{tcolorbox}
+
+More generally, we may consider the following problem.
+
+\begin{tcolorbox}
+更一般地，我们可考虑以下问题。
+\end{tcolorbox}
+
+\begin{proposition}
+Problem 6.8 Minimum-Weight Spanning Tree
+
+\begin{tcolorbox}
+问题6.8 最小权重生成树
+\end{tcolorbox}
+
+GIVEN: a weighted connected graph \(G\) ,
+
+\begin{tcolorbox}
+已知:带权连通图 \(G\)
+\end{tcolorbox}
+
+FIND: a minimum-weight spanning tree \(T\) in \(G\) .
+
+\begin{tcolorbox}
+求解:找出 \(G\) 中最小权重生成树 \(T\)
+\end{tcolorbox}
+\end{proposition}
+For convenience, we refer to a minimum-weight spanning tree as an optimal tree.
+
+\begin{tcolorbox}
+为方便起见，我们将最小权重生成树称为最优树。
+\end{tcolorbox}
+
+\section*{THE JARNÍK-PRIM ALGORITHM【雅尼克-普里姆算法】}
+
+
+The Minimum-Weight Spanning Tree Problem (6.8) can be solved by means of a tree-search due to Jarník (1930) and Prim (1957). In this algorithm, which we call the Jarnik-Prim Algorithm, an arbitrary vertex \(r\) is selected as the root of \(T\) , and at each stage the edge added to the current tree \(T\) is any edge of least weight in the edge cut associated with \(T\) .
+
+\begin{tcolorbox}
+最小权重生成树问题(6.8)可通过雅尼克(1930)和普里姆(1957)提出的树搜索算法求解。该算法称为雅尼克-普里姆算法:任选顶点 \(r\) 作为 \(T\) 的根节点，每阶段将当前树 \(T\) 关联边割中权重最小的边加入该树。
+\end{tcolorbox}
+
+As in breadth-first and depth-first search, the vertices of \(T\) are coloured black. Also, in order to implement the above tree-search efficiently, each uncoloured vertex \(v\) is assigned a provisional cost \(c\left( v\right)\) . This is the least weight of an edge linking \(v\) to some black vertex \(u\) , if there is such an edge, in which case we assign \(u\) as provisional predecessor of \(v\) , denoted \(p\left( v\right)\) . Initially, each vertex has infinite cost and no predecessor. These two provisional labels are updated at each stage of the algorithm.
+
+\begin{tcolorbox}
+与广度优先和深度优先搜索类似， \(T\) 的顶点被标记为黑色。为实现高效树搜索，为每个未着色顶点 \(v\) 分配临时成本 \(c\left( v\right)\) ——即连接 \(v\) 与任一黑顶点 \(u\) 的最小边权重(若存在)，此时将 \(u\) 指定为 \(v\) 的临时前驱 \(p\left( v\right)\) 。初始时各顶点成本为无穷大且无前驱。这两个临时标签在算法各阶段更新。
+\end{tcolorbox}
+
+\section*{Algorithm 6.9 THE JARNÍK-PRIM ALGORITHM}
+
+
+\begin{proposition}[THE JARNÍK–PRIM ALGORITHM]
+\begin{algorithmic}[1]
+  \Require a weighted connected graph $(G,w)$
+  \Ensure an optimal tree $T$ of $G$ with predecessor function $p$, and its weight $w(T)$
+  \State set $p(v) \mathrel{:=} \varnothing$ and $c(v) \mathrel{:=} \infty$, $v\in V$, and $w(T) \mathrel{:=} 0$
+  \State choose any vertex $r$ (as root)
+  \State replace $c(r)$ by $0$
+  \While{there is an uncoloured vertex}
+    \State choose such a vertex $u$ of minimum cost $c(u)$
+    \State colour $u$ black
+    \For{each uncoloured vertex $v$ such that $w(uv) < c(v)$}
+      \State replace $p(v)$ by $u$ and $c(v)$ by $w(uv)$
+      \State replace $w(T)$ by $w(T) + c(u)$
+    \EndFor
+  \EndWhile
+  \State \Return $(p,\, w(T))$
+\end{algorithmic}
+\end{proposition}
+
+
+
+
+In practice, the set of uncoloured vertices and their costs are kept in a structure called a priority queue. Although this is not strictly a queue as defined earlier, the vertex of minimum cost is always located at the head of the queue (hence the 'priority') and can therefore be accessed immediately. Furthermore, the 'queue' is structured so that it can be updated rather quickly when this vertex is removed (coloured black), or when the costs are modified (as in line 9 of the Jarník-Prim Algorithm). As to how this can be achieved is outlined in Section 6.4.
+
+\begin{tcolorbox}
+实践中，未着色顶点及其成本存储在一个称为优先队列的结构中。虽然严格来说这并非之前定义的队列，但最小成本的顶点始终位于队列头部(因此称为"优先")，从而能够立即访问。此外，该"队列"的结构设计使得在移除该顶点(标记为黑色)或修改成本时(如雅尼克-普里姆算法第9行所示)能快速更新。具体实现方法详见第6.4节概述。
+\end{tcolorbox}
+
+We call a rooted spanning tree output by the Jarník-Prim Algorithm a Jarník-Prim tree. The construction of such a tree in the electric grid graph is illustrated (not to scale) in Figure 6.6, the edges being numbered according to the order in which they are added.
+
+\begin{tcolorbox}
+我们将雅尼克-普里姆算法输出的有根生成树称为雅尼克-普里姆树。图6.6示意性地展示了电网图中此类树的构建过程(未按比例绘制)，边按添加顺序编号。
+\end{tcolorbox}
+
+In step 1, Yichang (Y) is chosen as the root. No vertex has yet been coloured. Because \(c\left( Y\right)  = 0\) , and \(c\left( v\right)  = \infty\) for every other vertex \(v\) , vertex \(Y\) is chosen as \(u\) in step 2, and coloured black. All uncoloured vertices are assigned \(Y\) as predecessor, and their costs are reduced to:
+
+\begin{tcolorbox}
+步骤1选择宜昌(Y)作为根节点。此时尚无顶点被着色。由于 \(c\left( Y\right)  = 0\) ，且对于其他每个顶点 \(v\) 都有 \(c\left( v\right)  = \infty\) ，故步骤2选择顶点 \(Y\) 作为 \(u\) 并标记为黑色。所有未着色顶点被指定 \(Y\) 为前驱节点，其成本相应调整为:
+\end{tcolorbox}
+
+\[
+c\left( B\right)  = {1117},\;c\left( C\right)  = {473},\;c\left( G\right)  = {867}
+\]
+
+\[
+c\left( N\right)  = {727},\;c\left( S\right)  = {962},\;c\left( T\right)  = {1080},\;c\left( W\right)  = {285}
+\]
+
+The weight of the tree \(T\) remains zero.
+
+\begin{tcolorbox}
+树 \(T\) 的权重保持为零。
+\end{tcolorbox}
+
+In the second iteration of step \(2,W\) is selected as the vertex \(u\) and coloured black. The predecessors of the uncoloured vertices, and their costs, become:
+
+\begin{tcolorbox}
+在步骤 \(2,W\) 的第二次迭代中，顶点 \(u\) 被选中并标记为黑色。未着色顶点的前驱节点及其成本更新为:
+\end{tcolorbox}
+
+\[
+p\left( B\right)  = W,\;p\left( C\right)  = Y,\;p\left( G\right)  = W,\;p\left( N\right)  = W,\;p\left( S\right)  = W,\;p\left( T\right)  = W
+\]
+
+\[
+c\left( B\right)  = {1057},\;c\left( C\right)  = {473},\;c\left( G\right)  = {837},\;c\left( N\right)  = {459},\;c\left( S\right)  = {681},\;c\left( T\right)  = {988}
+\]
+
+and \(w\left( T\right)\) is increased to 285 .
+
+\begin{tcolorbox}
+且 \(w\left( T\right)\) 增至285。
+\end{tcolorbox}
+
+In the third iteration of step \(2,N\) is selected as the vertex \(u\) and coloured black. The predecessors of the uncoloured vertices, and their costs, become:
+
+\begin{tcolorbox}
+在步骤 \(2,N\) 的第三次迭代中，顶点 \(u\) 被选中并标记为黑色。未着色顶点的前驱节点及其成本更新为:
+\end{tcolorbox}
+
+\[
+p\left( B\right)  = N,\;p\left( C\right)  = Y,\;p\left( G\right)  = W,\;p\left( S\right)  = N,\;p\left( T\right)  = N
+\]
+
+\[
+c\left( B\right)  = {901},\;c\left( C\right)  = {473},\;c\left( G\right)  = {837},\;c\left( S\right)  = {267},\;c\left( T\right)  = {800}
+\]
+
+and \(w\left( T\right)\) is increased to \({285} + {459} = {744}\) .
+
+\begin{tcolorbox}
+且 \(w\left( T\right)\) 增至 \({285} + {459} = {744}\) 。
+\end{tcolorbox}
+
+This procedure continues until all the vertices are coloured black. The total length of the grid thereby constructed is 3232 kilometres.
+
+\begin{tcolorbox}
+该过程持续至所有顶点标记为黑色。最终构建的电网总长度为3232公里。
+\end{tcolorbox}
+
+The following theorem shows that the algorithm runs correctly.
+
+\begin{tcolorbox}
+以下定理证明该算法的正确性。
+\end{tcolorbox}
+
+\begin{theorem}
+ Every Jarník-Prim tree is an optimal tree.
+
+\begin{tcolorbox}
+定理6.10 每棵雅尼克-普里姆树都是最优树。
+\end{tcolorbox}
+\end{theorem}
+
+Proof Let \(T\) be a Jarník-Prim tree with root \(r\) . We prove, by induction on \(v\left( T\right)\) , that \(T\) is an optimal tree. The first edge added to \(T\) is an edge \(e\) of least weight in the edge cut associated with \(\{ r\}\) ; in other words, \(w\left( e\right)  \leq  w\left( f\right)\) for all edges \(f\) incident with \(r\) . To begin with, we show that some optimal tree includes this edge \(e\) . Let \({T}^{ * }\) be an optimal tree. We may assume that \(e \notin  E\left( {T}^{ * }\right)\) . Thus \({T}^{ * } + e\) contains a unique cycle \(C\) . Let \(f\) be the other edge of \(C\) incident with \(r\) . Then \({T}^{* * } \mathrel{\text{ := }} \left( {{T}^{ * } + e}\right)  \smallsetminus  f\) is a spanning tree of \(G\) . Moreover, because \(w\left( e\right)  \leq  w\left( f\right)\) ,
+
+\begin{tcolorbox}
+证明 设 \(T\) 是以 \(r\) 为根的雅尼克-普里姆树。我们通过对 \(v\left( T\right)\) 的归纳证明 \(T\) 是最优树。首先添加到 \(T\) 的边 \(e\) 是与 \(\{ r\}\) 关联的边割中权重最小的边，即对于所有与 \(r\) 关联的边 \(f\) 都有 \(w\left( e\right)  \leq  w\left( f\right)\) 。我们首先证明存在包含该边 \(e\) 的最优树。设 \({T}^{ * }\) 为最优树，可假定 \(e \notin  E\left( {T}^{ * }\right)\) 。因此 \({T}^{ * } + e\) 包含唯一环路 \(C\) 。令 \(f\) 为 \(C\) 中与 \(r\) 关联的另一条边，则 \({T}^{* * } \mathrel{\text{ := }} \left( {{T}^{ * } + e}\right)  \smallsetminus  f\) 构成 \(G\) 的生成树。由于 \(w\left( e\right)  \leq  w\left( f\right)\) ，
+\end{tcolorbox}
+
+\[
+w\left( {T}^{* * }\right)  = w\left( {T}^{ * }\right)  + w\left( e\right)  - w\left( f\right)  \leq  w\left( {T}^{ * }\right)
+\]
+
+\begin{center}
+\includegraphics[width=0.5\textwidth]{images/bo_d31e24n7aajc738tfcjg_54_451_176_647_541_0.jpg}
+\end{center}
+\hspace*{3em} 
+
+Fig. 6.6. An optimal tree returned by the Jarník-Prim Algorithm
+
+\begin{tcolorbox}
+图6.6 雅尼克-普里姆算法返回的最优树
+\end{tcolorbox}
+
+As \({T}^{ * }\) is an optimal tree, equality must hold, so \({T}^{* * }\) is also an optimal tree. Moreover, \({T}^{* * }\) contains \(e\) .
+
+\begin{tcolorbox}
+因 \({T}^{ * }\) 是最优树，等式必然成立，故 \({T}^{* * }\) 也是最优树。且 \({T}^{* * }\) 包含 \(e\) 。
+\end{tcolorbox}
+
+Now consider the graph \({G}^{\prime } \mathrel{\text{ := }} G/e\) , and denote by \({r}^{\prime }\) the vertex resulting from the contraction of \(e\) . There is a one-to-one correspondence between the set of spanning trees of \(G\) that contain \(e\) and the set of all spanning trees of \({G}^{\prime }\) (Exercise 4.2.1a). Thus, to show that the final tree \(T\) is an optimal tree of \(G\) , it suffices to show that \({T}^{\prime } \mathrel{\text{ := }} T/e\) is an optimal tree of \({G}^{\prime }\) . We claim that \({T}^{\prime }\) is a Jarník-Prim tree of \({G}^{\prime }\) rooted at \({r}^{\prime }\) .
+
+\begin{tcolorbox}
+现在考虑图 \({G}^{\prime } \mathrel{\text{ := }} G/e\) ，并用 \({r}^{\prime }\) 表示由 \(e\) 收缩得到的顶点。包含 \(e\) 的 \(G\) 生成树集合与 \({G}^{\prime }\) 所有生成树集合之间存在一一对应关系(习题4.2.1a)。因此，要证明最终树 \(T\) 是 \(G\) 的最优树，只需证明 \({T}^{\prime } \mathrel{\text{ := }} T/e\) 是 \({G}^{\prime }\) 的最优树。我们断言 \({T}^{\prime }\) 是以 \({r}^{\prime }\) 为根的 \({G}^{\prime }\) 的雅尼克-普里姆树(Jarník-Prim tree)。
+\end{tcolorbox}
+
+Consider the current tree \(T\) at some stage of the Jarník-Prim Algorithm. We assume that \(T\) is not simply the root vertex \(r\) , and thus includes the edge \(e\) . Let \({T}^{\prime } \mathrel{\text{ := }} T/e\) . Then \(\partial \left( T\right)  = \partial \left( {T}^{\prime }\right)\) , so an edge of minimum weight in \(\partial \left( T\right)\) is also an edge of minimum weight in \(\partial \left( {T}^{\prime }\right)\) . Because the final tree \(T\) is a Jarník-Prim tree of \(G\) , we deduce that the final tree \({T}^{\prime }\) is a Jarník-Prim tree of \({G}^{\prime }\) . As \({G}^{\prime }\) has fewer vertices than \(G\) , it follows by induction that \({T}^{\prime }\) is an optimal tree of \({G}^{\prime }\) . We conclude that \(T\) is an optimal tree of \(G\) .
+
+\begin{tcolorbox}
+考虑雅尼克-普里姆算法(Jarník-Prim Algorithm)某阶段的当前树 \(T\) 。假设 \(T\) 不仅是根顶点 \(r\) ，因此包含边 \(e\) 。设 \({T}^{\prime } \mathrel{\text{ := }} T/e\) ，则 \(\partial \left( T\right)  = \partial \left( {T}^{\prime }\right)\) ，故 \(\partial \left( T\right)\) 中权重最小的边也是 \(\partial \left( {T}^{\prime }\right)\) 中权重最小的边。由于最终树 \(T\) 是 \(G\) 的雅尼克-普里姆树，可推知最终树 \({T}^{\prime }\) 是 \({G}^{\prime }\) 的雅尼克-普里姆树。因 \({G}^{\prime }\) 顶点数少于 \(G\) ，由归纳法可知 \({T}^{\prime }\) 是 \({G}^{\prime }\) 的最优树。由此断定 \(T\) 是 \(G\) 的最优树。
+\end{tcolorbox}
+
+The history of the Jarník-Prim Algorithm is described by Korte and Nešetřil (2001). A second algorithm for solving Problem 6.8, based on another approach, is presented in Section 8.5.
+
+\begin{tcolorbox}
+雅尼克-普里姆算法(Jarník-Prim Algorithm)的历史由Korte和Nešetřil(2001)阐述。基于另一种方法解决问题6.8的第二种算法将在8.5节介绍。
+\end{tcolorbox}
+
+\section*{Exercises}
+
+\begin{comment}
+  
+
+
+\(\star\) 6.2.1 Let(G, w)be a weighted connected graph whose edges have distinct weights. Show that \(G\) has a unique optimal tree.
+
+\begin{tcolorbox}
+\(\star\) 6.2.1 设(G, w)为边权互异的加权连通图。证明 \(G\) 存在唯一最优树。
+\end{tcolorbox}
+
+6.2.2 Let(G, w)be a weighted connected graph. Show that a spanning tree \(T\) of \(G\) is optimal if and only if, for each edge \(e \in  E \smallsetminus  T\) and each edge \(f \in  {C}_{e}\) (the fundamental cycle of \(G\) with respect to \(T),w\left( e\right)  \geq  w\left( f\right)\) .
+
+\begin{tcolorbox}
+6.2.2 设(G, w)为加权连通图。证明生成树 \(T\) 是最优的当且仅当:对于每条边 \(e \in  E \smallsetminus  T\) 和每条边 \(f \in  {C}_{e}\) ( \(G\) 关于 \(T),w\left( e\right)  \geq  w\left( f\right)\) 的基本环路)。
+\end{tcolorbox}
+
+6.2.3 Let(G, w)be a weighted connected graph. Show that a spanning tree \(T\) of \(G\) is optimal if and only if, for each edge \(e \in  T\) and each edge \(f \in  {B}_{e}\) (the fundamental bond of \(G\) with respect to \(T),w\left( e\right)  \leq  w\left( f\right)\) .
+
+\begin{tcolorbox}
+6.2.3 设(G, w)为加权连通图。证明生成树 \(T\) 是最优的当且仅当:对于每条边 \(e \in  T\) 和每条边 \(f \in  {B}_{e}\) ( \(G\) 关于 \(T),w\left( e\right)  \leq  w\left( f\right)\) 的基本割集)。
+\end{tcolorbox}
+
+\[
+\text{ \_\_\_\_\_22\_\_\_\_\_ }
+\]
+
+6.2.4 Let(G, w)be a weighted connected graph (with positive weights). Describe an algorithm for finding a spanning tree the product of whose weights is minimum.
+
+\begin{tcolorbox}
+6.2.4 设(G, w)为加权连通图(权重为正)。描述寻找权重乘积最小的生成树的算法。
+\end{tcolorbox}
+
+6.2.5 Let \(T\) be an optimal spanning tree in a weighted connected graph(G, w), and let \(x\) and \(y\) be two vertices of \(G\) . Show that the path \({xTy}\) is an \({xy}\) -path of minimum weight in \(G\) .
+
+\begin{tcolorbox}
+6.2.5 设 \(T\) 为加权连通图(G, w)的最优生成树， \(x\) 和 \(y\) 是 \(G\) 的两个顶点。证明路径 \({xTy}\) 是 \(G\) 中权重最小的 \({xy}\) 路径。
+\end{tcolorbox}
+
+6.2.6 Let \(T\) be an optimal spanning tree in a weighted connected graph(G, w).
+
+\begin{tcolorbox}
+6.2.6 设 \(T\) 为加权连通图(G, w)的最优生成树。
+\end{tcolorbox}
+
+a) Show that \(T\) is a spanning tree whose largest edge-weight is minimum.
+
+\begin{tcolorbox}
+a) 证明 \(T\) 是最大边权最小的生成树。
+\end{tcolorbox}
+
+b) Give an example of a weighted connected graph(G, w)and a spanning tree \(T\) of \(G\) whose largest edge-weight is minimum, but which is not an optimal spanning tree of \(G\) .
+
+\begin{tcolorbox}
+b) 举例说明存在加权连通图(G, w)及其生成树 \(T\) :该树最大边权最小，但不是 \(G\) 的最优生成树。
+\end{tcolorbox}
+\end{comment}
+\section{Branching-Search【分支搜索】}
+
+
+
+One can explore directed graphs in much the same way as undirected graphs, but by growing branchings rather than rooted trees. Starting with the branching consisting of a single vertex \(r\) , its root, one adds one arc at a time, together with its head, the arc being selected from the outcut associated with the current branching. The procedure terminates either with a spanning branching of the digraph or with a nonspanning branching whose associated outcut is empty. Note that the latter outcome may well arise even if the digraph is connected. Indeed, the vertex set of the final branching is precisely the set of vertices of the digraph that are reachable by directed paths from \(r\) . We call the above procedure branching-search.
+
+\begin{tcolorbox}
+探索有向图可采用与无向图类似的方式，但需通过生成分支而非根树来实现。从仅含单个顶点 \(r\) (作为根)的分支开始，每次添加一条弧及其头顶点，该弧从当前分支关联的外割中选取。该过程终止时要么得到有向图的生成分支，要么获得外割为空集的非生成分支。需注意，即使有向图是连通的，仍可能出现后一种结果。实际上，最终分支的顶点集正是有向图中能通过从 \(r\) 出发的有向路径到达的所有顶点集合。我们将上述过程称为分支搜索。
+\end{tcolorbox}
+
+As with tree-search, branching-search may be refined by restricting the choice of the arc to be added at each stage. In this way, we obtain directed versions of breadth-first search and depth-first search. We discuss two important applications of branching-search. The first is an extension of directed BFS to weighted directed graphs, the second an application of directed DFS.
+
+\begin{tcolorbox}
+与树搜索类似，可通过限制每阶段添加弧的选择来优化分支搜索。由此我们得到广度优先搜索与深度优先搜索的有向版本。下面讨论分支搜索的两个重要应用:其一是将有向BFS扩展至加权有向图，其二是应用有向DFS。
+\end{tcolorbox}
+
+\section*{Finding Shortest Paths in Weighted Digraphs}
+
+\begin{tcolorbox}
+\section*{加权有向图中的最短路径查找}
+\end{tcolorbox}
+
+We have seen how breadth-first search can be used to determine shortest paths in graphs. In practice, one is usually faced with problems of a more complex nature. Given a one-way road system in a city, for instance, one might wish to determine a shortest route between two specified locations in the city. This amounts to finding a directed path of minimum weight connecting two specified vertices in the weighted directed graph whose vertices are the road junctions and whose arcs are the roads linking these junctions.
+
+\begin{tcolorbox}
+前文已说明如何用广度优先搜索确定图中的最短路径。实践中常遇到更复杂的问题。例如给定城市单向道路系统，需确定两个指定地点间的最短路线。这相当于在加权有向图中寻找连接两个指定顶点的最小权重有向路径，其中顶点代表道路交叉口，弧代表连接交叉口的道路。
+\end{tcolorbox}
+
+Problem 6.11 SHORTEST PATH
+
+\begin{tcolorbox}
+问题6.11 最短路径
+\end{tcolorbox}
+
+GIVEN: a weighted directed graph(D, w)with two specified vertices \(x\) and \(y\) ,
+
+\begin{tcolorbox}
+给定:带权有向图(D, w)及两个指定顶点 \(x\) 和 \(y\)
+\end{tcolorbox}
+
+FIND: \(a\) minimum-weight directed(x, y)-path in \(D\) .
+
+\begin{tcolorbox}
+求解: \(a\) 在 \(D\) 中找出最小权重的有向(x, y)-路径
+\end{tcolorbox}
+
+For clarity of exposition, we refer to the weight of a directed path in a weighted digraph as its length. In the same vein, by a shortest directed(x, y)-path we mean one of minimum weight, and this weight is the distance from \(x\) to \(y\) , denoted \(d\left( {x,y}\right)\) . For example, the path indicated in the graph of Figure 6.7 is a shortest directed (x, y)-path (Exercise 6.3.1) and \(d\left( {x,y}\right)  = 3 + 1 + 2 + 1 + 2 + 1 + 2 + 4 = {16}\) . When all the weights are equal to one, these definitions coincide with the usual notions of length and distance.
+
+\begin{tcolorbox}
+为表述清晰，我们将加权有向图中有向路径的权重称为长度。同理，最短有向(x, y)-路径指权重最小者，该权重即 \(x\) 到 \(y\) 的距离，记作 \(d\left( {x,y}\right)\) 。例如图6.7所示路径即为最短有向(x, y)-路径(习题6.3.1)，且 \(d\left( {x,y}\right)  = 3 + 1 + 2 + 1 + 2 + 1 + 2 + 4 = {16}\) 。当所有权重均为1时，这些定义与常规长度和距离概念一致。
+\end{tcolorbox}
+
+\begin{center}
+\includegraphics[width=0.7\textwidth]{images/bo_d31e24n7aajc738tfcjg_56_386_881_768_373_0.jpg}
+\end{center}
+\hspace*{3em} 
+
+Fig. 6.7. A shortest directed(x, y)-path in a weighted digraph
+
+\begin{tcolorbox}
+图6.7. 加权有向图中的最短有向(x, y)-路径
+\end{tcolorbox}
+
+It clearly suffices to deal with the shortest path problem for strict digraphs, so we assume that this is the case here. We also assume that all weights are positive. Arcs of weight zero can always be contracted. However, the presence of negative weights could well lead to complications. If the digraph should contain directed cycles of negative weight, there might exist(x, y)-walks which are shorter than any(x, y)-path - indeed, ones of arbitrarily small (negative) length - and this eventuality renders shortest path algorithms based on branching-search, such as the one described below, totally ineffective (see Exercise 6.3.3). On the other hand, when all weights are positive, the shortest path problem can be solved efficiently by means of a branching-search due to Dijkstra (1959).
+
+\begin{tcolorbox}
+显然只需处理严格有向图的最短路径问题，故本文默认此条件。同时假设所有权重为正——零权重弧总可被收缩。但负权重的存在会导致复杂情况:若含负权有向环，则可能存在比任何(x, y)-路径更短的(x, y)-行走(实际上可无限趋近负无穷)，这使得基于分支搜索的最短路径算法(如下文所述)完全失效(见习题6.3.3)。反之当权重全为正时，Dijkstra(1959)提出的分支搜索能高效解决问题。
+\end{tcolorbox}
+
+Although similar in spirit to directed breadth-first search, Dijkstra's Algorithm bears a resemblance to the Jarník-Prim Algorithm in that provisional labels are assigned to vertices. At each stage, every vertex \(v\) of the current branching \(B\) is labelled by its predecessor in \(B,p\left( v\right)\) , and its distance from \(r\) in \(B,\ell \left( v\right)  \mathrel{\text{ := }} {d}_{B}\left( {r,v}\right)\) . In addition, each vertex \(v\) which is not in \(B\) but is an outneighbour of some vertex in \(B\) , is labelled with a provisional predecessor \(p\left( v\right)\) and a provisional distance \(\ell \left( v\right)\) , namely, the length of a shortest directed(r, v)-path in \(D\) all of whose internal vertices belong to \(B\) . The rule for selecting the next vertex and edge to add to the branching depends only on these provisional distances. Algorithm 6.12 DIJKSTRA'S ALGORITHM
+
+\begin{tcolorbox}
+虽然与有向广度优先搜索理念相似，但Dijkstra算法通过为顶点分配临时标记的方式更接近Jarník-Prim算法。每阶段中，当前分支 \(B\) 的每个顶点 \(v\) 都被标记其在 \(B,p\left( v\right)\) 中的前驱及 \(r\) 在 \(B,\ell \left( v\right)  \mathrel{\text{ := }} {d}_{B}\left( {r,v}\right)\) 中的距离。此外，对不属于 \(B\) 但与 \(B\) 内顶点邻接的顶点 \(v\) ，会标记临时前驱 \(p\left( v\right)\) 和临时距离 \(\ell \left( v\right)\) ，即 \(D\) 中所有内部顶点属于 \(B\) 的最短有向(r, v)-路径长度。选择加入分支的下个顶点和边的规则仅取决于这些临时距离。算法6.12 Dijkstra算法
+\end{tcolorbox}
+
+INPUT: a positively weighted digraph(D, w)with a specified vertex \(r\)
+
+\begin{tcolorbox}
+输入:带正权有向图(D, w)及指定顶点 \(r\)
+\end{tcolorbox}
+
+OUTPUT: an \(r\) -branching in \(D\) with predecessor function \(p\) , and a function \(V \rightarrow  {\mathbb{R}}^{ + }\) such that \(\ell \left( v\right)  = {d}_{D}\left( {r,v}\right)\) for all \(v \in  V\)
+
+\begin{tcolorbox}
+输出:一个 \(r\) 分支结构，其前驱函数为 \(p\) ，以及满足 \(\ell \left( v\right)  = {d}_{D}\left( {r,v}\right)\) 对所有 \(v \in  V\) 成立的函数 \(V \rightarrow  {\mathbb{R}}^{ + }\)
+\end{tcolorbox}
+
+: set \(p\left( v\right)  \mathrel{\text{ := }} \varnothing ,v \in  V,\ell \left( r\right)  \mathrel{\text{ := }} 0\) , and \(\ell \left( v\right)  \mathrel{\text{ := }} \infty ,v \in  V \smallsetminus  \{ r\}\)
+
+\begin{tcolorbox}
+:设定 \(p\left( v\right)  \mathrel{\text{ := }} \varnothing ,v \in  V,\ell \left( r\right)  \mathrel{\text{ := }} 0\) 和 \(\ell \left( v\right)  \mathrel{\text{ := }} \infty ,v \in  V \smallsetminus  \{ r\}\)
+\end{tcolorbox}
+
+while there is an uncoloured vertex \(u\) with \(\ell \left( u\right)  < \infty\) do
+
+\begin{tcolorbox}
+当存在未着色顶点 \(u\) 且满足 \(\ell \left( u\right)  < \infty\) 时执行
+\end{tcolorbox}
+
+choose such a vertex \(u\) for which \(\ell \left( u\right)\) is minimum
+
+\begin{tcolorbox}
+选择满足 \(\ell \left( u\right)\) 值最小的此类顶点 \(u\)
+\end{tcolorbox}
+
+colour u black
+
+\begin{tcolorbox}
+将顶点u着黑色
+\end{tcolorbox}
+
+for each uncoloured outneighbour \(v\) of \(u\) with \(\ell \left( v\right)  > \ell \left( u\right)  + w\left( {u,v}\right)\) do
+
+\begin{tcolorbox}
+对 \(u\) 的每个未着色外邻点 \(v\) (满足 \(\ell \left( v\right)  > \ell \left( u\right)  + w\left( {u,v}\right)\) )执行
+\end{tcolorbox}
+
+replace \(p\left( v\right)\) by \(u\) and \(\ell \left( v\right)\) by \(\ell \left( u\right)  + w\left( {u,v}\right)\)
+
+\begin{tcolorbox}
+将 \(p\left( v\right)\) 替换为 \(u\) ， \(\ell \left( v\right)\) 替换为 \(\ell \left( u\right)  + w\left( {u,v}\right)\)
+\end{tcolorbox}
+
+end for
+
+\begin{tcolorbox}
+结束循环
+\end{tcolorbox}
+
+end while
+
+\begin{tcolorbox}
+循环终止
+\end{tcolorbox}
+
+return \(\left( {p,\ell }\right)\)
+
+\begin{tcolorbox}
+返回 \(\left( {p,\ell }\right)\)
+\end{tcolorbox}
+
+Dijkstra's Algorithm, like the Jarník-Prim Algorithm, may be implemented by maintaining the uncoloured vertices and their distances in a priority queue. We leave it to the reader to verify that the algorithm runs correctly (Exercise 6.3.2).
+
+\begin{tcolorbox}
+与雅尼克-普里姆算法类似，迪杰斯特拉算法可通过在优先队列中维护未着色顶点及其距离来实现。我们留给读者验证该算法的正确性(习题6.3.2)。
+\end{tcolorbox}
+
+\section*{Directed Depth-First Search}
+
+\begin{tcolorbox}
+\section*{有向图深度优先搜索}
+\end{tcolorbox}
+
+Directed BFS (the unweighted version of Dijkstra's Algorithm) is a straightforward analogue of BFS; the labelling procedure is identical, and the branching-search terminates once all vertices reachable from the root have been found. Directed DFS, on the other hand, involves a slight twist: whenever the branching-search comes to a halt, an uncoloured vertex is selected and the search is continued afresh with this vertex as root. The end result is a spanning branching forest of the digraph, which we call a DFS-branching forest.
+
+\begin{tcolorbox}
+有向广度优先搜索(迪杰斯特拉算法的无权版本)是广度优先搜索的直接对应实现:标记过程完全相同，当从根节点可达的所有顶点都被发现时，分支搜索即终止。而有向深度优先搜索则略有不同:每当分支搜索暂停时，会选择一个未着色顶点作为新根节点继续搜索。最终形成有向图的生成分支森林，我们称之为DFS分支森林。
+\end{tcolorbox}
+
+Algorithm 6.13 Directed Depth-First Search (Directed DFS)
+
+\begin{tcolorbox}
+算法6.13 有向深度优先搜索(Directed DFS)
+\end{tcolorbox}
+
+
+
+INPUT: a digraph \(D\)
+
+OUTPUT: a spanning branching forest of \(D\) with predecessor function \(p\) , and
+
+two time functions \(f\) and \(l\)
+
+\hspace*{1em} 1: set \(i \mathrel{\text{ := }} 0\) and \(S \mathrel{\text{ := }} \varnothing\)
+
+\hspace*{1em} 2: while there is an uncoloured vertex do
+
+\hspace*{1em} 3: choose any uncoloured vertex \(r\) (as root)
+
+\hspace*{1em} 4: increment \(i\) by 1
+
+\hspace*{1em} 5: colour \(r\) black
+
+\hspace*{1em} 6: set \(f\left( r\right)  \mathrel{\text{ := }} i\)
+
+\hspace*{1em} 7: add \(r\) to \(S\)
+
+\hspace*{1em} 8: while \(S\) is nonempty do
+
+\hspace*{1em} 9: consider the top vertex \(x\) of \(S\)
+
+
+
+
+
+\hspace*{2em} increment i by 1
+
+\hspace*{2em} if \(x\) has an uncoloured outneighbour \(y\) then
+
+\hspace*{3em} colour \(y\) black
+
+\hspace*{3em} set \(p\left( y\right)  \mathrel{\text{ := }} x\) and \(f\left( y\right)  \mathrel{\text{ := }} i\)
+
+\hspace*{3em} add \(y\) as the top vertex of \(S\)
+
+\hspace*{2em} else
+
+\hspace*{3em} set \(l\left( x\right)  \mathrel{\text{ := }} i\)
+
+\hspace*{3em} remove \(x\) from \(S\)
+
+\hspace*{2em} end if
+
+\hspace*{1em} end while
+
+end while
+
+return(p, f, l)
+
+
+
+Directed DFS has many applications. One is described below, and several others are outlined in exercises(6.3.6,6.3.7,6.3.8,6.3.13). In these applications, it is convenient to distinguish three types of arcs of \(D\) , apart from those in the DFS-branching-forest \(F\) .
+
+\begin{tcolorbox}
+有向DFS具有多种应用场景。下文将描述其中一种，其他应用详见习题(6.3.6,6.3.7,6.3.8,6.3.13)。在这些应用中，为方便起见，我们将 \(D\) 的弧线分为三类(DFS分支森林 \(F\) 中的弧线除外)。
+\end{tcolorbox}
+
+An arc \(\left( {u,v}\right)  \in  A\left( D\right)  \smallsetminus  A\left( F\right)\) is a forward arc if \(u\) is an ancestor of \(v\) in \(F\) , a back arc if \(u\) is a descendant of \(v\) in \(F\) , and a cross arc if \(u\) and \(v\) are unrelated in \(F\) and \(u\) was discovered after \(v\) . In terms of the time functions \(f\) and \(l\) :
+
+\begin{tcolorbox}
+若 \(u\) 是 \(F\) 中 \(v\) 的祖先，则弧 \(\left( {u,v}\right)  \in  A\left( D\right)  \smallsetminus  A\left( F\right)\) 为前向弧；若 \(u\) 是 \(v\) 的后代，则为后向弧；若 \(u\) 与 \(v\) 在 \(F\) 中无关联且 \(u\) 晚于 \(v\) 被发现，则为交叉弧。根据时间函数 \(f\) 和 \(l\) 的定义:
+\end{tcolorbox}
+
+(u, v)is a forward arc if \(f\left( u\right)  < f\left( v\right)\) and \(l\left( v\right)  < l\left( u\right)\) ,
+
+\begin{tcolorbox}
+若 \(f\left( u\right)  < f\left( v\right)\) 且 \(l\left( v\right)  < l\left( u\right)\) ，则(u, v)为前向弧
+\end{tcolorbox}
+
+(u, v)is a back arc if \(f\left( v\right)  < f\left( u\right)\) and \(l\left( u\right)  < l\left( v\right)\) ,
+
+\begin{tcolorbox}
+若 \(f\left( v\right)  < f\left( u\right)\) 且 \(l\left( u\right)  < l\left( v\right)\) ，则(u, v)为后向弧
+\end{tcolorbox}
+
+(u, v)is a cross arc if \(l\left( v\right)  < f\left( u\right)\) .
+
+\begin{tcolorbox}
+若 \(l\left( v\right)  < f\left( u\right)\) ，则(u, v)为横向弧
+\end{tcolorbox}
+
+The directed analogue of Theorem 6.6, whose proof is left as an exercise (6.3.4), says that these arcs partition \(A\left( D\right)  \smallsetminus  A\left( F\right)\) .
+
+\begin{tcolorbox}
+定理6.6的有向图版本(其证明留作练习6.3.4)表明这些弧能将 \(A\left( D\right)  \smallsetminus  A\left( F\right)\) 划分为若干部分
+\end{tcolorbox}
+
+Theorem 6.14 Let \(F\) be a DFS-branching forest of a digraph \(D\) . Then each arc of \(A\left( D\right)  \smallsetminus  A\left( F\right)\) is a forward arc, a back arc, or a cross arc.
+
+\begin{tcolorbox}
+定理6.14 设 \(F\) 是有向图 \(D\) 的DFS分支森林，则 \(A\left( D\right)  \smallsetminus  A\left( F\right)\) 的每条弧要么是前向弧、后向弧，要么是横向弧
+\end{tcolorbox}
+
+\section*{Finding the Strong Components of a Digraph}
+
+\begin{tcolorbox}
+\section*{寻找有向图的强连通分量}
+\end{tcolorbox}
+
+The strong components of a digraph can be found in linear time by using directed DFS. The basic idea is similar to the one employed for finding the blocks of an undirected graph, but is slightly more complicated.
+
+\begin{tcolorbox}
+通过有向DFS算法可以在线性时间内找出有向图的强连通分量。其基本思路类似于寻找无向图块的方法，但稍显复杂
+\end{tcolorbox}
+
+The following proposition shows how the vertices of the strong components of \(D\) are disposed in \(F\) . Observe that forward arcs play no role with respect to reachability in \(D\) because any forward arc can be replaced by the directed path in \(F\) connecting its ends. We may therefore assume that there are no such arcs in \(D\) .
+
+\begin{tcolorbox}
+以下命题展示了 \(D\) 的强连通分量顶点在 \(F\) 中的分布规律。注意到前向弧对 \(D\) 的可达性没有影响，因为任何前向弧都可以用 \(F\) 中连接其端点的有向路径替代。因此我们可以假设 \(D\) 中不存在此类弧
+\end{tcolorbox}
+
+Proposition 6.15 Let \(D\) be a directed graph, \(C\) a strong component of \(D\) , and \(F\) a DFS-branching forest in \(D\) . Then \(F \cap  C\) is a branching.
+
+\begin{tcolorbox}
+命题6.15 设 \(D\) 为有向图， \(C\) 是 \(D\) 的强连通分量， \(F\) 是 \(D\) 中的DFS分支森林，则 \(F \cap  C\) 构成一个分支
+\end{tcolorbox}
+
+Proof Each component of \(F \cap  C\) is contained in \(F\) , and thus is a branching. Furthermore, vertices of \(C\) which are related in \(F\) necessarily belong to the same component of \(F \cap  C\) , because the directed path in \(F\) connecting them is contained in \(C\) also (Exercise 3.4.3).
+
+\begin{tcolorbox}
+证明 \(F \cap  C\) 的每个分量都包含于 \(F\) 中，因而构成分支。此外， \(F\) 中相关联的 \(C\) 顶点必然属于 \(F \cap  C\) 的同一分量，因为连接它们的有向路径在 \(F\) 中也包含于 \(C\) 内(参见练习3.4.3)
+\end{tcolorbox}
+
+Suppose that \(F \cap  C\) has two distinct components, with roots \(x\) and \(y\) . As remarked above, \(x\) and \(y\) are not related in \(F\) . We may suppose that \(f\left( x\right)  < f\left( y\right)\) . Because \(x\) and \(y\) belong to the same strong component \(C\) of \(D\) , there is a directed (x, y)-path \(P\) in \(C\) , and because \(f\left( x\right)  < f\left( y\right)\) , there must be an arc(u, v)of \(P\) with \(f\left( u\right)  < f\left( y\right)\) and \(f\left( v\right)  \geq  f\left( y\right)\) . This arc can be neither a cross arc nor a back arc, since \(f\left( u\right)  < f\left( v\right)\) . It must therefore be an arc of \(F\) , because we have assumed that there are no forward arcs. Therefore \(l\left( v\right)  < l\left( u\right)\) . If \(u\) and \(y\) were unrelated, we would have \(l\left( u\right)  < f\left( y\right)\) . But this would imply that \(f\left( v\right)  < l\left( v\right)  < l\left( u\right)  < f\left( y\right)\) , contradicting the fact that \(f\left( v\right)  \geq  f\left( y\right)\) . We conclude that \(u\) is a proper ancestor of \(y\) , and belongs to the same component of \(F \cap  C\) as \(y\) . But this contradicts our assumption that \(y\) is the root of this component.
+
+\begin{tcolorbox}
+假设 \(F \cap  C\) 存在两个不同分量，其根分别为 \(x\) 和 \(y\) 。如前所述， \(x\) 与 \(y\) 在 \(F\) 中无关联。不妨设 \(f\left( x\right)  < f\left( y\right)\) 。由于 \(x\) 和 \(y\) 同属 \(D\) 的强连通分量 \(C\) ，故 \(C\) 中存在(x, y)-有向路径 \(P\) ；又因 \(f\left( x\right)  < f\left( y\right)\) ，路径 \(P\) 必存在满足 \(f\left( u\right)  < f\left( y\right)\) 和 \(f\left( v\right)  \geq  f\left( y\right)\) 的弧(u, v)。该弧既非横向弧也非后向弧，因为 \(f\left( u\right)  < f\left( v\right)\) 。根据我们假设不存在前向弧，故必为 \(F\) 的弧。因此 \(l\left( v\right)  < l\left( u\right)\) 。若 \(u\) 与 \(y\) 无关，则有 \(l\left( u\right)  < f\left( y\right)\) 。但这将导致 \(f\left( v\right)  < l\left( v\right)  < l\left( u\right)  < f\left( y\right)\) ，与 \(f\left( v\right)  \geq  f\left( y\right)\) 矛盾。故可断定 \(u\) 是 \(y\) 的真祖先，且与 \(y\) 同属 \(F \cap  C\) 的同一分量。但这与 \(y\) 为该分量根的假设矛盾
+\end{tcolorbox}
+
+By virtue of Proposition 6.15, we may associate with each strong component \(C\) of \(D\) a unique vertex, the root of the branching \(F \cap  C\) . As with blocks, it suffices to identify these roots in order to determine the strong components of \(D\) . This can be achieved by means of a supplementary branching-search. We leave the details as an exercise (Exercise 6.3.12).
+
+\begin{tcolorbox}
+根据命题6.15，我们可以为 \(D\) 的每个强连通分量 \(C\) 关联一个唯一的顶点，即分支 \(F \cap  C\) 的根节点。与块结构类似，只需识别这些根节点即可确定 \(D\) 的强连通分量。这可以通过辅助的分支搜索实现，具体细节留作练习(习题6.3.12)。
+\end{tcolorbox}
+
+\section*{Exercises}
+
+\begin{tcolorbox}
+\section*{习题}
+\end{tcolorbox}
+
+6.3.1 By applying Dijkstra's Algorithm, show that the path indicated in Figure 6.7 is a shortest directed(x, y)-path.
+
+\begin{tcolorbox}
+6.3.1 通过应用Dijkstra算法，证明图6.7所示的路径是最短有向(x, y)路径。
+\end{tcolorbox}
+
+*6.3.2 Prove that Dijkstra's Algorithm runs correctly.
+
+\begin{tcolorbox}
+*6.3.2 证明Dijkstra算法的正确性。
+\end{tcolorbox}
+
+\(\star\) 6.3.3 Apply Dijkstra’s Algorithm to the directed graph with negative weights shown in Figure 6.8. Does the algorithm determine shortest directed(r, v)-paths for all vertices \(v\) ?
+
+\begin{tcolorbox}
+\(\star\) 6.3.3 对图6.8所示带负权值的有向图应用Dijkstra算法。该算法能否为所有顶点 \(v\) 确定最短有向(r, v)路径？
+\end{tcolorbox}
+
+\begin{center}
+\includegraphics[width=0.3\textwidth]{images/bo_d31e24n7aajc738tfcjg_59_605_1502_332_347_0.jpg}
+\end{center}
+\hspace*{3em} 
+
+Fig. 6.8. Apply Dijkstra's Algorithm to this weighted directed graph (Exercise 6.3.3)
+
+\begin{tcolorbox}
+图6.8. 将Dijkstra算法应用于此带权有向图(习题6.3.3)
+\end{tcolorbox}
+
+\(\star  \mathbf{{6.3}.4}\) Prove Theorem 6.14.
+
+\begin{tcolorbox}
+\(\star  \mathbf{{6.3}.4}\) 证明定理6.14。
+\end{tcolorbox}
+
+6.3.5 Describe an algorithm based on directed breadth-first search for finding a shortest directed odd cycle in a digraph.
+
+\begin{tcolorbox}
+6.3.5 描述一种基于有向广度优先搜索的算法，用于寻找有向图中的最短有向奇环。
+\end{tcolorbox}
+
+6.3.6 Describe an algorithm based on directed depth-first search which accepts as input a directed graph \(D\) and returns a maximal (but not necessarily maximum) acyclic spanning subdigraph of \(D\) .
+
+\begin{tcolorbox}
+6.3.6 描述一种基于有向深度优先搜索的算法，该算法接受有向图 \(D\) 作为输入，并返回 \(D\) 的最大(但不一定是极大)无环支撑子图。
+\end{tcolorbox}
+
+\begin{center}
+\includegraphics[width=0.3\textwidth]{images/bo_d31e24n7aajc738tfcjg_60_571_456_393_54_0.jpg}
+\end{center}
+\hspace*{3em} 
+
+6.3.7 Describe an algorithm based on directed depth-first search which accepts as input a tournament \(T\) and returns a directed Hamilton path of \(T\) .
+
+\begin{tcolorbox}
+6.3.7 描述一种基于有向深度优先搜索的算法，该算法接受竞赛图 \(T\) 作为输入，并返回 \(T\) 的一条有向哈密顿路径。
+\end{tcolorbox}
+
+6.3.8 Describe an algorithm based on directed depth-first search which accepts as input a directed graph \(D\) and returns either a directed cycle in \(D\) or a topological sort of \(D\) (defined in Exercise 2.1.11).
+
+\begin{tcolorbox}
+6.3.8 描述一种基于有向深度优先搜索的算法，该算法接受有向图 \(D\) 作为输入，并返回 \(D\) 中的一个有向环或 \(D\) 的一个拓扑排序(定义见习题2.1.11)。
+\end{tcolorbox}
+
+\section*{6.3.9 BELLMAN’S ALGORITHM}
+
+\begin{tcolorbox}
+\section*{6.3.9 贝尔曼算法}
+\end{tcolorbox}
+
+Prove the validity of the following algorithm, which accepts as input a topological sort \(Q\) of a weighted acyclic digraph(D, w), with first vertex \(r\) , and returns a function \(\ell  : V \rightarrow  \mathbb{R}\) such that \(\ell \left( v\right)  = {d}_{D}\left( {r,v}\right)\) for all \(v \in  V\) , and a branching \(B\) (given by a predecessor function \(p\) ) such that \({rBv}\) is a shortest directed(r, v)-path n \(D\) for all \(v \in  V\) such that \({d}_{D}\left( {r,v}\right)  < \infty\) . (R. BELLMAN)
+
+\begin{tcolorbox}
+证明以下算法的有效性:该算法接受加权无环有向图(D, w)的拓扑排序 \(Q\) (首顶点为 \(r\) )作为输入，返回函数 \(\ell  : V \rightarrow  \mathbb{R}\) 使得 \(\ell \left( v\right)  = {d}_{D}\left( {r,v}\right)\) 对所有 \(v \in  V\) 成立，并返回一个分支 \(B\) (由前驱函数 \(p\) 给出)使得 \({rBv}\) 是 \(D\) 中最短有向(r, v)路径(对所有满足 \({d}_{D}\left( {r,v}\right)  < \infty\) 的顶点 \(v \in  V\) )。(R.贝尔曼)
+\end{tcolorbox}
+
+set \(\ell \left( v\right)  \mathrel{\text{ := }} \infty ,p\left( v\right)  \mathrel{\text{ := }} \varnothing ,v \in  V\)
+
+\begin{tcolorbox}
+设置 \(\ell \left( v\right)  \mathrel{\text{ := }} \infty ,p\left( v\right)  \mathrel{\text{ := }} \varnothing ,v \in  V\)
+\end{tcolorbox}
+
+remove \(r\) from \(Q\)
+
+\begin{tcolorbox}
+从 \(Q\) 中移除 \(r\)
+\end{tcolorbox}
+
+set \(\ell \left( r\right)  \mathrel{\text{ := }} 0\)
+
+\begin{tcolorbox}
+设置 \(\ell \left( r\right)  \mathrel{\text{ := }} 0\)
+\end{tcolorbox}
+
+while \(Q\) is nonempty do
+
+\begin{tcolorbox}
+当 \(Q\) 非空时执行
+\end{tcolorbox}
+
+remove the first element \(y\) from \(Q\)
+
+\begin{tcolorbox}
+从 \(Q\) 中移除首个元素 \(y\)
+\end{tcolorbox}
+
+for all \(x \in  {N}^{ - }\left( y\right)\) do
+
+\begin{tcolorbox}
+对所有 \(x \in  {N}^{ - }\left( y\right)\) 执行
+\end{tcolorbox}
+
+if \(\ell \left( x\right)  + w\left( {x,y}\right)  < \ell \left( y\right)\) then
+
+\begin{tcolorbox}
+若 \(\ell \left( x\right)  + w\left( {x,y}\right)  < \ell \left( y\right)\) 则
+\end{tcolorbox}
+
+replace \(\ell \left( y\right)\) by \(\ell \left( x\right)  + w\left( {x,y}\right)\) and \(p\left( y\right)\) by \(x\)
+
+\begin{tcolorbox}
+将 \(\ell \left( y\right)\) 替换为 \(\ell \left( x\right)  + w\left( {x,y}\right)\) 并将 \(p\left( y\right)\) 替换为 \(x\)
+\end{tcolorbox}
+
+end if
+
+\begin{tcolorbox}
+结束条件
+\end{tcolorbox}
+
+end for
+
+\begin{tcolorbox}
+结束循环
+\end{tcolorbox}
+
+end while
+
+\begin{tcolorbox}
+结束当循环
+\end{tcolorbox}
+
+return \(\left( {\ell ,p}\right)\) .
+
+\begin{tcolorbox}
+返回 \(\left( {\ell ,p}\right)\) 。
+\end{tcolorbox}
+
+6.3.10 Let \(D \mathrel{\text{ := }} \left( {D,w}\right)\) be a weighted digraph with a specified root \(r\) from which all other vertices are reachable. A negative directed cycle is one whose weight is negative.
+
+\begin{tcolorbox}
+6.3.10 设 \(D \mathrel{\text{ := }} \left( {D,w}\right)\) 为带权有向图，其指定根节点 \(r\) 可到达所有其他顶点。负向环是指权重为负的环路。
+\end{tcolorbox}
+
+a) Show that if \(D\) has no negative directed cycles, then there exists a spanning \(r\) -branching \(B\) in \(D\) such that, for each \(v \in  V\) , the directed path \({rBv}\) is a shortest directed(r, v)-path in \(D\) .
+
+\begin{tcolorbox}
+a) 证明若 \(D\) 不存在负向环，则存在生成 \(r\) 分支 \(B\) ，使得对于每个 \(v \in  V\) ，有向路径 \({rBv}\) 是 \(D\) 中最短的 (r, v) 有向路径。
+\end{tcolorbox}
+
+b) Give an example to show that this conclusion need not hold if \(D\) has negative directed cycles.
+
+\begin{tcolorbox}
+b) 举例说明当 \(D\) 存在负向环时，此结论未必成立。
+\end{tcolorbox}
+
+6.3.11 BELLMAN-FORD ALGORITHM
+
+\begin{tcolorbox}
+6.3.11 贝尔曼-福特算法
+\end{tcolorbox}
+
+Let \(D \mathrel{\text{ := }} \left( {D,w}\right)\) be a weighted digraph with a specified root \(r\) from which all other vertices of \(D\) are reachable. For each nonnegative integer \(k\) , let \({d}_{k}\left( v\right)\) denote the weight of a shortest directed(r, v)-walk using at most \(k\) arcs, with the convention that \({d}_{k}\left( v\right)  = \infty\) if there is no such walk. (Thus \({d}_{0}\left( r\right)  = 0\) and \({d}_{0}\left( v\right)  = \infty\) for all \(v \in  V \smallsetminus  \{ r\}\) .)
+
+\begin{tcolorbox}
+设 \(D \mathrel{\text{ := }} \left( {D,w}\right)\) 为一个带权有向图，其中指定了根节点 \(r\) ，使得 \(D\) 的所有其他顶点均可从该根节点到达。对于每个非负整数 \(k\) ，令 \({d}_{k}\left( v\right)\) 表示最多使用 \(k\) 条弧的最短有向(r, v)-途径的权重，并约定当不存在此类途径时 \({d}_{k}\left( v\right)  = \infty\) 。(因此 \({d}_{0}\left( r\right)  = 0\) 且对所有 \(v \in  V \smallsetminus  \{ r\}\) 有 \({d}_{0}\left( v\right)  = \infty\) 。)
+\end{tcolorbox}
+
+a) Show that the \({d}_{k}\left( v\right)\) satisfy the following recursion.
+
+\begin{tcolorbox}
+a) 证明 \({d}_{k}\left( v\right)\) 满足以下递归关系。
+\end{tcolorbox}
+
+\[
+{d}_{k}\left( v\right)  = \min \left\{  {{d}_{k - 1}\left( v\right) ,\min \left\{  {{d}_{k - 1}\left( u\right)  + w\left( {u,v}\right)  : u \in  {N}^{ - }\left( v\right) }\right\}  }\right\}
+\]
+
+b) For each of the weighted digraphs shown in Figure 6.9, compute \({\mathbf{d}}_{k} \mathrel{\text{ := }} \left( {{d}_{k}\left( v\right) }\right.\) : \(v \in  V)\) for \(k = 0,1,\ldots ,6\) .
+
+\begin{tcolorbox}
+b) 对图6.9所示的每个带权有向图，计算 \({\mathbf{d}}_{k} \mathrel{\text{ := }} \left( {{d}_{k}\left( v\right) }\right.\) :当 \(k = 0,1,\ldots ,6\) 时 \(v \in  V)\) 的值。
+\end{tcolorbox}
+
+c) Show that:
+
+\begin{tcolorbox}
+c) 证明:
+\end{tcolorbox}
+
+i) if \({\mathbf{d}}_{k} \neq  {\mathbf{d}}_{k - 1}\) for all \(k,1 \leq  k \leq  n\) , then \(D\) contains a negative directed cycle,
+
+\begin{tcolorbox}
+i) 若对所有 \(k,1 \leq  k \leq  n\) 有 \({\mathbf{d}}_{k} \neq  {\mathbf{d}}_{k - 1}\) ，则 \(D\) 包含负向有向环；
+\end{tcolorbox}
+
+ii) if \({\mathbf{d}}_{k} = {\mathbf{d}}_{k - 1}\) for some \(k,1 \leq  k \leq  n\) , then \(D\) contains no negative directed cycle, and \({d}_{k}\left( v\right)\) is the distance from \(r\) to \(v\) , for all \(v \in  V\) .
+
+\begin{tcolorbox}
+ii) 若对某个 \(k,1 \leq  k \leq  n\) 有 \({\mathbf{d}}_{k} = {\mathbf{d}}_{k - 1}\) ，则 \(D\) 不含负向有向环，且对所有 \(v \in  V\) ， \({d}_{k}\left( v\right)\) 表示从 \(r\) 到 \(v\) 的距离。
+\end{tcolorbox}
+
+d) In the latter case, describe how to find a spanning \(r\) -branching \(B\) of \(D\) such that, for each \(v \in  V\) , the directed(r, v)-path in \(B\) is a shortest directed(r, v)- path in \(D\) . (R. Bellman; L.R. Ford; E.F. Moore; A. Shimbel)
+
+\begin{tcolorbox}
+d) 在后一种情况下，描述如何找到 \(D\) 的生成 \(r\) -分支 \(B\) ，使得对于每个 \(v \in  V\) ， \(B\) 中的有向(r, v)-路径是 \(D\) 中的最短有向(r, v)-路径。(R. Bellman; L.R. Ford; E.F. Moore; A. Shimbel)
+\end{tcolorbox}
+
+\begin{center}
+\includegraphics[width=0.9\textwidth]{images/bo_d31e24n7aajc738tfcjg_61_257_1027_1030_359_0.jpg}
+\end{center}
+\hspace*{3em} 
+
+Fig. 6.9. Examples for the Bellman-Ford Algorithm (Exercise 6.3.11)
+
+\begin{tcolorbox}
+图6.9. Bellman-Ford算法示例(习题6.3.11)
+\end{tcolorbox}
+
+\section*{*6.3.12 Finding THE STRONG COMPONENTS OF A DIGRAPH.}
+
+\begin{tcolorbox}
+\section*{*6.3.12 寻找有向图的强连通分量}
+\end{tcolorbox}
+
+Let \(D\) be a digraph, and let \(F\) be a DFS-branching forest of \(D\) . Denote by \({D}^{\prime }\) the converse of the digraph obtained from \(D\) by deleting all cross edges. By Proposition 6.15, it suffices to consider each component of \({D}^{\prime }\) separately, so we assume that \({D}^{\prime }\) has just one component.
+
+\begin{tcolorbox}
+设 \(D\) 为有向图， \(F\) 是 \(D\) 的DFS分支森林。用 \({D}^{\prime }\) 表示从 \(D\) 删除所有交叉边后所得有向图的逆图。根据命题6.15，可分别处理 \({D}^{\prime }\) 的每个分量，故假设 \({D}^{\prime }\) 仅含一个分量。
+\end{tcolorbox}
+
+a) Show that the set of vertices reachable from the root \(r\) in \({D}^{\prime }\) induces a strong component of \(D\) .
+
+\begin{tcolorbox}
+a) 证明在 \({D}^{\prime }\) 中从根节点 \(r\) 可达的顶点集合诱导出 \(D\) 的一个强连通分量。
+\end{tcolorbox}
+
+b) Apply this idea iteratively to obtain all strong components of \(D\) (taking care to select each new root appropriately).
+
+\begin{tcolorbox}
+b) 迭代应用此思想以获得 \(D\) 的所有强连通分量(注意适当选择每个新根节点)。
+\end{tcolorbox}
+
+c) Implement this procedure by employing branching-search.
+
+\begin{tcolorbox}
+c) 通过分支搜索实现此过程。
+\end{tcolorbox}
+
+6.3.13 The diameter of a directed graph is the maximum distance between any two vertices of the graph. (Thus a directed graph is of finite diameter if and only if it is strong.) Let \(G\) be a 2-edge-connected graph and \(P\) a longest path in \(G\) . By Robbins’ Theorem (5.10), \(G\) has a strong orientation. Show that:
+
+\begin{tcolorbox}
+6.3.13 有向图的直径是指图中任意两顶点间距离的最大值。(因此有向图具有有限直径当且仅当其为强连通的。)设 \(G\) 为2-边连通图， \(P\) 是 \(G\) 中的最长路径。根据Robbins定理(5.10)， \(G\) 存在强定向。证明:
+\end{tcolorbox}
+
+a) no strong orientation of \(G\) has diameter exceeding the length of \(P\) ,
+
+\begin{tcolorbox}
+a) \(G\) 的任何强定向的直径不超过 \(P\) 的长度；
+\end{tcolorbox}
+
+b) some strong orientation of \(G\) has diameter equal to the length of \(P\) .
+
+\begin{tcolorbox}
+b) \(G\) 存在某个强定向的直径等于 \(P\) 的长度。
+\end{tcolorbox}
+
+(G. Gutin)
+
+\begin{tcolorbox}
+(G. 古廷)
+\end{tcolorbox}
+
+\section{Related Reading【延伸阅读】}
+
+
+\section*{DATA STRUCTURES}
+
+\begin{tcolorbox}
+\section*{数据结构}
+\end{tcolorbox}
+
+We have discussed in this chapter algorithms for resolving various problems expeditiously. The efficiency of these algorithms can be further enhanced by storing and managing the data involved in an appropriate structure. For example, a data structure known as a heap is commonly used for storing elements and their associated values, called keys (such as edges and their weights). A heap is a rooted binary tree \(T\) whose vertices are in one-to-one correspondence with the elements in question (in our case, vertices or edges). The defining property of a heap is that the key of the element located at vertex \(v\) of \(T\) is required to be at least as large as the keys of the elements located at vertices of the subtree of \(T\) rooted at \(v\) . This condition implies, in particular, that the key of the element at the root of \(T\) is one of greatest value; that element can thus be accessed instantly. Moreover, heaps can be reconstituted rapidly following small modifications such as the addition of an element, the removal of an element, or a change in the value of a key. A priority queue (the data structure used in both Dijkstra's Algorithm and the Jarník-Prim Algorithm) is simply a heap equipped with procedures for performing such readjustments rapidly. Heaps were conceived by Williams (1964).
+
+\begin{tcolorbox}
+本章讨论了快速解决各类问题的算法。通过将相关数据存储在适当结构中管理，可进一步提升这些算法的效率。例如，堆(heap)这种数据结构常用于存储元素及其关联值(称为键，如边及其权重)。堆是一种有根二叉树 \(T\) ，其顶点与所讨论元素(本例中为顶点或边)一一对应。堆的核心特性是:位于 \(T\) 中顶点 \(v\) 处的元素键值，必须不小于以 \(v\) 为根的子树中所有顶点处元素的键值。该特性尤其意味着 \(T\) 根节点处的元素键值最大，因此可立即访问该元素。此外，堆能在添加元素、删除元素或键值变更等小幅修改后快速重构。优先队列(Dijkstra算法和Jarník-Prim算法采用的数据结构)就是配备了快速调整程序的堆。堆结构由Williams(1964年)提出。
+\end{tcolorbox}
+
+It should be evident that data structures play a vital role in the efficiency of algorithms. For further information on this topic, we refer the reader to Knuth (1969), Aho et al. (1983), Tarjan (1983), or Cormen et al. (2001).
+
+\begin{tcolorbox}
+显然，数据结构对算法效率至关重要。欲深入了解该主题，建议参阅Knuth(1969年)、Aho等人(1983年)、Tarjan(1983年)或Cormen等人(2001年)的著作。
+\end{tcolorbox}

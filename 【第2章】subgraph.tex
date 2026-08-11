@@ -1,0 +1,3083 @@
+
+
+\section{Subgraphs and Supergraphs【子图与母图】}
+
+\subsection{Edge and Vertex Deletion【边与顶点割】}
+
+Given a graph \(G\) , there are two \underline{natural} ways of \underline{deriving} smaller graphs from \(G\) . If \(e\) is an edge of \(G\) , we may obtain a graph on \(m - 1\) edges by deleting \(e\) from \(G\) but leaving the vertices and the remaining edges intact. The resulting graph is denoted by \(G \setminus  e\) . Similarly, if \(v\) is a vertex of \(G\) , we may obtain a graph on \(n - 1\) vertices by deleting from \(G\) the vertex \(v\) together with all the edges incident with \(v\) . The resulting graph is denoted by \(G - v\) . These operations of edge deletion and vertex deletion are illustrated in Figure 2.1.
+
+\begin{tcolorbox}
+给定图 \(G\) ，存在两种从 \(G\) 导出较小子图的自然方法。若 \(e\) 是 \(G\) 的一条边，可通过删除 \(e\) 但保留顶点与其他边，得到具有 \(m - 1\) 条边的图，记作 \(G \setminus  e\) 。类似地，若 \(v\) 是 \(G\) 的顶点，可通过删除顶点 \(v\) 及其关联边，得到具有 \(n - 1\) 个顶点的图，记作 \(G - v\) 。图2.1展示了边删除与顶点删除操作。
+\end{tcolorbox}
+
+\begin{figure}[htbp]
+    \begin{center}
+        \includegraphics[width=1.0\textwidth]{images/bo_d2kros3ef24c73b1929g_44_196_699_1145_364_0.jpg}
+    \end{center}
+    \caption{Edge-deleted and vertex-deleted subgraphs of the Petersen graph【Petersen图的边删除子图与顶点删除子图】}
+    %\label{}
+\end{figure}
+
+The graphs \(G \setminus  e\) and \(G - v\) defined above are examples of subgraphs of \(G\) . We call \(G \setminus  e\) an edge-deleted subgraph, and \(G - v\) a vertex-deleted subgraph. More generally, a graph \(F\) is called a subgraph of a graph \(G\) if \(V\left( F\right)  \subseteq  V\left( G\right) ,E\left( F\right)  \subseteq\)  \(E\left( G\right)\) , and \({\psi }_{F}\) is the restriction of \({\psi }_{G}\) to \(E\left( F\right)\) . We then say that \(G\) contains \(F\) or that \(F\) is contained in \(G\) , and write \(G \supseteq  F\) or \(F \subseteq  G\) , respectively. Any subgraph \(F\) of \(G\) can be obtained by repeated applications of the basic operations of edge and vertex deletion; for instance, by first deleting the edges of \(G\) not in \(F\) and then deleting the vertices of \(G\) not in \(F\) . Note that the null graph is a subgraph of every graph.
+
+\begin{tcolorbox}
+上述定义的图 \(G \setminus  e\) 和 \(G - v\) 是 \(G\) 的子图实例。 \(G \setminus  e\) 称为边删除子图， \(G - v\) 称为顶点删除子图。广义而言，若 \(V\left( F\right)  \subseteq  V\left( G\right) ,E\left( F\right)  \subseteq\)  \(E\left( G\right)\) 且 \({\psi }_{F}\) 是 \({\psi }_{G}\) 对 \(E\left( F\right)\) 的限制，则称图 \(F\) 为图 \(G\) 的子图。此时称 \(G\) 包含 \(F\) 或 \(F\) 包含于 \(G\) ，分别记作 \(G \supseteq  F\) 或 \(F \subseteq  G\) 。任何子图 \(F\) 均可通过重复边/顶点删除操作获得，例如先删除 \(G\) 中不属于 \(F\) 的边，再删除不属于 \(F\) 的顶点。需注意空图是任何图的子图。
+\end{tcolorbox}
+
+We remark in passing that in the special case where \(G\) is vertex-transitive, all vertex-deleted subgraphs of \(G\) are isomorphic. In this case, the notation \(G - v\) is used to denote any vertex-deleted subgraph. Likewise, we write \(G \setminus  e\) to denote any edge-deleted subgraph of an edge-transitive graph \(G\) .
+
+\begin{tcolorbox}
+特别说明:当 \(G\) 是顶点传递图时，其所有顶点删除子图均同构，此时记法 \(G - v\) 表示任意顶点删除子图；同理，对于边传递图 \(G\) ， \(G \setminus  e\) 表示任意边删除子图。
+\end{tcolorbox}
+
+A copy of a graph \(F\) in a graph \(G\) is a subgraph of \(G\) which is isomorphic to \(F\) . Such a subgraph is also referred to as an \(F\) -subgraph of \(G\) ; for instance, a \({K}_{3}\) -subgraph is a triangle in the graph. An embedding of a graph \(F\) in a graph \(G\) is an isomorphism between \(F\) and a subgraph of \(G\) . For each copy of \(F\) in \(G\) , there are aut(F)embeddings of \(F\) in \(G\) .
+
+\begin{tcolorbox}
+图 \(F\) 在 \(G\) 中的拷贝指 \(G\) 中与 \(F\) 同构的子图，亦称 \(F\) -子图(如 \({K}_{3}\) -子图即图中的三角形)。图 \(F\) 在 \(G\) 中的嵌入则是 \(F\) 与 \(G\) 某子图的同构映射。每个拷贝对应aut(F)个嵌入。
+\end{tcolorbox}
+
+A supergraph of a graph \(G\) is a graph \(H\) which contains \(G\) as a subgraph, that is, \(H \supseteq  G\) . Note that any graph is both a subgraph and a supergraph of itself. All other subgraphs \(F\) and supergraphs \(H\) are referred to as proper; we then write \(F \subset  G\) or \(H \supset  G\) , respectively.
+
+\begin{tcolorbox}
+图 \(G\) 的超图指包含 \(G\) 作为子图的图 \(H\) (即 \(H \supseteq  G\) )。任何图都是其自身的子图和超图，其他子图 \(F\) 和超图 \(H\) 称为真子图/真超图，记作 \(F \subset  G\) 或 \(H \supset  G\) 。
+\end{tcolorbox}
+
+The above definitions apply also to digraphs, with the obvious modifications.
+
+\begin{tcolorbox}
+上述定义经适当修改后同样适用于有向图。
+\end{tcolorbox}
+
+In many applications of graph theory, one is interested in determining if a given graph has a subgraph or supergraph with prescribed properties. The theorem below provides a sufficient condition for a graph to contain a cycle. In later chapters, we study conditions under which a graph contains a long path or cycle, or a complete subgraph of given order. Although supergraphs with prescribed properties are encountered less often, they do arise naturally in the context of certain applications. One such is discussed in Chapter 16 (see also Exercises 2.2.17 and 2.2.24).
+
+\begin{tcolorbox}
+在图论的诸多应用中，研究者常需判定给定图是否具有特定性质的子图或超图。下文定理给出了图包含圈的充分条件。后续章节将探讨图包含长路径/圈或给定阶数完全子图的条件。虽然特定超图较少见，但在某些应用场景(如第16章及习题2.2.17/2.2.24)中会自然出现。
+\end{tcolorbox}
+
+\begin{theorem}
+Let \(G\) be a graph in which all vertices have \textbf{degree at least two}. Then \(G\) contains a \textbf{cycle}.
+\end{theorem}
+
+
+\begin{tcolorbox}
+定理2.1 若图 \(G\) 中所有顶点度数至少为二，则 \(G\) 必包含圈。
+\end{tcolorbox}
+
+\begin{proof}
+If \(G\) has a loop, it contains a cycle of length one, and if \(G\) has parallel edges, it contains a cycle of length two. So we may assume that \(G\) is simple.
+\end{proof}
+
+
+\begin{tcolorbox}
+证明 若 \(G\) 存在自环，则包含长度为1的环；若 \(G\) 存在平行边，则包含长度为2的环。因此可假定 \(G\) 是简单图。
+\end{tcolorbox}
+
+Let \(P \mathrel{\text{ := }} {v}_{0}{v}_{1}\ldots {v}_{k - 1}{v}_{k}\) be a longest path in \(G\) . Because the degree of \({v}_{k}\) is at least two, it has a neighbour \(v\) different from \({v}_{k - 1}\) . If \(v\) is not on \(P\) , the path \({v}_{0}{v}_{1}\ldots {v}_{k - 1}{v}_{k}v\) contradicts the choice of \(P\) as a longest path. Therefore, \(v = {v}_{i}\) , for some \(i,0 \leq  i \leq  k - 2\) , and \({v}_{i}{v}_{i + 1}\ldots {v}_{k}{v}_{i}\) is a cycle in \(G\) .
+
+\begin{tcolorbox}
+设 \(P \mathrel{\text{ := }} {v}_{0}{v}_{1}\ldots {v}_{k - 1}{v}_{k}\) 为 \(G\) 中的最长路径。由于 \({v}_{k}\) 的度数至少为2，它存在一个不同于 \({v}_{k - 1}\) 的邻接顶点 \(v\) 。若 \(v\) 不在 \(P\) 上，则路径 \({v}_{0}{v}_{1}\ldots {v}_{k - 1}{v}_{k}v\) 与 \(P\) 作为最长路径的选择矛盾。因此存在某个 \(i,0 \leq  i \leq  k - 2\) 使得 \(v = {v}_{i}\) 成立，且 \({v}_{i}{v}_{i + 1}\ldots {v}_{k}{v}_{i}\) 构成 \(G\) 中的一个环。
+\end{tcolorbox}
+
+\subsection{MAXIMALITY AND MINIMALITY极大性与极小性}
+
+The proof of Theorem 2.1 proceeded by first selecting a longest path in the graph, and then finding a cycle based on this path. Of course, from a purely mathematical point of view, this is a perfectly sound approach. The graph, being finite, must certainly have a longest path. However, if we wished to actually find a cycle in our graph by tracing through the steps of the proof, we would first have to find such a path, and this turns out to be a very hard task in general (in a sense to be made precise in Chapter 8). Fortunately, the very same proof remains valid if 'longest path' is replaced by 'maximal path', a maximal path being one that cannot be extended to a longer path from either end. Moreover, a maximal path is easily found: one simply starts at any vertex and grows a path until it can no longer be extended either way. For reasons such as this, the concepts of maximality and minimality (of subgraphs) turn out to be rather important.
+
+\begin{tcolorbox}
+定理2.1的证明首先选择图中最长路径，再基于该路径寻找环。从纯数学角度看，这是完全严谨的方法。有限图必然存在最长路径。但若要通过逐步追踪证明过程实际找环，则需先找到这样的路径——这通常是非常困难的任务(第8章将精确定义该难度)。幸运的是，将"最长路径"替换为"极大路径"后证明依然成立，极大路径指无法从任一端点延伸的更长的路径。此外，极大路径易于寻找:只需从任意顶点出发延伸路径直至无法继续扩展。因此，(子图的)极大性与极小性概念显得尤为重要。
+\end{tcolorbox}
+
+Let \(\mathcal{F}\) be a family of subgraphs of a graph \(G\) . A member \(F\) of \(\mathcal{F}\) is maximal in \(\mathcal{F}\) if no member of \(\mathcal{F}\) properly contains \(F\) ; likewise, \(F\) is minimal in \(\mathcal{F}\) if no member of \(\mathcal{F}\) is properly contained in \(F\) . When \(\mathcal{F}\) consists of the set of all paths of \(G\) , we simply refer to a maximal member of \(\mathcal{F}\) as a maximal path of \(G\) . We use similar terminology for describing maximal and minimal members of other special families of subgraphs. For instance, when \(\mathcal{F}\) is the set of all connected subgraphs of \(G\) , the maximal members of \(\mathcal{F}\) are simply its components (Exercise 2.1.1). Similarly, because an odd cycle is not bipartite, but each of its proper subgraphs is bipartite (Exercise 1.1.3), the odd cycles of a graph are its minimal nonbipartite subgraphs (see Figure 2.2b). Indeed, as we shall see, the odd cycles are the only minimal nonbipartite subgraphs.
+
+\begin{tcolorbox}
+设 \(\mathcal{F}\) 为图 \(G\) 的子图族。若 \(\mathcal{F}\) 中无成员真包含 \(F\) ，则称 \(F\) 在 \(\mathcal{F}\) 中极大；同理，若无成员被 \(F\) 真包含，则称 \(F\) 极小。当 \(\mathcal{F}\) 表示 \(G\) 所有路径集合时，其极大成员简称为 \(G\) 的极大路径。对于其他特殊子图族的极值成员也采用类似术语。例如当 \(\mathcal{F}\) 为 \(G\) 所有连通子图时，其极大成员即连通分支(习题2.1.1)。类似地，由于奇圈非二分图但其所有真子图均为二分图(习题1.1.3)，图的奇圈即其极小非二分子图(见图2.2b)。事实上，奇圈是唯一的极小非二分子图。
+\end{tcolorbox}
+
+\begin{center}
+\includegraphics[width=1.0\textwidth]{images/bo_d2kros3ef24c73b1929g_46_195_328_1147_336_0.jpg}
+\end{center}
+\hspace*{3em} 
+
+Fig. 2.2. (a) A maximal path, (b) a minimal nonbipartite subgraph, and (c) a maximal bipartite subgraph
+
+\begin{tcolorbox}
+图2.2. (a)极大路径，(b)极小非二分子图，(c)极大二分子图
+\end{tcolorbox}
+
+The notions of maximality and minimality should not be confused with those of maximum and minimum cardinality. Every cycle in a graph is a maximal cycle, because no cycle is contained in another; by the same token, every cycle is a minimal cycle. On the other hand, by a maximum cycle of a graph we mean one of maximum length, that is, a longest cycle, and by a minimum cycle we mean one of minimum length. In a graph \(G\) which has at least one cycle, the length of a longest cycle is called its circumference and the length of a shortest cycle its girth.
+
+\begin{tcolorbox}
+极值性概念不应与基数最值混淆。图中每个环都是极大环，因为无环被其他环包含；同理每个环也是极小环。而最大环指最长环，最小环指最短环。在至少含一个环的图 \(G\) 中，最长环的长度称为周长，最短环的长度称为围长。
+\end{tcolorbox}
+
+\subsection{ACYCLIC GRAPHS AND DIGRAPHS无环图与有向图}
+
+A graph is \textbf{acyclic} if does \underline{not contain a cycle}. It follows from Theorem 2.1 that an acyclic graph must have a vertex of degree less than two. \textbf{In fact, every nontrivial acyclic graph has at least two vertices of degree less than two }(Exercise 2.1.2).
+\begin{remark}
+    pf:找最长路
+\end{remark}
+\begin{tcolorbox}
+若一个图不包含环，则称其为无环图。根据定理2.1可知，无环图必然存在度数小于2的顶点。事实上，每个非平凡无环图至少有两个度数小于2的顶点(习题2.1.2)。
+\end{tcolorbox}
+
+\begin{definition}{digraph is acyclic}
+Analogously, a digraph is \textbf{acyclic} if it has \underline{no directed cycle}. One particularly interesting class of acyclic digraphs are those associated with partially ordered sets.
+\end{definition}
+
+\begin{definition}{partially ordered set}
+A partially ordered set, or for short poset, is an ordered pair \(P = \left( {X, \prec  }\right)\) , where \(X\) is a set and \(\prec\) is a partial order on \(X\) , that is, an irreflexive, antisymmetric, and transitive binary relation. Two elements \(u\) and \(v\) of \(X\) are comparable if either \(u \prec  v\) or \(v \prec  u\) , and incomparable otherwise. A set of pairwise comparable elements in \(P\) is a chain, a set of pairwise incomparable elements an antichain.
+\end{definition}
+
+\begin{tcolorbox}
+类似地，若有向图不包含有向环，则称其为无环有向图。特别有趣的一类无环有向图是与偏序集相关联的图。偏序集(partially ordered set，简称poset)是一个有序对 \(P = \left( {X, \prec  }\right)\) ，其中 \(X\) 是集合， \(\prec\) 是 \(X\) 上的偏序关系，即具有反自反性、反对称性和传递性的二元关系。若 \(X\) 中两个元素 \(u\) 与 \(v\) 满足 \(u \prec  v\) 或 \(v \prec  u\) ，则称它们是可比较的，否则称为不可比较的。 \(P\) 中两两可比较的元素子集称为链，两两不可比较的元素子集称为反链。
+\end{tcolorbox}
+\begin{remark}
+    下面介绍偏序和有向图的关系。
+\end{remark}
+One can form a digraph \(D \mathrel{\text{ := }} D\left( P\right)\) from a poset \(P = \left( {X, \prec  }\right)\) by taking \(X\) as the set of vertices,$(u, v)$being an arc of \(D\) if and only if \(u \prec  v\) . This digraph is acyclic and transitive, where transitive here means that$(u, w)$is an arc whenever both$(u, v)$and$(v, w)$are arcs. (It should be emphasized that, despite its name, this notion of transitivity in digraphs has no connection whatsoever with the group-theoretic notions of vertex-transitivity and edge-transitivity defined earlier.) Conversely, to every strict acyclic transitive digraph \(D\) there corresponds a poset \(P\) on the vertex set of \(D\) . An acyclic tournament is frequently referred to as a transitive tournament. It can be seen that chains in \(P\) correspond to transitive subtournaments of \(D\) . 
+
+
+\begin{tcolorbox}
+可以通过偏序集 \(P = \left( {X, \prec  }\right)\) 构造有向图 \(D \mathrel{\text{ := }} D\left( P\right)\) :以 \(X\) 为顶点集，当且仅当 \(u \prec  v\) 时令(u, v)成为 \(D\) 的弧。该有向图具有无环性和传递性，此处的传递性指当(u, v)和(v, w)都是弧时，(u, w)必为弧。(需特别强调，尽管名称相同，有向图的这种传递性与之前定义的群论中顶点传递性和边传递性概念毫无关联。)反之，对于每个严格无环传递有向图 \(D\) ，都存在其顶点集上的偏序集 \(P\) 与之对应。无环竞赛图常被称为传递竞赛图。可以看出， \(P\) 中的链对应于 \(D\) 的传递子竞赛图。
+\end{tcolorbox}
+\subsection{Proof Technique: The Pigeonhole Principle证明技巧:鸽巢原理}
+If \(n + 1\) letters are distributed among \(n\) pigeonholes, at least two of them will end up in the same pigeonhole. This is known as the Pigeonhole Principle, and is a special case of a simple statement concerning multisets (sets with repetitions allowed) of real numbers.
+
+\begin{tcolorbox}
+若将 \(n + 1\) 封信件投入 \(n\) 个鸽巢，则至少有两封信会落入同一鸽巢。这一结论被称为鸽巢原理，它是关于实数多重集(允许元素重复的集合)的简单命题的特例。
+\end{tcolorbox}
+
+Let \(S = \left( {{a}_{1},{a}_{2},\ldots ,{a}_{n}}\right)\) be a multiset of real numbers and let \(a\) denote their average. Clearly, the minimum of the \({a}_{i}\) is no larger than \(a\) , and the maximum of the \({a}_{i}\) is at least as large as \(a\) . Thus, if all the elements of \(S\) are integers, we may assert that there is an element that is no larger than \(\lfloor a\rfloor\) , and also one that is at least as large as \(\left\lbrack  a\right\rbrack\) . The Pigeonhole Principle merely amounts to saying that if \(n\) integers sum to \(n + 1\) or more, one of them is at least \(\lceil \left( {n + 1}\right) /n\rceil  = 2\) .
+
+\begin{tcolorbox}
+设 \(S = \left( {{a}_{1},{a}_{2},\ldots ,{a}_{n}}\right)\) 为实数多重集， \(a\) 表示其平均值。显然， \({a}_{i}\) 的最小值不大于 \(a\) ，而 \({a}_{i}\) 的最大值不小于 \(a\) 。因此，若 \(S\) 中所有元素均为整数，则可断言存在不大于 \(\lfloor a\rfloor\) 的元素，也存在不小于 \(\left\lbrack  a\right\rbrack\) 的元素。鸽巢原理本质上是指:若 \(n\) 个整数之和达到 \(n + 1\) 或更大，则其中至少有一个数不小于 \(\lceil \left( {n + 1}\right) /n\rceil  = 2\) 。
+\end{tcolorbox}
+
+Exercise 1.1.6a is a simple example of a statement that can be proved by applying this principle. As a second application, we establish a sufficient condition for the existence of a quadrilateral in a graph, due to Reiman (1958).
+
+\begin{tcolorbox}
+习题1.1.6a是运用该原理即可证明命题的简单示例。作为第二个应用，我们将根据Reiman(1958)的研究，建立图中存在四边形的充分条件。
+\end{tcolorbox}
+
+\begin{theorem}
+Any simple graph \(G\) with \(\mathop{\sum }\limits_{{v \in  V}}\left( \begin{matrix} d\left( v\right) \\  2 \end{matrix}\right)  > \left( \begin{array}{l} n \\  2 \end{array}\right)\) contains a \textbf{quadrilateral}.
+\end{theorem}
+
+
+\begin{tcolorbox}
+定理2.2 任何具有 \(\mathop{\sum }\limits_{{v \in  V}}\left( \begin{matrix} d\left( v\right) \\  2 \end{matrix}\right)  > \left( \begin{array}{l} n \\  2 \end{array}\right)\) 条边的简单图 \(G\) 都包含四边形。
+\end{tcolorbox}
+
+\begin{proof}
+Denote by \({p}_{2}\) the number of paths of length two in \(G\) , and by \({p}_{2}\left( v\right)\) the number of such paths whose central vertex is \(v\) . Clearly, \({p}_{2}\left( v\right)  = \left( \begin{matrix} d\left( v\right) \\  2 \end{matrix}\right)\) . As each path of length two has a unique central vertex, \({p}_{2} = \mathop{\sum }\limits_{{v \in  V}}{p}_{2}\left( v\right)  =\)  \(\mathop{\sum }\limits_{{v \in  V}}\left( \begin{matrix} d\left( v\right) \\  2 \end{matrix}\right)\) . On the other hand, each such path also has a unique pair of ends. Therefore the set of all paths of length two can be partitioned into \(\left( \begin{array}{l} n \\  2 \end{array}\right)\) subsets according to their ends. The hypothesis \(\mathop{\sum }\limits_{{v \in  V}}\left( \begin{matrix} d\left( v\right) \\  2 \end{matrix}\right)  > \left( \begin{array}{l} n \\  2 \end{array}\right)\) now implies, by virtue of the Pigeonhole Principle, that one of these subsets contains two or more paths; that is, there exist two paths of length two with the same pair of ends. The union of these paths is a quadrilateral.
+\end{proof}
+
+
+\begin{tcolorbox}
+证明 记 \({p}_{2}\) 为 \(G\) 中长度为2的路径数量， \({p}_{2}\left( v\right)\) 表示其中中心顶点为 \(v\) 的路径数。显然有 \({p}_{2}\left( v\right)  = \left( \begin{matrix} d\left( v\right) \\  2 \end{matrix}\right)\) 。由于每条长度为2的路径都有唯一中心顶点，故 \({p}_{2} = \mathop{\sum }\limits_{{v \in  V}}{p}_{2}\left( v\right)  =\)  \(\mathop{\sum }\limits_{{v \in  V}}\left( \begin{matrix} d\left( v\right) \\  2 \end{matrix}\right)\) 。另一方面，这类路径的端点对也是唯一的。因此所有长度为2的路径可按端点对划分为 \(\left( \begin{array}{l} n \\  2 \end{array}\right)\) 个子集。根据鸽巢原理，在条件 \(\mathop{\sum }\limits_{{v \in  V}}\left( \begin{matrix} d\left( v\right) \\  2 \end{matrix}\right)  > \left( \begin{array}{l} n \\  2 \end{array}\right)\) 下必存在某个子集包含两条或更多路径，即存在两条端点对相同的长度为2的路径。这两条路径的并集构成一个四边形。
+\end{tcolorbox}
+
+\section*{Exercises}
+\begin{comment}
+\(\star  \mathbf{{2.1}.1}\) Show that the maximal connected subgraphs of a graph are its components. \(\star  {2.1.2}\)
+
+\begin{tcolorbox}
+\(\star  \mathbf{{2.1}.1}\) 证明图的最大连通子图就是其连通分量。 \(\star  {2.1.2}\)
+\end{tcolorbox}
+
+a) Show that every nontrivial acyclic graph has at least two vertices of degree less than two.
+
+\begin{tcolorbox}
+a) 证明每个非平凡无环图至少有两个度数小于2的顶点
+\end{tcolorbox}
+
+b) Deduce that every nontrivial connected acyclic graph has at least two vertices of degree one. When does equality hold?
+
+\begin{tcolorbox}
+b) 推导每个非平凡连通无环图至少有两个度数为1的顶点。何时取等？
+\end{tcolorbox}
+
+\section*{2.1.3}
+
+a) Show that if \(m \geq  n\) , then \(G\) contains a cycle.
+
+\begin{tcolorbox}
+a) 证明若 \(m \geq  n\) ，则 \(G\) 必包含环
+\end{tcolorbox}
+
+b) For each positive integer \(n\) , find an acyclic graph with \(n\) vertices and \(n - 1\) edges. 2.1.4
+
+\begin{tcolorbox}
+b) 对每个正整数 \(n\) ，构造具有 \(n\) 个顶点和 \(n - 1\) 条边的无环图。2.1.4
+\end{tcolorbox}
+
+a) Show that every simple graph \(G\) contains a path of length \(\delta\) .
+
+\begin{tcolorbox}
+a) 证明每个简单图 \(G\) 都包含长度为 \(\delta\) 的路径
+\end{tcolorbox}
+
+b) For each \(k \geq  0\) , find a simple graph \(G\) with \(\delta  = k\) which contains no path of length greater than \(k\) .
+
+\begin{tcolorbox}
+b) 对每个 \(k \geq  0\) ，找出满足 \(\delta  = k\) 且不包含长度超过 \(k\) 路径的简单图 \(G\)
+\end{tcolorbox}
+
+\section*{2.1.5}
+
+a) Show that every simple graph \(G\) with \(\delta  \geq  2\) contains a cycle of length at least \(\delta  + 1\) .
+
+\begin{tcolorbox}
+a) 证明每个满足 \(\delta  \geq  2\) 的简单图 \(G\) 都包含长度至少为 \(\delta  + 1\) 的环
+\end{tcolorbox}
+
+b) For each \(k \geq  2\) , find a simple graph \(G\) with \(\delta  = k\) which contains no cycle of length greater than \(k + 1\) .
+
+\begin{tcolorbox}
+b) 对每个 \(k \geq  2\) ，构造满足 \(\delta  = k\) 且不包含长度超过 \(k + 1\) 环的简单图 \(G\)
+\end{tcolorbox}
+
+2.1.6 Show that every simple graph has a vertex \(x\) and a family of \(\left\lfloor  {\frac{1}{2}d\left( x\right) }\right\rfloor\) cycles any two of which meet only in the vertex \(x\) .
+
+\begin{tcolorbox}
+2.1.6 证明每个简单图都存在顶点 \(x\) 及 \(\left\lfloor  {\frac{1}{2}d\left( x\right) }\right\rfloor\) 个环，这些环两两仅在该顶点相交
+\end{tcolorbox}
+
+\section*{2.1.7}
+
+a) Show that the Petersen graph has girth five and circumference nine.
+
+\begin{tcolorbox}
+a) 证明Petersen图的围长为五，周长为九
+\end{tcolorbox}
+
+b) How many cycles are there of length \(k\) in this graph, for \(5 \leq  k \leq  9\) ?
+
+\begin{tcolorbox}
+b) 当 \(5 \leq  k \leq  9\) 时，该图中长度为 \(k\) 的环有多少个？
+\end{tcolorbox}
+
+\section*{2.1.8}
+
+a) Show that a \(k\) -regular graph of girth four has at least \({2k}\) vertices.
+
+\begin{tcolorbox}
+a) 证明围长为四的 \(k\) -正则图至少需要 \({2k}\) 个顶点
+\end{tcolorbox}
+
+b) For \(k \geq  2\) , determine all \(k\) -regular graphs of girth four on exactly \({2k}\) vertices.
+
+\begin{tcolorbox}
+b) 对于 \(k \geq  2\) ，确定所有恰好具有 \({2k}\) 个顶点且围长为四的 \(k\) -正则图
+\end{tcolorbox}
+
+\section*{2.1.9}
+
+a) Show that a \(k\) -regular graph of girth five has at least \({k}^{2} + 1\) vertices.
+
+\begin{tcolorbox}
+a) 证明一个 \(k\) 正则的五围长图至少具有 \({k}^{2} + 1\) 个顶点。
+\end{tcolorbox}
+
+b) Determine all \(k\) -regular graphs of girth five on exactly \({k}^{2} + 1\) vertices, \(k = 2,3\) .
+
+\begin{tcolorbox}
+b) 确定所有恰好具有 \({k}^{2} + 1\) 个顶点的 \(k\) 正则五围长图， \(k = 2,3\) 。
+\end{tcolorbox}
+
+2.1.10 Show that the incidence graph of a finite projective plane has girth six.
+
+\begin{tcolorbox}
+2.1.10 证明有限射影平面的关联图具有六围长。
+\end{tcolorbox}
+
+\(\star\) 2.1.11 A topological sort of a digraph \(D\) is an linear ordering of its vertices such that, for every arc \(a\) of \(D\) , the tail of \(a\) precedes its head in the ordering.
+
+\begin{tcolorbox}
+\(\star\) 2.1.11 有向图 \(D\) 的拓扑排序是其顶点的一个线性排序，使得对于 \(D\) 的每条弧 \(a\) ，在排序中 \(a\) 的尾都先于其头。
+\end{tcolorbox}
+
+a) Show that every acyclic digraph has at least one source and at least one sink.
+
+\begin{tcolorbox}
+a) 证明每个无环有向图至少有一个源和一个汇。
+\end{tcolorbox}
+
+b) Deduce that a digraph admits a topological sort if and only if it is acyclic.
+
+\begin{tcolorbox}
+b) 推导出有向图允许拓扑排序当且仅当它是无环的。
+\end{tcolorbox}
+
+2.1.12 Show that every strict acyclic digraph contains an arc whose reversal results in an acyclic digraph.
+
+\begin{tcolorbox}
+2.1.12 证明每个严格无环有向图都包含一条弧，其反转后仍得到无环有向图。
+\end{tcolorbox}
+
+2.1.13 Let \(D\) be a strict digraph. Setting \(k \mathrel{\text{ := }} \max \left\{  {{\delta }^{ - },{\delta }^{ + }}\right\}\) , show that:
+
+\begin{tcolorbox}
+2.1.13 设 \(D\) 为严格有向图。令 \(k \mathrel{\text{ := }} \max \left\{  {{\delta }^{ - },{\delta }^{ + }}\right\}\) ，证明:
+\end{tcolorbox}
+
+a) \(D\) contains a directed path of length at least \(k\) ,
+
+\begin{tcolorbox}
+a) \(D\) 包含长度至少为 \(k\) 的有向路径，
+\end{tcolorbox}
+
+b) if \(k > 0\) , then \(D\) contains a directed cycle of length at least \(k + 1\) .
+
+\begin{tcolorbox}
+b) 若 \(k > 0\) ，则 \(D\) 包含长度至少为 \(k + 1\) 的有向环。
+\end{tcolorbox}
+
+\section*{2.1.14}
+
+a) Let \(G\) be a graph all of whose vertex-deleted subgraphs are isomorphic. Show that \(G\) is vertex-transitive.
+
+\begin{tcolorbox}
+a) 设 \(G\) 为所有顶点删除子图均同构的图。证明 \(G\) 是顶点传递的。
+\end{tcolorbox}
+
+b) Let \(G\) be a graph all of whose edge-deleted subgraphs are isomorphic. Is \(G\) necessarily edge-transitive?
+
+\begin{tcolorbox}
+b) 设 \(G\) 为所有边删除子图均同构的图。 \(G\) 是否必定是边传递的？
+\end{tcolorbox}
+
+2.1.15 Using Theorem 2.2 and the Cauchy-Schwarz Inequality \({}^{1}\) , show that a simple graph \(G\) contains a quadrilateral if \(m > \frac{1}{4}n\left( {\sqrt{{4n} - 3} + 1}\right)\) .
+
+\begin{tcolorbox}
+2.1.15 运用定理2.2和柯西-施瓦茨不等式 \({}^{1}\) ，证明当 \(m > \frac{1}{4}n\left( {\sqrt{{4n} - 3} + 1}\right)\) 时，简单图 \(G\) 必含四边形。
+\end{tcolorbox}
+
+\[
+\text{ \_\_\_\_\_22\_\_\_\_\_ }
+\]
+
+\section*{2.1 .16}
+
+a) Show that if \(m \geq  n + 4\) , then \(G\) contains two edge-disjoint cycles. (L. Pósa)
+
+\begin{tcolorbox}
+a) 证明若 \(m \geq  n + 4\) ，则 \(G\) 包含两条边不交的环。(波萨·L.)
+\end{tcolorbox}
+
+b) For each integer \(n \geq  5\) , find a graph with \(n\) vertices and \(n + 3\) edges which does not contain two edge-disjoint cycles.
+
+\begin{tcolorbox}
+b) 对每个整数 \(n \geq  5\) ，构造具有 \(n\) 个顶点和 \(n + 3\) 条边且不包含两条边不交环的图。
+\end{tcolorbox}
+
+\section*{2.1.17 TRIANGLE-FREE GRAPH}
+
+\begin{tcolorbox}
+\section*{2.1.17 无三角形图}
+\end{tcolorbox}
+
+A triangle-free graph is one which contains no triangles. Let \(G\) be a simple triangle-free graph.
+
+\begin{tcolorbox}
+无三角形图指不含三角形的图。设 \(G\) 为简单无三角形图。
+\end{tcolorbox}
+
+a) Show that \(d\left( x\right)  + d\left( y\right)  \leq  n\) for all \({xy} \in  E\) .
+
+\begin{tcolorbox}
+a) 证明对所有 \({xy} \in  E\) 有 \(d\left( x\right)  + d\left( y\right)  \leq  n\) 。
+\end{tcolorbox}
+
+b) Deduce that \(\mathop{\sum }\limits_{{v \in  V}}d{\left( v\right) }^{2} \leq  {mn}\) .
+
+\begin{tcolorbox}
+b) 推导得 \(\mathop{\sum }\limits_{{v \in  V}}d{\left( v\right) }^{2} \leq  {mn}\) 。
+\end{tcolorbox}
+
+c) Applying the Cauchy-Schwarz Inequality \({}^{1}\) , deduce that \(m \leq  {n}^{2}/4\) .
+
+\begin{tcolorbox}
+c) 应用柯西-施瓦茨不等式 \({}^{1}\) ，推导得 \(m \leq  {n}^{2}/4\) 。
+\end{tcolorbox}
+
+(W. MANTEL)
+
+\begin{tcolorbox}
+(曼特尔·W.)
+\end{tcolorbox}
+
+d) For each positive integer \(n\) , find a simple triangle-free graph \(G\) with \(m =\)  \(\left\lfloor  {{n}^{2}/4}\right\rfloor\) .
+
+\begin{tcolorbox}
+d) 对每个正整数 \(n\) ，构造具有 \(m =\)  \(\left\lfloor  {{n}^{2}/4}\right\rfloor\) 的简单无三角形图 \(G\) 。
+\end{tcolorbox}
+
+\section*{2.1.18}
+
+a) Let \(G\) be a triangle-free graph with \(\delta  > {2n}/5\) . Show that \(G\) is bipartite.
+
+\begin{tcolorbox}
+a) 设 \(G\) 为满足 \(\delta  > {2n}/5\) 的无三角形图。证明 \(G\) 是二部图。
+\end{tcolorbox}
+
+b) For \(n \equiv  0\left( {\;\operatorname{mod}\;5}\right)\) , find a nonbipartite triangle-free graph with \(\delta  = {2n}/5\) .
+
+\begin{tcolorbox}
+b) 对于 \(n \equiv  0\left( {\;\operatorname{mod}\;5}\right)\) ，找出一个具有 \(\delta  = {2n}/5\) 的非二分无三角形图。
+\end{tcolorbox}
+
+(B. Andráshi, P. Erdós, and V.T. Sós)
+
+\begin{tcolorbox}
+(B. 安德拉希、P. 厄尔多斯与V.T. 索斯)
+\end{tcolorbox}
+
+2.1.19 Let \(G\) be a simple graph with \(v\left( G\right)  = {kp}\) and \(\delta \left( G\right)  \geq  {kq}\) . Show that \(G\) has a subgraph \(F\) with \(v\left( F\right)  = p\) and \(\delta \left( F\right)  \geq  q\) . (C.ST.J.A. NASH-WILLIAMS)
+
+\begin{tcolorbox}
+2.1.19 设 \(G\) 为具有 \(v\left( G\right)  = {kp}\) 和 \(\delta \left( G\right)  \geq  {kq}\) 的简单图。证明 \(G\) 存在满足 \(v\left( F\right)  = p\) 和 \(\delta \left( F\right)  \geq  q\) 的子图 \(F\) 。(C.ST.J.A. 纳什-威廉姆斯)
+\end{tcolorbox}
+
+2.1.20 Show that the Kneser graph \(K{G}_{m,n}\) has no odd cycle of length less than \(n/\left( {n - {2m}}\right)\) .
+
+\begin{tcolorbox}
+2.1.20 证明Kneser图 \(K{G}_{m,n}\) 不含长度小于 \(n/\left( {n - {2m}}\right)\) 的奇圈。
+\end{tcolorbox}
+
+\(\star  \mathbf{{2.1}.{21}}\) Let \({K}_{n}\) be a complete graph whose edges are coloured red or blue. Call a subgraph of this graph monochromatic if all of its edges have the same colour, and bichromatic if edges of both colours are present.
+
+\begin{tcolorbox}
+\(\star  \mathbf{{2.1}.{21}}\) 设 \({K}_{n}\) 为边被染红或蓝的完全图。若子图所有边同色则称单色子图，若含双色边则称双色子图。
+\end{tcolorbox}
+
+a) Let \(v\) be a vertex of \({K}_{n}\) . Show that the number of bichromatic 2-paths in \({K}_{n}\) whose central vertex is \(v\) is at most \({\left( n - 1\right) }^{2}/4\) . When does equality hold?
+
+\begin{tcolorbox}
+a) 设 \(v\) 为 \({K}_{n}\) 的顶点。证明以 \(v\) 为中心顶点的双色2-路径数量最多为 \({\left( n - 1\right) }^{2}/4\) 。何时取等？
+\end{tcolorbox}
+
+\({}^{1}\mathop{\sum }\limits_{{i = 1}}^{n}{a}_{i}^{2}\mathop{\sum }\limits_{{i = 1}}^{n}{b}_{i}^{2} \geq  {\left( \mathop{\sum }\limits_{{i = 1}}^{n}{a}_{i}{b}_{i}\right) }^{2}\) for real numbers \({a}_{i},{b}_{i},1 \leq  i \leq  n\) .
+
+\begin{tcolorbox}
+\({}^{1}\mathop{\sum }\limits_{{i = 1}}^{n}{a}_{i}^{2}\mathop{\sum }\limits_{{i = 1}}^{n}{b}_{i}^{2} \geq  {\left( \mathop{\sum }\limits_{{i = 1}}^{n}{a}_{i}{b}_{i}\right) }^{2}\) 对于实数 \({a}_{i},{b}_{i},1 \leq  i \leq  n\) 。
+\end{tcolorbox}
+
+b) Deduce that the total number of bichromatic 2-paths in \({K}_{n}\) is at most \(n(n -\)  \(1{)}^{2}/4\) .
+
+\begin{tcolorbox}
+b) 推导 \({K}_{n}\) 中双色2-路径总数不超过 \(n(n -\)  \(1{)}^{2}/4\) 。
+\end{tcolorbox}
+
+c) Observing that each bichromatic triangle contains exactly two bichromatic 2- paths, deduce that the number of monochromatic triangles in \({K}_{n}\) is at least \(n\left( {n - 1}\right) \left( {n - 5}\right) /{24}\) . When does equality hold?
+
+\begin{tcolorbox}
+c) 注意到每个双色三角形恰含两条双色2-路径，推导 \({K}_{n}\) 中单色三角形数量至少为 \(n\left( {n - 1}\right) \left( {n - 5}\right) /{24}\) 。何时取等？
+\end{tcolorbox}
+
+d) How many monochromatic triangles must there be, at least, when \(n = 5\) and when \(n = 6\) ?
+
+\begin{tcolorbox}
+d) 当 \(n = 5\) 和 \(n = 6\) 时，至少存在多少个单色三角形？
+\end{tcolorbox}
+
+2.1.22 Let \(T\) be a tournament on \(n\) vertices, and let \(v\) be a vertex of \(T\) .
+
+\begin{tcolorbox}
+2.1.22 设 \(T\) 为 \(n\) 个顶点的竞赛图， \(v\) 为 \(T\) 的顶点。
+\end{tcolorbox}
+
+a) Show that the number of directed 2-paths in \(T\) whose central vertex is \(v\) is at most \({\left( n - 1\right) }^{2}/4\) . When does equality hold?
+
+\begin{tcolorbox}
+a) 证明 \(T\) 中以 \(v\) 为中心顶点的有向2-路径数量最多为 \({\left( n - 1\right) }^{2}/4\) 。何时取等？
+\end{tcolorbox}
+
+b) Deduce that the total number of directed 2-paths in \(T\) is at most \(n{\left( n - 1\right) }^{2}/4\) .
+
+\begin{tcolorbox}
+b) 推导 \(T\) 中有向2-路径总数不超过 \(n{\left( n - 1\right) }^{2}/4\) 。
+\end{tcolorbox}
+
+c) Observing that each transitive triangle contains exactly one directed 2-path and that each directed triangle contains exactly three directed 2-paths, deduce that the number of directed triangles in \(T\) is at most \(\frac{1}{4}\left( \begin{matrix} n + 1 \\  3 \end{matrix}\right)\) . When does equality hold?
+
+\begin{tcolorbox}
+c) 注意到每个传递三角形恰含一条有向2-路径而每个有向三角形恰含三条有向2-路径，推导 \(T\) 中有向三角形数量最多为 \(\frac{1}{4}\left( \begin{matrix} n + 1 \\  3 \end{matrix}\right)\) 。何时取等？
+\end{tcolorbox}
+
+\(\star  \mathbf{{2.1}.{23}}\) Let \(P = \left( {X, \prec  }\right)\) be a poset. Show that the maximum number of elements in a chain of \(P\) is equal to the minimum number of antichains into which \(X\) can be partitioned. (L. Mirsky)
+
+\begin{tcolorbox}
+\(\star  \mathbf{{2.1}.{23}}\) 设 \(P = \left( {X, \prec  }\right)\) 为偏序集。证明 \(P\) 中最长链的元素个数等于 \(X\) 可划分成的反链的最少个数。(L. 米尔斯基)
+\end{tcolorbox}
+
+\section*{2.1.24 Geometric Graph}
+
+\begin{tcolorbox}
+\section*{2.1.24 几何图}
+\end{tcolorbox}
+
+A geometric graph is a graph embedded in the plane in such a way that each edge is a line segment. Let \(G\) be a geometric graph in which any two edges intersect (possibly at an end).
+
+\begin{tcolorbox}
+几何图是一种嵌入平面中的图，其中每条边均为直线段。设 \(G\) 为任意两条边均可能相交(包括端点处相交)的几何图。
+\end{tcolorbox}
+
+a) Show that \(G\) has at most \(n\) edges.
+
+\begin{tcolorbox}
+a) 证明 \(G\) 最多具有 \(n\) 条边。
+\end{tcolorbox}
+
+b) For each \(n \geq  3\) , find an example of such a graph \(G\) with \(n\) edges.
+
+\begin{tcolorbox}
+b) 对每个 \(n \geq  3\) ，构造一个具有 \(n\) 条边的此类图 \(G\) 的示例。
+\end{tcolorbox}
+
+(H. Hopf and E. Pannwitz)
+
+\begin{tcolorbox}
+(H·霍普夫与E·潘尼维茨)
+\end{tcolorbox}
+\end{comment}
+\section{Spanning and Induced Subgraphs生成子图与诱导子图}
+
+\subsection{Spanning Subgraphs生成子图}
+
+A \textbf{spanning subgraph} of a graph \(G\) is a subgraph obtained by edge deletions only, in other words, a subgraph whose vertex set is the entire vertex set of \(G\) . If \(S\) is the set of deleted edges, this subgraph of \(G\) is denoted \(G \setminus  S\) . Observe that every simple graph is a spanning subgraph of a complete graph.
+
+\begin{tcolorbox}
+图 \(G\) 的生成子图是通过仅删除边得到的子图，即顶点集与 \(G\) 完全相同的子图。若 \(S\) 为被删除的边集，则该子图记作 \(G \smallsetminus  S\) 。注意每个简单图都是完全图的生成子图。
+\end{tcolorbox}
+
+Spanning supergraphs are defined analogously. The inverse operation to edge deletion is edge addition. Adding a set \(S\) of edges to a graph \(G\) yields a spanning supergraph of \(G\) , denoted \(G + S\) . By starting with a disjoint union of two graphs \(G\) and \(H\) and adding edges joining every vertex of \(G\) to every vertex of \(H\) , one obtains the join of \(G\) and \(H\) , denoted \(G \vee  H\) . The join \({C}_{n} \vee  {K}_{1}\) of a cycle \({C}_{n}\) and a single vertex is referred to as a wheel with \(n\) spokes and denoted \({W}_{n}\) . (The graph \(H\) of Figure 1.1 is the wheel \({W}_{5}\) .) One may also add a set \(X\) of vertices to a graph, resulting in a supergraph of \(G\) denoted \(G + X\) .
+
+\begin{tcolorbox}
+生成母图的定义与此类似。与删边相反的操作是加边，向图 \(G\) 添加边集 \(S\) 得到的生成母图记作 \(G + S\) 。从两个不相交的图 \(G\) 与 \(H\) 出发，添加连接两者所有顶点的边，所得之图称为 \(G\) 与 \(H\) 的联图，记作 \(G \vee  H\) 。圈 \({C}_{n}\) 与单顶点的联图 \({C}_{n} \vee  {K}_{1}\) 称为具有 \(n\) 条辐条的轮图，记作 \({W}_{n}\) (图1.1中的图 \(H\) 即为轮图 \({W}_{5}\) )。亦可向图添加顶点集 \(X\) ，所得母图记作 \(G + X\) 。
+\end{tcolorbox}
+
+\begin{center}
+\includegraphics[width=0.8\textwidth]{images/bo_d2kros3ef24c73b1929g_51_319_177_893_347_0.jpg}
+\end{center}
+\hspace*{3em} 
+
+Fig. 2.3. (a) A graph and (b) its underlying simple graph
+
+\begin{tcolorbox}
+图2.3 (a)原图与(b)其基础简单图
+\end{tcolorbox}
+
+Certain types of spanning subgraph occur frequently in applications of graph theory and, for historical reasons, have acquired special names. For example, spanning paths and cycles are called Hamilton paths and Hamilton cycles, respectively, and spanning \(k\) -regular subgraphs are referred to as \(k\) -factors. Rédei’s Theorem (Theorem 2.3, see inset) tells us that every tournament has a directed Hamilton path. Not every tournament (on three or more vertices) has a directed Hamilton cycle, however; for instance, the transitive tournament has no directed cycles at all. Nonetheless, Camion (1959) proved that every tournament in which any vertex can be reached from any other vertex by means of a directed path does indeed have a directed Hamilton cycle (Exercise 3.4.12a).
+
+\begin{tcolorbox}
+某些生成子图在图论应用中频繁出现，并因历史原因拥有特定名称。例如生成路径与生成环分别称为哈密顿路径与哈密顿环，而 \(k\) -正则生成子图称为 \(k\) -因子。雷德定理(定理2.3，见插页)指出每个竞赛图都有有向哈密顿路径。但并非所有竞赛图(三个及以上顶点)都有有向哈密顿环——例如传递竞赛图根本不含有向环。不过卡米永(1959)证明:若竞赛图中任意顶点均可通过有向路径到达另一顶点，则必存在有向哈密顿环(习题3.4.12a)。
+\end{tcolorbox}
+
+\textbf{By deleting from a graph \(G\) all loops and, for every pair of adjacent vertices, all but one link joining them, we obtain a simple spanning subgraph called the underlying simple graph of \(G\) . Up to isomorphism, each graph has a unique underlying simple graph.} Figure 2.3 shows a graph and its underlying simple graph.
+
+\begin{tcolorbox}
+通过删除图 \(G\) 中所有自环及每对相邻顶点间的多重边(仅保留一条)，可得到称为 \(G\) 的基础简单图的生成子图。在同构意义下，每个图有唯一的基础简单图。图2.3展示了一个图及其基础简单图。
+\end{tcolorbox}
+
+\begin{definition}{symmetric difference of two spanning subgraphs}
+Given spanning subgraphs \({F}_{1} = \left( {V,{E}_{1}}\right)\) and \({F}_{2} = \left( {V,{E}_{2}}\right)\) of a graph \(G =\) (V, E), we may form the spanning subgraph of \(G\) whose edge set is the symmetric difference \({E}_{1}\bigtriangleup {E}_{2}\) of \({E}_{1}\) and \({E}_{2}\) . This graph is called the symmetric difference of \({F}_{1}\) and \({F}_{2}\) , and denoted \({F}_{1}\bigtriangleup {F}_{2}\) . Figure 2.4 shows the symmetric difference of two spanning subgraphs of a graph on five vertices.
+\end{definition}
+
+\begin{tcolorbox}
+给定图 \(G =\) (V, E)的两个生成子图 \({F}_{1} = \left( {V,{E}_{1}}\right)\) 与 \({F}_{2} = \left( {V,{E}_{2}}\right)\) ，可构造边集为 \({E}_{1}\) 与 \({E}_{2}\) 对称差 \({E}_{1}\bigtriangleup {E}_{2}\) 的生成子图 \(G\) 。该图称为 \({F}_{1}\) 与 \({F}_{2}\) 的对称差，记作 \({F}_{1}\bigtriangleup {F}_{2}\) 。图2.4展示了五顶点图上两个生成子图的对称差。
+\end{tcolorbox}
+
+\begin{center}
+\includegraphics[width=0.8\textwidth]{images/bo_d2kros3ef24c73b1929g_51_317_1608_899_292_0.jpg}
+\end{center}
+\hspace*{3em} 
+
+Fig. 2.4. The symmetric difference of two graphs
+
+\begin{tcolorbox}
+图2.4 两图的对称差
+\end{tcolorbox}
+
+\subsection{Proof Technique: Induction证明技术:数学归纳法}
+
+One of the most widely used proof techniques in mathematics is the Principle of Mathematical Induction. Suppose that, for each nonnegative integer \(i\) , we have a mathematical statement \({S}_{i}\) . One may prove that all assertions in the sequence \(\left( {{S}_{0},{S}_{1},\ldots }\right)\) are true by:
+
+\begin{tcolorbox}
+数学归纳原理是数学中最常用的证明技术之一。设对每个非负整数 \(i\) 存在数学命题 \({S}_{i}\) ，可通过以下步骤证明序列 \(\left( {{S}_{0},{S}_{1},\ldots }\right)\) 中所有命题为真:
+\end{tcolorbox}
+
+\(\vartriangleright\) directly verifying \({S}_{0}\) (the basis of the induction),
+
+\begin{tcolorbox}
+\(\vartriangleright\) 直接验证 \({S}_{0}\) (归纳基础)
+\end{tcolorbox}
+
+\(>\) for each integer \(n \geq  1\) , deducing that \({S}_{n}\) is true (the inductive step) from the assumption that \({S}_{n - 1}\) is true (the inductive hypothesis).
+
+\begin{tcolorbox}
+\(>\) 对于每个整数 \(n \geq  1\) ，从 \({S}_{n - 1}\) 为真(归纳假设)这一前提推导出 \({S}_{n}\) 为真(归纳步骤)。
+\end{tcolorbox}
+
+The justification for this technique is provided by the principle that each nonempty subset of \(\mathbb{N}\) has a minimal element: if not all \({S}_{i}\) were true, the set \(\left\{  {i \in  \mathbb{N} : {S}_{i}}\right.\) is false \(\}\) would be a nonempty subset of \(\mathbb{N}\) , and would therefore have a minimal element \(n\) . Thus \({S}_{n - 1}\) would be true and \({S}_{n}\) false.
+
+\begin{tcolorbox}
+该方法的合理性基于以下原理: \(\mathbb{N}\) 的每个非空子集都有最小元素——若非所有 \({S}_{i}\) 都为真，则集合 \(\left\{  {i \in  \mathbb{N} : {S}_{i}}\right.\) 为假 \(\}\) 将成为 \(\mathbb{N}\) 的非空子集，因而存在最小元素 \(n\) 。于是 \({S}_{n - 1}\) 为真而 \({S}_{n}\) 为假。
+\end{tcolorbox}
+
+We shall come across many examples of inductive proofs throughout the book. Here, as a simple illustration of the technique, we prove a basic theorem on tournaments due to Rédei (1934).
+
+\begin{tcolorbox}
+本书将呈现大量归纳证明的实例。此处作为该技术的简单示范，我们将证明雷德伊(Rédéi,1934)提出的关于锦标赛的一个基本定理。
+\end{tcolorbox}
+
+\begin{theorem}{RÉDEI’S THEOREM}
+Every tournament has a directed Hamilton path.
+\end{theorem}
+
+\begin{tcolorbox}
+每个锦标赛都存在一条有向哈密顿路径。
+\end{tcolorbox}
+
+\begin{proof}
+Clearly, the trivial tournament (on one vertex) has a directed Hamilton path. Assume that, for some integer \(n \geq  2\) , every tournament on \(n - 1\) vertices has a directed Hamilton path. Let \(T\) be a tournament on \(n\) vertices and let \(v \in  V\left( T\right)\) . The digraph \({T}^{\prime } \mathrel{\text{ := }} T - v\) is a tournament on \(n - 1\) vertices. By the inductive hypothesis, \({T}^{\prime }\) has a directed Hamilton path \({P}^{\prime } \mathrel{\text{ := }} \left( {{v}_{1},{v}_{2},\ldots ,{v}_{n - 1}}\right)\) . If \(\left( {v,{v}_{1}}\right)\) is an arc of \(T\) , the path \(\left( {v,{v}_{1},{v}_{2},\ldots ,{v}_{n - 1}}\right)\) is a directed Hamilton path of \(T\) . Similarly, if \(\left( {{v}_{n - 1},v}\right)\) is an arc of \(T\) , the path \(\left( {{v}_{1},{v}_{2},\ldots ,{v}_{n - 1},v}\right)\) is a directed Hamilton path of \(T\) . Because \(T\) is a tournament, \(v\) is adjacent to each vertex of \({P}^{\prime }\) , so we may assume that both \(\left( {{v}_{1},v}\right)\) and \(\left( {v,{v}_{n - 1}}\right)\) are arcs of \(T\) . It follows that there exists an integer \(i,1 \leq  i < n - 1\) , such that both \(\left( {{v}_{i},v}\right)\) and \(\left( {v,{v}_{i + 1}}\right)\) are arcs of \(T\) . But now \(P \mathrel{\text{ := }} \left( {{v}_{1},\ldots ,{v}_{i},v,{v}_{i + 1},\ldots ,{v}_{n - 1}}\right)\) is a directed Hamilton path of \(T\) .
+\end{proof}
+
+
+\begin{tcolorbox}
+证明 显然，单顶点平凡锦标赛具有有向哈密顿路径。假设对某个整数 \(n \geq  2\) ，所有 \(n - 1\) 阶锦标赛都存在有向哈密顿路径。设 \(T\) 是 \(n\) 阶锦标赛，取顶点 \(v \in  V\left( T\right)\) 。有向图 \({T}^{\prime } \mathrel{\text{ := }} T - v\) 是 \(n - 1\) 阶锦标赛。根据归纳假设， \({T}^{\prime }\) 存在有向哈密顿路径 \({P}^{\prime } \mathrel{\text{ := }} \left( {{v}_{1},{v}_{2},\ldots ,{v}_{n - 1}}\right)\) 。若 \(\left( {v,{v}_{1}}\right)\) 是 \(T\) 的弧，则路径 \(\left( {v,{v}_{1},{v}_{2},\ldots ,{v}_{n - 1}}\right)\) 构成 \(T\) 的有向哈密顿路径；同理若 \(\left( {{v}_{n - 1},v}\right)\) 是 \(T\) 的弧，则路径 \(\left( {{v}_{1},{v}_{2},\ldots ,{v}_{n - 1},v}\right)\) 亦然。由于 \(T\) 是锦标赛， \(v\) 与 \({P}^{\prime }\) 的每个顶点相邻，故可设 \(\left( {{v}_{1},v}\right)\) 和 \(\left( {v,{v}_{n - 1}}\right)\) 均为 \(T\) 的弧。由此存在整数 \(i,1 \leq  i < n - 1\) 使得 \(\left( {{v}_{i},v}\right)\) 和 \(\left( {v,{v}_{i + 1}}\right)\) 都是 \(T\) 的弧，此时 \(P \mathrel{\text{ := }} \left( {{v}_{1},\ldots ,{v}_{i},v,{v}_{i + 1},\ldots ,{v}_{n - 1}}\right)\) 即为 \(T\) 的有向哈密顿路径。
+\end{tcolorbox}
+
+Inductive proofs may be presented in a variety of ways. The above proof, for example, may be recast as a ’longest path’ proof. We take \(P\) to be a longest directed path in the tournament \(T\) . Assuming that \(P\) is not a directed Hamilton path, we then obtain a contradiction by showing that \(T\) has a directed path longer than \(P\) (Exercise 2.2.4).
+
+\begin{tcolorbox}
+归纳证明可通过多种形式呈现。例如上述证明可改写为"最长路径"证明:取 \(P\) 为锦标赛 \(T\) 中最长的有向路径。若 \(P\) 不是有向哈密顿路径，则可通过构造比 \(P\) 更长的有向路径导出矛盾(习题2.2.4)。
+\end{tcolorbox}
+
+Graph-theoretical statements generally assert that all graphs belonging to some well-defined class possess a certain property. Any 'proof' that fails to cover all cases is false. This is a common mistake in attempts to prove statements of this sort by induction. Another common error is neglecting to verify the basis of the induction. For an example of how not to use induction, see Exercise 2.2.19. 
+\begin{tcolorbox}
+图论命题通常断言某类明确定义的图都具有特定性质。任何未涵盖所有情况的"证明"都是错误的——这是用归纳法证明此类命题时的常见疏漏。另一常见错误是忽略验证归纳基础。关于错误使用归纳法的示例，参见习题2.2.19。
+\end{tcolorbox}
+\subsection{Proof Technique: Contradiction证明技巧:反证法}
+
+A common approach to proving graph-theoretical statements is to proceed by assuming that the stated assertion is false and analyse the consequences of that assumption so as to arrive at a contradiction. As a simple illustration of this method, we present an interesting and very useful result due to Erdős (1965).
+
+\begin{tcolorbox}
+证明图论命题的常见方法是假设所述断言不成立，进而分析该假设导致的后果，直至得出矛盾。作为这一方法的简单示例，我们展示由Erdős(1965年)提出的一个有趣且极具实用性的结论。
+\end{tcolorbox}
+
+\begin{theorem}
+Every loopless graph \(G\) contains a spanning bipartite subgraph \(F\) such that \({d}_{F}\left( v\right)  \geq  \frac{1}{2}{d}_{G}\left( v\right)\) for all \(v \in  V\) .
+\end{theorem}
+
+
+\begin{tcolorbox}
+定理2.4 每个无环图 \(G\) 都包含一个生成二分子图 \(F\) ，使得对所有 \(v \in  V\) 满足 \({d}_{F}\left( v\right)  \geq  \frac{1}{2}{d}_{G}\left( v\right)\) 。
+\end{tcolorbox}
+
+\begin{proof}
+Let \(G\) be a loopless graph. Certainly, \(G\) has spanning bipartite subgraphs, one such being the empty spanning subgraph. Let \(F \mathrel{\text{ := }} F\left\lbrack  {X,Y}\right\rbrack\) be a spanning bipartite subgraph of \(G\) with the greatest possible number of edges. We claim that \(F\) satisfies the required property. Suppose not. Then there is
+\end{proof}
+
+
+\begin{tcolorbox}
+证明 设 \(G\) 为无环图。显然 \(G\) 存在生成二分子图，例如空生成子图。令 \(F \mathrel{\text{ := }} F\left\lbrack  {X,Y}\right\rbrack\) 是 \(G\) 中具有最大可能边数的生成二分子图。我们断言 \(F\) 满足所需性质。假设不成立，则存在
+\end{tcolorbox}
+
+some vertex \(v\) for which
+
+\begin{tcolorbox}
+某个顶点 \(v\) 使得
+\end{tcolorbox}
+
+\[
+{d}_{F}\left( v\right)  < \frac{1}{2}{d}_{G}\left( v\right)  \tag{2.1}
+\]
+
+Without loss of generality, we may suppose that \(v \in  X\) . Consider the spanning bipartite subgraph \({F}^{\prime }\) whose edge set consists of all edges of \(G\) with one end in \(X \smallsetminus  \{ v\}\) and the other in \(Y \cup  \{ v\}\) . The edge set of \({F}^{\prime }\) is the same as that of \(F\) except for the edges of \(G\) incident to \(v\) ; those which were in \(F\) are not in \({F}^{\prime }\) , and those which were not in \(F\) are in \({F}^{\prime }\) . We thus have:
+
+\begin{tcolorbox}
+不失一般性，可设 \(v \in  X\) 。考虑生成二分子图 \({F}^{\prime }\) ，其边集由 \(G\) 中一端在 \(X \smallsetminus  \{ v\}\) 、另一端在 \(Y \cup  \{ v\}\) 的所有边组成。 \({F}^{\prime }\) 的边集与 \(F\) 相同，除了与 \(v\) 关联的边:原本在 \(F\) 中的边不在 \({F}^{\prime }\) 中，而原本不在 \(F\) 中的边则在 \({F}^{\prime }\) 中。因此得到:
+\end{tcolorbox}
+
+\[
+e\left( {F}^{\prime }\right)  = e\left( F\right)  - {d}_{F}\left( v\right)  + \left( {{d}_{G}\left( v\right)  - {d}_{F}\left( v\right) }\right)  = e\left( F\right)  + \left( {{d}_{G}\left( v\right)  - 2{d}_{F}\left( v\right) }\right)  > e\left( F\right)
+\]
+
+the inequality following from (2.1). But this contradicts the choice of \(F\) . It follows that \(F\) does indeed have the required property.
+
+\begin{tcolorbox}
+该不等式由(2.1)式得出。但这与 \(F\) 的选择矛盾。故 \(F\) 确实具备所需性质。
+\end{tcolorbox}
+
+The method of contradiction is merely a convenient way of presenting the idea underlying the above proof. Implicit in the proof is an algorithm which finds, in any graph, a spanning bipartite subgraph with the stated property: one starts with any spanning bipartite subgraph and simply moves vertices between parts so as to achieve the desired objective (see also Exercises 2.2.2 and 2.2.18).
+
+\begin{tcolorbox}
+矛盾法仅是呈现上述证明核心思想的便捷方式。该证明隐含了一个算法:在任何图中寻找具有所述性质的生成二分子图——从任意生成二分子图出发，通过调整顶点分区实现目标(另见练习2.2.2和2.2.18)。
+\end{tcolorbox}
+
+\subsection{Induced Subgraphs导出子图}
+
+\begin{definition}{Induced Subgraphs}
+A subgraph obtained by vertex deletions only is called an\textbf{ induced subgraph}. If \(X\) is the set of vertices deleted, the resulting subgraph is denoted by \(G - X\) . Frequently, it is the set \(Y \mathrel{\text{ := }} V \smallsetminus  X\) of vertices which remain that is the focus of interest. In such cases, the subgraph is denoted by \(G\left\lbrack  Y\right\rbrack\) and referred to as the subgraph of \(G\) induced by \(Y\) . Thus \(G\left\lbrack  Y\right\rbrack\) is the subgraph of \(G\) whose vertex set is \(Y\) and whose edge set consists of all edges of \(G\) which have both ends in \(Y\) .
+
+\end{definition}
+\begin{tcolorbox}
+仅通过顶点删除得到的子图称为导出子图。若删除顶点集 \(X\) ，所得子图记为 \(G - X\) 。通常关注的是保留的顶点集 \(Y \mathrel{\text{ := }} V \smallsetminus  X\) ，此时子图记作 \(G\left\lbrack  Y\right\rbrack\) ，称为 \(G\) 由 \(Y\) 导出的子图。因此 \(G\left\lbrack  Y\right\rbrack\) 是 \(G\) 中顶点集为 \(Y\) 、边集由 \(G\) 中两端均在 \(Y\) 的边构成的子图。
+\end{tcolorbox}
+
+The following theorem, due to Erdős (1964/1965), tells us that every graph has a induced subgraph whose minimum degree is relatively large.
+
+\begin{tcolorbox}
+下述由Erdős(1964/1965年)提出的定理表明，每个图都存在最小度相对较大的导出子图。
+\end{tcolorbox}
+
+\begin{theorem}
+Every graph with average degree at least \({2k}\) , where \(k\) is a positive integer, has an induced subgraph with minimum degree at least \(k + 1\) .
+\end{theorem}
+
+
+\begin{tcolorbox}
+定理2.5 当平均度不小于 \({2k}\) (其中 \(k\) 为正整数)时，任何图都存在最小度至少为 \(k + 1\) 的导出子图。
+\end{tcolorbox}
+
+\begin{proof}
+Let \(G\) be a graph with average degree \(d\left( G\right)  \geq  {2k}\) , and let \(F\) be an induced subgraph of \(G\) with the largest possible average degree and, subject to this, the smallest number of vertices. We show that \(\delta \left( F\right)  \geq  k + 1\) . This is clearly true if \(v\left( F\right)  = 1\) , since then \(\delta \left( F\right)  = d\left( F\right)  \geq  d\left( G\right)\) , by the choice of \(F\) . We may therefore assume that \(v\left( F\right)  > 1\) .
+\end{proof}
+
+
+\begin{tcolorbox}
+证明 设 \(G\) 是平均度为 \(d\left( G\right)  \geq  {2k}\) 的图，令 \(F\) 为 \(G\) 中具有最大可能平均度且在此条件下顶点数最少的导出子图。我们证明 \(\delta \left( F\right)  \geq  k + 1\) 。若 \(v\left( F\right)  = 1\) 时显然成立，因为根据 \(F\) 的选择此时 \(\delta \left( F\right)  = d\left( F\right)  \geq  d\left( G\right)\) 。故可设 \(v\left( F\right)  > 1\) 。
+\end{tcolorbox}
+
+Suppose, by way of contradiction, that \({d}_{F}\left( v\right)  \leq  k\) for some vertex \(v\) of \(F\) . Consider the vertex-deleted subgraph \({F}^{\prime } \mathrel{\text{ := }} F - v\) . Note that \({F}^{\prime }\) is also an induced subgraph of \(G\) . Moreover
+
+\begin{tcolorbox}
+假设存在矛盾情形，即对于 \(F\) 的某个顶点 \(v\) 有 \({d}_{F}\left( v\right)  \leq  k\) 。考虑顶点删除子图 \({F}^{\prime } \mathrel{\text{ := }} F - v\) ，注意到 \({F}^{\prime }\) 同时也是 \(G\) 的导出子图。此外
+\end{tcolorbox}
+
+\[
+d\left( {F}^{\prime }\right)  = \frac{{2e}\left( {F}^{\prime }\right) }{v\left( {F}^{\prime }\right) } \geq  \frac{2\left( {e\left( F\right)  - k}\right) }{v\left( F\right)  - 1} \geq  \frac{{2e}\left( F\right)  - d\left( G\right) }{v\left( F\right)  - 1} \geq  \frac{{2e}\left( F\right)  - d\left( F\right) }{v\left( F\right)  - 1} = d\left( F\right)
+\]
+
+Because \(v\left( {F}^{\prime }\right)  < v\left( F\right)\) , this contradicts the choice of \(F\) . Therefore \(\delta \left( F\right)  \geq  k + 1\) .
+
+\begin{tcolorbox}
+由于 \(v\left( {F}^{\prime }\right)  < v\left( F\right)\) ，这与 \(F\) 的选择相矛盾。因此 \(\delta \left( F\right)  \geq  k + 1\) 。
+\end{tcolorbox}
+
+The bound on the minimum degree given in Theorem 2.5 is sharp (Exercise 3.1.6).
+
+\begin{tcolorbox}
+定理2.5中给出的最小度下界是紧的(习题3.1.6)。
+\end{tcolorbox}
+
+Subgraphs may also be induced by sets of edges. If \(S\) is a set of edges, the edge-induced subgraph \(G\left\lbrack  S\right\rbrack\) is the subgraph of \(G\) whose edge set is \(S\) and whose vertex set consists of all ends of edges of \(S\) . Any edge-induced subgraph \(G\left\lbrack  S\right\rbrack\) can be obtained by first deleting the edges in \(E \smallsetminus  S\) and then deleting all resulting isolated vertices; indeed, an edge-induced subgraph is simply a subgraph without isolated vertices.
+
+\begin{tcolorbox}
+子图也可以通过边集导出。若 \(S\) 是边集，则边导出子图 \(G\left\lbrack  S\right\rbrack\) 是 \(G\) 中边集为 \(S\) 且顶点集由 \(S\) 所有边端点构成的子图。任何边导出子图 \(G\left\lbrack  S\right\rbrack\) 均可通过先删除 \(E \smallsetminus  S\) 中的边，再删除所有孤立顶点获得；实际上，边导出子图就是不含孤立顶点的子图。
+\end{tcolorbox}
+
+\subsection{WEIGHTED GRAPHS AND SUBGRAPHS加权图与子图}
+
+When graphs are used to model practical problems, one often needs to take into account additional factors, such as costs associated with edges. In a communications network, for example, relevant factors might be the cost of transmitting data along a link, or of constructing a new link between communication centres. Such situations are modelled by weighted graphs.
+
+\begin{tcolorbox}
+当用图建模实际问题时，常需考虑附加因素，如与边相关的成本。例如在通信网络中，相关因素可能是沿链路传输数据的成本，或在通信中心间建立新链路的成本。这类情形需用加权图建模。
+\end{tcolorbox}
+
+With each edge \(e\) of \(G\) , let there be associated a real number \(w\left( e\right)\) , called its weight. Then \(G\) , together with these weights on its edges, is called a weighted graph, and denoted(G, w). One can regard a weighting \(w : E \rightarrow  \mathbb{R}\) as a vector whose coordinates are indexed by the edge set \(E\) of \(G\) ; the set of all such vectors is denoted by \({\mathbb{R}}^{E}\) or, when the weights are rational numbers, by \({\mathbb{Q}}^{E}\) .
+
+\begin{tcolorbox}
+对 \(G\) 的每条边 \(e\) 关联实数 \(w\left( e\right)\) (称为权重)，则 \(G\) 连同其边权重称为加权图，记作(G, w)。可将加权 \(w : E \rightarrow  \mathbb{R}\) 视为坐标由 \(G\) 的边集 \(E\) 索引的向量，所有此类向量的集合记作 \({\mathbb{R}}^{E}\) (当权重为有理数时记作 \({\mathbb{Q}}^{E}\) )。
+\end{tcolorbox}
+
+If \(F\) is a subgraph of a weighted graph, the weight \(w\left( F\right)\) of \(F\) is the sum of the weights on its edges, \(\mathop{\sum }\limits_{{e \in  E\left( F\right) }}w\left( e\right)\) . Many optimization problems amount to finding, in a weighted graph, a subgraph of a certain type with minimum or maximum weight. Perhaps the best known problem of this kind is the following one.
+
+\begin{tcolorbox}
+若 \(F\) 是加权图的子图，其权重 \(w\left( F\right)\) 为各边权重之和 \(\mathop{\sum }\limits_{{e \in  E\left( F\right) }}w\left( e\right)\) 。许多优化问题可归结为在加权图中寻找特定类型且权重最小或最大的子图。其中最著名的问题如下所述。
+\end{tcolorbox}
+
+A travelling salesman wishes to visit a number of towns and then return to his starting point. Given the travelling times between towns, how should he plan his itinerary so that he visits each town exactly once and minimizes his total travelling time? This is known as the Travelling Salesman Problem. In graph-theoretic terms, it can be phrased as follows.
+
+\begin{tcolorbox}
+旅行商人需访问若干城镇后返回起点。已知城镇间通行时间，应如何规划路线才能恰好访问每个城镇一次且总行程最短？这称为旅行商问题。用图论术语可表述如下。
+\end{tcolorbox}
+\begin{proposition}
+    
+\end{proposition}
+Problem 2.6 THE TRAVELLING SALESMAN PROBLEM (TSP)
+
+\begin{tcolorbox}
+问题2.6 旅行商问题(TSP)
+\end{tcolorbox}
+
+GIVEN: a weighted complete graph(G, w),
+
+\begin{tcolorbox}
+给定:加权完全图(G, w)
+\end{tcolorbox}
+
+FIND: a minimum-weight Hamilton cycle of \(G\) .
+
+\begin{tcolorbox}
+求: \(G\) 的最小权重哈密顿圈
+\end{tcolorbox}
+
+Note that it suffices to consider the TSP for complete graphs because nonadjacent vertices can be joined by edges whose weights are prohibitively high. We discuss this problem, and others of a similar flavour, in Chapters 6 and 8, as well as in later chapters.
+
+\begin{tcolorbox}
+注意到只需考虑完全图的TSP，因非相邻顶点可通过设置极高权重的边连接。我们将在第6章、第8章及后续章节讨论该问题及其他类似问题。
+\end{tcolorbox}
+
+\section*{Exercises}
+\begin{comment}
+    
+2.2.1 Let \(G\) be a graph on \(n\) vertices and \(m\) edges and \(c\) components.
+
+\begin{tcolorbox}
+2.2.1 设 \(G\) 是具有 \(n\) 个顶点、 \(m\) 条边和 \(c\) 个分量的图。
+\end{tcolorbox}
+
+a) How many spanning subgraphs has \(G\) ?
+
+\begin{tcolorbox}
+a) \(G\) 有多少生成子图？
+\end{tcolorbox}
+
+b) How many edges need to be added to \(G\) to obtain a connected spanning su-pergraph?
+
+\begin{tcolorbox}
+b) 需要向 \(G\) 添加多少条边才能得到一个连通的生成超图？
+\end{tcolorbox}
+
+\(\star  {2.2.2}\)
+
+a) Deduce from Theorem 2.4 that every loopless graph \(G\) contains a spanning bipartite subgraph \(F\) with \(e\left( F\right)  \geq  \frac{1}{2}e\left( G\right)\) .
+
+\begin{tcolorbox}
+a) 由定理2.4推导出:每个无环图 \(G\) 都包含一个生成二分子图 \(F\) ，其中 \(e\left( F\right)  \geq  \frac{1}{2}e\left( G\right)\) 。
+\end{tcolorbox}
+
+b) Describe an algorithm for finding such a subgraph by first arranging the vertices in a linear order and then assigning them, one by one, to either \(X\) or \(Y\) , using a simple rule.
+
+\begin{tcolorbox}
+b) 描述一种寻找此类子图的算法:首先将顶点按线性顺序排列，然后根据简单规则逐个分配到 \(X\) 或 \(Y\) 。
+\end{tcolorbox}
+
+2.2.3 Determine the number of 1-factors in each of the following graphs: (a) the Petersen graph,(b) the pentagonal prism,(c) \({K}_{2n}\) ,(d) \({K}_{n,n}\) .
+
+\begin{tcolorbox}
+2.2.3 确定下列各图的1-因子数量:(a) 彼得森图，(b) 五棱柱，(c) \({K}_{2n}\) ，(d) \({K}_{n,n}\) 。
+\end{tcolorbox}
+
+2.2.4 Give a proof of Theorem 2.3 by means of a longest path argument.
+
+\begin{tcolorbox}
+2.2.4 通过最长路径论证给出定理2.3的证明。
+\end{tcolorbox}
+
+(D. König and P. Veress)
+
+\begin{tcolorbox}
+(D. 柯尼希和P. 维雷斯)
+\end{tcolorbox}
+
+\section*{2.2.5}
+
+a) Show that every Hamilton cycle of the \(k\) -prism uses either exactly two consecutive edges linking the two \(k\) -cycles or else all of them.
+
+\begin{tcolorbox}
+a) 证明 \(k\) 棱柱的每个哈密顿环要么恰好使用连接两个 \(k\) 环的两条连续边，要么使用所有这类边。
+\end{tcolorbox}
+
+b) How many Hamilton cycles are there in the pentagonal prism?
+
+\begin{tcolorbox}
+b) 五棱柱中有多少个哈密顿环？
+\end{tcolorbox}
+
+2.2.6 Show that there is a Hamilton path between two vertices in the Petersen graph if and only if these vertices are nonadjacent.
+
+\begin{tcolorbox}
+2.2.6 证明彼得森图中两个顶点间存在哈密顿路径当且仅当这两个顶点不相邻。
+\end{tcolorbox}
+
+2.2.7
+
+Which grids have Hamilton paths, and which have Hamilton cycles?
+
+\begin{tcolorbox}
+哪些网格具有哈密顿路径，哪些具有哈密顿环？
+\end{tcolorbox}
+
+2.2.8 Give an example to show that the following simple procedure, known as the Greedy Heuristic, is not guaranteed to solve the Travelling Salesman Problem.
+
+\begin{tcolorbox}
+2.2.8 举例说明以下简单流程(称为贪心启发式算法)不能保证解决旅行商问题。
+\end{tcolorbox}
+
+Select an arbitrary vertex \(v\) .
+
+\begin{tcolorbox}
+任意选择一个顶点 \(v\) 。
+\end{tcolorbox}
+
+\begin{itemize}
+\item Starting with the trivial path \(v\) , grow a Hamilton path one edge at a time, choosing at each iteration an edge of minimum weight between the terminal vertex of the current path and a vertex not on this path.
+\end{itemize}
+
+\begin{tcolorbox}
+从平凡路径 \(v\) 出发，每次迭代时在当前路径的端点顶点与未在该路径上的顶点之间选择权重最小的边，逐步扩展出一条哈密顿路径。
+\end{tcolorbox}
+
+Form a Hamilton cycle by adding the edge joining the two ends of the Hamilton path.
+
+\begin{tcolorbox}
+通过添加连接哈密顿路径两端的边，形成哈密顿回路。
+\end{tcolorbox}
+
+2.2.9 Let \(G\) be a graph on \(n\) vertices and \(m\) edges.
+
+\begin{tcolorbox}
+2.2.9 设 \(G\) 为具有 \(n\) 个顶点和 \(m\) 条边的图。
+\end{tcolorbox}
+
+a) How many induced subgraphs has \(G\) ?
+
+\begin{tcolorbox}
+a) \(G\) 有多少个诱导子图？
+\end{tcolorbox}
+
+b) How many edge-induced subgraphs has \(G\) ?
+
+\begin{tcolorbox}
+b) \(G\) 有多少个边诱导子图？
+\end{tcolorbox}
+
+2.2.10 Show that every shortest cycle in a simple graph is an induced subgraph.
+
+\begin{tcolorbox}
+2.2.10 证明简单图中的每个最短圈都是诱导子图。
+\end{tcolorbox}
+
+\(\star  \mathbf{{2.2.11}}\) Show that if \(G\) is simple and connected, but not complete, then \(G\) contains an induced path of length two.
+
+\begin{tcolorbox}
+\(\star  \mathbf{{2.2.11}}\) 证明若 \(G\) 是简单连通图但不完全，则 \(G\) 必包含长度为二的诱导路径。
+\end{tcolorbox}
+
+\(\star  \mathbf{{2.2.12}}\) Let \(P\) and \(Q\) be distinct paths in a graph \(G\) with the same initial and terminal vertices. Show that \(P \cup  Q\) contains a cycle by considering the subgraph \(G\left\lbrack  {E\left( P\right) \bigtriangleup E\left( Q\right) }\right\rbrack\) and appealing to Theorem 2.1.
+
+\begin{tcolorbox}
+\(\star  \mathbf{{2.2.12}}\) 设 \(P\) 和 \(Q\) 是图 \(G\) 中起点与终点相同的两条不同路径。通过考察子图 \(G\left\lbrack  {E\left( P\right) \bigtriangleup E\left( Q\right) }\right\rbrack\) 并应用定理2.1，证明 \(P \cup  Q\) 包含回路。
+\end{tcolorbox}
+
+\section*{2.2 .13}
+
+a) Show that any two longest paths in a connected graph have a vertex in common.
+
+\begin{tcolorbox}
+a) 证明连通图中任意两条最长路径必有一个公共顶点。
+\end{tcolorbox}
+
+b) Deduce that if \(P\) is a longest path in a connected graph \(G\) , then no path in \(G - V\left( P\right)\) is as long as \(P\) .
+
+\begin{tcolorbox}
+b) 推导出:若 \(P\) 是连通图 \(G\) 中的最长路径，则 \(G - V\left( P\right)\) 中不存在与 \(P\) 等长的路径。
+\end{tcolorbox}
+
+2.2.14 Give a constructive proof of Theorem 2.5.
+
+\begin{tcolorbox}
+2.2.14 给出定理2.5的构造性证明。
+\end{tcolorbox}
+
+\section*{2.2 .15}
+
+a) Show that an induced subgraph of a line graph is itself a line graph.
+
+\begin{tcolorbox}
+a) 证明线图的诱导子图本身也是线图。
+\end{tcolorbox}
+
+b) Deduce that no line graph can contain either of the graphs in Figure 1.19 as an induced subgraph.
+
+\begin{tcolorbox}
+b) 由此推断:任何线图都不可能包含图1.19中的两个图作为诱导子图。
+\end{tcolorbox}
+
+c) Show that these two graphs are minimal with respect to the above property. Can you find other such graphs? (There are nine in all.)
+
+\begin{tcolorbox}
+c) 证明这两个图在上述性质下是极小的。能否找出其他类似图形？(共有九种)
+\end{tcolorbox}
+
+\section*{2.2 .16}
+
+a) Show that an induced subgraph of an interval graph is itself an interval graph.
+
+\begin{tcolorbox}
+a) 证明区间图的诱导子图本身也是区间图。
+\end{tcolorbox}
+
+b) Deduce that no interval graph can contain the graph in Figure 1.20 as an induced subgraph.
+
+\begin{tcolorbox}
+b) 由此推断:任何区间图都不可能包含图1.20中的图作为诱导子图。
+\end{tcolorbox}
+
+c) Show that this graph is minimal with respect to the above property.
+
+\begin{tcolorbox}
+c) 证明该图在上述性质下是最小的。
+\end{tcolorbox}
+
+2.2.17 Let \(G\) be a bipartite graph of maximum degree \(k\) .
+
+\begin{tcolorbox}
+2.2.17 设 \(G\) 为最大度 \(k\) 的二部图。
+\end{tcolorbox}
+
+a) Show that there is a \(k\) -regular bipartite graph \(H\) which contains \(G\) as an induced subgraph.
+
+\begin{tcolorbox}
+a) 证明存在一个 \(k\) 正则二部图 \(H\) ，其包含 \(G\) 作为导出子图。
+\end{tcolorbox}
+
+b) Show, moreover, that if \(G\) is simple, then there exists such a graph \(H\) which is simple.
+
+\begin{tcolorbox}
+b) 进一步证明:若 \(G\) 是简单图，则存在这样的简单图 \(H\) 。
+\end{tcolorbox}
+
+\[
+\text{ \_\_\_\_\_22\_\_\_\_\_ }
+\]
+
+2.2.18 Let \(G\) be a simple connected graph.
+
+\begin{tcolorbox}
+2.2.18 设 \(G\) 为简单连通图。
+\end{tcolorbox}
+
+a) Show that there is an ordering \({v}_{1},{v}_{2},\ldots ,{v}_{n}\) of \(V\) such that at least \(\frac{1}{2}\left( {n - 1}\right)\) vertices \({v}_{j}\) are adjacent to an odd number of vertices \({v}_{i}\) with \(i < j\) .
+
+\begin{tcolorbox}
+a) 证明存在 \(V\) 的一个排序 \({v}_{1},{v}_{2},\ldots ,{v}_{n}\) ，使得至少 \(\frac{1}{2}\left( {n - 1}\right)\) 个顶点 \({v}_{j}\) 与奇数个满足 \(i < j\) 的顶点 \({v}_{i}\) 相邻。
+\end{tcolorbox}
+
+b) By starting with such an ordering and adopting the approach outlined in Exercise 2.2.2b, deduce that \(G\) has a bipartite subgraph with at least \(\frac{1}{2}m + \frac{1}{4}\left( {n - 1}\right)\) edges. (C. Edwards; P. Errós)
+
+\begin{tcolorbox}
+b) 从该排序出发，采用练习2.2.2b所述方法，可推导出 \(G\) 具有至少含 \(\frac{1}{2}m + \frac{1}{4}\left( {n - 1}\right)\) 条边的二部子图。(C. Edwards; P. Errós)
+\end{tcolorbox}
+
+2.2.19 Read the 'Theorem' and 'Proof' given below, and then answer the questions which follow.
+
+\begin{tcolorbox}
+2.2.19 阅读下列"定理"及"证明"，然后回答问题。
+\end{tcolorbox}
+
+’Theorem’. Let \(G\) be a simple graph with \(\delta  \geq  n/2\) , where \(n \geq  3\) . Then \(G\) has a Hamilton cycle.
+
+\begin{tcolorbox}
+"定理"。设 \(G\) 为满足 \(\delta  \geq  n/2\) 的简单图，其中 \(n \geq  3\) 。则 \(G\) 存在哈密顿圈。
+\end{tcolorbox}
+
+’Proof’. By induction on \(n\) . The ’Theorem’ is true for \(n = 3\) , because \(G = {K}_{3}\) in this case. Suppose that it holds for \(n = k\) , where \(k \geq  3\) . Let \({G}^{\prime }\) be a simple graph on \(k\) vertices in which \(\delta  \geq  k/2\) , and let \({C}^{\prime }\) be a Hamilton cycle of \({G}^{\prime }\) . Form a graph \(G\) on \(k + 1\) vertices in which \(\delta  \geq  \left( {k + 1}\right) /2\) by adding a new vertex \(v\) and joining \(v\) to at least \(\left( {k + 1}\right) /2\) vertices of \({G}^{\prime }\) . Note that \(v\) must be adjacent to two consecutive vertices, \(u\) and \(w\) , of \({C}^{\prime }\) . Replacing the edge \({uw}\) of \({C}^{\prime }\) by the path \({uvw}\) , we obtain a Hamilton cycle \(C\) of \(G\) . Thus the ’Theorem’ is true for \(n = k + 1\) . By the Principle of Mathematical Induction, it is true for all \(n \geq  3\) .
+
+\begin{tcolorbox}
+"证明"。对 \(n\) 进行归纳。当 \(n = 3\) 时"定理"成立，因此时 \(G = {K}_{3}\) 。假设定理对 \(n = k\) 成立(其中 \(k \geq  3\) )。设 \({G}^{\prime }\) 是具有 \(k\) 个顶点且满足 \(\delta  \geq  k/2\) 的简单图， \({C}^{\prime }\) 为其哈密顿圈。通过添加新顶点 \(v\) 并将其连接到 \({G}^{\prime }\) 的至少 \(\left( {k + 1}\right) /2\) 个顶点，构造具有 \(k + 1\) 个顶点且满足 \(\delta  \geq  \left( {k + 1}\right) /2\) 的图 \(G\) 。注意到 \(v\) 必与 \({C}^{\prime }\) 中两个连续顶点 \(u\) 和 \(w\) 相邻。将 \({C}^{\prime }\) 的边 \({uw}\) 替换为路径 \({uvw}\) ，即得 \(G\) 的哈密顿圈 \(C\) 。故"定理"对 \(n = k + 1\) 成立。根据数学归纳法原理，该定理对所有 \(n \geq  3\) 成立。
+\end{tcolorbox}
+
+a) Is the 'Proof' correct?
+
+\begin{tcolorbox}
+a) 该"证明"是否正确？
+\end{tcolorbox}
+
+b) If you claim that the 'Proof' is incorrect, give reasons to support your claim.
+
+\begin{tcolorbox}
+b) 若认为"证明"有误，请给出理由。
+\end{tcolorbox}
+
+c) Can you find any graphs for which the 'Theorem' fails? Does the existence or nonexistence of such graphs have any relationship to the correctness or incorrectness of the 'Proof'? (D.R. Woodall)
+
+\begin{tcolorbox}
+c) 能否找到使"定理"不成立的图？此类图的存在与否是否与"证明"的正确性相关？(D.R. Woodall)
+\end{tcolorbox}
+
+\section*{2.2 .20}
+
+a) Let \(D\) be an oriented graph with minimum outdegree \(k\) , where \(k \geq  1\) .
+
+\begin{tcolorbox}
+a) 设 \(D\) 为最小出度 \(k\) 的有向图，其中 \(k \geq  1\) 。
+\end{tcolorbox}
+
+i) Show that \(D\) has a vertex \(x\) whose indegree and outdegree are both at least \(k\) .
+
+\begin{tcolorbox}
+i) 证明 \(D\) 存在入度和出度均不小于 \(k\) 的顶点 \(x\) 。
+\end{tcolorbox}
+
+ii) Let \({D}^{\prime }\) be the digraph obtained from \(D\) by deleting \({N}^{ - }\left( x\right)  \cup  \{ x\}\) and adding an arc(u, v)from each vertex \(u\) of the set \({N}^{- - }\left( x\right)\) of in-neighbours of \({N}^{ - }\left( x\right)\) to each vertex \(v\) of \({N}^{ + }\left( x\right)\) , if there was no such arc in \(D\) . Show that \({D}^{\prime }\) is a strict digraph with minimum outdegree \(k\) .
+
+\begin{tcolorbox}
+ii) 设 \({D}^{\prime }\) 为从 \(D\) 中删除 \({N}^{ - }\left( x\right)  \cup  \{ x\}\) 后，对 \({N}^{ - }\left( x\right)\) 的每个入邻点集 \({N}^{- - }\left( x\right)\) 中的顶点 \(u\) 与 \({N}^{ + }\left( x\right)\) 中每个顶点 \(v\) 添加弧(u, v)(若 \(D\) 中无此弧)得到的有向图。证明 \({D}^{\prime }\) 是最小出度 \(k\) 的严格有向图。
+\end{tcolorbox}
+
+b) Deduce, by induction on \(n\) , that every strict digraph \(D\) with minimum outde-gree \(k\) , where \(k \geq  1\) , contains a directed cycle of length at most \({2n}/k\) .
+
+\begin{tcolorbox}
+b) 通过对 \(n\) 进行归纳推导，证明每个最小出度为 \(k\) 的严格有向图 \(D\) (其中 \(k \geq  1\) )都包含一个长度不超过 \({2n}/k\) 的有向环。
+\end{tcolorbox}
+
+(V. Chvátal and E. Szemerédi)
+
+\begin{tcolorbox}
+(V. 赫瓦塔尔与E. 塞迈雷迪)
+\end{tcolorbox}
+
+2.2.21 The complement \(\bar{D}\) of a strict digraph \(D\) is its complement in \(D\left( {K}_{n}\right)\) . Let \(D = \left( {V,A}\right)\) be a strict digraph and let \(P\) be a directed Hamilton path of \(D\) . Form a bipartite graph \(B\left\lbrack  {\mathcal{F},{S}_{n}}\right\rbrack\) , where \(\mathcal{F}\) is the family of spanning subgraphs of \(D\) each component of which is a directed path and \({S}_{n}\) is the set of permutations of \(V\) , a subgraph \(F \in  \mathcal{F}\) being adjacent in \(B\) to a permutation \(\sigma  \in  {S}_{n}\) if and only if \(\sigma \left( F\right)  \subseteq  \sigma \left( D\right)  \cap  P\) .
+
+\begin{tcolorbox}
+2.2.21 严格有向图 \(D\) 的补图 \(\bar{D}\) 是其在 \(D\left( {K}_{n}\right)\) 中的补图。设 \(D = \left( {V,A}\right)\) 为严格有向图， \(P\) 为 \(D\) 的一条有向哈密顿路径。构造二分图 \(B\left\lbrack  {\mathcal{F},{S}_{n}}\right\rbrack\) ，其中 \(\mathcal{F}\) 是 \(D\) 的生成子图族(每个连通分支均为有向路径)， \({S}_{n}\) 是 \(V\) 的排列集合，子图 \(F \in  \mathcal{F}\) 与排列 \(\sigma  \in  {S}_{n}\) 在 \(B\) 中相邻当且仅当 \(\sigma \left( F\right)  \subseteq  \sigma \left( D\right)  \cap  P\) 。
+\end{tcolorbox}
+
+a) Which vertices \(F \in  \mathcal{F}\) are of odd degree in \(B\) ?
+
+\begin{tcolorbox}
+a) \(B\) 中哪些顶点 \(F \in  \mathcal{F}\) 的度数为奇数？
+\end{tcolorbox}
+
+b) Describe a bijection between the vertices \(\sigma  \in  {S}_{n}\) of odd degree in \(B\) and the directed Hamilton paths of \(\bar{D}\) .
+
+\begin{tcolorbox}
+b) 描述 \(B\) 中奇数度顶点 \(\sigma  \in  {S}_{n}\) 与 \(\bar{D}\) 的有向哈密顿路径之间的双射关系。
+\end{tcolorbox}
+
+c) Deduce that \(h\left( D\right)  \equiv  h\left( \bar{D}\right) \left( {\;\operatorname{mod}\;2}\right)\) , where \(h\left( D\right)\) denotes the number of directed Hamilton paths in \(D\) .
+
+\begin{tcolorbox}
+c) 由此推导出 \(h\left( D\right)  \equiv  h\left( \bar{D}\right) \left( {\;\operatorname{mod}\;2}\right)\) ，其中 \(h\left( D\right)\) 表示 \(D\) 中有向哈密顿路径的数量。
+\end{tcolorbox}
+
+2.2.22 Let \(D\) be a tournament, and let(x, y)be an arc of \(D\) . Set \({D}^{ - } \mathrel{\text{ := }} D \smallsetminus  \left( {x,y}\right)\) and \({D}^{ + } \mathrel{\text{ := }} D + \left( {y,x}\right)\) .
+
+\begin{tcolorbox}
+2.2.22 设 \(D\) 为竞赛图，(x, y)为其一条弧。令 \({D}^{ - } \mathrel{\text{ := }} D \smallsetminus  \left( {x,y}\right)\) 和 \({D}^{ + } \mathrel{\text{ := }} D + \left( {y,x}\right)\) 。
+\end{tcolorbox}
+
+a) Describe a bijection between the directed Hamilton paths of \({D}^{ - }\) and those of \(\overline{{D}^{ + }}\) .
+
+\begin{tcolorbox}
+a) 描述 \({D}^{ - }\) 与 \(\overline{{D}^{ + }}\) 的有向哈密顿路径之间的双射关系。
+\end{tcolorbox}
+
+b) Deduce from Exercise 2.2.21 that \(h\left( {D}^{ - }\right)  \equiv  h\left( {D}^{ + }\right) \left( {\;\operatorname{mod}\;2}\right)\) .
+
+\begin{tcolorbox}
+b) 由习题2.2.21推导出 \(h\left( {D}^{ - }\right)  \equiv  h\left( {D}^{ + }\right) \left( {\;\operatorname{mod}\;2}\right)\) 。
+\end{tcolorbox}
+
+c) Consider the tournament \({D}^{\prime }\) obtained from \(D\) on reversing the arc(x, y). Show that \(h\left( {D}^{\prime }\right)  = h\left( {D}^{ + }\right)  - h\left( D\right)  + h\left( {D}^{ - }\right)\) .
+
+\begin{tcolorbox}
+c) 考虑通过反转弧(x, y)从 \(D\) 得到的竞赛图 \({D}^{\prime }\) 。证明 \(h\left( {D}^{\prime }\right)  = h\left( {D}^{ + }\right)  - h\left( D\right)  + h\left( {D}^{ - }\right)\) 。
+\end{tcolorbox}
+
+d) Deduce that \(h\left( {D}^{\prime }\right)  \equiv  h\left( D\right) \left( {\;\operatorname{mod}\;2}\right)\) .
+
+\begin{tcolorbox}
+d) 由此推导出 \(h\left( {D}^{\prime }\right)  \equiv  h\left( D\right) \left( {\;\operatorname{mod}\;2}\right)\) 。
+\end{tcolorbox}
+
+e) Conclude that every tournament has an odd number of directed Hamilton paths. (L. RÉDEI)
+
+\begin{tcolorbox}
+e) 结论:每个竞赛图都含有奇数条有向哈密顿路径。(L. 雷德伊)
+\end{tcolorbox}
+
+\section*{2.2 .23}
+
+a) Let \(S\) be a set of \(n\) points in the plane, the distance between any two of which is at most one. Show that there are at most \(n\) pairs of points of \(S\) at distance exactly one. (P. ERDős)
+
+\begin{tcolorbox}
+a) 设 \(S\) 为平面上 \(n\) 个点的集合，其中任意两点间距离不超过1。证明 \(S\) 中距离恰好为1的点对最多有 \(n\) 对。(P. 埃尔德什)
+\end{tcolorbox}
+
+b) For each \(n \geq  3\) , describe such a set \(S\) for which the number of pairs of points at distance exactly one is \(n\) .
+
+\begin{tcolorbox}
+b) 对每个 \(n \geq  3\) ，描述满足"距离恰好为1的点对数量为 \(n\) "的集合 \(S\) 。
+\end{tcolorbox}
+
+2.2.24 Let \(G\) be a simple graph on \(n\) vertices and \(m\) edges, with minimum degree \(\delta\) and maximum degree \(\Delta\) .
+
+\begin{tcolorbox}
+2.2.24 设 \(G\) 为具有 \(n\) 个顶点和 \(m\) 条边的简单图，其最小度为 \(\delta\) ，最大度为 \(\Delta\) 。
+\end{tcolorbox}
+
+a) Show that there is a simple \(\Delta\) -regular graph \(H\) which contains \(G\) as an induced subgraph.
+
+\begin{tcolorbox}
+a) 证明存在一个包含 \(G\) 作为导出子图的简单 \(\Delta\) 正则图 \(H\) 。
+\end{tcolorbox}
+
+b) Let \(H\) be such a graph, with \(v\left( H\right)  = n + r\) . Show that:
+
+\begin{tcolorbox}
+b) 设 \(H\) 为这样一个图，其中 \(v\left( H\right)  = n + r\) 。证明:
+\end{tcolorbox}
+
+i) \(r \geq  \Delta  - \delta\) ,
+
+ii) \({r\Delta } \equiv  {n\Delta }\left( {\;\operatorname{mod}\;2}\right)\) ,
+
+\begin{tcolorbox}
+ii) \({r\Delta } \equiv  {n\Delta }\left( {\;\operatorname{mod}\;2}\right)\) ，
+\end{tcolorbox}
+
+iii) \({r\Delta } \geq  {n\Delta } - {2m} \geq  {r\Delta } - r\left( {r - 1}\right)\) .
+
+\begin{tcolorbox}
+iii) \({r\Delta } \geq  {n\Delta } - {2m} \geq  {r\Delta } - r\left( {r - 1}\right)\) 。
+\end{tcolorbox}
+
+(Erdős and Kelly (1967) showed that if \(r\) is the smallest positive integer which satisfies the above three conditions, then there does indeed exist a simple \(\Delta\) -regular graph \(H\) on \(n + r\) vertices which contains \(G\) as an induced subgraph.)
+
+\begin{tcolorbox}
+(Erdős和Kelly(1967)证明:若 \(r\) 是满足上述三个条件的最小正整数，则确实存在一个具有 \(n + r\) 个顶点的简单 \(\Delta\) -正则图 \(H\) ，其中包含 \(G\) 作为诱导子图。)
+\end{tcolorbox}
+
+2.2.25 Let \(G\) be a simple graph on \(n\) vertices, where \(n \geq  4\) , and let \(k\) be an integer, \(2 \leq  k \leq  n - 2\) . Suppose that all induced subgraphs of \(G\) on \(k\) vertices have the same number of edges. Show that \(G\) is either empty or complete.
+
+\begin{tcolorbox}
+2.2.25 设 \(G\) 是 \(n\) 个顶点上的简单图，其中 \(n \geq  4\) ，并设 \(k\) 为整数且 \(2 \leq  k \leq  n - 2\) 。若 \(G\) 的所有 \(k\) 顶点诱导子图都具有相同边数，则证明 \(G\) 要么是空图要么是完全图。
+\end{tcolorbox}
+\end{comment}
+\section{Modifying Graphs图的变换}
+
+We have already discussed some simple ways of modifying a graph, namely deleting or adding vertices or edges. Here, we describe several other local operations on graphs. Although they do not give rise to subgraphs or supergraphs, it is natural and convenient to introduce them here.
+
+\begin{tcolorbox}
+我们已讨论过修改图的几种简单方法，即删除或添加顶点或边。下面将描述图的几种其他局部操作。虽然这些操作不会产生子图或超图，但在此处介绍它们既自然又方便。
+\end{tcolorbox}
+
+\subsection{VERTEX IDENTIFICATION AND EDGE CONTRACTION顶点粘合与边收缩}
+
+\begin{definition}{VERTEX IDENTIFICATION AND EDGE CONTRACTION}
+To identify nonadjacent vertices \(x\) and \(y\) of a graph \(G\) is to replace these vertices by a single vertex incident to all the edges which were incident in \(G\) to either \(x\) or \(y\) . We denote the resulting graph by \(G/\{ x,y\}\) (see Figure 2.5a). To contract an edge \(e\) of a graph \(G\) is to delete the edge and then (if the edge is a link) identify its ends. The resulting graph is denoted by \(G/e\) (see Figure 2.5b).
+\end{definition}
+
+\begin{tcolorbox}
+将图 \(G\) 中不相邻的顶点 \(x\) 和 \(y\) 进行粘合，是指用单个顶点替代这两个顶点，该新顶点与 \(G\) 中原本与 \(x\) 或 \(y\) 关联的所有边相关联。所得图记作 \(G/\{ x,y\}\) (见图2.5a)。收缩图 \(G\) 的边 \(e\) 是指先删除该边，然后(若该边是连杆)对其端点进行粘合。所得图记作 \(G/e\) (见图2.5b)。
+\end{tcolorbox}
+
+\begin{center}
+\includegraphics[width=1.0\textwidth]{images/bo_d2kros3ef24c73b1929g_59_138_518_1263_322_0.jpg}
+\end{center}
+\hspace*{3em} 
+
+Fig. 2.5. (a) Identifying two vertices, and (b) contracting an edge
+
+\begin{tcolorbox}
+图2.5. (a) 粘合两个顶点，(b) 收缩一条边
+\end{tcolorbox}
+
+\subsection{VERTEX SPLITTING AND EDGE SUBDIVISION顶点分割与边细分}
+
+\begin{definition}{vertex splitting}
+The inverse operation to edge contraction is vertex splitting. To split a vertex \(v\) is to replace \(v\) by two adjacent vertices, \({v}^{\prime }\) and \({v}^{\prime \prime }\) , and to replace each edge incident to \(v\) by an edge incident to either \({v}^{\prime }\) or \({v}^{\prime \prime }\) (but not both, unless it is a loop at \(v\) ), the other end of the edge remaining unchanged (see Figure 2.6a). Note that a vertex of positive degree can be split in several ways, so the resulting graph is not unique in general.
+\end{definition}
+
+\begin{tcolorbox}
+边收缩的逆操作是顶点分割。分割顶点 \(v\) 是指用两个相邻顶点 \({v}^{\prime }\) 和 \({v}^{\prime \prime }\) 替代 \(v\) ，并将与 \(v\) 关联的每条边改为与 \({v}^{\prime }\) 或 \({v}^{\prime \prime }\) 关联(除非是 \(v\) 处的自环边，否则不同时关联两者)，同时保持边的另一端不变(见图2.6a)。注意正度数顶点有多种分割方式，因此所得图通常不唯一。
+\end{tcolorbox}
+
+\begin{center}
+\includegraphics[width=1.0\textwidth]{images/bo_d2kros3ef24c73b1929g_59_135_1400_1265_280_0.jpg}
+\end{center}
+\hspace*{3em} 
+
+Fig. 2.6. (a) Splitting a vertex, and (b) subdividing an edge
+
+\begin{tcolorbox}
+图2.6. (a) 分割顶点，(b) 细分边
+\end{tcolorbox}
+
+\begin{definition}{subdividing an edge}
+A special case of vertex splitting occurs when exactly one link, or exactly one end of a loop, is assigned to either \({v}^{\prime }\) or \({v}^{\prime \prime }\) . The resulting graph can then be viewed as having been obtained by subdividing an edge of the original graph, where to subdivide an edge \(e\) is to delete \(e\) , add a new vertex \(x\) , and join \(x\) to the ends of \(e\) (when \(e\) is a link, this amounts to replacing \(e\) by a path of length two, as in Figure 2.6b).
+\end{definition}
+
+\begin{tcolorbox}
+当恰好将一条连杆或自环边的一个端点分配给 \({v}^{\prime }\) 或 \({v}^{\prime \prime }\) 时，就出现顶点分割的特殊情况。此时可将所得图视为通过对原图某条边进行细分获得，其中细分边 \(e\) 是指删除 \(e\) 后添加新顶点 \(x\) ，并将 \(x\) 与 \(e\) 的端点相连(当 \(e\) 是连杆时，相当于用长度为2的路径替代 \(e\) ，如图2.6b所示)。
+\end{tcolorbox}
+
+\section*{Exercises}
+
+\begin{comment}
+    
+
+
+2.3.1
+
+a) Show that \(c\left( {G/e}\right)  = c\left( G\right)\) for any edge \(e\) of a graph \(G\) .
+
+\begin{tcolorbox}
+a) 证明对于图 \(G\) 的任意边 \(e\) ，有 \(c\left( {G/e}\right)  = c\left( G\right)\) 。
+\end{tcolorbox}
+
+b) Let \(G\) be an acyclic graph, and let \(e \in  E\) .
+
+\begin{tcolorbox}
+b) 设 \(G\) 为无环图，且令 \(e \in  E\) 。
+\end{tcolorbox}
+
+i) Show that \(G/e\) is acyclic.
+
+\begin{tcolorbox}
+i) 证明 \(G/e\) 是无环图。
+\end{tcolorbox}
+
+ii) Deduce that \(m = n - c\) .
+
+\begin{tcolorbox}
+ii) 由此推导出 \(m = n - c\) 。
+\end{tcolorbox}
+
+\begin{center}
+\includegraphics[width=0.3\textwidth]{images/bo_d2kros3ef24c73b1929g_60_571_530_393_52_0.jpg}
+\end{center}
+\hspace*{3em} 
+
+\end{comment}
+
+\section{Decompositions and Coverings分解与覆盖}
+
+\subsection{Decompositions分解}
+
+\begin{definition}{Decompositions分解}
+A \textbf{decomposition} of a graph \(G\) is a family \(\mathcal{F}\) of \textbf{edge-disjoint} subgraphs of \(G\) such that
+
+\begin{tcolorbox}
+图 \(G\) 的分解是指其边互不相交的子图族 \(\mathcal{F}\) ，满足
+\end{tcolorbox}
+
+\[
+{ \cup  }_{F \in  \mathcal{F}}E\left( F\right)  = E\left( G\right)  \tag{2.2}
+\]
+
+If the family \(\mathcal{F}\) consists entirely of paths or entirely of cycles, we call \(\mathcal{F}\) a path decomposition or cycle decomposition of \(G\) .
+
+\begin{tcolorbox}
+若该子图族 \(\mathcal{F}\) 完全由路径或完全由圈构成，则称 \(\mathcal{F}\) 为图 \(G\) 的路径分解或圈分解。
+\end{tcolorbox}
+
+\end{definition}
+Every loopless graph has a trivial path decomposition, into paths of length one. On the other hand, not every graph has a cycle decomposition. Observe that if a graph has a cycle decomposition \(\mathcal{C}\) , the degree of each vertex is twice the number of cycles of \(\mathcal{C}\) to which it belongs, so is even. A graph in which each vertex has even degree is called an even graph. Thus, a graph which admits a cycle decomposition is necessarily even. Conversely, as was shown by Veblen (1912/13), every even graph admits a cycle decomposition.
+
+\begin{tcolorbox}
+每个无环图都存在平凡的路径分解，即分解为长度为1的路径。反之，并非所有图都存在圈分解。注意到若图具有圈分解 \(\mathcal{C}\) ，则每个顶点的度数等于其所属圈数的两倍，故必为偶数。各顶点度数均为偶数的图称为偶图。因此，允许圈分解的图必为偶图。反之，如Veblen(1912/13)所证，每个偶图都允许圈分解。
+\end{tcolorbox}
+
+\begin{theorem}{VEBLEN's THEOREM维布伦定理}
+A graph admits a \textbf{cycle decomposition} if and only if it is \textbf{even}.
+\end{theorem}
+
+\begin{tcolorbox}
+图允许圈分解当且仅当其为偶图。
+\end{tcolorbox}
+
+\begin{proof}
+We have already shown that the condition of evenness is necessary. We establish the converse by induction on \(e\left( G\right)\) .
+\end{proof}
+
+
+\begin{tcolorbox}
+证明 必要性已证。现通过对 \(e\left( G\right)\) 的归纳证明充分性。
+\end{tcolorbox}
+
+Suppose that \(G\) is even. If \(G\) is empty, then \(E\left( G\right)\) is decomposed by the empty family of cycles. If not, consider the subgraph \(F\) of \(G\) induced by its vertices of positive degree. Because \(G\) is even, \(F\) also is even, so every vertex of \(F\) has degree two or more. By Theorem 2.1, \(F\) contains a cycle \(C\) . The subgraph \({G}^{\prime } \mathrel{\text{ := }} G \smallsetminus  E\left( C\right)\) is even, and has fewer edges than \(G\) . By induction, \({G}^{\prime }\) has a cycle decomposition \({\mathcal{C}}^{\prime }\) . Therefore \(G\) has the cycle decomposition \(\mathcal{C} \mathrel{\text{ := }} {\mathcal{C}}^{\prime } \cup  \{ C\}\) .
+
+\begin{tcolorbox}
+设 \(G\) 为偶图。若 \(G\) 为空图，则 \(E\left( G\right)\) 可由空圈族分解。否则，考虑由正度顶点导出的子图 \(F\) 。因 \(G\) 为偶图， \(F\) 亦然，故 \(F\) 各顶点度数至少为2。根据定理2.1， \(F\) 包含圈 \(C\) 。子图 \({G}^{\prime } \mathrel{\text{ := }} G \smallsetminus  E\left( C\right)\) 为偶图且边数少于 \(G\) 。由归纳假设， \({G}^{\prime }\) 存在圈分解 \({\mathcal{C}}^{\prime }\) 。因此 \(G\) 具有圈分解 \(\mathcal{C} \mathrel{\text{ := }} {\mathcal{C}}^{\prime } \cup  \{ C\}\) 。
+\end{tcolorbox}
+
+There is a corresponding version of Veblen's Theorem for digraphs (see Exercise 2.4.2). 
+
+\begin{tcolorbox}
+维布伦定理在有向图中存在对应版本(见习题2.4.2)。
+\end{tcolorbox}
+\subsection{Proof Technique: Linear Independence证明技巧:线性无关性
+}
+Algebraic techniques can occasionally be used to solve problems where combinatorial methods fail. Arguments involving the ranks of appropriately chosen matrices are particularly effective. Here, we illustrate this technique by giving a simple proof, due to Tverberg (1982), of a theorem of Graham and Pollak (1971) on decompositions of complete graphs into complete bipartite graphs. There are many ways in which a complete graph can be decomposed into complete bipartite graphs. For example, \({K}_{4}\) may be decomposed into six copies of \({K}_{2}\) , into three copies of \({K}_{1,2}\) , into the stars \({K}_{1,1},{K}_{1,2}\) , and \({K}_{1,3}\) , or into \({K}_{2,2}\) and two copies of \({K}_{2}\) . What Graham and Pollak showed is that, no matter how \({K}_{n}\) is decomposed into complete bipartite graphs, there must be at least \(n - 1\) of them in the decomposition. Observe that this bound can always be achieved, for instance by decomposing \({K}_{n}\) into the stars \({K}_{1,k},1 \leq  k \leq  n - 1\) . 
+
+\begin{theorem}
+ Let \(\mathcal{F} \mathrel{\text{ := }} \left\{  {{F}_{1},{F}_{2},\ldots ,{F}_{k}}\right\}\) be a decomposition of \({K}_{n}\) into complete bipartite graphs. Then \(k \geq  n - 1\) .
+\end{theorem}
+
+\begin{tcolorbox}
+当组合方法失效时，代数技巧有时能解决问题。涉及特定矩阵秩的论证尤为有效。此处我们通过Tverberg(1982)对Graham-Pollak(1971)定理的简洁证明来展示该技巧，该定理关于完全图分解为完全二部图。完全图分解为完全二部图的方式众多，例如 \({K}_{4}\) 可分解为六个 \({K}_{2}\) 副本、三个 \({K}_{1,2}\) 副本、星图 \({K}_{1,1},{K}_{1,2}\) 与 \({K}_{1,3}\) ，或 \({K}_{2,2}\) 加两个 \({K}_{2}\) 副本。Graham与Pollak证明了:无论 \({K}_{n}\) 如何分解为完全二部图，分解项数至少为 \(n - 1\) 。注意该下界总能实现，例如将 \({K}_{n}\) 分解为星图 \({K}_{1,k},1 \leq  k \leq  n - 1\) 。定理2.8 设 \(\mathcal{F} \mathrel{\text{ := }} \left\{  {{F}_{1},{F}_{2},\ldots ,{F}_{k}}\right\}\) 为 \({K}_{n}\) 的完全二部图分解，则 \(k \geq  n - 1\) 。
+\end{tcolorbox}
+
+\begin{proof}
+Let \(V \mathrel{\text{ := }} V\left( {K}_{n}\right)\) and let \({F}_{i}\) have bipartition \(\left( {{X}_{i},{Y}_{i}}\right) ,1 \leq  i \leq  k\) . Consider the following system of \(k + 1\) homogeneous linear equations in the variables \({x}_{v},v \in  V\) :
+\end{proof}
+
+
+\begin{tcolorbox}
+证明 设 \(V \mathrel{\text{ := }} V\left( {K}_{n}\right)\) 且令 \({F}_{i}\) 具有二分划 \(\left( {{X}_{i},{Y}_{i}}\right) ,1 \leq  i \leq  k\) 。考虑以下关于变量 \({x}_{v},v \in  V\) 的 \(k + 1\) 个齐次线性方程组:
+\end{tcolorbox}
+
+\[
+\mathop{\sum }\limits_{{v \in  V}}{x}_{v} = 0,\;\mathop{\sum }\limits_{{v \in  {X}_{i}}}{x}_{v} = 0,\;1 \leq  i \leq  k
+\]
+
+Suppose that \(k < n - 1\) . Then this system, consisting of fewer than \(n\) equations in \(n\) variables, has a solution \({x}_{v} = {c}_{v},v \in  V\) , with \({c}_{v} \neq  0\) for at least one
+
+\begin{tcolorbox}
+假设 \(k < n - 1\) 。则该方程组由少于 \(n\) 个方程构成，含有 \(n\) 个变量，必存在解 \({x}_{v} = {c}_{v},v \in  V\) ，其中至少有一个 \({c}_{v} \neq  0\)
+\end{tcolorbox}
+
+\(v \in  V\) . Thus
+
+\begin{tcolorbox}
+\(v \in  V\) 。因此
+\end{tcolorbox}
+
+\[
+\mathop{\sum }\limits_{{v \in  V}}{c}_{v} = 0\text{ and }\mathop{\sum }\limits_{{v \in  {X}_{i}}}{c}_{v} = 0,\;1 \leq  i \leq  k
+\]
+
+Because \(\mathcal{F}\) is a decomposition of \({K}_{n}\) ,
+
+\begin{tcolorbox}
+由于 \(\mathcal{F}\) 是 \({K}_{n}\) 的分解，
+\end{tcolorbox}
+
+\[
+\mathop{\sum }\limits_{{{vw} \in  E}}{c}_{v}{c}_{w} = \mathop{\sum }\limits_{{i = 1}}^{k}\left( {\mathop{\sum }\limits_{{v \in  {X}_{i}}}{c}_{v}}\right) \left( {\mathop{\sum }\limits_{{w \in  {Y}_{i}}}{c}_{w}}\right)
+\]
+
+Therefore
+
+\begin{tcolorbox}
+故
+\end{tcolorbox}
+
+\[
+0 = {\left( \mathop{\sum }\limits_{{v \in  V}}{c}_{v}\right) }^{2} = \mathop{\sum }\limits_{{v \in  V}}{c}_{v}^{2} + 2\mathop{\sum }\limits_{{i = 1}}^{k}\left( {\mathop{\sum }\limits_{{v \in  {X}_{i}}}{c}_{v}}\right) \left( {\mathop{\sum }\limits_{{w \in  {Y}_{i}}}{c}_{w}}\right)  = \mathop{\sum }\limits_{{v \in  V}}{c}_{v}^{2} > 0
+\]
+
+a contradiction. We conclude that \(k \geq  n - 1\) .
+
+\begin{tcolorbox}
+矛盾。由此可得 \(k \geq  n - 1\) 。
+\end{tcolorbox}
+
+Further proofs based on linear independence arguments are outlined in Exercises 2.4.9 and 14.2.15.
+
+\begin{tcolorbox}
+基于线性无关论证的进一步证明详见习题2.4.9和14.2.15。
+\end{tcolorbox}
+
+\subsection{Coverings覆盖}
+
+We now define the related concept of a covering. A covering or cover of a graph \(G\) is a family \(\mathcal{F}\) of subgraphs of \(G\) , not necessarily edge-disjoint, satisfying (2.2). A covering is uniform if it covers each edge of \(G\) the same number of times; when this number is \(k\) , the covering is called a \(k\) -cover. A 1-cover is thus simply a decomposition. A 2-cover is usually called a double cover. If the family \(\mathcal{F}\) consists entirely of paths or entirely of cycles, the covering is referred to as a path covering or cycle covering. Every graph which admits a cycle covering also admits a uniform cycle covering (Exercise 3.5.7).
+
+\begin{tcolorbox}
+现定义相关的覆盖概念。图 \(G\) 的覆盖(cover)是指满足条件(2.2)的 \(G\) 子图族 \(\mathcal{F}\) ，这些子图不必边不交。若覆盖中每条边被覆盖次数相同，则称为均匀覆盖；当覆盖次数为 \(k\) 时，称作 \(k\) -覆盖。1-覆盖即为分解，2-覆盖通常称为双覆盖。若子图族 \(\mathcal{F}\) 全由路径或全由圈组成，则分别称为路径覆盖或圈覆盖。每个允许圈覆盖的图也允许均匀圈覆盖(习题3.5.7)。
+\end{tcolorbox}
+
+The notions of decomposition and covering crop up frequently in the study of graphs. In Section 3.5, we discuss a famous unsolved problem concerning cycle coverings, the Cycle Double Cover Conjecture. The concept of covering is also useful in the study of another celebrated unsolved problem, the Reconstruction Conjecture (see Section 2.7, in particular Exercise 2.7.11).
+
+\begin{tcolorbox}
+分解与覆盖的概念在图论研究中频繁出现。第3.5节将讨论关于圈覆盖的著名未解决问题——圈双覆盖猜想。覆盖概念对研究另一个著名未解决问题"重构猜想"也具重要意义(参见第2.7节，特别是习题2.7.11)。
+\end{tcolorbox}
+
+\section*{Exercises}
+
+\begin{comment}
+    
+
+
+2.4.1 Let \(e\) be an edge of an even graph \(G\) . Show that \(G/e\) is even.
+
+\begin{tcolorbox}
+2.4.1 设 \(e\) 是偶图 \(G\) 的一条边。证明 \(G/e\) 为偶数。
+\end{tcolorbox}
+
+\section*{*2.4.2 Even Directed Graph}
+
+\begin{tcolorbox}
+\section*{*2.4.2 偶有向图}
+\end{tcolorbox}
+
+A digraph \(D\) is even if \({d}^{ - }\left( v\right)  = {d}^{ + }\left( v\right)\) for each vertex \(v \in  V\) . Prove the following directed version of Veblen's Theorem (2.7): A directed graph admits a decomposition into directed cycles if and only if it is even.
+
+\begin{tcolorbox}
+若有向图 \(D\) 满足对每个顶点 \(v \in  V\) 都有 \({d}^{ - }\left( v\right)  = {d}^{ + }\left( v\right)\) ，则称其为偶有向图。证明以下有向图版本的Veblen定理(2.7):有向图可分解为有向圈当且仅当其为偶有向图。
+\end{tcolorbox}
+
+2.4.3 Find a decomposition of \({K}_{13}\) into three copies of the circulant \(\mathrm{{CG}}\left( {{\mathbb{Z}}_{13},\{ 1, - 1}\right.\) , \(5, - 5\} )\) .
+
+\begin{tcolorbox}
+2.4.3 将 \({K}_{13}\) 分解为三个循环图 \(\mathrm{{CG}}\left( {{\mathbb{Z}}_{13},\{ 1, - 1}\right.\) 的副本，其中 \(5, - 5\} )\) 。
+\end{tcolorbox}
+
+\[
+\text{ \_\_\_\_\_22\_\_\_\_\_ }
+\]
+
+\section*{2.4.4}
+
+a) Show that \({K}_{n}\) can be decomposed into copies of \({K}_{p}\) only if \(n - 1\) is divisible by \(p - 1\) and \(n\left( {n - 1}\right)\) is divisible by \(p\left( {p - 1}\right)\) . For which integers \(n\) do these two conditions hold when \(p\) is a prime?
+
+\begin{tcolorbox}
+a) 证明 \({K}_{n}\) 能分解为 \({K}_{p}\) 的副本仅当 \(n - 1\) 可被 \(p - 1\) 整除且 \(n\left( {n - 1}\right)\) 可被 \(p\left( {p - 1}\right)\) 整除。当 \(p\) 为素数时，哪些整数 \(n\) 能满足这两个条件？
+\end{tcolorbox}
+
+b) For \(k\) a prime power, describe a decomposition of \({K}_{{k}^{2} + k + 1}\) into copies of \({K}_{k + 1}\) , based on a finite projective plane of order \(k\) .
+
+\begin{tcolorbox}
+b) 对于 \(k\) 为素数幂的情况，基于一个 \(k\) 阶有限射影平面，描述将 \({K}_{{k}^{2} + k + 1}\) 分解为 \({K}_{k + 1}\) 副本的方法。
+\end{tcolorbox}
+
+2.4.5 Let \(n\) be a positive integer.
+
+\begin{tcolorbox}
+2.4.5 设 \(n\) 为一个正整数。
+\end{tcolorbox}
+
+a) Describe a decomposition of \({K}_{{2n} + 1}\) into Hamilton cycles.
+
+\begin{tcolorbox}
+a) 描述将 \({K}_{{2n} + 1}\) 分解为哈密顿圈的过程。
+\end{tcolorbox}
+
+b) Deduce that \({K}_{2n}\) admits a decomposition into Hamilton paths.
+
+\begin{tcolorbox}
+b) 推导出 \({K}_{2n}\) 可分解为哈密顿路径的结论。
+\end{tcolorbox}
+
+\(\star  \mathbf{{2.4}.6}\) Consider the graph obtained from the Petersen graph by replacing each of the five edges in a 1-factor by two parallel edges, as shown in Figure 2.7. Show that every cycle decomposition of this 4-regular graph includes a 2-cycle.
+
+\begin{tcolorbox}
+\(\star  \mathbf{{2.4}.6}\) 考虑通过将彼得森图(Petersen graph)中1-因子的五条边各替换为两条平行边得到的图，如图2.7所示。证明这个4-正则图的每个圈分解都包含一个2-圈。
+\end{tcolorbox}
+
+\begin{center}
+\includegraphics[width=0.3\textwidth]{images/bo_d2kros3ef24c73b1929g_63_601_177_330_317_0.jpg}
+\end{center}
+\hspace*{3em} 
+
+Fig. 2.7. The Petersen graph with a doubled 1-factor
+
+\begin{tcolorbox}
+图2.7. 1-因子边加倍的彼得森图
+\end{tcolorbox}
+
+\section*{2.4.7 Let \(G\) be a connected graph with an even number of edges.}
+
+\begin{tcolorbox}
+\section*{2.4.7 设 \(G\) 为具有偶数条边的连通图。}
+\end{tcolorbox}
+
+a) Show that \(G\) can be oriented so that the outdegree of each vertex is even.
+
+\begin{tcolorbox}
+a) 证明 \(G\) 可定向化使得每个顶点的出度为偶数。
+\end{tcolorbox}
+
+b) Deduce that \(G\) admits a decomposition into paths of length two.
+
+\begin{tcolorbox}
+b) 推导出 \(G\) 可分解为长度为2的路径。
+\end{tcolorbox}
+
+2.4.8 Show that every loopless digraph admits a decomposition into two acyclic digraphs.
+
+\begin{tcolorbox}
+2.4.8 证明每个无环有向图可分解为两个无环有向子图。
+\end{tcolorbox}
+
+2.4.9 Give an alternative proof of the de Bruijn-Erdős Theorem (see Exercise 1.3.15b) by proceeding as follows. Let \(\mathbf{M}\) be the incidence matrix of a geometric configuration(P, L)which has at least two lines and in which any two points lie on exactly one line.
+
+\begin{tcolorbox}
+2.4.9 通过以下步骤给出德布鲁因-厄尔多斯定理(见习题1.3.15b)的替代证明:设 \(\mathbf{M}\) 为几何配置(P, L)的关联矩阵，该配置至少含两条直线且任意两点恰位于一条直线上。
+\end{tcolorbox}
+
+a) Show that the columns of \(\mathbf{M}\) span \({\mathbb{R}}^{n}\) , where \(n \mathrel{\text{ := }} \left| P\right|\) .
+
+\begin{tcolorbox}
+a) 证明 \(\mathbf{M}\) 的列张成 \({\mathbb{R}}^{n}\) 空间，其中 \(n \mathrel{\text{ := }} \left| P\right|\) 。
+\end{tcolorbox}
+
+b) Deduce that \(\mathbf{M}\) has rank \(n\) .
+
+\begin{tcolorbox}
+b) 推导出 \(\mathbf{M}\) 的秩为 \(n\) 。
+\end{tcolorbox}
+
+c) Conclude that \(\left| \mathcal{L}\right|  \geq  \left| P\right|\) .
+
+\begin{tcolorbox}
+c) 最终得出 \(\left| \mathcal{L}\right|  \geq  \left| P\right|\) 。
+\end{tcolorbox}
+\end{comment}
+\section{Edge Cuts and Bonds边割与键}
+
+\subsection{Edge Cuts边割}
+
+Let \(X\) and \(Y\) be sets of vertices (not necessarily disjoint) of a graph \(G = \left( {V,E}\right)\) . We denote by \(E\left\lbrack  {X,Y}\right\rbrack\) the set of edges of \(G\) with one end in \(X\) and the other end in \(Y\) , and by \(e\left( {X,Y}\right)\) their number. If \(Y = X\) , we simply write \(E\left( X\right)\) and \(e\left( X\right)\) for \(E\left\lbrack  {X,X}\right\rbrack\) and \(e\left( {X,X}\right)\) , respectively. When \(Y = V \smallsetminus  X\) , the set \(E\left\lbrack  {X,Y}\right\rbrack\) is called the edge cut of \(G\) associated with \(X\) , or the coboundary of \(X\) , and is denoted by \(\partial \left( X\right)\) ; note that \(\partial \left( X\right)  = \partial \left( Y\right)\) in this case, and that \(\partial \left( V\right)  = \varnothing\) . In this notation, a graph \(G = \left( {V,E}\right)\) is bipartite if \(\partial \left( X\right)  = E\) for some subset \(X\) of \(V\) , and is connected if \(\partial \left( X\right)  \neq  \varnothing\) for every nonempty proper subset \(X\) of \(V\) . The edge cuts of a graph are illustrated in Figure 2.8.
+
+\begin{tcolorbox}
+设 \(X\) 和 \(Y\) 为图 \(G = \left( {V,E}\right)\) 的顶点集(不必互斥)。用 \(E\left\lbrack  {X,Y}\right\rbrack\) 表示 \(G\) 中一端在 \(X\) 另一端在 \(Y\) 的边集， \(e\left( {X,Y}\right)\) 表示其数量。若 \(Y = X\) ，则简记 \(E\left( X\right)\) 和 \(e\left( X\right)\) 分别替代 \(E\left\lbrack  {X,X}\right\rbrack\) 和 \(e\left( {X,X}\right)\) 。当 \(Y = V \smallsetminus  X\) 时，集合 \(E\left\lbrack  {X,Y}\right\rbrack\) 称为 \(G\) 关于 \(X\) 的边割(或称 \(X\) 的余边界)，记作 \(\partial \left( X\right)\) ；注意此时 \(\partial \left( X\right)  = \partial \left( Y\right)\) ，且 \(\partial \left( V\right)  = \varnothing\) 。按此记号，图 \(G = \left( {V,E}\right)\) 是二部图当且仅当 \(\partial \left( X\right)  = E\) 对 \(V\) 的某子集 \(X\) 成立，是连通图当且仅当 \(\partial \left( X\right)  \neq  \varnothing\) 对 \(V\) 的所有非空真子集 \(X\) 成立。图2.8展示了图的边割示例。
+\end{tcolorbox}
+
+An edge cut \(\partial \left( v\right)\) associated with a single vertex \(v\) is a trivial edge cut; this is simply the set of all links incident with \(v\) . If there are no loops incident with \(v\) , it follows that \(\left| {\partial \left( v\right) }\right|  = d\left( v\right)\) . Accordingly, in the case of loopless graphs, we refer to \(\left| {\partial \left( X\right) }\right|\) as the degree of \(X\) and denote it by \(d\left( X\right)\) .
+
+\begin{tcolorbox}
+与单个顶点 \(v\) 关联的边割 \(\partial \left( v\right)\) 称为平凡边割，即所有与 \(v\) 关联的链边集合。若 \(v\) 无自环边，则有 \(\left| {\partial \left( v\right) }\right|  = d\left( v\right)\) 。因此对于无环图，我们称 \(\left| {\partial \left( X\right) }\right|\) 为 \(X\) 的度，记作 \(d\left( X\right)\) 。
+\end{tcolorbox}
+
+\begin{center}
+\includegraphics[width=1.0\textwidth]{images/bo_d2kros3ef24c73b1929g_64_162_172_1217_572_0.jpg}
+\end{center}
+\hspace*{3em} 
+
+Fig. 2.8. The edge cuts of a graph
+
+\begin{tcolorbox}
+图2.8 图的边割集
+\end{tcolorbox}
+
+The following theorem is a natural generalization of Theorem 1.1, the latter theorem being simply the case where \(X = V\) . Its proof is based on the technique of counting in two ways, and is left as an exercise (2.5.1a).
+
+\begin{tcolorbox}
+下述定理是定理1.1的自然推广，当 \(X = V\) 时即退化为原定理。其证明基于双重计数技术，留作练习(2.5.1a)。
+\end{tcolorbox}
+
+\begin{theorem}
+For any graph \(G\) and any subset \(X\) of \(V\) ,
+\[
+\left| {\partial \left( X\right) }\right|  = \mathop{\sum }\limits_{{v \in  X}}d\left( v\right)  - {2e}\left( X\right)
+\]
+
+Veblen's Theorem (2.7) characterizes even graphs in terms of cycles. Even graphs may also be characterized in terms of edge cuts, as follows.
+\end{theorem}
+
+
+\begin{tcolorbox}
+定理2.9 对于任意图 \(G\) 及其顶点子集 \(X\) ，有
+\[
+\left| {\partial \left( X\right) }\right|  = \mathop{\sum }\limits_{{v \in  X}}d\left( v\right)  - {2e}\left( X\right)
+\]
+维布伦定理(2.7)通过环结构刻画了偶图。偶图亦可借助边割集表征如下。
+\end{tcolorbox}
+
+\begin{theorem}
+A graph \(G\) is even if and only if \(\left| {\partial \left( X\right) }\right|\) is even for every subset \(X\) of \(V\) .
+\end{theorem}
+
+
+\begin{tcolorbox}
+定理2.10 图 \(G\) 是偶图的充要条件是:对 \(V\) 的任意子集 \(X\) ，其边割集 \(\left| {\partial \left( X\right) }\right|\) 均为偶数集。
+\end{tcolorbox}
+
+\begin{proof}
+Suppose that \(\left| {\partial \left( X\right) }\right|\) is even for every subset \(X\) of \(V\) . Then, in particular, \(\left| {\partial \left( v\right) }\right|\) is even for every vertex \(v\) . But, as noted above, \(\partial \left( v\right)\) is just the set of all links incident with \(v\) . Because loops contribute two to the degree, it follows that all degrees are even. Conversely, if \(G\) is even, then Theorem 2.9 implies that all edge cuts are of even cardinality.
+\end{proof}
+
+
+\begin{tcolorbox}
+证明 假设对 \(V\) 的任意子集 \(X\) ， \(\left| {\partial \left( X\right) }\right|\) 均为偶数集。特别地，对任意顶点 \(v\) ， \(\left| {\partial \left( v\right) }\right|\) 也是偶数集。如前所述， \(\partial \left( v\right)\) 即与 \(v\) 关联的所有连边。由于自环对度数贡献为2，故所有顶点度数均为偶数。反之若 \(G\) 为偶图，由定理2.9可知所有边割集基数均为偶数。
+\end{tcolorbox}
+
+The operation of symmetric difference of spanning subgraphs was introduced in Section 2.1. The following propositions show how edge cuts behave with respect to symmetric difference.
+
+\begin{tcolorbox}
+生成子图的对称差运算已在2.1节引入。下列命题揭示了边割集在对称差运算下的性质。
+\end{tcolorbox}
+
+\begin{proposition}
+Let \(G\) be a graph, and let \(X\) and \(Y\) be subsets of \(V\) . Then
+\[
+\partial \left( X\right) \bigtriangleup \partial \left( Y\right)  = \partial \left( {X\bigtriangleup Y}\right)
+\]
+\end{proposition}
+
+
+\begin{tcolorbox}
+命题2.11 设 \(G\) 为图， \(X\) 和 \(Y\) 是 \(V\) 的子集，则有
+\[
+\partial \left( X\right) \bigtriangleup \partial \left( Y\right)  = \partial \left( {X\bigtriangleup Y}\right)
+\]
+\end{tcolorbox}
+
+
+
+\begin{proof}
+Consider the Venn diagram, shown in Figure 2.9, of the partition of \(V\)
+\[
+\left( {X \cap  Y,X \smallsetminus  Y,Y \smallsetminus  X,\bar{X} \cap  \bar{Y}}\right)
+\]
+determined by the partitions \(\left( {X,\bar{X}}\right)\) and \(\left( {Y,\bar{Y}}\right)\) , where \(\bar{X} \mathrel{\text{ := }} V \smallsetminus  X\) and \(\bar{Y} \mathrel{\text{ := }}\)  \(V \smallsetminus  Y\) . The edges of \(\partial \left( X\right) ,\partial \left( Y\right)\) , and \(\partial \left( {X\bigtriangleup Y}\right)\) between these four subsets of \(V\) are indicated schematically in Figure 2.10. It can be seen that \(\partial \left( X\right) \bigtriangleup \partial \left( Y\right)  =\)  \(\partial \left( {X\bigtriangleup Y}\right)\) .
+\end{proof}
+
+
+\begin{tcolorbox}
+证明 考察图2.9所示维恩图，其中 \(V\) 被划分
+\[
+\left( {X \cap  Y,X \smallsetminus  Y,Y \smallsetminus  X,\bar{X} \cap  \bar{Y}}\right)
+\]
+
+为由分割 \(\left( {X,\bar{X}}\right)\) 与 \(\left( {Y,\bar{Y}}\right)\) 确定的区域，其中 \(\bar{X} \mathrel{\text{ := }} V \smallsetminus  X\) 且 \(\bar{Y} \mathrel{\text{ := }}\)  \(V \smallsetminus  Y\) 。图2.10示意了 \(\partial \left( X\right) ,\partial \left( Y\right)\) 的边及 \(V\) 这四个子集间 \(\partial \left( {X\bigtriangleup Y}\right)\) 的关联关系。可见 \(\partial \left( X\right) \bigtriangleup \partial \left( Y\right)  =\)  \(\partial \left( {X\bigtriangleup Y}\right)\) 。
+\end{tcolorbox}
+
+\begin{center}
+\includegraphics[width=0.3\textwidth]{images/bo_d2kros3ef24c73b1929g_65_599_567_334_331_0.jpg}
+\end{center}
+\hspace*{3em} 
+
+Fig. 2.9. Partition of \(V\) determined by the partitions \(\left( {X,\bar{X}}\right)\) and \(\left( {Y,\bar{Y}}\right)\)
+
+\begin{tcolorbox}
+图2.9 由分割 \(\left( {X,\bar{X}}\right)\) 和 \(\left( {Y,\bar{Y}}\right)\) 确定的 \(V\) 划分
+\end{tcolorbox}
+
+\begin{corollary}
+The symmetric difference of two edge cuts is an edge cut.
+\end{corollary}
+
+
+\begin{tcolorbox}
+推论2.12 两个边割集的对称差仍是边割集。
+\end{tcolorbox}
+
+We leave the proof of the second proposition to the reader (Exercise 2.5.1b).
+
+\begin{tcolorbox}
+第二个命题的证明留给读者(练习2.5.1b)。
+\end{tcolorbox}
+
+\begin{proposition}
+Let \({F}_{1}\) and \({F}_{2}\) be spanning subgraphs of a graph \(G\) , and let \(X\) be a subset of \(V\) . Then
+\[
+{\partial }_{{F}_{1}\bigtriangleup {F}_{2}}\left( X\right)  = {\partial }_{{F}_{1}}\left( X\right) \bigtriangleup {\partial }_{{F}_{2}}\left( X\right)
+\]
+\end{proposition}
+
+
+\begin{tcolorbox}
+命题2.13 设 \({F}_{1}\) 和 \({F}_{2}\) 是图 \(G\) 的生成子图， \(X\) 为 \(V\) 的子集，则有
+\end{tcolorbox}
+
+\[
+{\partial }_{{F}_{1}\bigtriangleup {F}_{2}}\left( X\right)  = {\partial }_{{F}_{1}}\left( X\right) \bigtriangleup {\partial }_{{F}_{2}}\left( X\right)
+\]
+
+
+
+
+
+\begin{center}
+\includegraphics[width=0.9\textwidth]{images/bo_d2kros3ef24c73b1929g_65_225_1502_1085_364_0.jpg}
+\end{center}
+\hspace*{3em} 
+
+Fig. 2.10. The symmetric difference of two cuts
+
+\begin{tcolorbox}
+图2.10 两个割集的对称差
+\end{tcolorbox}
+\subsection{Bonds键合集}
+
+A bond of a graph is a minimal nonempty edge cut, that is, a nonempty edge cut none of whose nonempty proper subsets is an edge cut. The bonds of the graph whose edge cuts are depicted in Figure 2.8 are shown in Figure 2.11.
+
+\begin{tcolorbox}
+图的键(bond)是指极小的非空边割集，即不存在任何非空真子集仍为边割集的非空边割集。图2.11展示了图2.8中边割集所对应的键。
+\end{tcolorbox}
+
+The following two theorems illuminate the relationship between edge cuts and bonds. The first can be deduced from Proposition 2.11 (Exercise 2.5.1c). The second provides a convenient way to check when an edge cut is in fact a bond.
+
+\begin{tcolorbox}
+以下两个定理阐明了边割集与键之间的关系。第一个定理可由命题2.11推出(习题2.5.1c)。第二个定理提供了一种便捷方法来验证边割集是否为键。
+\end{tcolorbox}
+
+\begin{theorem}
+A set of edges of a graph is an edge cut if and only if it is a disjoint union of bonds.
+\end{theorem}
+
+
+\begin{tcolorbox}
+定理2.14 图的边集是边割集当且仅当它是若干键的不交并。
+\end{tcolorbox}
+
+\begin{theorem}
+In a connected graph \(G\) , a nonempty edge cut \(\partial \left( X\right)\) is a bond if and only if both \(G\left\lbrack  X\right\rbrack\) and \(G\left\lbrack  {V \smallsetminus  X}\right\rbrack\) are connected.
+\end{theorem}
+
+
+\begin{tcolorbox}
+定理2.15 在连通图 \(G\) 中，非空边割集 \(\partial \left( X\right)\) 是键当且仅当 \(G\left\lbrack  X\right\rbrack\) 和 \(G\left\lbrack  {V \smallsetminus  X}\right\rbrack\) 都连通。
+\end{tcolorbox}
+
+\begin{proof}
+Suppose, first, that \(\partial \left( X\right)\) is a bond, and let \(Y\) be a nonempty proper subset of \(X\) . Because \(G\) is connected, both \(\partial \left( Y\right)\) and \(\partial \left( {X \smallsetminus  Y}\right)\) are nonempty. It follows that \(E\left\lbrack  {Y,X \smallsetminus  Y}\right\rbrack\) is nonempty, for otherwise \(\partial \left( Y\right)\) would be a nonempty proper subset of \(\partial \left( X\right)\) , contradicting the supposition that \(\partial \left( X\right)\) is a bond. We conclude that \(G\left\lbrack  X\right\rbrack\) is connected. Likewise, \(G\left\lbrack  {V \smallsetminus  X}\right\rbrack\) is connected.
+\end{proof}
+
+
+\begin{tcolorbox}
+证明 首先假设 \(\partial \left( X\right)\) 是键，令 \(Y\) 为 \(X\) 的非空真子集。由于 \(G\) 连通， \(\partial \left( Y\right)\) 和 \(\partial \left( {X \smallsetminus  Y}\right)\) 均非空。由此可推得 \(E\left\lbrack  {Y,X \smallsetminus  Y}\right\rbrack\) 非空，否则 \(\partial \left( Y\right)\) 将成为 \(\partial \left( X\right)\) 的非空真子集，这与 \(\partial \left( X\right)\) 是键的假设矛盾。故 \(G\left\lbrack  X\right\rbrack\) 连通。同理， \(G\left\lbrack  {V \smallsetminus  X}\right\rbrack\) 也连通。
+\end{tcolorbox}
+
+Conversely, suppose that \(\partial \left( X\right)\) is not a bond. Then there is a nonempty proper subset \(Y\) of \(V\) such that \(X \cap  Y \neq  \varnothing\) and \(\partial \left( Y\right)  \subset  \partial \left( X\right)\) . But this implies (see Figure 2.10) that \(E\left\lbrack  {X \cap  Y,X \smallsetminus  Y}\right\rbrack   = E\left\lbrack  {Y \smallsetminus  X,\bar{X} \cap  \bar{Y}}\right\rbrack   = \varnothing\) . Thus \(G\left\lbrack  X\right\rbrack\) is not connected if \(X \smallsetminus  Y \neq  \varnothing\) . On the other hand, if \(X \smallsetminus  Y = \varnothing\) , then \(\varnothing  \subset  Y \smallsetminus  X \subset  V \smallsetminus  X\) , and \(G\left\lbrack  {V \smallsetminus  X}\right\rbrack\) is not connected.
+
+\begin{tcolorbox}
+反之，假设 \(\partial \left( X\right)\) 不是键。则存在 \(V\) 的非空真子集 \(Y\) 使得 \(X \cap  Y \neq  \varnothing\) 且 \(\partial \left( Y\right)  \subset  \partial \left( X\right)\) 。但这意味着(见图2.10) \(E\left\lbrack  {X \cap  Y,X \smallsetminus  Y}\right\rbrack   = E\left\lbrack  {Y \smallsetminus  X,\bar{X} \cap  \bar{Y}}\right\rbrack   = \varnothing\) 。因此当 \(X \smallsetminus  Y \neq  \varnothing\) 时， \(G\left\lbrack  X\right\rbrack\) 不连通。另一方面，若 \(X \smallsetminus  Y = \varnothing\) ，则 \(\varnothing  \subset  Y \smallsetminus  X \subset  V \smallsetminus  X\) ，此时 \(G\left\lbrack  {V \smallsetminus  X}\right\rbrack\) 不连通。
+\end{tcolorbox}
+
+\subsection{CUTS IN DIRECTED GRAPHS有向图的割集}
+
+
+If \(X\) and \(Y\) are sets of vertices (not necessarily disjoint) of a digraph \(D = \left( {V,A}\right)\) , we denote the set of arcs of \(D\) whose tails lie in \(X\) and whose heads lie in \(Y\) by \(A\left( {X,Y}\right)\) , and their number by \(a\left( {X,Y}\right)\) . This set of arcs is denoted by \(A\left( X\right)\) when \(Y = X\) , and their number by \(a\left( X\right)\) . When \(Y = V \smallsetminus  X\) , the set \(A\left( {X,Y}\right)\) is called the outcut of \(D\) associated with \(X\) , and denoted by \({\partial }^{ + }\left( X\right)\) . Analogously, the set \(A\left( {Y,X}\right)\) is called the incut of \(D\) associated with \(X\) , and denoted by \({\partial }^{ - }\left( X\right)\) . Observe that \({\partial }^{ + }\left( X\right)  = {\partial }^{ - }\left( {V \smallsetminus  X}\right)\) . Note, also, that \(\partial \left( X\right)  = {\partial }^{ + }\left( X\right)  \cup  {\partial }^{ - }\left( X\right)\) . In the case of loopless digraphs, we refer to \(\left| {{\partial }^{ + }\left( X\right) }\right|\) and \(\left| {{\partial }^{ - }\left( X\right) }\right|\) as the outdegree and indegree of \(X\) , and denote these quantities by \({d}^{ + }\left( X\right)\) and \({d}^{ - }\left( X\right)\) , respectively.
+
+\begin{tcolorbox}
+若 \(X\) 和 \(Y\) 是有向图 \(D = \left( {V,A}\right)\) 的顶点集(不必互斥)，我们用 \(A\left( {X,Y}\right)\) 表示尾在 \(X\) 而头在 \(Y\) 的 \(D\) 的弧集，其数量记为 \(a\left( {X,Y}\right)\) 。当 \(Y = X\) 时，该弧集记作 \(A\left( X\right)\) ，其数量记作 \(a\left( X\right)\) 。当 \(Y = V \smallsetminus  X\) 时，集合 \(A\left( {X,Y}\right)\) 称为 \(D\) 关于 \(X\) 的外割集，记作 \({\partial }^{ + }\left( X\right)\) ；类似地，集合 \(A\left( {Y,X}\right)\) 称为 \(D\) 关于 \(X\) 的内割集，记作 \({\partial }^{ - }\left( X\right)\) 。注意 \({\partial }^{ + }\left( X\right)  = {\partial }^{ - }\left( {V \smallsetminus  X}\right)\) 。另需注意 \(\partial \left( X\right)  = {\partial }^{ + }\left( X\right)  \cup  {\partial }^{ - }\left( X\right)\) 。对于无环有向图，我们将 \(\left| {{\partial }^{ + }\left( X\right) }\right|\) 和 \(\left| {{\partial }^{ - }\left( X\right) }\right|\) 分别称为 \(X\) 的出度和入度，并记作 \({d}^{ + }\left( X\right)\) 和 \({d}^{ - }\left( X\right)\) 。
+\end{tcolorbox}
+
+\begin{center}
+\includegraphics[width=1.0\textwidth]{images/bo_d2kros3ef24c73b1929g_66_163_1722_1214_249_0.jpg}
+\end{center}
+\hspace*{3em} 
+
+Fig. 2.11. The bonds of a graph
+
+\begin{tcolorbox}
+图2.11 图的键合关系
+\end{tcolorbox}
+
+A digraph \(D\) is called strongly connected or strong if \({\partial }^{ + }\left( X\right)  \neq  \varnothing\) for every nonempty proper subset \(X\) of \(V\) (and thus \({\partial }^{ - }\left( X\right)  \neq  \varnothing\) for every nonempty proper subset \(X\) of \(V\) , too).
+
+\begin{tcolorbox}
+若有向图 \(D\) 满足对 \(V\) 的每个非空真子集 \(X\) 都有 \({\partial }^{ + }\left( X\right)  \neq  \varnothing\) (因而对 \(V\) 的每个非空真子集 \(X\) 也都有 \({\partial }^{ - }\left( X\right)  \neq  \varnothing\) )，则称其为强连通的或强图。
+\end{tcolorbox}
+
+\section*{Exercises}
+
+\begin{comment}
+    
+
+
+\section*{\(\star  \mathbf{{2.5.1}}\)}
+
+a) Prove Theorem 2.9.
+
+\begin{tcolorbox}
+a) 证明定理2.9。
+\end{tcolorbox}
+
+b) Prove Proposition 2.13.
+
+\begin{tcolorbox}
+b) 证明命题2.13。
+\end{tcolorbox}
+
+c) Deduce Theorem 2.14 from Proposition 2.11.
+
+\begin{tcolorbox}
+c) 从命题2.11推导定理2.14。
+\end{tcolorbox}
+
+\(\star  \mathbf{{2.5}.2}\) Let \(D\) be a digraph, and let \(X\) be a subset of \(V\) .
+
+\begin{tcolorbox}
+\(\star  \mathbf{{2.5}.2}\) 设 \(D\) 为有向图， \(X\) 是 \(V\) 的子集。
+\end{tcolorbox}
+
+a) Show that \(\left| {{\partial }^{ + }\left( X\right) }\right|  = \mathop{\sum }\limits_{{v \in  X}}{d}^{ + }\left( v\right)  - a\left( X\right)\) .
+
+\begin{tcolorbox}
+a) 证明 \(\left| {{\partial }^{ + }\left( X\right) }\right|  = \mathop{\sum }\limits_{{v \in  X}}{d}^{ + }\left( v\right)  - a\left( X\right)\) 。
+\end{tcolorbox}
+
+b) Suppose that \(D\) is even. Using the Principle of Directional Duality, deduce that \(\left| {{\partial }^{ + }\left( X\right) }\right|  = \left| {{\partial }^{ - }\left( X\right) }\right|\) .
+
+\begin{tcolorbox}
+b) 假设 \(D\) 为偶数。运用方向对偶原理，推导 \(\left| {{\partial }^{ + }\left( X\right) }\right|  = \left| {{\partial }^{ - }\left( X\right) }\right|\) 。
+\end{tcolorbox}
+
+c) Deduce from (b) that every connected even digraph is strongly connected.
+
+\begin{tcolorbox}
+c) 由(b)推导:每个连通的偶数有向图都是强连通的。
+\end{tcolorbox}
+
+2.5.3 Let \(G\) be a graph, and let \(X\) and \(Y\) be subsets of \(V\) . Show that \(\partial \left( {X \cup  Y}\right) \bigtriangleup\)  \(\partial \left( {X \cap  Y}\right)  = \partial \left( {X\bigtriangleup Y}\right)\) .
+
+\begin{tcolorbox}
+2.5.3 设 \(G\) 为图， \(X\) 和 \(Y\) 是 \(V\) 的子集。证明 \(\partial \left( {X \cup  Y}\right) \bigtriangleup\)  \(\partial \left( {X \cap  Y}\right)  = \partial \left( {X\bigtriangleup Y}\right)\) 。
+\end{tcolorbox}
+
+\(\star  \mathbf{{2.5}.4}\) Let \(G\) be a loopless graph, and let \(X\) and \(Y\) be subsets of \(V\) .
+
+\begin{tcolorbox}
+\(\star  \mathbf{{2.5}.4}\) 设 \(G\) 为无环图， \(X\) 和 \(Y\) 是 \(V\) 的子集。
+\end{tcolorbox}
+
+a) Show that:
+
+\begin{tcolorbox}
+a) 证明:
+\end{tcolorbox}
+
+\[
+d\left( X\right)  + d\left( Y\right)  = d\left( {X \cup  Y}\right)  + d\left( {X \cap  Y}\right)  + {2e}\left( {X \smallsetminus  Y,Y \smallsetminus  X}\right)
+\]
+
+b) Deduce the following submodular inequality for degrees of sets of vertices.
+
+\begin{tcolorbox}
+b) 推导下列顶点集度数的子模不等式。
+\end{tcolorbox}
+
+\[
+d\left( X\right)  + d\left( Y\right)  \geq  d\left( {X \cup  Y}\right)  + d\left( {X \cap  Y}\right)
+\]
+
+c) State and prove a directed analogue of this submodular inequality.
+
+\begin{tcolorbox}
+c) 陈述并证明该子模不等式的有向图形式。
+\end{tcolorbox}
+
+\(\star  \mathbf{{2.5.5}}\) An odd graph is one in which each vertex is of odd degree. Show that a graph \(G\) is odd if and only if \(\left| {\partial \left( X\right) }\right|  \equiv  \left| X\right| \left( {\;\operatorname{mod}\;2}\right)\) for every subset \(X\) of \(V\) .
+
+\begin{tcolorbox}
+\(\star  \mathbf{{2.5.5}}\) 奇图是指每个顶点度数均为奇数的图。证明图 \(G\) 为奇图当且仅当对于 \(V\) 的每个子集 \(X\) ， \(\left| {\partial \left( X\right) }\right|  \equiv  \left| X\right| \left( {\;\operatorname{mod}\;2}\right)\) 成立。
+\end{tcolorbox}
+
+\(\star  \mathbf{{2.5.6}}\) Show that each arc of a strong digraph is contained in a directed cycle. 2.5.7 Directed Bond
+
+\begin{tcolorbox}
+\(\star  \mathbf{{2.5.6}}\) 证明强有向图的每条弧都包含在一个有向环中。2.5.7 有向键
+\end{tcolorbox}
+
+A directed bond of a digraph is a bond \(\partial \left( X\right)\) such that \({\partial }^{ - }\left( X\right)  = \varnothing\) (in other words, \(\partial \left( X\right)\) is the outcut \({\partial }^{ + }\left( X\right) )\) .
+
+\begin{tcolorbox}
+有向图的有向键是指满足 \({\partial }^{ - }\left( X\right)  = \varnothing\) 的键 \(\partial \left( X\right)\) (换言之， \(\partial \left( X\right)\) 是外割集 \({\partial }^{ + }\left( X\right) )\) )。
+\end{tcolorbox}
+
+a) Show that an arc of a digraph is contained either in a directed cycle, or in a directed bond, but not both. (G.J. MinTY)
+
+\begin{tcolorbox}
+a) 证明有向图的每条弧要么包含在某个有向环中，要么包含在某个有向键中，但不同时满足两者。(G.J. MinTY)
+\end{tcolorbox}
+
+b) Deduce that:
+
+\begin{tcolorbox}
+b) 由此推导:
+\end{tcolorbox}
+
+i) a digraph is acyclic if and only if every bond is a directed bond,
+
+\begin{tcolorbox}
+i) 有向图是无环的当且仅当每个键都是有向键，
+\end{tcolorbox}
+
+ii) a digraph is strong if and only if no bond is a directed bond.
+
+\begin{tcolorbox}
+ii) 有向图是强连通的当且仅当不存在有向键。
+\end{tcolorbox}
+
+*2.5.8 FEEDBACK ARC SET
+
+\begin{tcolorbox}
+*2.5.8 反馈弧集
+\end{tcolorbox}
+
+A feedback arc set of a digraph \(D\) is a set \(S\) of arcs such that \(D \smallsetminus  S\) is acyclic. Let \(S\) be a minimal feedback arc set of a digraph \(D\) . Show that there is a linear ordering of the vertices of \(D\) such that the arcs of \(S\) are precisely those arcs whose heads precede their tails in the ordering.
+
+\begin{tcolorbox}
+有向图 \(D\) 的反馈弧集是指使得 \(D \smallsetminus  S\) 无环的弧集 \(S\) 。设 \(S\) 是有向图 \(D\) 的极小反馈弧集，证明存在 \(D\) 顶点的线性排序，使得 \(S\) 中的弧恰好是那些在排序中头顶点位于尾顶点之前的弧。
+\end{tcolorbox}
+
+\[
+\text{ \_\_\_\_\_22\_\_\_\_\_ }
+\]
+
+2.5.9 Let(D, w)be a weighted oriented graph. For \(v \in  V\) , set \({w}^{ + }\left( v\right)  \mathrel{\text{ := }} \sum \{ w\left( a\right)\) : \(\left. {a \in  {\partial }^{ + }\left( v\right) }\right\}\) . Suppose that \({w}^{ + }\left( v\right)  \geq  1\) for all \(v \in  V \smallsetminus  \{ y\}\) , where \(y \in  V\) . Show that \(D\) contains a directed path of weight at least one, by proceeding as follows.
+
+\begin{tcolorbox}
+2.5.9 设(D, w)为加权有向图。对于 \(v \in  V\) ，设定 \({w}^{ + }\left( v\right)  \mathrel{\text{ := }} \sum \{ w\left( a\right)\) : \(\left. {a \in  {\partial }^{ + }\left( v\right) }\right\}\) 。假设对所有 \(v \in  V \smallsetminus  \{ y\}\) 有 \({w}^{ + }\left( v\right)  \geq  1\) ，其中 \(y \in  V\) 。通过以下步骤证明 \(D\) 包含权重至少为1的有向路径。
+\end{tcolorbox}
+
+a) Consider an arc \(\left( {x,y}\right)  \in  {\partial }^{ - }\left( y\right)\) of maximum weight. Contract this arc to a vertex \({y}^{\prime }\) , delete all arcs with tail \({y}^{\prime }\) , and replace each pair \(\left\{  {a,{a}^{\prime }}\right\}\) of multiple arcs (with head \({y}^{\prime }\) ) by a single arc of weight \(w\left( a\right)  + w\left( {a}^{\prime }\right)\) , all other arcs keeping their original weights. Denote the resulting weighted digraph by \(\left( {{D}^{\prime },{w}^{\prime }}\right)\) . Show that if \({D}^{\prime }\) contains a directed path of weight at least one, then so does \(D\) .
+
+\begin{tcolorbox}
+a) 考虑权重最大的弧 \(\left( {x,y}\right)  \in  {\partial }^{ - }\left( y\right)\) 。将该弧收缩为顶点 \({y}^{\prime }\) ，删除所有以 \({y}^{\prime }\) 为尾的弧，并将每对多重弧 \(\left\{  {a,{a}^{\prime }}\right\}\) (以 \({y}^{\prime }\) 为头)替换为权重 \(w\left( a\right)  + w\left( {a}^{\prime }\right)\) 的单弧，其余弧保持原权重。记所得加权有向图为 \(\left( {{D}^{\prime },{w}^{\prime }}\right)\) 。证明若 \({D}^{\prime }\) 包含权重至少为1的有向路径，则 \(D\) 亦然。
+\end{tcolorbox}
+
+b) Deduce, by induction on \(V\) , that \(D\) contains a directed path of weight at least one. (B. Bollobás and A.D. Scott)
+
+\begin{tcolorbox}
+b) 通过对 \(V\) 进行归纳推导，证明 \(D\) 包含权重至少为1的有向路径。(B. Bollobás和A.D. Scott)
+\end{tcolorbox}
+\end{comment}
+\section{Even Subgraphs偶子图}
+
+
+By an even subgraph of a graph \(G\) we understand a spanning even subgraph of \(G\) , or frequently just the edge set of such a subgraph. Observe that the first two subgraphs in Figure 2.4 are both even, as is their symmetric difference. Indeed, it is an easy consequence of Proposition 2.13 that the symmetric difference of even subgraphs is always even.
+
+\begin{tcolorbox}
+图的偶子图是指图 \(G\) 的生成偶子图，或常指此类子图的边集。注意图2.4中前两个子图及其对称差均为偶子图。实际上，根据命题2.13容易得出:偶子图的对称差总是偶子图。
+\end{tcolorbox}
+
+\begin{corollary}
+The symmetric difference of two even subgraphs is an even subgraph.
+\end{corollary}
+
+
+\begin{tcolorbox}
+推论2.16 两个偶子图的对称差仍是偶子图。
+\end{tcolorbox}
+
+\begin{proof}
+Let \({F}_{1}\) and \({F}_{2}\) be even subgraphs of a graph \(G\) , and let \(X\) be a subset of \(V\) . By Proposition 2.13,
+
+
+
+\begin{tcolorbox}
+证明 设 \({F}_{1}\) 和 \({F}_{2}\) 是图 \(G\) 的偶子图， \(X\) 是 \(V\) 的子集。根据命题2.13，
+\end{tcolorbox}
+
+\[
+{\partial }_{{F}_{1}\bigtriangleup {F}_{2}}\left( X\right)  = {\partial }_{{F}_{1}}\left( X\right) \bigtriangleup {\partial }_{{F}_{2}}\left( X\right)
+\]
+
+By Theorem 2.10, \({\partial }_{{F}_{1}}\left( X\right)\) and \({\partial }_{{F}_{2}}\left( X\right)\) are both of even cardinality, so their symmetric difference is too. Appealing again to Theorem 2.10, we deduce that \({F}_{1}\bigtriangleup {F}_{2}\) is even.
+
+\begin{tcolorbox}
+根据定理2.10， \({\partial }_{{F}_{1}}\left( X\right)\) 和 \({\partial }_{{F}_{2}}\left( X\right)\) 都具有偶数基数，因此它们的对称差也是偶数。再次应用定理2.10，可推导出 \({F}_{1}\bigtriangleup {F}_{2}\) 为偶数。
+\end{tcolorbox}
+\end{proof}
+As we show in Chapters 4 and 21, the even subgraphs of a graph play an important structural role. When discussing even subgraphs (and only in this context), by a cycle we mean the edge set of a cycle. By the same token, we use the term disjoint cycles to mean edge-disjoint cycles. With this convention, the cycles of a graph are its minimal nonempty even subgraphs, and Theorem 2.7 may be restated as follows.
+
+\begin{tcolorbox}
+如第4章和第21章所示，图的偶子图在结构上起着重要作用。讨论偶子图时(仅在此语境下)，所谓环(cycle)即指环的边集。同理，"不相交环"意指边不相交的环。依此约定，图的环是其最小非空偶子图，定理2.7可重新表述如下。
+\end{tcolorbox}
+
+\begin{theorem}
+A set of edges of a graph is an even subgraph if and only if it is a disjoint union of cycles.
+\end{theorem}
+
+
+\begin{tcolorbox}
+定理2.17 图的边集是偶子图，当且仅当它是环的不交并。
+\end{tcolorbox}
+
+\subsection{The Cycle and Bond Spaces环空间与键空间}
+
+
+Even subgraphs and edge cuts are related in the following manner.
+
+\begin{tcolorbox}
+偶子图与边割通过以下方式关联。
+\end{tcolorbox}
+
+\begin{proposition}
+In any graph, every even subgraph meets every edge cut in an even number of edges.
+\end{proposition}
+
+
+\begin{tcolorbox}
+命题2.18 在任意图中，每个偶子图与每个边割都相交于偶数条边。
+\end{tcolorbox}
+
+\begin{proof}
+We first show that every cycle meets every edge cut in an even number of edges. Let \(C\) be a cycle and \(\partial \left( X\right)\) an edge cut. Each vertex of \(C\) is either in \(X\) or in \(V \smallsetminus  X\) . As \(C\) is traversed, the number of times it crosses from \(X\) to \(V \smallsetminus  X\) must be the same as the number of times it crosses from \(V \smallsetminus  X\) to \(X\) . Thus \(\left| {E\left( C\right)  \cap  \partial \left( X\right) }\right|\) is even.
+\end{proof}
+
+
+\begin{tcolorbox}
+证明 首先证明每个环与每个边割相交于偶数条边。设 \(C\) 为环， \(\partial \left( X\right)\) 为边割。 \(C\) 的每个顶点或在 \(X\) 中或在 \(V \smallsetminus  X\) 中。遍历 \(C\) 时，从 \(X\) 到 \(V \smallsetminus  X\) 的穿越次数必等于从 \(V \smallsetminus  X\) 返回 \(X\) 的次数。故 \(\left| {E\left( C\right)  \cap  \partial \left( X\right) }\right|\) 为偶数。
+\end{tcolorbox}
+
+By Theorem 2.17, every even subgraph is a disjoint union of cycles. It follows that every even subgraph meets every edge cut in an even number of edges.
+
+\begin{tcolorbox}
+由定理2.17，每个偶子图都是环的不交并。因此每个偶子图与每个边割都相交于偶数条边。
+\end{tcolorbox}
+
+We denote the set of all subsets of the edge set \(E\) of a graph \(G\) by \(\mathcal{E}\left( G\right)\) . This set forms a vector space of dimension \(m\) over \({GF}\left( 2\right)\) under the operation of symmetric difference. We call \(\mathcal{E}\left( G\right)\) the edge space of \(G\) . With each subset \(X\) of \(E\) , we may associate its incidence vector \({\mathbf{f}}_{X}\) , where \({f}_{X}\left( e\right)  = 1\) if \(e \in  X\) and \({f}_{X}\left( e\right)  = 0\) if \(e \notin  X\) . The function which maps \(X\) to \({\mathbf{f}}_{X}\) for all \(X \subseteq  E\) is an isomorphism from \(\mathcal{E}\) to \({\left( GF\left( 2\right) \right) }^{E}\) (Exercise 2.6.2).
+
+\begin{tcolorbox}
+记图 \(G\) 的边集 \(E\) 所有子集为 \(\mathcal{E}\left( G\right)\) 。该集合在对称差运算下构成 \({GF}\left( 2\right)\) 上的 \(m\) 维向量空间，称为 \(G\) 的边空间。对 \(E\) 的每个子集 \(X\) ，可关联其关联向量 \({\mathbf{f}}_{X}\) :当 \(e \in  X\) 时 \({f}_{X}\left( e\right)  = 1\) ，当 \(e \notin  X\) 时 \({f}_{X}\left( e\right)  = 0\) 。将 \(X\) 映射至 \({\mathbf{f}}_{X}\) 的函数是 \(\mathcal{E}\) 到 \({\left( GF\left( 2\right) \right) }^{E}\) 的同构(习题2.6.2)。
+\end{tcolorbox}
+
+By Corollary 2.16, the set of all even subgraphs of a graph \(G\) forms a subspace \(\mathcal{C}\left( G\right)\) of the edge space of \(G\) . We call this subspace the cycle space of \(G\) , because it is generated by the cycles of \(G\) . Likewise, by Corollary 2.12, the set of all edge cuts of \(G\) forms a subspace \(\mathcal{B}\left( \mathcal{G}\right)\) of \(\mathcal{E}\left( G\right)\) , called the bond space (Exercise 2.6.4a, b). Proposition 2.18 implies that these two subspaces are orthogonal. They are, in fact, orthogonal complements (Exercise 2.6.4c).
+
+\begin{tcolorbox}
+根据推论2.16，图 \(G\) 的所有偶子图构成其边空间的子空间 \(\mathcal{C}\left( G\right)\) ，称为环空间，因其由 \(G\) 的环生成。类似地，由推论2.12， \(G\) 的所有边割构成 \(\mathcal{E}\left( G\right)\) 的子空间 \(\mathcal{B}\left( \mathcal{G}\right)\) ，称为键空间(习题2.6.4a, b)。命题2.18表明这两个子空间正交，实际上它们是正交补空间(习题2.6.4c)。
+\end{tcolorbox}
+
+In Chapter 20, we extend the above concepts to arbitrary fields, in particular to the field of real numbers.
+
+\begin{tcolorbox}
+第20章将上述概念推广至任意域，特别是实数域。
+\end{tcolorbox}
+
+\section*{Exercises}
+
+
+
+\section*{2.6.1 Show that:}
+
+\begin{tcolorbox}
+\section*{2.6.1 证明:}
+\end{tcolorbox}
+
+a) a graph \(G\) is even if and only if \(E\) is an even subgraph of \(G\) ,
+
+\begin{tcolorbox}
+a) 图 \(G\) 为偶图当且仅当 \(E\) 是 \(G\) 的偶子图；
+\end{tcolorbox}
+
+b) a graph \(G\) is bipartite if and only if \(E\) is an edge cut of \(G\) .
+
+\begin{tcolorbox}
+b) 图 \(G\) 为二分图当且仅当 \(E\) 是 \(G\) 的边割。
+\end{tcolorbox}
+
+\(\star  \mathbf{{2.6}.2}\) Show that the edge space \(\mathcal{E}\left( G\right)\) is a vector space over \({GF}\left( 2\right)\) with respect to the operation of symmetric difference, and that it is isomorphic to \({\left( GF\left( 2\right) \right) }^{E}\) .
+
+\begin{tcolorbox}
+\(\star  \mathbf{{2.6}.2}\) 证明边空间 \(\mathcal{E}\left( G\right)\) 关于对称差运算构成 \({GF}\left( 2\right)\) 上的向量空间，且与 \({\left( GF\left( 2\right) \right) }^{E}\) 同构。
+\end{tcolorbox}
+
+\section*{2.6.3}
+
+a) Draw all the elements of the cycle and bond spaces of the wheel \({W}_{4}\) . b) How many elements are there in each of these two vector spaces?
+
+\begin{tcolorbox}
+a) 绘制轮图 \({W}_{4}\) 的循环空间与键空间所有元素。b) 这两个向量空间各有多少个元素？
+\end{tcolorbox}
+
+\section*{\(\star  \mathbf{{2.6.4}}\) Show that:}
+
+\begin{tcolorbox}
+\section*{\(\star  \mathbf{{2.6.4}}\) 证明:}
+\end{tcolorbox}
+
+a) the cycles of a graph generate its cycle space,
+
+\begin{tcolorbox}
+a) 图的循环生成其循环空间
+\end{tcolorbox}
+
+b) the bonds of a graph generate its bond space,
+
+\begin{tcolorbox}
+b) 图的键生成其键空间
+\end{tcolorbox}
+
+c) the bond space of a graph \(G\) is the row space of its incidence matrix \(\mathbf{M}\) over \({GF}\left( 2\right)\) , and the cycle space of \(G\) is its orthogonal complement.
+
+\begin{tcolorbox}
+c) 图 \(G\) 的键空间是其关联矩阵 \(\mathbf{M}\) 在 \({GF}\left( 2\right)\) 上的行空间，而 \(G\) 的循环空间是其正交补空间
+\end{tcolorbox}
+
+2.6.5 How many elements are there in the cycle and bond spaces of a graph \(G\) ?
+
+\begin{tcolorbox}
+2.6.5 图 \(G\) 的循环空间与键空间各有多少个元素？
+\end{tcolorbox}
+
+\begin{center}
+\includegraphics[width=0.3\textwidth]{images/bo_d2kros3ef24c73b1929g_70_571_594_393_52_0.jpg}
+\end{center}
+\hspace*{3em} 
+
+2.6.6 Show that every graph \(G\) has an edge cut \(\left\lbrack  {X,Y}\right\rbrack\) such that \(G\left\lbrack  X\right\rbrack\) and \(G\left\lbrack  Y\right\rbrack\) are even.
+
+\begin{tcolorbox}
+2.6.6 证明任意图 \(G\) 都存在边割 \(\left\lbrack  {X,Y}\right\rbrack\) 使得 \(G\left\lbrack  X\right\rbrack\) 与 \(G\left\lbrack  Y\right\rbrack\) 均为偶数
+\end{tcolorbox}
+
+\section{Graph Reconstruction图重构}
+
+
+Two graphs \(G\) and \(H\) on the same vertex set \(V\) are called hypomorphic if, for all \(v \in  V\) , their vertex-deleted subgraphs \(G - v\) and \(H - v\) are isomorphic. Does this imply that \(G\) and \(H\) are themselves isomorphic? Not necessarily: the graphs \(2{K}_{1}\) and \({K}_{2}\) , though not isomorphic, are clearly hypomorphic. However, these two graphs are the only known nonisomorphic pair of hypomorphic simple graphs, and it was conjectured in 1941 by Kelly (1942) (see also Ulam (1960)) that there are no other such pairs. This conjecture was reformulated by Harary (1964) in the more intuitive language of reconstruction. A reconstruction of a graph \(G\) is any
+
+\begin{tcolorbox}
+若两个图 \(G\) 和 \(H\) 在相同顶点集 \(V\) 上满足:对所有 \(v \in  V\) ，其顶点删除子图 \(G - v\) 与 \(H - v\) 均同构，则称它们为亚同构。这是否意味着 \(G\) 与 \(H\) 本身同构？未必:图 \(2{K}_{1}\) 和 \({K}_{2}\) 虽不同构，但显然亚同构。然而这是迄今已知唯一非同构的简单图亚同构对，Kelly(1942)于1941年猜想(参见Ulam(1960))不存在其他此类图对。Harary(1964)用更直观的重构语言重新表述了该猜想。图 \(G\) 的重构是指任一
+\end{tcolorbox}
+
+\begin{center}
+\includegraphics[width=1.0\textwidth]{images/bo_d2kros3ef24c73b1929g_70_167_1318_1202_297_0.jpg}
+\end{center}
+\hspace*{3em} 
+
+Fig. 2.12. The deck of a graph on six vertices
+
+\begin{tcolorbox}
+图2.12 六顶点图的卡片组
+\end{tcolorbox}
+
+graph that is hypomorphic to \(G\) . We say that a graph \(G\) is reconstructible if every reconstruction of \(G\) is isomorphic to \(G\) , in other words, if \(G\) can be ’reconstructed’ up to isomorphism from its vertex-deleted subgraphs. Informally, one may think of the (unlabelled) vertex-deleted subgraphs as being presented on cards, one per card. The problem of reconstructing a graph is then that of determining the graph from its deck of cards. The reader is invited to reconstruct the graph whose deck of six cards is shown in Figure 2.12.
+
+\begin{tcolorbox}
+与 \(G\) 同胚的图。若图 \(G\) 的所有重构都与 \(G\) 同构，则称该图是可重构的——换言之，若能通过其顶点删除子图 \(G\) 的同构类"重构"原图。通俗地说，可将(未标记的)顶点删除子图视为展示在卡片上的信息，每张卡片对应一个子图。图重构问题即是通过这组卡片确定原图的过程。请读者尝试重构图2.12中展示的六张卡片所对应的原图。
+\end{tcolorbox}
+
+The Reconstruction Conjecture
+
+\begin{tcolorbox}
+重构猜想
+\end{tcolorbox}
+
+Conjecture 2.19 Every simple graph on at least three vertices is reconstructible.
+
+\begin{tcolorbox}
+猜想2.19 所有至少包含三个顶点的简单图都是可重构的。
+\end{tcolorbox}
+
+The Reconstruction Conjecture has been verified by computer for all graphs on up to ten vertices by McKay (1977). In discussing it, we implicitly assume that our graphs have at least three vertices.
+
+\begin{tcolorbox}
+McKay (1977)通过计算机验证了重构猜想对于不超过十个顶点的所有图成立。讨论该猜想时，我们默认所涉图的顶点数不少于三个。
+\end{tcolorbox}
+
+One approach to the Reconstruction Conjecture is to show that it holds for various classes of graphs. A class of graphs is reconstructible if every member of the class is reconstructible. For instance, regular graphs are easily shown to be reconstructible (Exercise 2.7.5). One can also prove that disconnected graphs are reconstructible (Exercise 2.7.11). Another approach is to prove that specific parameters are reconstructible. We call a graphical parameter reconstructible if the parameter takes the same value on all reconstructions of \(G\) . A fundamental result of this type was obtained by Kelly (1957). For graphs \(F\) and \(G\) , we adopt the notation of Lauri and Scapellato (2003) and use \(\left( \begin{array}{l} G \\  F \end{array}\right)\) to denote the number of copies of \(F\) in \(G\) . For instance, if \(F = {K}_{2}\) , then \(\left( \begin{array}{l} G \\  F \end{array}\right)  = e\left( G\right)\) , if \(F = G\) , then \(\left( \begin{array}{l} G \\  F \end{array}\right)  = 1\) , and if \(v\left( F\right)  > v\left( G\right)\) , then \(\left( \begin{array}{l} G \\  F \end{array}\right)  = 0\) .
+
+\begin{tcolorbox}
+研究重构猜想的一种途径是证明其对特定图类成立。若某类图中所有成员都可重构，则称该类图是可重构的。例如，正则图的可重构性易证(习题2.7.5)，不连通图的可重构性亦可证明(习题2.7.11)。另一途径是证明特定参数的可重构性。若某图参数在 \(G\) 的所有重构中取值相同，则称该参数是可重构的。Kelly (1957)在此领域获得奠基性成果:对于图 \(F\) 与 \(G\) ，采用Lauri和Scapellato (2003)的记法，用 \(\left( \begin{array}{l} G \\  F \end{array}\right)\) 表示 \(F\) 在 \(G\) 中的同构副本数。例如，若 \(F = {K}_{2}\) 则 \(\left( \begin{array}{l} G \\  F \end{array}\right)  = e\left( G\right)\) ，若 \(F = G\) 则 \(\left( \begin{array}{l} G \\  F \end{array}\right)  = 1\) ，若 \(v\left( F\right)  > v\left( G\right)\) 则 \(\left( \begin{array}{l} G \\  F \end{array}\right)  = 0\) 。
+\end{tcolorbox}
+
+\begin{lemma}{KELLY's LEMMA\ KELLY引理}
+
+For any two graphs \(F\) and \(G\) such that \(v\left( F\right)  < v\left( G\right)\) , the parameter \(\left( \begin{array}{l} G \\  F \end{array}\right)\) is reconstructible.
+\end{lemma}
+\begin{tcolorbox}
+对于满足 \(v\left( F\right)  < v\left( G\right)\) 的任意两图 \(F\) 和 \(G\) ，参数 \(\left( \begin{array}{l} G \\  F \end{array}\right)\) 是可重构的。
+\end{tcolorbox}
+
+\begin{proof}
+Each copy of \(F\) in \(G\) occurs in exactly \(v\left( G\right)  - v\left( F\right)\) of the vertex-deleted subgraphs \(G - v\) (namely, whenever the vertex \(v\) is not present in the copy).
+\end{proof}
+
+
+\begin{tcolorbox}
+证明 \(G\) 中每个 \(F\) 的副本都恰好出现在 \(v\left( G\right)  - v\left( F\right)\) 个顶点删除子图 \(G - v\) 中(即当顶点 \(v\) 不在该副本时)。
+\end{tcolorbox}
+
+Therefore
+
+\begin{tcolorbox}
+因此
+\end{tcolorbox}
+
+\[
+\left( \begin{array}{l} G \\  F \end{array}\right)  = \frac{1}{v\left( G\right)  - v\left( F\right) }\mathop{\sum }\limits_{{v \in  V}}\left( \begin{matrix} G - v \\  F \end{matrix}\right)
+\]
+
+Since the right-hand side of this identity is reconstructible, so too is the left-hand side.
+
+\begin{tcolorbox}
+由于等式右侧可重构，左侧亦然。
+\end{tcolorbox}
+
+\begin{corollary}
+For any two graphs \(F\) and \(G\) such that \(v\left( F\right)  < v\left( G\right)\) , the number of subgraphs of \(G\) that are isomorphic to \(F\) and include a given vertex \(v\) is reconstructible.
+\end{corollary}
+
+
+\begin{tcolorbox}
+推论2.21 对于满足 \(v\left( F\right)  < v\left( G\right)\) 的任意两图 \(F\) 和 \(G\) ， \(G\) 中与 \(F\) 同构且包含给定顶点 \(v\) 的子图数量是可重构的。
+\end{tcolorbox}
+
+\begin{proof}
+This number is \(\left( \begin{array}{l} G \\  F \end{array}\right)  - \left( \begin{matrix} G - v \\  F \end{matrix}\right)\) , which is reconstructible by Kelly’s Lemma.
+\end{proof}
+
+
+\begin{tcolorbox}
+证明 该数量为 \(\left( \begin{array}{l} G \\  F \end{array}\right)  - \left( \begin{matrix} G - v \\  F \end{matrix}\right)\) ，根据Kelly引理可重构。
+\end{tcolorbox}
+
+\begin{corollary}
+The size and the degree sequence are reconstructible parameters.
+\end{corollary}
+
+
+\begin{tcolorbox}
+推论2.22 图的阶数与度序列是可重构参数。
+\end{tcolorbox}
+
+\begin{proof}
+Take \(F = {K}_{2}\) in Kelly’s Lemma and Corollary 2.21, respectively.
+\end{proof}
+
+
+\begin{tcolorbox}
+证明 分别在Kelly引理和推论2.21中取 \(F = {K}_{2}\) 即得。
+\end{tcolorbox}
+
+An edge analogue of the Reconstruction Conjecture was proposed by Harary (1964). A graph is edge-reconstructible if it can be reconstructed up to isomorphism from its edge-deleted subgraphs.
+
+\begin{tcolorbox}
+Harary (1964)提出了重构猜想的边版本。若图可通过其边删除子图重构至同构，则称该图是边可重构的。
+\end{tcolorbox}
+
+The Edge Reconstruction Conjecture
+
+\begin{tcolorbox}
+边重构猜想
+\end{tcolorbox}
+
+Conjecture 2.23 Every simple graph on at least four edges is edge-reconstructible.
+
+\begin{tcolorbox}
+猜想2.23 每条边数不少于四的简单图都是可边重构的。
+\end{tcolorbox}
+
+Note that the bound on the number of edges is needed on account of certain small counterexamples (see Exercise 2.7.2). The notions of edge reconstructibility of classes of graphs and of graph parameters are defined in an analogous manner to those of reconstructibility, and there is an edge version of Kelly's Lemma, whose proof we leave as an exercise (Exercise 2.7.13a).
+
+\begin{tcolorbox}
+注意边数下限的设定是为了排除某些小型反例(参见练习2.7.2)。图类及图参数的边可重构性概念，其定义方式与可重构性概念类似，且存在凯莱引理的边版本，其证明留作练习(练习2.7.13a)。
+\end{tcolorbox}
+\begin{lemma}{KELLY'S LEMMA: EDGE VERSION引理2.24 凯莱引理:边版本}
+    For any two graphs \(F\) and \(G\) such that \(e\left( F\right)  < e\left( G\right)\) , the parameter \(\left( \begin{array}{l} G \\  F \end{array}\right)\) is edge reconstructible.
+\end{lemma}
+
+\begin{tcolorbox}
+对于任意满足 \(e\left( F\right)  < e\left( G\right)\) 的两个图 \(F\) 和 \(G\) ，参数 \(\left( \begin{array}{l} G \\  F \end{array}\right)\) 具有边可重构性。
+\end{tcolorbox}
+
+Because edge-deleted subgraphs are much closer to the original graph than are vertex-deleted subgraphs, it is intuitively clear (but not totally straightforward to prove) that the Edge Reconstruction Conjecture is no harder than the Reconstruction Conjecture (Exercise 2.7.14). Indeed, a number of approaches have been developed which are effective for edge reconstruction, but not for vertex reconstruction. We describe below one of these approaches, Möbius Inversion.
+
+\begin{tcolorbox}
+由于边删除子图比点删除子图更接近原图，从直观上看(尽管证明过程并不简单)边重构猜想不会比重构猜想更难(练习2.7.14)。事实上，目前已发展出若干对边重构有效但对点重构无效的研究方法。下文将介绍其中一种方法——莫比乌斯反演。
+\end{tcolorbox}
+
+\begin{proof}
+Technique: Möbius Inversion
+\end{proof}
+
+
+\begin{tcolorbox}
+证明技巧:莫比乌斯反演
+\end{tcolorbox}
+
+We discussed earlier the proof technique of counting in two ways. Here, we present a more subtle counting technique, that of Möbius Inversion. This is a generalization of the Inclusion-Exclusion Formula, a formula which expresses the cardinality of the union of a family of sets \(\left\{  {{A}_{i} : i \in  T}\right\}\) in terms of the cardinalities of intersections of these sets:
+
+\begin{tcolorbox}
+前文已讨论过双重计数证明法。此处将介绍更精妙的计数技巧——莫比乌斯反演。这是容斥原理的推广，该原理通过集合族 \(\left\{  {{A}_{i} : i \in  T}\right\}\) 中各集合交集的基数来表达其并集基数:
+\end{tcolorbox}
+
+\[
+\left| {{ \cup  }_{i \in  T}{A}_{i}}\right|  = \mathop{\sum }\limits_{{\varnothing  \subset  X \subseteq  T}}{\left( -1\right) }^{\left| X\right|  - 1}\left| {{ \cap  }_{i \in  X}{A}_{i}}\right|  \tag{2.3}
+\]
+
+the case of two sets being the formula \(\left| {A \cup  B}\right|  = \left| A\right|  + \left| B\right|  - \left| {A \cap  B}\right|\) .
+
+\begin{tcolorbox}
+两集合情形即公式 \(\left| {A \cup  B}\right|  = \left| A\right|  + \left| B\right|  - \left| {A \cap  B}\right|\) 。
+\end{tcolorbox}
+
+\section*{Möbius Inversion (continued)}
+
+\begin{tcolorbox}
+\section*{莫比乌斯反演(续)}
+\end{tcolorbox}
+
+\begin{theorem}
+The Möbius Inversion Formula
+\end{theorem}
+
+
+\begin{tcolorbox}
+定理2.25 莫比乌斯反演公式
+\end{tcolorbox}
+
+Let \(f : {2}^{T} \rightarrow  \mathbb{R}\) be a real-valued function defined on the subsets of a finite set T. Define the function \(g : {2}^{T} \rightarrow  \mathbb{R}\) by
+
+\begin{tcolorbox}
+设 \(f : {2}^{T} \rightarrow  \mathbb{R}\) 是定义在有限集T子集上的实值函数。定义函数 \(g : {2}^{T} \rightarrow  \mathbb{R}\) 为:
+\end{tcolorbox}
+
+\[
+g\left( S\right)  \mathrel{\text{ := }} \mathop{\sum }\limits_{{S \subseteq  X \subseteq  T}}f\left( X\right)  \tag{2.4}
+\]
+
+Then, for all \(S \subseteq  T\) ,
+
+\begin{tcolorbox}
+则对所有 \(S \subseteq  T\) 有:
+\end{tcolorbox}
+
+\[
+f\left( S\right)  = \mathop{\sum }\limits_{{S \subseteq  X \subseteq  T}}{\left( -1\right) }^{\left| X\right|  - \left| S\right| }g\left( X\right)  \tag{2.5}
+\]
+
+Remark. Observe that (2.4) is a linear transformation of the vector space of real-valued functions defined on \({2}^{T}\) . The Möbius Inversion Formula (2.5) simply specifies the inverse of this transformation.
+
+\begin{tcolorbox}
+注记. 注意到(2.4)式是对 \({2}^{T}\) 上实值函数向量空间的线性变换。莫比乌斯反演公式(2.5)明确给出了该变换的逆变换。
+\end{tcolorbox}
+
+\begin{proof}
+By the Binomial Theorem,
+\end{proof}
+
+
+\begin{tcolorbox}
+证明 根据二项式定理:
+\end{tcolorbox}
+
+\[
+\mathop{\sum }\limits_{{S \subseteq  X \subseteq  Y}}{\left( -1\right) }^{\left| X\right|  - \left| S\right| } = \mathop{\sum }\limits_{{\left| S\right|  \leq  \left| X\right|  \leq  \left| Y\right| }}\left( \begin{matrix} \left| Y\right|  - \left| S\right| \\  \left| X\right|  - \left| S\right|  \end{matrix}\right) {\left( -1\right) }^{\left| X\right|  - \left| S\right| } = {\left( 1 - 1\right) }^{\left| Y\right|  - \left| S\right| }
+\]
+
+which is equal to 0 if \(S \subset  Y\) , and to 1 if \(S = Y\) . Therefore,
+
+\begin{tcolorbox}
+当 \(S \subset  Y\) 时其值为0，当 \(S = Y\) 时为1。因此:
+\end{tcolorbox}
+
+\[
+f\left( S\right)  = \mathop{\sum }\limits_{{S \subseteq  Y \subseteq  T}}f\left( Y\right) \mathop{\sum }\limits_{{S \subseteq  X \subseteq  Y}}{\left( -1\right) }^{\left| X\right|  - \left| S\right| }
+\]
+
+\[
+= \mathop{\sum }\limits_{{S \subseteq  X \subseteq  T}}{\left( -1\right) }^{\left| X\right|  - \left| S\right| }\mathop{\sum }\limits_{{X \subseteq  Y \subseteq  T}}f\left( Y\right)  = \mathop{\sum }\limits_{{S \subseteq  X \subseteq  T}}{\left( -1\right) }^{\left| X\right|  - \left| S\right| }g\left( X\right)
+\]
+
+We now show how the Möbius Inversion Formula can be applied to the problem of edge reconstruction. This highly effective approach was introduced by Lovász (1972c) and refined successively by Müller (1977) and Nash-Williams (1978).
+
+\begin{tcolorbox}
+现在我们展示如何将莫比乌斯反演公式(Möbius Inversion Formula)应用于边重构问题。这一高效方法由Lovász(1972c)提出，后经Müller(1977)和Nash-Williams(1978)相继完善。
+\end{tcolorbox}
+
+The idea is to count the mappings between two simple graphs \(G\) and \(H\) on the same vertex set \(V\) according to the intersection of the image of \(G\) with \(H\) . Each such mapping is determined by a permutation \(\sigma\) of \(V\) , which one extends to \(G = \left( {V,E}\right)\) by setting \(\sigma \left( G\right)  \mathrel{\text{ := }} \left( {V,\sigma \left( E\right) }\right)\) , where \(\sigma \left( E\right)  \mathrel{\text{ := }} \{ \sigma \left( u\right) \sigma \left( v\right)  : {uv} \in  E\}\) . For each spanning subgraph \(F\) of \(G\) , we consider the permutations of \(G\) which map the edges of \(F\) onto edges of \(H\) and the remaining edges of \(G\) onto edges of \(\bar{H}\) . We denote their number by \({\left| G \rightarrow  H\right| }_{F}\) , that is:
+
+\begin{tcolorbox}
+其核心思想是计算具有相同顶点集 \(V\) 的两个简单图 \(G\) 与 \(H\) 之间映射的数量，依据 \(G\) 的像与 \(H\) 的交集来计数。每个这样的映射由 \(V\) 的一个置换 \(\sigma\) 决定，该置换通过设定 \(\sigma \left( G\right)  \mathrel{\text{ := }} \left( {V,\sigma \left( E\right) }\right)\) (其中 \(\sigma \left( E\right)  \mathrel{\text{ := }} \{ \sigma \left( u\right) \sigma \left( v\right)  : {uv} \in  E\}\) )扩展到 \(G = \left( {V,E}\right)\) 。对于 \(G\) 的每个生成子图 \(F\) ，我们考虑将 \(F\) 的边映射到 \(H\) 的边、并将 \(G\) 剩余边映射到 \(\bar{H}\) 边的那些置换，其数量记为 \({\left| G \rightarrow  H\right| }_{F}\) ，即:
+\end{tcolorbox}
+
+\[
+{\left| G \rightarrow  H\right| }_{F} \mathrel{\text{ := }} \left| \left\{  {\sigma  \in  {S}_{n} : \sigma \left( G\right)  \cap  H = \sigma \left( F\right) }\right\}  \right|
+\]
+
+\section*{MöBIUS INVERSION (CONTINUED)}
+
+\begin{tcolorbox}
+\section*{莫比乌斯反演(续)}
+\end{tcolorbox}
+
+In particular, if \(F = G\) , then \({\left| G \rightarrow  H\right| }_{F}\) is simply the number of embeddings of \(G\) in \(H\) , which we denote for brevity by \(\left| {G \rightarrow  H}\right|\) , and if \(F\) is empty, \({\left| G \rightarrow  H\right| }_{F}\) is the number of embeddings of \(G\) in the complement of \(H\) ; that is, \(\left| {G \rightarrow  \bar{H}}\right|\) . These concepts are illustrated in Figure 2.13 for all spanning subgraphs \(F\) of \(G\) when \(G = {K}_{1} + {K}_{1,2}\) and \(H = 2{K}_{2}\) . Observe that, for any subgraph \(F\) of \(G\) ,
+
+\begin{tcolorbox}
+特别地，若 \(F = G\) ，则 \({\left| G \rightarrow  H\right| }_{F}\) 即为 \(G\) 在 \(H\) 中的嵌入数(简记为 \(\left| {G \rightarrow  H}\right|\) )；若 \(F\) 为空集， \({\left| G \rightarrow  H\right| }_{F}\) 表示 \(G\) 在 \(H\) 补图中的嵌入数，即 \(\left| {G \rightarrow  \bar{H}}\right|\) 。图2.13展示了当 \(G = {K}_{1} + {K}_{1,2}\) 且 \(H = 2{K}_{2}\) 时， \(G\) 所有生成子图 \(F\) 对应的这些概念。注意对于 \(G\) 的任意子图 \(F\) ，
+\end{tcolorbox}
+
+\[
+\mathop{\sum }\limits_{{F \subseteq  X \subseteq  G}}{\left| G \rightarrow  H\right| }_{X} = \left| {F \rightarrow  H}\right|  \tag{2.6}
+\]
+
+and that
+
+\begin{tcolorbox}
+且有
+\end{tcolorbox}
+
+\[
+\left| {F \rightarrow  H}\right|  = \operatorname{aut}\left( F\right) \left( \begin{array}{l} H \\  F \end{array}\right)  \tag{2.7}
+\]
+
+where \(\operatorname{aut}\left( F\right)\) denotes the number of automorphisms of \(F\) , because the subgraph \(F\) of \(G\) can be mapped onto each copy of \(F\) in \(H\) in aut(F)distinct ways.
+
+\begin{tcolorbox}
+其中 \(\operatorname{aut}\left( F\right)\) 表示 \(F\) 的自同构数，因为 \(G\) 的子图 \(F\) 可通过aut(F)种不同方式映射到 \(H\) 中每个 \(F\) 的副本上。
+\end{tcolorbox}
+
+\begin{lemma}
+NASH-WILLIAMS' LEMMA
+\end{lemma}
+
+
+\begin{tcolorbox}
+引理2.26 纳什-威廉姆斯引理(NASH-WILLIAMS' LEMMA)
+\end{tcolorbox}
+
+Let \(G\) be a graph, \(F\) a spanning subgraph of \(G\) , and \(H\) an edge reconstruction of \(G\) that is not isomorphic to \(G\) . Then
+
+\begin{tcolorbox}
+设 \(G\) 为图， \(F\) 是 \(G\) 的生成子图， \(H\) 为 \(G\) 的非同构边重构，则有
+\end{tcolorbox}
+
+\[
+{\left| G \rightarrow  G\right| }_{F} - {\left| G \rightarrow  H\right| }_{F} = {\left( -1\right) }^{e\left( G\right)  - e\left( F\right) }\operatorname{aut}\left( G\right)  \tag{2.8}
+\]
+
+\begin{proof}
+By (2.6) and (2.7),
+\end{proof}
+
+
+\begin{tcolorbox}
+证明 根据(2.6)和(2.7)式，
+\end{tcolorbox}
+
+\[
+\left. \mathop{\sum }\limits_{{F \subseteq  X \subseteq  G}}{\left| G \rightarrow  H\right| }_{X} = \operatorname{aut}\left( F\right) \left( \begin{array}{l} H \\  F \end{array}\right) \right|
+\]
+
+We invert this identity by applying the Möbius Inversion Formula (identifying each spanning subgraph of \(G\) with its edge set), to obtain:
+
+\begin{tcolorbox}
+通过应用莫比乌斯反演公式(将 \(G\) 的每个生成子图与其边集等同)，我们反演该恒等式得到:
+\end{tcolorbox}
+
+\[
+{\left| G \rightarrow  H\right| }_{F} = \mathop{\sum }\limits_{{F \subseteq  X \subseteq  G}}{\left( -1\right) }^{e\left( X\right)  - e\left( F\right) }\operatorname{aut}\left( X\right) \left( \begin{array}{l} H \\  X \end{array}\right)
+\]
+
+Therefore,
+
+\begin{tcolorbox}
+因此，
+\end{tcolorbox}
+
+\[
+{\left| G \rightarrow  G\right| }_{F} - {\left| G \rightarrow  H\right| }_{F} = \mathop{\sum }\limits_{{F \subseteq  X \subseteq  G}}{\left( -1\right) }^{e\left( X\right)  - e\left( F\right) }\operatorname{aut}\left( X\right) \left( {\left( \begin{array}{l} G \\  X \end{array}\right)  - \left( \begin{array}{l} H \\  X \end{array}\right) }\right)
+\]
+
+Because \(H\) is an edge reconstruction of \(G\) , we have \(\left( \begin{array}{l} G \\  X \end{array}\right)  = \left( \begin{array}{l} H \\  X \end{array}\right)\) for every proper spanning subgraph \(X\) of \(G\) , by the edge version of Kelly’s Lemma (2.24). Finally, \(\left( \begin{array}{l} G \\  G \end{array}\right)  = 1\) , whereas \(\left( \begin{array}{l} H \\  G \end{array}\right)  = 0\) since \(e\left( H\right)  = e\left( G\right)\) and \(H ≆ G\) .
+
+\begin{tcolorbox}
+由于 \(H\) 是 \(G\) 的边重构，根据凯利引理(2.24)的边形式，对 \(G\) 的每个真生成子图 \(X\) 都有 \(\left( \begin{array}{l} G \\  X \end{array}\right)  = \left( \begin{array}{l} H \\  X \end{array}\right)\) 。最终 \(\left( \begin{array}{l} G \\  G \end{array}\right)  = 1\) ，而 \(\left( \begin{array}{l} H \\  G \end{array}\right)  = 0\) 因为 \(e\left( H\right)  = e\left( G\right)\) 且 \(H ≆ G\) 。
+\end{tcolorbox}
+
+\begin{center}
+\includegraphics[width=1.0\textwidth]{images/bo_d2kros3ef24c73b1929g_75_131_178_1263_423_0.jpg}
+\end{center}
+\hspace*{3em} 
+
+Fig. 2.13. Counting mappings
+
+\begin{tcolorbox}
+图2.13 映射计数
+\end{tcolorbox}
+
+\section*{Möbius Inversion (continued)}
+
+\begin{tcolorbox}
+\section*{莫比乌斯反演(续)}
+\end{tcolorbox}
+
+\begin{theorem}
+A graph \(G\) is edge reconstructible if there exists a spanning subgraph \(F\) of \(G\) such that either of the following two conditions holds.
+\end{theorem}
+
+
+\begin{tcolorbox}
+定理2.27 若图 \(G\) 存在满足以下任一条件的生成子图 \(F\) ，则该图是可边重构的。
+\end{tcolorbox}
+
+(i) \({\left| G \rightarrow  H\right| }_{F}\) takes the same value for all edge reconstructions \(H\) of \(G\) , (ii) \(\left| {F \rightarrow  G}\right|  < {2}^{e\left( G\right)  - e\left( F\right)  - 1}\) aut(G).
+
+\begin{tcolorbox}
+(i) \({\left| G \rightarrow  H\right| }_{F}\) 对于 \(G\) 的所有边重构 \(H\) 取相同值，(ii) \(\left| {F \rightarrow  G}\right|  < {2}^{e\left( G\right)  - e\left( F\right)  - 1}\) 属于图G的自同构群。
+\end{tcolorbox}
+
+\begin{proof}
+Let \(H\) be an edge reconstruction of \(G\) . If condition (i) holds, the left-hand side of (2.8) is zero whereas the right-hand side is nonzero. The inequality of condition (ii) is equivalent, by (2.6), to the inequality
+\end{proof}
+
+
+\begin{tcolorbox}
+证明 设 \(H\) 是 \(G\) 的边重构。若条件(i)成立，则(2.8)式左侧为零而右侧非零。根据(2.6)式，条件(ii)的不等式等价于
+\end{tcolorbox}
+
+\[
+\mathop{\sum }\limits_{{F \subseteq  X \subseteq  G}}{\left| G \rightarrow  G\right| }_{X} < {2}^{e\left( G\right)  - e\left( F\right)  - 1}\operatorname{aut}\left( G\right)
+\]
+
+But this implies that \({\left| G \rightarrow  G\right| }_{X} < \operatorname{aut}\left( G\right)\) for some spanning subgraph \(X\) of \(G\) such that \(e\left( G\right)  - e\left( X\right)\) is even, and identity (2.8) is again violated (with \(F \mathrel{\text{ := }} X\) ). Thus, in both cases, Nash-Williams’ Lemma implies that \(H\) is isomorphic to \(G\) .
+
+\begin{tcolorbox}
+但这意味着对于 \(G\) 的某个生成子图 \(X\) ，当 \(e\left( G\right)  - e\left( X\right)\) 为偶数时 \({\left| G \rightarrow  G\right| }_{X} < \operatorname{aut}\left( G\right)\) 成立，此时(2.8)恒等式再次被破坏(用 \(F \mathrel{\text{ := }} X\) 代入)。因此两种情况下，Nash-Williams引理都表明 \(H\) 与 \(G\) 同构。
+\end{tcolorbox}
+
+Choosing \(F\) as the empty graph in Theorem 2.27 yields two sufficient conditions for the edge reconstructibility of a graph in terms of its edge density, due to Lovász (1972) and Müller (1977), respectively (Exercise 2.7.8).
+
+\begin{tcolorbox}
+在定理2.27中选择 \(F\) 为空图，可分别得到Lovász (1972)和Müller (1977)提出的基于边密度的图边可重构性两个充分条件(习题2.7.8)。
+\end{tcolorbox}
+
+\begin{corollary}
+A graph \(G\) is edge reconstructible if either \(m > \frac{1}{2}\left( \begin{array}{l} n \\  2 \end{array}\right)\) or \({2}^{m - 1} > n!\)
+\end{corollary}
+
+
+\begin{tcolorbox}
+推论2.28 图 \(G\) 是边可重构的，当且仅当 \(m > \frac{1}{2}\left( \begin{array}{l} n \\  2 \end{array}\right)\) 或 \({2}^{m - 1} > n!\) 成立
+\end{tcolorbox}
+
+Two other applications of the Möbius Inversion Formula to graph theory are given in Exercises 2.7.17 and 14.7.12. For further examples, see Whitney (1932b). Theorem 2.25 was extended by Rota (1964) to the more general context of partially ordered sets.
+
+\begin{tcolorbox}
+习题2.7.17和14.7.12给出了Möbius反演公式在图论中的另外两个应用。更多例子参见Whitney (1932b)。Rota (1964)将定理2.25推广到了更一般的偏序集范畴。
+\end{tcolorbox}
+
+It is natural to formulate corresponding conjectures for digraphs (see Harary (1964)). Tools such as Kelly's Lemma apply to digraphs as well, and one might be led to believe that the story is much the same here as for undirected graphs. Most surprisingly, this is not so. Several infinite families of nonreconstructible digraphs, and even nonreconstructible tournaments, were constructed by Stockmeyer (1981) (see Exercise 2.7.18). One such pair is shown in Figure 2.14. We leave its verification to the reader (Exercise 2.7.9).
+
+\begin{tcolorbox}
+很自然地可以提出有向图的对应猜想(参见Harary (1964))。Kelly引理等工具同样适用于有向图，这可能让人认为有向图情况与无向图基本相同。但极其意外的是，事实并非如此。Stockmeyer (1981)构造了多个不可重构有向图无限族，甚至包括不可重构竞赛图(见习题2.7.18)。图2.14展示了其中一对实例，验证工作留给读者(习题2.7.9)。
+\end{tcolorbox}
+
+\begin{center}
+\includegraphics[width=0.7\textwidth]{images/bo_d2kros3ef24c73b1929g_76_383_531_774_354_0.jpg}
+\end{center}
+\hspace*{3em} 
+
+Fig. 2.14. A pair of nonreconstructible tournaments
+
+\begin{tcolorbox}
+图2.14. 一对不可重构的竞赛图
+\end{tcolorbox}
+
+We remark that there also exist infinite families of nonreconstructible hyper-graphs (see Exercise 2.7.10 and Kocay (1987)) and nonreconstructible infinite graphs (see Exercise 4.2.10). Further information on graph reconstruction can be found in the survey articles by Babai (1995), Bondy (1991), and Ellingham (1988), and in the book by Lauri and Scapellato (2003).
+
+\begin{tcolorbox}
+需要说明的是，还存在不可重构超图的无限族(见习题2.7.10和Kocay (1987))以及不可重构无限图(见习题4.2.10)。关于图重构的更多信息可参考Babai (1995)、Bondy (1991)和Ellingham (1988)的综述论文，以及Lauri和Scapellato (2003)的专著。
+\end{tcolorbox}
+
+\section*{Exercises}
+
+
+
+2.7.1 Find two nonisomorphic graphs on six vertices whose decks both include the first five cards displayed in Figure 2.12. (P.K. Stockmeyer)
+
+\begin{tcolorbox}
+2.7.1 找出六顶点上的两个不同构图，其牌组均包含图2.12所示前五张卡片。(P.K. Stockmeyer)
+\end{tcolorbox}
+
+2.7.2 Find a pair of simple graphs on two edges, and also a pair of simple graphs on three edges, which are not edge reconstructible.
+
+\begin{tcolorbox}
+2.7.2 找出两对边数为2的简单图，以及两对边数为3的简单图，它们都不是边可重构的。
+\end{tcolorbox}
+
+2.7.3 Two dissimilar vertices \(u\) and \(v\) of a graph \(G\) are called pseudosimilar if the vertex-deleted subgraphs \(G - u\) and \(G - v\) are isomorphic.
+
+\begin{tcolorbox}
+2.7.3 若图 \(G\) 中两个不相似顶点 \(u\) 和 \(v\) 的顶点删除子图 \(G - u\) 与 \(G - v\) 同构，则称它们为伪相似顶点。
+\end{tcolorbox}
+
+a) Find a pair of pseudosimilar vertices in the graph of Figure 2.15.
+
+\begin{tcolorbox}
+a) 在图2.15所示图中找出一对伪相似顶点。
+\end{tcolorbox}
+
+b) Construct a tree with a pair of pseudosimilar vertices.
+
+\begin{tcolorbox}
+b) 构造一棵具有伪相似顶点对的树。
+\end{tcolorbox}
+
+(F. Harary and E.M. Palmer)
+
+\begin{tcolorbox}
+(F. Harary 和 E.M. Palmer)
+\end{tcolorbox}
+
+2.7.4 A class \(\mathcal{G}\) of graphs is recognizable if, for each graph \(G \in  \mathcal{G}\) , every reconstruction of \(G\) also belongs to \(\mathcal{G}\) . The class \(\mathcal{G}\) is weakly reconstructible if, for each graph \(G \in  \mathcal{G}\) , every reconstruction of \(G\) that belongs to \(\mathcal{G}\) is isomorphic to \(G\) . Show that a class of graphs is reconstructible if and only if it is both recognizable and weakly reconstructible.
+
+\begin{tcolorbox}
+2.7.4 一个图类 \(\mathcal{G}\) 是可识别的，如果对于每个图 \(G \in  \mathcal{G}\) ， \(G\) 的所有重构也都属于 \(\mathcal{G}\) 。若对于每个图 \(G \in  \mathcal{G}\) ，属于 \(\mathcal{G}\) 的 \(G\) 的所有重构都与 \(G\) 同构，则该图类 \(\mathcal{G}\) 是弱可重构的。证明一个图类是可重构的当且仅当它既是可识别的又是弱可重构的。
+\end{tcolorbox}
+
+\begin{center}
+\includegraphics[width=0.5\textwidth]{images/bo_d2kros3ef24c73b1929g_77_447_176_640_142_0.jpg}
+\end{center}
+\hspace*{3em} 
+
+Fig. 2.15. A graph containing a pair of pseudosimilar vertices (Exercise 2.7.3)
+
+\begin{tcolorbox}
+图2.15. 包含一对伪相似顶点的图(习题2.7.3)
+\end{tcolorbox}
+
+2.7.5
+
+a) Show that regular graphs are both recognizable and weakly reconstructible.
+
+\begin{tcolorbox}
+a) 证明正则图既是可识别的又是弱可重构的。
+\end{tcolorbox}
+
+b) Deduce that this class of graphs is reconstructible.
+
+\begin{tcolorbox}
+b) 推导出这类图是可重构的。
+\end{tcolorbox}
+
+2.7.6
+
+a) Let \(G\) be a connected graph on at least two vertices, and let \(P\) be a maximal path in \(G\) , starting at \(x\) and ending at \(y\) . Show that \(G - x\) and \(G - y\) are connected.
+
+\begin{tcolorbox}
+a) 设 \(G\) 为至少有两个顶点的连通图， \(P\) 是 \(G\) 中始于 \(x\) 终于 \(y\) 的极大路径。证明 \(G - x\) 和 \(G - y\) 是连通的。
+\end{tcolorbox}
+
+b) Deduce that a graph on at least three vertices is connected if and only if at least two vertex-deleted subgraphs are connected.
+
+\begin{tcolorbox}
+b) 推导出至少有三个顶点的图是连通的当且仅当至少两个顶点删除子图是连通的。
+\end{tcolorbox}
+
+c) Conclude that the class of disconnected graphs is recognizable.
+
+\begin{tcolorbox}
+c) 由此得出结论:不连通图的类是可识别的。
+\end{tcolorbox}
+
+2.7.7 Verify identity (2.6) for the graphs \(G\) and \(H\) of Figure 2.13, and for all spanning subgraphs \(F\) of \(G\) .
+
+\begin{tcolorbox}
+2.7.7 验证图2.13中图 \(G\) 和 \(H\) 以及 \(G\) 所有支撑子图 \(F\) 的恒等式(2.6)。
+\end{tcolorbox}
+
+\(\star  \mathbf{{2.7}.8}\) Deduce Corollary 2.28 from Theorem 2.27.
+
+\begin{tcolorbox}
+\(\star  \mathbf{{2.7}.8}\) 从定理2.27推导推论2.28。
+\end{tcolorbox}
+
+2.7.9 Show that the two tournaments displayed in Figure 2.14 form a pair of nonreconstructible tournaments. (P.K. Stockmeyer)
+
+\begin{tcolorbox}
+2.7.9 证明图2.14所示的两个竞赛图构成一对不可重构的竞赛图。(P.K. Stockmeyer)
+\end{tcolorbox}
+
+2.7.10 Consider the hypergraphs \(G\) and \(H\) with vertex set \(V \mathrel{\text{ := }} \{ 1,2,3,4,5\}\) and respective edge sets
+
+\begin{tcolorbox}
+2.7.10 考虑具有共同顶点集 \(V \mathrel{\text{ := }} \{ 1,2,3,4,5\}\) 及各自边集
+\end{tcolorbox}
+
+\(\mathcal{F}\left( G\right)  \mathrel{\text{ := }} \{ {123},{125},{135},{234},{345}\} \;\) and \(\;\mathcal{F}\left( H\right)  \mathrel{\text{ := }} \{ {123},{135},{145},{234},{235}\}\)
+
+\begin{tcolorbox}
+\(\mathcal{F}\left( G\right)  \mathrel{\text{ := }} \{ {123},{125},{135},{234},{345}\} \;\) 和 \(\;\mathcal{F}\left( H\right)  \mathrel{\text{ := }} \{ {123},{135},{145},{234},{235}\}\)
+\end{tcolorbox}
+
+Show that(G, H)is a nonreconstructible pair.
+
+\begin{tcolorbox}
+的超图 <b0></b0> 与 <b1></b1>，证明(G, H)是不可重构对。
+\end{tcolorbox}
+
+\[
+\text{ \_\_\_\_\_22\_\_\_\_\_ }
+\]
+
+2.7.11 Let \(G\) be a graph, and let \(\mathcal{F} \mathrel{\text{ := }} \left( {{F}_{1},{F}_{2},\ldots ,{F}_{k}}\right)\) be a sequence of graphs (not necessarily distinct). A covering of \(G\) by \(\mathcal{F}\) is a sequence \(\left( {{G}_{1},{G}_{2},\ldots ,{G}_{k}}\right)\) of subgraphs of \(G\) such that \({G}_{i} \cong  {F}_{i},1 \leq  i \leq  k\) , and \({ \cup  }_{i = 1}^{k}{G}_{i} = G\) . We denote the number of coverings of \(G\) by \(\mathcal{F}\) by \(c\left( {\mathcal{F},G}\right)\) . For example, if \(\mathcal{F} \mathrel{\text{ := }} \left( {{K}_{2},{K}_{1,2}}\right)\) , the coverings of \(G\) by \(\mathcal{F}\) for each graph \(G\) such that \(c\left( {\mathcal{F},G}\right)  > 0\) are as indicated in Figure 2.16 (where the edge of \({K}_{2}\) is shown as a dotted line).
+
+\begin{tcolorbox}
+2.7.11 设 \(G\) 为图， \(\mathcal{F} \mathrel{\text{ := }} \left( {{F}_{1},{F}_{2},\ldots ,{F}_{k}}\right)\) 为图序列(不必互异)。 \(G\) 被 \(\mathcal{F}\) 的覆盖是指子图序列 \(\left( {{G}_{1},{G}_{2},\ldots ,{G}_{k}}\right)\) 满足 \({G}_{i} \cong  {F}_{i},1 \leq  i \leq  k\) 且 \({ \cup  }_{i = 1}^{k}{G}_{i} = G\) ，其覆盖数记作 \(c\left( {\mathcal{F},G}\right)\) 。例如若 \(\mathcal{F} \mathrel{\text{ := }} \left( {{K}_{2},{K}_{1,2}}\right)\) ，对于每个满足 \(c\left( {\mathcal{F},G}\right)  > 0\) 的图 \(G\) ，其被 \(\mathcal{F}\) 的覆盖如图2.16所示(其中 \({K}_{2}\) 的边以虚线表示)。
+\end{tcolorbox}
+
+a) Show that, for any graph \(G\) and any sequence \(\mathcal{F} \mathrel{\text{ := }} \left( {{F}_{1},{F}_{2},\ldots ,{F}_{k}}\right)\) of graphs such that \(v\left( {F}_{i}\right)  < v\left( G\right) ,1 \leq  i \leq  k\) , the parameter
+
+\begin{tcolorbox}
+a) 证明对于任意图 \(G\) 及满足 \(v\left( {F}_{i}\right)  < v\left( G\right) ,1 \leq  i \leq  k\) 的任意图序列 \(\mathcal{F} \mathrel{\text{ := }} \left( {{F}_{1},{F}_{2},\ldots ,{F}_{k}}\right)\) ，参数
+\end{tcolorbox}
+
+\[
+\mathop{\sum }\limits_{X}c\left( {\mathcal{F},X}\right) \left( \begin{array}{l} G \\  X \end{array}\right)
+\]
+
+is reconstructible, where the sum extends over all unlabelled graphs \(X\) such that \(v\left( X\right)  = v\left( G\right)\) . (W.L. Kocay)
+
+\begin{tcolorbox}
+是可重构的，其中求和范围覆盖所有满足 \(v\left( X\right)  = v\left( G\right)\) 条件的未标记图 \(X\) 。(W.L. Kocay)
+\end{tcolorbox}
+
+b) Applying Exercise 2.7.11a to all families \(\mathcal{F} \mathrel{\text{ := }} \left( {{F}_{1},{F}_{2},\ldots ,{F}_{k}}\right)\) such that \(\mathop{\sum }\limits_{{i = 1}}^{k}v\left( {F}_{i}\right)  = v\left( G\right)\) , deduce that the class of disconnected graphs is weakly reconstructible.
+
+\begin{tcolorbox}
+b) 将习题2.7.11a应用于所有满足 \(\mathop{\sum }\limits_{{i = 1}}^{k}v\left( {F}_{i}\right)  = v\left( G\right)\) 条件的族 \(\mathcal{F} \mathrel{\text{ := }} \left( {{F}_{1},{F}_{2},\ldots ,{F}_{k}}\right)\) ，推导出非连通图类具有弱可重构性。
+\end{tcolorbox}
+
+c) Applying Exercise 2.7.6c, conclude that this class is reconstructible.
+
+\begin{tcolorbox}
+c) 应用习题2.7.6c，最终得出该类具有可重构性。
+\end{tcolorbox}
+
+(P.J.KELLY)
+
+\begin{tcolorbox}
+(P.J.KELLY)
+\end{tcolorbox}
+
+2.7.12 Let \(G\) and \(H\) be two graphs on the same vertex set \(V\) , where \(\left| V\right|  \geq  4\) . Suppose that \(G - \{ x,y\}  \cong  H - \{ x,y\}\) for all \(x,y \in  V\) . Show that \(G \cong  H\) .
+
+\begin{tcolorbox}
+2.7.12 设 \(G\) 和 \(H\) 为具有相同顶点集 \(V\) 的两个图，其中 \(\left| V\right|  \geq  4\) 。若对所有 \(x,y \in  V\) 都有 \(G - \{ x,y\}  \cong  H - \{ x,y\}\) ，则证明 \(G \cong  H\) 。
+\end{tcolorbox}
+
+\section*{\(* {2.7.13}\)}
+
+a) Prove the edge version of Kelly's Lemma (Lemma 2.24).
+
+\begin{tcolorbox}
+a) 证明凯利引理(引理2.24)的边形式。
+\end{tcolorbox}
+
+b) Using the edge version of Kelly's Lemma, show that the number of isolated vertices is edge reconstructible.
+
+\begin{tcolorbox}
+b) 利用凯利引理的边形式，证明孤立顶点的数量具有边可重构性。
+\end{tcolorbox}
+
+c) Deduce that the Edge Reconstruction Conjecture is valid for all graphs provided that it is valid for all graphs without isolated vertices.
+
+\begin{tcolorbox}
+c) 由此推断:若边重构猜想对所有无孤立顶点的图成立，则该猜想对所有图成立。
+\end{tcolorbox}
+
+\section*{2.7.14}
+
+a) By applying Exercise 2.7.11a, show that the (vertex) deck of any graph without isolated vertices is edge reconstructible.
+
+\begin{tcolorbox}
+a) 通过应用习题2.7.11a，证明任何无孤立顶点图的(顶点)卡片组具有边可重构性。
+\end{tcolorbox}
+
+b) Deduce from Exercise 2.7.13c that the Edge Reconstruction Conjecture is true if the Reconstruction Conjecture is true. (D.L. Greenwell)
+
+\begin{tcolorbox}
+b) 由习题2.7.13c可推知:若重构猜想成立，则边重构猜想必然成立。(D.L. Greenwell)
+\end{tcolorbox}
+
+\begin{center}
+\begin{tabular}{|c|c|c|}
+\hline
+\(G\) & Coverings of \(G\) by \(\mathcal{F} = \left( {{K}_{1},{K}_{1,2}}\right)\) & \(c\left( {\mathcal{F},G}\right)\) \\
+\cline{1-3}
+ \includegraphics[width=0.2\textwidth]{images/bo_d2kros3ef24c73b1929g_78_248_1250_201_47_0.jpg}  &  \includegraphics[width=0.2\textwidth]{images/bo_d2kros3ef24c73b1929g_78_629_1247_203_48_0.jpg}  \includegraphics[width=0.2\textwidth]{images/bo_d2kros3ef24c73b1929g_78_893_1250_205_43_0.jpg}  & 2 \\
+\cline{1-3}
+ \includegraphics[width=0.2\textwidth]{images/bo_d2kros3ef24c73b1929g_78_270_1343_158_129_0.jpg}  &  \includegraphics[width=0.2\textwidth]{images/bo_d2kros3ef24c73b1929g_78_564_1345_150_125_0.jpg}  \includegraphics[width=0.2\textwidth]{images/bo_d2kros3ef24c73b1929g_78_790_1345_149_123_0.jpg}  \includegraphics[width=0.2\textwidth]{images/bo_d2kros3ef24c73b1929g_78_1010_1344_153_126_0.jpg}  & 3 \\
+\cline{1-3}
+ \includegraphics[width=0.2\textwidth]{images/bo_d2kros3ef24c73b1929g_78_207_1526_286_48_0.jpg}  &  \includegraphics[width=0.2\textwidth]{images/bo_d2kros3ef24c73b1929g_78_555_1530_281_41_0.jpg}  \includegraphics[width=0.2\textwidth]{images/bo_d2kros3ef24c73b1929g_78_883_1528_284_45_0.jpg}  & 2 \\
+\cline{1-3}
+ \includegraphics[width=0.2\textwidth]{images/bo_d2kros3ef24c73b1929g_78_251_1634_197_164_0.jpg}  &  \includegraphics[width=0.2\textwidth]{images/bo_d2kros3ef24c73b1929g_78_546_1636_190_161_0.jpg}  \includegraphics[width=0.2\textwidth]{images/bo_d2kros3ef24c73b1929g_78_770_1637_186_160_0.jpg}  \includegraphics[width=0.2\textwidth]{images/bo_d2kros3ef24c73b1929g_78_991_1636_191_161_0.jpg}  & 3 \\
+\cline{1-3}
+ \includegraphics[width=0.2\textwidth]{images/bo_d2kros3ef24c73b1929g_78_243_1848_212_91_0.jpg}  &  \includegraphics[width=0.2\textwidth]{images/bo_d2kros3ef24c73b1929g_78_759_1852_211_86_0.jpg}  & 1 \\
+\cline{1-3}
+\hline
+\end{tabular}
+\end{center}
+
+Fig. 2.16. Covering a graph by a sequence of graphs (Exercise 2.7.11)
+
+\begin{tcolorbox}
+图2.16. 用图序列覆盖图的示例(习题2.7.11)
+\end{tcolorbox}
+
+2.7.15 Let \(\left\{  {{A}_{i} : i \in  T}\right\}\) be a family of sets. For \(S \subseteq  T\) , define \(f\left( S\right)  \mathrel{\text{ := }} \left| \left( {{ \cap  }_{i \in  S}{A}_{i}}\right) \right|\)  \(\left( {{ \cup  }_{i \in  T \smallsetminus  S}{A}_{i}}\right)  \mid\) and \(g\left( S\right)  \mathrel{\text{ := }} \left| {{ \cap  }_{i \in  S}{A}_{i}}\right|\) , where, by convention, \({ \cap  }_{i \in  \varnothing }{A}_{i} = { \cup  }_{i \in  T}{A}_{i}\) .
+
+\begin{tcolorbox}
+2.7.15 设 \(\left\{  {{A}_{i} : i \in  T}\right\}\) 为集合族。对于 \(S \subseteq  T\) ，定义 \(f\left( S\right)  \mathrel{\text{ := }} \left| \left( {{ \cap  }_{i \in  S}{A}_{i}}\right) \right|\)  \(\left( {{ \cup  }_{i \in  T \smallsetminus  S}{A}_{i}}\right)  \mid\) 及 \(g\left( S\right)  \mathrel{\text{ := }} \left| {{ \cap  }_{i \in  S}{A}_{i}}\right|\) ，其中按惯例规定 \({ \cap  }_{i \in  \varnothing }{A}_{i} = { \cup  }_{i \in  T}{A}_{i}\) 。
+\end{tcolorbox}
+
+a) Show that \(g\left( S\right)  = \mathop{\sum }\limits_{{S \subset  X \subset  T}}f\left( X\right)\) .
+
+\begin{tcolorbox}
+a) 证明 \(g\left( S\right)  = \mathop{\sum }\limits_{{S \subset  X \subset  T}}f\left( X\right)\) 。
+\end{tcolorbox}
+
+b) Deduce from the Möbius Inversion Formula (2.5) that
+
+\begin{tcolorbox}
+b) 由莫比乌斯反演公式(2.5)推导得出:
+\end{tcolorbox}
+
+\[
+\mathop{\sum }\limits_{{\varnothing  \subseteq  X \subseteq  T}}{\left( -1\right) }^{\left| X\right| }\left| {{ \cap  }_{i \in  X}{A}_{i}}\right|  = 0.
+\]
+
+c) Show that this identity is equivalent to the Inclusion-Exclusion Formula (2.3).
+
+\begin{tcolorbox}
+c) 证明该恒等式等价于容斥原理公式(2.3)。
+\end{tcolorbox}
+
+2.7.16 Use the Binomial Theorem to establish the Inclusion-Exclusion Formula (2.3) directly, without appealing to Möbius Inversion.
+
+\begin{tcolorbox}
+2.7.16 直接运用二项式定理证明容斥原理公式(2.3)，无需借助莫比乌斯反演。
+\end{tcolorbox}
+
+2.7.17 Consider the lower-triangular matrix \({\mathbf{A}}_{n}\) whose rows and columns are indexed by the isomorphism types of the graphs on \(n\) vertices, listed in increasing order of size, and whose(X, Y)entry is \(\left( \begin{array}{l} X \\  Y \end{array}\right)\) .
+
+\begin{tcolorbox}
+2.7.17 考虑一个下三角矩阵 \({\mathbf{A}}_{n}\) ，其行和列由具有 \(n\) 个顶点的图的同构类型索引，按规模递增顺序排列，且其(X, Y)位置的元素为 \(\left( \begin{array}{l} X \\  Y \end{array}\right)\) 。
+\end{tcolorbox}
+
+a) Compute \({\mathbf{A}}_{3}\) and \({\mathbf{A}}_{4}\) .
+
+\begin{tcolorbox}
+a) 计算 \({\mathbf{A}}_{3}\) 和 \({\mathbf{A}}_{4}\) 。
+\end{tcolorbox}
+
+b) For \(k \in  \mathbb{Z}\) , show that the(X, Y)entry of \({\left( {\mathbf{A}}_{n}\right) }^{k}\) is \({k}^{e\left( X\right)  - e\left( Y\right) }\left( \begin{array}{l} X \\  Y \end{array}\right)\) .
+
+\begin{tcolorbox}
+b) 对于 \(k \in  \mathbb{Z}\) ，证明 \({\left( {\mathbf{A}}_{n}\right) }^{k}\) 的(X, Y)元素为 \({k}^{e\left( X\right)  - e\left( Y\right) }\left( \begin{array}{l} X \\  Y \end{array}\right)\) 。
+\end{tcolorbox}
+
+(X. Buchwakder)
+
+\begin{tcolorbox}
+(X·布赫瓦尔德)
+\end{tcolorbox}
+
+2.7.18 Consider the Stockmeyer tournament \(S{T}_{n}\) , defined in Exercise 1.5.11.
+
+\begin{tcolorbox}
+2.7.18 考虑练习1.5.11中定义的斯托克迈耶锦标赛 \(S{T}_{n}\) 。
+\end{tcolorbox}
+
+a) Show that each vertex-deleted subgraph of \(S{T}_{n}\) is self-converse.
+
+\begin{tcolorbox}
+a) 证明 \(S{T}_{n}\) 的每个顶点删除子图都是自逆的。
+\end{tcolorbox}
+
+b) Denote by \(\operatorname{odd}\left( {S{T}_{n}}\right)\) and \(\operatorname{even}\left( {S{T}_{n}}\right)\) the subtournaments of \(S{T}_{n}\) induced by its odd and even vertices, respectively. For \(n \geq  1\) , show that \(\operatorname{odd}\left( {S{T}_{n}}\right)  \cong  S{T}_{n - 1} \cong\)  \(\operatorname{even}\left( {S{T}_{n}}\right)\) .
+
+\begin{tcolorbox}
+b) 用 \(\operatorname{odd}\left( {S{T}_{n}}\right)\) 和 \(\operatorname{even}\left( {S{T}_{n}}\right)\) 分别表示 \(S{T}_{n}\) 由其奇顶点和偶顶点诱导的子锦标赛。对于 \(n \geq  1\) ，证明 \(\operatorname{odd}\left( {S{T}_{n}}\right)  \cong  S{T}_{n - 1} \cong\)  \(\operatorname{even}\left( {S{T}_{n}}\right)\) 。
+\end{tcolorbox}
+
+c) Deduce, by induction on \(n\) , that \(S{T}_{n} - k \cong  S{T}_{n} - \left( {{2}^{n} - k + 1}\right)\) for all \(k \in  V\left( {S{T}_{n}}\right)\) . (W. Kocay)
+
+\begin{tcolorbox}
+c) 通过对 \(n\) 进行归纳推导，得出对于所有 \(k \in  V\left( {S{T}_{n}}\right)\) 都有 \(S{T}_{n} - k \cong  S{T}_{n} - \left( {{2}^{n} - k + 1}\right)\) 。(W·科凯)
+\end{tcolorbox}
+
+d) Consider the following two tournaments obtained from \(S{T}_{n}\) by adding a new vertex 0 . In one of these tournaments, 0 dominates the odd vertices and is dominated by the even vertices; in the other, 0 dominates the even vertices and is dominated by the odd vertices. Show that these two tournaments on \({2}^{n} + 1\) vertices form a pair of nonreconstructible digraphs.
+
+\begin{tcolorbox}
+d) 考虑通过添加新顶点0从 \(S{T}_{n}\) 得到的以下两个锦标赛。在其中一个锦标赛中，0支配奇顶点并被偶顶点支配；在另一个中，0支配偶顶点并被奇顶点支配。证明这两个具有 \({2}^{n} + 1\) 个顶点的锦标赛构成了一对不可重构的有向图。
+\end{tcolorbox}
+
+(P.K. Stockmeyer)
+
+\begin{tcolorbox}
+(P·K·斯托克迈耶)
+\end{tcolorbox}
+
+2.7.19 To switch a vertex of a simple graph is to exchange its sets of neighbours and non-neighbours. The graph so obtained is called a switching of the graph. The collection of switchings of a graph \(G\) is called the (switching) deck of \(G\) . A graph is switching-reconstructible if every graph with the same deck as \(G\) is isomorphic to \(G\) .
+
+\begin{tcolorbox}
+2.7.19 切换简单图的顶点是指交换其邻接点集与非邻接点集。由此得到的图称为原图的切换图。图 \(G\) 的所有切换图集合称为 \(G\) 的(切换)牌组。若某图与 \(G\) 具有相同牌组时必然同构，则称该图是切换可重构的。
+\end{tcolorbox}
+
+a) Find four pairs of graphs on four vertices which are not switching-reconstruct -ible.
+
+\begin{tcolorbox}
+a) 找出四对在四个顶点上不可切换重构的图。
+\end{tcolorbox}
+
+b) Let \(G\) be a graph with \(n\) odd. Consider the collection \(\mathcal{G}\) consisting of the \({n}^{2}\) graphs in the decks of the graphs which comprise the deck of \(G\) .
+
+\begin{tcolorbox}
+b) 设 \(G\) 是具有 \(n\) 奇数个顶点的图。考虑由 \(G\) 牌组中各图的切换牌组所包含的 \({n}^{2}\) 个图组成的集合 \(\mathcal{G}\) 。
+\end{tcolorbox}
+
+i) Show that \(G\) is the only graph which occurs an odd number of times in \(\mathcal{G}\) .
+
+\begin{tcolorbox}
+i) 证明 \(G\) 是唯一在 \(\mathcal{G}\) 中出现奇数次的图。
+\end{tcolorbox}
+
+ii) Deduce that \(G\) is switching-reconstructible.
+
+\begin{tcolorbox}
+ii) 推导出 \(G\) 是切换可重构的。
+\end{tcolorbox}
+
+c) Let \(G\) be a graph with \(n \equiv  2\left( {\;\operatorname{mod}\;4}\right)\) . Show that \(G\) is switching-reconstructible. (R.P. Stanley; N. Alon)
+
+\begin{tcolorbox}
+c) 设 \(G\) 是具有 \(n \equiv  2\left( {\;\operatorname{mod}\;4}\right)\) 的图。证明 \(G\) 是切换可重构的。(R·P·斯坦利；N·阿隆)
+\end{tcolorbox}
+
+\section{Related Reading}
+
+\begin{tcolorbox}
+\section*{2.8 延伸阅读}
+\end{tcolorbox}
+
+\subsection{Path and Cycle Decompositions}
+
+\begin{tcolorbox}
+\section*{路径与圈分解}
+\end{tcolorbox}
+
+Veblen's Theorem (2.7) tells us that every even graph can be decomposed into cycles, but it says nothing about the number of cycles in the decomposition. One may ask how many or how few cycles there can be in a cycle decomposition of a given even graph. These questions are not too hard to answer in special cases, such as when the graph is complete (see Exercises 2.4.4 and 2.4.5a). Some forty years ago, G. Hajós conjectured that every simple even graph on \(n\) vertices admits a decomposition into at most \(\left( {n - 1}\right) /2\) cycles (see Lovász (1968b)). Surprisingly little progress has been made on this simply stated problem. An analogous conjecture on path decompositions was proposed by T. Gallai at about the same time (see Lovász (1968b)), namely that every simple connected graph on n vertices admits a decomposition into at most \(\left( {n + 1}\right) /2\) paths. This bound is sharp if all the degrees are odd, because in any path decomposition each vertex must be an end of at least one path. Lovász (1968b) established the truth of Gallai's conjecture in this case (see also Donald (1980)).
+
+\begin{tcolorbox}
+凡勃伦定理(2.7)告诉我们每个偶图都能分解为若干环，但并未说明分解中环的数量。人们可能会问:给定偶图的环分解中，最多或最少能有多少个环？对于完全图等特殊情况(见习题2.4.4和2.4.5a)，这些问题并不难解答。约四十年前，G. Hajós猜想每个具有 \(n\) 个顶点的简单偶图都可分解为不超过 \(\left( {n - 1}\right) /2\) 个环(参见Lovász (1968b))。这个表述简单的问题进展却出人意料地缓慢。T. Gallai同期提出了关于路径分解的类似猜想(见Lovász (1968b))，即每个具有n个顶点的简单连通图都可分解为不超过 \(\left( {n + 1}\right) /2\) 条路径。当所有顶点度数均为奇数时，这个界限是紧的——因为在任何路径分解中，每个顶点都必须是至少一条路径的端点。Lovász (1968b)证明了该情形下Gallai猜想的正确性(另见Donald (1980))。
+\end{tcolorbox}
+
+\subsection{LEGITIMATE DECKS}
+
+\begin{tcolorbox}
+\section*{合法牌组}
+\end{tcolorbox}
+
+In the Reconstruction Conjecture (2.19), the deck of vertex-deleted subgraphs of a graph is supplied, the goal being to determine the graph. A natural problem, arguably even more fundamental, is to characterize such decks. A family \(\mathcal{G} \mathrel{\text{ := }}\)  \(\left\{  {{G}_{1},{G}_{2},\ldots ,{G}_{n}}\right\}\) of \(n\) graphs, each of order \(n - 1\) , is called a legitimate deck if there is at least one graph \(G\) with vertex set \(\left\{  {{v}_{1},{v}_{2},\ldots ,{v}_{n}}\right\}\) such that \({G}_{i} \cong  G - {v}_{i}\) , \(1 \leq  i \leq  n\) . The Legitimate Deck Problem asks for a characterization of legitimate decks. This problem was raised by Harary (1964). It was shown by Harary et al. (1982) and Mansfield (1982) that the problem of recognizing whether a deck is legitimate is as hard (in a sense to be discussed in Chapter 8) as that of deciding whether two graphs are isomorphic.
+
+\begin{tcolorbox}
+在重构猜想(2.19)中，给定图的顶点删除子图牌组后，目标是确定原图。一个更基础的自然问题是刻画这类牌组。若存在至少一个具有顶点集 \(\left\{  {{v}_{1},{v}_{2},\ldots ,{v}_{n}}\right\}\) 的图 \(G\) 使得 \({G}_{i} \cong  G - {v}_{i}\) , \(1 \leq  i \leq  n\) ，则称由 \(n\) 个 \(n - 1\) 阶图组成的族 \(\mathcal{G} \mathrel{\text{ := }}\)  \(\left\{  {{G}_{1},{G}_{2},\ldots ,{G}_{n}}\right\}\) 为合法牌组。合法牌组问题要求给出合法牌组的特征描述。该问题由Harary (1964)提出，Harary等人(1982)和Mansfield (1982)证明了判断牌组是否合法的问题(在第8章将讨论的意义上)与判定两图是否同构的难度相当。
+\end{tcolorbox}
+
+The various counting arguments deployed to attack the Reconstruction Conjecture provide natural necessary conditions for legitimacy. For instance, the proof of Kelly’s Lemma (2.20) tells us that if \(\mathcal{G}\) is the deck of a graph \(G\) , then \(\left( \begin{array}{l} G \\  F \end{array}\right)  = \mathop{\sum }\limits_{{i = 1}}^{n}\left( \begin{array}{l} {G}_{i} \\  F \end{array}\right) /\left( {n - v\left( F\right) }\right)\) for every graph \(F\) on fewer than \(n\) vertices. Because the left-hand side is an integer, \(\mathop{\sum }\limits_{{i = 1}}^{n}\left( \begin{matrix} {G}_{i} \\  F \end{matrix}\right)\) must be a multiple of \(n - v\left( F\right)\) . It is not hard to come up with an illegitimate deck which passes this test. Indeed, next to nothing is known on the Legitimate Deck Problem. A more general problem would be to characterize, for a fixed integer \(k\) , the vectors \(\left( {\left( \begin{array}{l} G \\  F \end{array}\right)  : v\left( F\right)  = k}\right)\) , where \(G\) ranges over all graphs on \(n\) vertices. Although trivial for \(k = 2\) , the problem is unsolved already for \(k = 3\) and appears to be very hard. Even determining the minimum number of triangles in a graph on \(n\) vertices with a specified number of edges is a major challenge (see Razborov (2006), where a complex asymptotic formula, derived by highly nontrivial methods, is given). A simple graph is said to be \(k\) -ultrahomogeneous if any isomorphism between two of its isomorphic induced subgraphs on \(k\) or fewer vertices can be extended to an automorphism of the entire graph. It follows directly from the definition that every graph is 0 -ultrahomogeneous, that 1-ultrahomogeneous graphs are the same as vertex-transitive graphs, and that complements of \(k\) -ultrahomogeneous graphs are \(k\) -ultrahomogeneous.
+
+\begin{tcolorbox}
+用于攻击重构猜想的各种计数论证，为合法性提供了自然的必要条件。例如，凯利引理(2.20)的证明告诉我们，若 \(\mathcal{G}\) 是图 \(G\) 的牌组，则对于任何顶点数少于 \(n\) 的图 \(F\) ，都有 \(\left( \begin{array}{l} G \\  F \end{array}\right)  = \mathop{\sum }\limits_{{i = 1}}^{n}\left( \begin{array}{l} {G}_{i} \\  F \end{array}\right) /\left( {n - v\left( F\right) }\right)\) 成立。由于左侧为整数， \(\mathop{\sum }\limits_{{i = 1}}^{n}\left( \begin{matrix} {G}_{i} \\  F \end{matrix}\right)\) 必须是 \(n - v\left( F\right)\) 的倍数。不难构造出能通过该测试的非法牌组。事实上，关于合法牌组问题的研究几乎空白。更一般化的问题是:对于固定整数 \(k\) ，刻画当 \(G\) 取遍所有具有 \(n\) 个顶点的图时，向量 \(\left( {\left( \begin{array}{l} G \\  F \end{array}\right)  : v\left( F\right)  = k}\right)\) 的特征。虽然当 \(k = 2\) 时问题平凡，但对于 \(k = 3\) 的情况尚未解决且似乎极其困难。即便确定具有特定边数的 \(n\) 顶点图中三角形的最小数量也是重大挑战(参见Razborov(2006)，其中通过高度非平凡方法推导出了复杂的渐近公式)。若一个简单图任意两个同构的 \(k\) 顶点(或更少)诱导子图之间的同构都能扩展为全图的自同构，则称该图是 \(k\) -超齐次的。由定义可直接得出:所有图都是0-超齐次的；1-超齐次图等同于顶点传递图；且 \(k\) -超齐次图的补图也是 \(k\) -超齐次的。
+\end{tcolorbox}
+
+Cameron (1980) showed that any graph which is 5-ultrahomogeneous is \(k\) - ultrahomogeneous for all \(k\) . Thus it is of interest to classify the \(k\) -ultrahomogeneous graphs for \(1 \leq  k \leq  5\) . The 5-ultrahomogeneous graphs were completely described by Gardiner (1976). They are the self-complementary graphs \({C}_{5}\) and \(L\left( {K}_{3,3}\right)\) , and the Turán graphs \({T}_{k,{rk}}\) , for all \(k \geq  1\) and \(r \geq  1\) , as well as their complements. These graphs all have rather simple structures. There is, however, a remarkable 4-ultrahomogeneous graph. It arises from a very special geometric configuration, discovered by Schläfli (1858), consisting of twenty-seven lines on a cubic surface, and is known as the Schläfli graph. Here is a description due to Chudnovsky and Seymour (2005).
+
+\begin{tcolorbox}
+Cameron(1980)证明了任何5-超齐次图对所有 \(k\) 都是 \(k\) -超齐次的。因此对 \(1 \leq  k \leq  5\) 范围内的 \(k\) -超齐次图进行分类具有重要意义。Gardiner(1976)完整描述了5-超齐次图，包括自补图 \({C}_{5}\) 和 \(L\left( {K}_{3,3}\right)\) ，以及对于所有 \(k \geq  1\) 和 \(r \geq  1\) 的Turán图 \({T}_{k,{rk}}\) 及其补图。这些图结构都较为简单。然而存在一个非凡的4-超齐次图——它源于Schläfli(1858)发现的特殊几何构型(由三次曲面上的27条直线组成)，被称为Schläfli图。以下是Chudnovsky和Seymour(2005)给出的描述。
+\end{tcolorbox}
+
+The vertex set of the graph is \({\mathbb{Z}}_{3}^{3}\) , two distinct vertices(a, b, c)and \(\left( {{a}^{\prime },{b}^{\prime },{c}^{\prime }}\right)\) being joined by an edge if \({a}^{\prime } = a\) and either \({b}^{\prime } = b\) or \({c}^{\prime } = c\) , or if \({a}^{\prime } = a + 1\) and \({b}^{\prime } \neq  c\) . This construction results in a 16-regular graph on twenty-seven vertices. The subgraph induced by the sixteen neighbours of a vertex of the Schläfli graph is isomorphic to the complement of the Clebsch graph, shown in Figure 12.9. In turn, the subgraph induced by the neighbour set of a vertex of the complement of the Clebsch graph is isomorphic to the complement of the Petersen graph. Thus, one may conclude that the Clebsch graph is 3-ultrahomogeneous and that the Petersen graph is 2-ultrahomogeneous. By employing the classification theorem for finite simple groups, Buczak (1980) showed that the the Schläfli graph and its complement are the only two graphs which are 4-ultrahomogeneous without being 5-ultrahomogeneous.
+
+\begin{tcolorbox}
+该图的顶点集为 \({\mathbb{Z}}_{3}^{3}\) ，当满足 \({a}^{\prime } = a\) 且 \({b}^{\prime } = b\) 或 \({c}^{\prime } = c\) 时，或当 \({a}^{\prime } = a + 1\) 且 \({b}^{\prime } \neq  c\) 时，两个不同顶点(a, b, c)与 \(\left( {{a}^{\prime },{b}^{\prime },{c}^{\prime }}\right)\) 通过边相连。此构造产生了一个具有27个顶点的16-正则图。Schläfli图(施拉夫利图)中某顶点的16个邻域顶点诱导的子图，同构于Clebsch图(克莱布希图)的补图，如图12.9所示。进而，Clebsch图补图中某顶点邻域集诱导的子图，又同构于Petersen图(彼得森图)的补图。由此可得出结论:Clebsch图是3-超齐次的，而Petersen图是2-超齐次的。通过运用有限单群分类定理，Buczak(1980)证明了Schläfli图及其补图是仅有的两个满足4-超齐次但非5-超齐次的图。
+\end{tcolorbox}
+
+The notion of ultrahomogeneity may be extended to infinite graphs. The countable random graph \(G\) described in Exercise 13.2.18 has the property that if \(F\) and \({F}^{\prime }\) are isomorphic induced subgraphs of \(G\) , then any isomorphism between \(F\) and \({F}^{\prime }\) can be extended to an automorphism of \(G\) . Further information about ultraho-mogeneous graphs may be found in Cameron (1983) and Devillers (2002).
+
+\begin{tcolorbox}
+超齐次性概念可推广至无限图。习题13.2.18所述的可数随机图 \(G\) 具有以下性质:若 \(F\) 与 \({F}^{\prime }\) 是 \(G\) 的同构诱导子图，则 \(F\) 与 \({F}^{\prime }\) 间的任何同构映射都可扩展为 \(G\) 的自同构。关于超齐次图的更多信息可参阅Cameron(1983)和Devillers(2002)。
+\end{tcolorbox}

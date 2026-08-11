@@ -1,0 +1,1368 @@
+\section{ Chromatic Numbers of Surfaces【曲面色数】}
+
+The Four-Colour Theorem tells us that every graph embeddable on the sphere has chromatic number at most four. More generally, for every closed surface \(\sum\) , there is a least integer \(k\) such that every graph embeddable on \(\sum\) has chromatic number at most \(k\) .
+
+\begin{tcolorbox}
+四色定理告诉我们，每个可嵌入球面的图其色数至多为四。更一般地，对于每个闭曲面 \(\sum\) ，都存在最小整数 \(k\) ，使得所有可嵌入 \(\sum\) 的图其色数不超过 \(k\) 。
+\end{tcolorbox}
+
+To see this, consider an arbitrary graph \(G\) embedded on \(\sum\) . In seeking an upper bound on the chromatic number of \(G\) , we may clearly assume \(G\) to be colour-critical. Let \(d \mathrel{\text{ := }} d\left( G\right)\) denote the average degree of \(G\) . Noting that \(\delta  \leq  d\) , Theorem 14.6 yields:
+
+\begin{tcolorbox}
+为理解这点，考虑任意嵌入 \(\sum\) 的图 \(G\) 。在寻求 \(G\) 色数上界时，显然可设 \(G\) 为色临界图。设 \(d \mathrel{\text{ := }} d\left( G\right)\) 表示 \(G\) 的平均度数。注意到 \(\delta  \leq  d\) ，由定理14.6可得:
+\end{tcolorbox}
+
+\[
+\chi  \leq  d + 1
+\]
+
+On the other hand, by Corollary 10.39, the number \(m\) of edges of \(G\) is at most \({3n} - {3c}\) , where \(c \mathrel{\text{ := }} c\left( \sum \right)\) is the Euler characteristic of \(\sum\) . Because \(d = {2m}/n\) , we
+
+\begin{tcolorbox}
+另一方面，根据推论10.39， \(G\) 的边数 \(m\) 至多为 \({3n} - {3c}\) ，其中 \(c \mathrel{\text{ := }} c\left( \sum \right)\) 是 \(\sum\) 的欧拉示性数。由于 \(d = {2m}/n\) ，我们
+\end{tcolorbox}
+
+have:
+
+\begin{tcolorbox}
+得到:
+\end{tcolorbox}
+
+\[
+d \leq  6 - \frac{6c}{n}
+\]
+
+These two inequalities now imply the following upper bound for the chromatic
+
+\begin{tcolorbox}
+这两个不等式现在给出了该图色数的
+\end{tcolorbox}
+
+number of \(G\) .
+
+\begin{tcolorbox}
+以下上界。
+\end{tcolorbox}
+
+\[
+\chi  \leq  7 - \frac{6c}{n}
+\]
+
+For a surface \(\sum\) , the least integer \(k\) such that every graph embeddable on \(\sum\) is \(k\) -colourable is called the chromatic number of \(\sum\) , denoted \(\chi \left( \sum \right)\) . We thus have:
+
+\begin{tcolorbox}
+对于曲面 \(\sum\) ，能使所有可嵌入 \(\sum\) 的图具有 \(k\) -可着色的最小整数 \(k\) 称为 \(\sum\) 的色数，记作 \(\chi \left( \sum \right)\) 。因此有:
+\end{tcolorbox}
+
+\[
+\chi \left( \sum \right)  \leq  7 - \frac{6c}{n} \tag{15.1}
+\]
+
+The table in Figure 15.1 shows the resulting upper bounds on \(\chi \left( \sum \right)\) for the four closed surfaces of smallest genus.
+
+\begin{tcolorbox}
+图15.1表格展示了四种最小亏格闭曲面的 \(\chi \left( \sum \right)\) 上界计算结果。
+\end{tcolorbox}
+
+\begin{center}
+\begin{tabular}{|c|c|c|}
+\hline
+\(\sum\) & \(c\left( \sum \right)\) & \(\chi \left( \mathit{Σ}\right)\) \\
+\cline{1-3}
+sphere & 2 & < 6 \\
+\cline{1-3}
+projective plane & 1 & < 6 \\
+\cline{1-3}
+torus & 0 & < 7 \\
+\cline{1-3}
+Klein bottle & 0 & < 7 \\
+\cline{1-3}
+\hline
+\end{tabular}
+\end{center}
+
+Fig. 15.1. Bounds on the chromatic numbers of various surfaces
+
+\begin{tcolorbox}
+图15.1. 各类曲面色数的界
+\end{tcolorbox}
+
+\section*{HEAWOOD'S INEQUALITY}
+
+\begin{tcolorbox}
+\section*{希伍德不等式}
+\end{tcolorbox}
+
+When \(c \leq  0\) , a general upper bound for the chromatic number \(\chi  \mathrel{\text{ := }} \chi \left( \sum \right)\) of a surface \(\sum\) in terms of its Euler characteristic can be derived from (15.1). Noting that \(\chi  \leq  n\) ,(15.1) yields the inequality \(\chi  \leq  7 - {6c}/\chi\) , and so \({\chi }^{2} - {7\chi } + {6c} \leq  0\) ; that is, \(\left( {\chi  - \alpha }\right) \left( {\chi  - \beta }\right)  \leq  0\) , where \(\alpha ,\beta  = \frac{1}{2}\left( {7 \pm  \sqrt{{49} - {24c}}}\right)\) . This results in the following bound, due to Heawood (1890).
+
+\begin{tcolorbox}
+当 \(c \leq  0\) 时，根据(15.1)式可导出曲面 \(\sum\) 色数 \(\chi  \mathrel{\text{ := }} \chi \left( \sum \right)\) 关于其欧拉示性数的一般上界。注意到 \(\chi  \leq  n\) ，(15.1)式给出不等式 \(\chi  \leq  7 - {6c}/\chi\) ，因此 \({\chi }^{2} - {7\chi } + {6c} \leq  0\) ；即 \(\left( {\chi  - \alpha }\right) \left( {\chi  - \beta }\right)  \leq  0\) ，其中 \(\alpha ,\beta  = \frac{1}{2}\left( {7 \pm  \sqrt{{49} - {24c}}}\right)\) 。由此得到希伍德(1890)提出的下述界。
+\end{tcolorbox}
+
+\section*{Theorem 15.1 HEAWOOD'S INEQUALITY}
+
+\begin{tcolorbox}
+\section*{定理15.1 希伍德不等式}
+\end{tcolorbox}
+
+For any surface \(\sum\) with Euler characteristic \(c \leq  0\) :
+
+\begin{tcolorbox}
+对于任意欧拉示性数为 \(c \leq  0\) 的曲面 \(\sum\) :
+\end{tcolorbox}
+
+\[
+\chi \left( \sum \right)  \leq  \frac{1}{2}\left( {7 + \sqrt{{49} - {24c}}}\right)
+\]
+
+As Heawood observed, in order to show that the bound in Theorem 15.1 is attainable for a given surface \(\sum\) , it suffices to find just one graph which is embeddable on the surface and requires the appropriate number of colours. Because the inequality \(\chi  \leq  n\) was employed in deriving Heawood’s Inequality, the graphs \(G\) for which \(\chi  = n\) (that is, the complete graphs) are natural candidates. Heawood himself found an embedding of \({K}_{7}\) on the torus (see Figure 3.9a), and deduced that the chromatic number of the torus is seven. On the other hand, although the Klein bottle has characteristic zero, Franklin (1934) showed that this surface is not 7-chromatic (the bound given by the table in Figure 15.1) but only 6-chromatic. Figure 15.2a depicts a 6-chromatic triangulation of the Klein bottle (an embedding of the graph obtained from \({K}_{6}\) by duplicating three pairwise nonadjacent edges), and Figure 15.2b shows its dual, known as the Franklin graph. Another drawing of the Franklin graph is given in Figure 15.3.
+
+\begin{tcolorbox}
+如希伍德所述，要证明定理15.1中的界对于给定曲面 \(\sum\) 可达，只需找到一个可嵌入该曲面且需要相应颜色数的图即可。由于推导希伍德不等式时使用了不等式 \(\chi  \leq  n\) ，满足 \(\chi  = n\) 的图 \(G\) (即完全图)自然成为候选。希伍德本人发现了 \({K}_{7}\) 在环面上的嵌入(见图3.9a)，并推导出环面色数为7。另一方面，尽管克莱因瓶的示性数为零，富兰克林(1934年)证明该曲面并非7-色(图15.1表格给出的界)，而是6-色。图15.2a展示了克莱因瓶的6-色三角剖分(通过复制 \({K}_{6}\) 中三条互不相邻边所得图的嵌入)，图15.2b为其对偶图——富兰克林图。图15.3给出了富兰克林图的另一种绘制。
+\end{tcolorbox}
+
+\begin{center}
+\includegraphics[width=1.0\textwidth]{images/bo_d31e24n7aajc738tfcjg_296_196_583_1142_339_0.jpg}
+\end{center}
+\hspace*{3em} 
+
+Fig. 15.2. (a) A 6-chromatic triangulation of the Klein bottle, and (b) its dual, the Franklin graph
+
+\begin{tcolorbox}
+图15.2 (a)克莱因瓶的6-色三角剖分，(b)其对偶图富兰克林图
+\end{tcolorbox}
+
+\begin{center}
+\includegraphics[width=0.3\textwidth]{images/bo_d31e24n7aajc738tfcjg_296_571_1163_390_346_0.jpg}
+\end{center}
+\hspace*{3em} 
+
+Fig. 15.3. Another drawing of the Franklin graph
+
+\begin{tcolorbox}
+图15.3 富兰克林图的另一种绘制
+\end{tcolorbox}
+
+\section*{The Map Colour Theorem}
+
+\begin{tcolorbox}
+\section*{地图着色定理}
+\end{tcolorbox}
+
+With the exception of the Klein bottle, it has been proved that equality holds in Heawood’s bound (Theorem 15.1) for every surface \(\sum\) of characteristic at most zero. This result, due to Ringel and Youngs (1968), is known as the Map Colour Theorem (see Ringel (1974)). There remain the two surfaces of positive characteristic, namely the projective plane and the sphere. Figure 10.25a shows an embedding of \({K}_{6}\) on the projective plane. Thus, the chromatic number of the projective plane is six, the bound given by the table in Figure 15.1. On the other hand, as the Four-Colour Theorem shows, Heawood's bound for the chromatic number of the sphere (see Figure 15.1) is off by two. We sketch a proof of the Four-Colour Theorem in the next section.
+
+\begin{tcolorbox}
+除克莱因瓶外，林格尔和杨斯(1968年)已证明对于所有示性数至多为零的曲面 \(\sum\) ，希伍德界(定理15.1)中等式成立。该结果被称为地图着色定理(见林格尔1974年著作)。尚余两个正示性数曲面——射影平面与球面。图10.25a展示了 \({K}_{6}\) 在射影平面上的嵌入，因此射影平面的色数为6，与图15.1表格所给界一致。而四色定理表明，希伍德对球面色数的界(见图15.1)存在两色偏差。我们将在下节概述四色定理的证明。
+\end{tcolorbox}
+
+Although in this chapter we are interested in closed surfaces, one may define in an analogous manner chromatic numbers of surfaces with boundaries, such as the Möbius band (see Exercise 15.1.1).
+
+\begin{tcolorbox}
+虽然本章关注闭曲面，但可类似定义带边界曲面(如莫比乌斯带)的色数(见习题15.1.1)。
+\end{tcolorbox}
+
+\section*{Exercises}
+
+\begin{tcolorbox}
+\section*{习题}
+\end{tcolorbox}
+
+\section*{15.1.1 TIETZE GRAPH}
+
+\begin{tcolorbox}
+\section*{15.1.1 蒂策图}
+\end{tcolorbox}
+
+The graph shown in Figure 15.4 is known as the Tietze graph. Find an embedding of this graph on the Möbius band showing that the chromatic number of the Möbius band is at least six.
+
+\begin{tcolorbox}
+图15.4所示图形称为蒂策图。寻找该图在莫比乌斯带上的嵌入，证明莫比乌斯带的色数至少为六。
+\end{tcolorbox}
+
+\begin{center}
+\includegraphics[width=0.3\textwidth]{images/bo_d31e24n7aajc738tfcjg_297_570_875_394_399_0.jpg}
+\end{center}
+\hspace*{3em} 
+
+Fig. 15.4. The Tietze graph
+
+\begin{tcolorbox}
+图15.4 蒂策图
+\end{tcolorbox}
+
+\begin{center}
+\includegraphics[width=0.3\textwidth]{images/bo_d31e24n7aajc738tfcjg_297_571_1461_395_53_0.jpg}
+\end{center}
+\hspace*{3em} 
+
+\section*{15.1.2 Let \(G\) be a triangulation of a closed surface.}
+
+\begin{tcolorbox}
+\section*{15.1.2 设 \(G\) 为闭曲面的三角剖分。}
+\end{tcolorbox}
+
+a) Suppose that \(G\) has a proper 4-vertex-colouring \(c : V \rightarrow  \{ 1,2,3,4\}\) .
+
+\begin{tcolorbox}
+a) 假设 \(G\) 存在真4-顶点着色 \(c : V \rightarrow  \{ 1,2,3,4\}\) 。
+\end{tcolorbox}
+
+i) Show that the parity of the number of faces of \(G\) whose vertices are coloured \(i,j,k\) is the same for each of the four triples \(\{ i,j,k\}  \subset  \{ 1,2,3,4\}\) .
+
+\begin{tcolorbox}
+i) 证明对于四个三元组 \(\{ i,j,k\}  \subset  \{ 1,2,3,4\}\) ，顶点着色为 \(i,j,k\) 的面数的奇偶性相同。
+\end{tcolorbox}
+
+ii) Deduce from (a) that the parity of the number of vertices of odd degree coloured \(i\) is the same for each \(i \in  \{ 1,2,3,4\}\) .
+
+\begin{tcolorbox}
+ii) 由(a)推导，对于每个 \(i \in  \{ 1,2,3,4\}\) ，被着色为 \(i\) 的奇度顶点数的奇偶性相同。
+\end{tcolorbox}
+
+b) Suppose that \(G\) has exactly two vertices of odd degree, and that these two vertices are adjacent. Deduce that \(G\) is not 4-colourable.
+
+\begin{tcolorbox}
+b) 设 \(G\) 恰有两个相邻的奇度顶点，证明 \(G\) 不可4-着色。
+\end{tcolorbox}
+
+(J.P. Ballantine; S. Fisk)
+
+\begin{tcolorbox}
+(J·P·巴兰坦；S·菲斯克)
+\end{tcolorbox}
+
+15.1.3 Let \(G\) be a quadrangulation of the projective plane.
+
+\begin{tcolorbox}
+15.1.3 设 \(G\) 为射影平面的四边形剖分。
+\end{tcolorbox}
+
+a) Show that if \(G\) is not bipartite, then \(\chi \left( G\right)  \geq  4\) , by proceeding as follows.
+
+\begin{tcolorbox}
+a) 若 \(G\) 非二部图，则 \(\chi \left( G\right)  \geq  4\) ，按如下步骤证明:
+\end{tcolorbox}
+
+\(\rightarrow\) Assume that \(c : V \rightarrow  {\mathbb{Z}}_{3}\) is a 3-colouring of \(G\) . Orient each edge \({uv}\) of \(G\) , where \(c\left( v\right)  = c\left( u\right)  + 1\) , from \(u\) to \(v\) . Show that, in the resulting digraph, each 4-cycle of \(G\) has two arcs oriented in each sense.
+
+\begin{tcolorbox}
+\(\rightarrow\) 假设 \(c : V \rightarrow  {\mathbb{Z}}_{3}\) 是 \(G\) 的3-着色。将 \(G\) 的每条边 \({uv}\) (其中 \(c\left( v\right)  = c\left( u\right)  + 1\) )从 \(u\) 定向至 \(v\) 。证明所得有向图中， \(G\) 的每个4-环都有两个方向相反的弧。
+\end{tcolorbox}
+
+\(>\) Because \(G\) is nonbipartite, it must have an odd cycle \(C \mathrel{\text{ := }} {v}_{1}{v}_{2}\ldots {v}_{{2k} + 1}\) and, because each face of \(G\) is a quadrangle, \(C\) must be a noncon-tractible cycle. Cutting the projective plane along \(C\) produces a planar near quadrangulation \({G}^{\prime }\) in which \(C\) corresponds to the \(\left( {{4k} + 2}\right)\) -cycle \({C}^{\prime } \mathrel{\text{ := }} {v}_{1}^{\prime }{v}_{2}^{\prime }\ldots {v}_{{2k} + 1}^{\prime }{v}_{1}^{\prime \prime }{v}_{2}^{\prime \prime }\ldots {v}_{{2k} + 1}^{\prime \prime }\) , where \({v}_{i}^{\prime }\) and \({v}_{i}^{\prime \prime }\) are the two copies of \({v}_{i}\) resulting from cutting along \(C\) . Obtain a contradiction by arguing that, in the derived orientation of \({G}^{\prime }\) , the numbers of arcs of \({C}^{\prime }\) oriented in the two senses cannot be equal.
+
+\begin{tcolorbox}
+\(>\) 由于 \(G\) 非二部图，必存在奇环 \(C \mathrel{\text{ := }} {v}_{1}{v}_{2}\ldots {v}_{{2k} + 1}\) ；又因 \(G\) 每个面为四边形， \(C\) 必为非可收缩环。沿 \(C\) 切割射影平面得平面近四边形剖分 \({G}^{\prime }\) ，其中 \(C\) 对应 \(\left( {{4k} + 2}\right)\) -环 \({C}^{\prime } \mathrel{\text{ := }} {v}_{1}^{\prime }{v}_{2}^{\prime }\ldots {v}_{{2k} + 1}^{\prime }{v}_{1}^{\prime \prime }{v}_{2}^{\prime \prime }\ldots {v}_{{2k} + 1}^{\prime \prime }\) ( \({v}_{i}^{\prime }\) 和 \({v}_{i}^{\prime \prime }\) 为沿 \(C\) 切割产生的 \({v}_{i}\) 的两个副本)。通过论证 \({G}^{\prime }\) 导出定向中 \({C}^{\prime }\) 两向弧数不等，引出矛盾。
+\end{tcolorbox}
+
+b) Using Euler's Formula for the projective plane (see Theorem 10.37), show that every subgraph of \(G\) has a vertex of degree at most three.
+
+\begin{tcolorbox}
+b) 利用射影平面欧拉公式(见定理10.37)，证明 \(G\) 的每个子图都存在度不超过3的顶点。
+\end{tcolorbox}
+
+c) Deduce that \(\chi  = 2\) or \(\chi  = 4\) . (D.A. Youngs)
+
+\begin{tcolorbox}
+c) 推导得 \(\chi  = 2\) 或 \(\chi  = 4\) 。(D·A·杨斯)
+\end{tcolorbox}
+
+15.1.4 Let \({G}_{k}\) denote the graph with vertex set \(\{ \left( {i,S}\right)  : 1 \leq  i \leq  k,\varnothing  \subset  S \subseteq\)  \(\{ 1,2,\ldots ,k\}\) , and \(i \notin  S\}\) , by joining two vertices(i, S)and(j, T)if and only if \(i \in  T,j \in  S\) and \(S \cap  T = \varnothing\) .
+
+\begin{tcolorbox}
+15.1.4 设 \({G}_{k}\) 为顶点集 \(\{ \left( {i,S}\right)  : 1 \leq  i \leq  k,\varnothing  \subset  S \subseteq\)  \(\{ 1,2,\ldots ,k\}\) 的图，当且仅当 \(i \in  T,j \in  S\) 且 \(S \cap  T = \varnothing\) 时，连接顶点(i, S)与(j, T)。
+\end{tcolorbox}
+
+a) Draw \({G}_{2}\) and \({G}_{3}\) .
+
+\begin{tcolorbox}
+a) 绘制 \({G}_{2}\) 和 \({G}_{3}\) 。
+\end{tcolorbox}
+
+b) Find an embedding of \({G}_{4}\) as a quadrangulation of the projective plane.
+
+\begin{tcolorbox}
+b) 寻找 \({G}_{4}\) 作为射影平面四边形剖分的嵌入。
+\end{tcolorbox}
+
+c) For \(k = 2,3,4\) , find a \(k\) -colouring of \({G}_{k}\) in which the neighbour set of each of the \(k\) colour classes is a stable set.
+
+\begin{tcolorbox}
+c) 对于 \(k = 2,3,4\) ，找出 \({G}_{k}\) 的 \(k\) -着色方案，使得每个 \(k\) 颜色类的邻域均为稳定集。
+\end{tcolorbox}
+
+d) Using Exercise 15.1.3, deduce that \(\chi \left( {G}_{4}\right)  = 4\) .
+
+\begin{tcolorbox}
+d) 利用练习15.1.3，推导出 \(\chi \left( {G}_{4}\right)  = 4\) 。
+\end{tcolorbox}
+
+(Gyárfás et al. (2004) have shown that, for \(k \geq  2,{G}_{k}\) is the unique smallest \(k\) - chromatic graph with a \(k\) -colouring in which the neighbour set of each of the \(k\) colour classes is a stable set.)
+
+\begin{tcolorbox}
+(贾尔法斯等人(2004)证明:当 \(k \geq  2,{G}_{k}\) 时，该图是唯一最小的 \(k\) -色图，其 \(k\) -着色方案中每个颜色类的邻域均为稳定集。)
+\end{tcolorbox}
+
+\section*{15.1.5}
+
+a) Show that the circulant \(\mathrm{{CG}}\left( {{\mathbb{Z}}_{13},\{ 1, - 1,5, - 5\} }\right)\) is a triangle-free 4-chromatic graph.
+
+\begin{tcolorbox}
+a) 证明循环图 \(\mathrm{{CG}}\left( {{\mathbb{Z}}_{13},\{ 1, - 1,5, - 5\} }\right)\) 是无三角形的4-色图。
+\end{tcolorbox}
+
+b) Find a quadrangular embedding of this graph on the torus.
+
+\begin{tcolorbox}
+b) 找出该图在环面上的四边形嵌入。
+\end{tcolorbox}
+
+(D. Archdehcen, J. Hutchinson, A. Nakahoto, S. Negahhi and K. OTA)
+
+\begin{tcolorbox}
+(D·阿奇迪肯，J·哈钦森，A·中本，S·内加希，K·太田)
+\end{tcolorbox}
+
+\section{The Four-Colour Theorem【四色定理】}
+
+
+The Four-Colour Theorem, introduced in Section 11.1, states that every loopless planar graph is 4-colourable. Here, we give a brief outline of the ideas involved in its proof, due to Appel and Haken (1977a) and Appel et al. (1977).
+
+\begin{tcolorbox}
+四色定理(Four-Colour Theorem)在11.1节中首次提及，其指出每个无环平面图都可用四种颜色着色。此处我们将简要概述Appel和Haken(1977a)及Appel等人(1977)提出的证明思路。
+\end{tcolorbox}
+
+The proof is by contradiction. Suppose that the Four-Colour Theorem is false. Then there is a smallest loopless plane graph which is not 4-colourable. The idea is to study the properties of such a hypothetical smallest counterexample, and eventually arrive at a contradiction. Throughout this section, therefore, \(G\) denotes a smallest counterexample to the Four-Colour Theorem, in the following sense.
+
+\begin{tcolorbox}
+证明采用反证法。假设四色定理不成立，则存在一个最小的无环平面图无法用四色着色。该证明的核心思路是研究这个假设的最小反例的特性，最终推导出矛盾。因此在本节中， \(G\) 特指满足以下条件的最小四色定理反例。
+\end{tcolorbox}
+
+i) \(G\) is not 4-colourable.
+
+\begin{tcolorbox}
+i) \(G\) 不可四色着色
+\end{tcolorbox}
+
+ii) Subject to (i), \(v\left( G\right)  + e\left( G\right)\) is as small as possible.
+
+\begin{tcolorbox}
+ii) 在满足条件(i)的前提下， \(v\left( G\right)  + e\left( G\right)\) 的规模尽可能小
+\end{tcolorbox}
+
+The starting point of our analysis consists of several basic observations concerning any such graph \(G\) .
+
+\begin{tcolorbox}
+我们分析的出发点包含关于此类图 \(G\) 的若干基本观察结论。
+\end{tcolorbox}
+
+Proposition 15.2 Let \(G\) be a smallest counterexample to the Four-Colour Theorem. Then:
+
+\begin{tcolorbox}
+命题15.2 设 \(G\) 为四色定理的最小反例，则:
+\end{tcolorbox}
+
+i) \(G\) is 5-critical,
+
+\begin{tcolorbox}
+i) \(G\) 是5-临界的
+\end{tcolorbox}
+
+ii) \(G\) is a triangulation,
+
+\begin{tcolorbox}
+ii) \(G\) 为三角剖分图
+\end{tcolorbox}
+
+iii) \(G\) has no vertex of degree less than four.
+
+\begin{tcolorbox}
+iii) \(G\) 不存在度数小于四的顶点。
+\end{tcolorbox}
+
+Proof
+
+\begin{tcolorbox}
+证明
+\end{tcolorbox}
+
+i) Clearly, \(G\) must be 5-critical, otherwise there would exist a proper subgraph of \(G\) that is not 4-colourable, contradicting the minimality of \(v\left( G\right)  + e\left( G\right)\) .
+
+\begin{tcolorbox}
+i) 显然， \(G\) 必须是5-临界的，否则将存在 \(G\) 的一个真子图不可4-着色，这与 \(v\left( G\right)  + e\left( G\right)\) 的极小性矛盾。
+\end{tcolorbox}
+
+ii) To see that \(G\) is a triangulation, suppose that it has a face whose boundary is a cycle \(C\) of length greater than three. Because \(G\) is planar, there are two vertices \(x\) and \(y\) of \(C\) which are nonadjacent in \(G\) . The graph \(G/\{ x,y\}\) obtained by identifying \(x\) and \(y\) into a single vertex \(z\) is a planar graph with fewer vertices than \(G\) , and the same number of edges, hence has a 4-colouring \(c\) . The colouring of \(G\) derived from \(c\) by assigning the colour \(c\left( z\right)\) to both \(x\) and \(y\) is then a 4- colouring of \(G\) , a contradiction.
+
+\begin{tcolorbox}
+ii) 要证明 \(G\) 是三角剖分，假设存在一个面其边界是长度大于三的圈 \(C\) 。由于 \(G\) 是平面图， \(C\) 中存在两个在 \(G\) 中不相邻的顶点 \(x\) 和 \(y\) 。将 \(x\) 与 \(y\) 合并为顶点 \(z\) 得到的图 \(G/\{ x,y\}\) 是比 \(G\) 顶点数更少的平面图，且边数相同，因此存在4-着色 \(c\) 。通过给 \(x\) 和 \(y\) 同时分配颜色 \(c\left( z\right)\) 从 \(c\) 导出的 \(G\) 着色方案，将导致 \(G\) 可4-着色，矛盾。
+\end{tcolorbox}
+
+iii) Because \(G\) is 5-critical, Theorem 14.6 implies that \(\delta  \geq  4\) .
+
+\begin{tcolorbox}
+iii) 由于 \(G\) 是5-临界的，定理14.6表明 \(\delta  \geq  4\) 。
+\end{tcolorbox}
+
+\section*{KEMPE CHAINS}
+
+\begin{tcolorbox}
+\section*{肯普链}
+\end{tcolorbox}
+
+By Corollary 10.22, every simple plane graph has a vertex of degree at most five. To obtain the needed contradiction, it would therefore suffice to show that a smallest counterexample \(G\) has no such vertex. Proposition 15.2(iii) states that \(G\) has no vertex of degree less than four. Kempe (1879) extended this result to vertices of degree four.
+
+\begin{tcolorbox}
+根据推论10.22，每个简单平面图都存在度数至多为五的顶点。要得出矛盾，只需证明最小反例 \(G\) 不存在这样的顶点。命题15.2(iii)已说明 \(G\) 不存在度数小于四的顶点。肯普(1879)将此结果推广到度数为四的顶点。
+\end{tcolorbox}
+
+Theorem 15.3 \(G\) has no vertex of degree four.
+
+\begin{tcolorbox}
+定理15.3 \(G\) 不存在度数为四的顶点。
+\end{tcolorbox}
+
+Proof By contradiction. Let \(v\) be a vertex of degree four in \(G\) , and let \(\left\{  {{V}_{1},{V}_{2},{V}_{3}}\right.\) , \(\left. {V}_{4}\right\}\) be a 4-colouring of \(G - v\) ; such a colouring exists because \(G\) is 5-critical. Because \(G\) itself is not 4-colourable, \(v\) must be adjacent to a vertex of each colour. Therefore, we can assume that the neighbours of \(v\) in clockwise order around \(v\) are \({v}_{1},{v}_{2},{v}_{3}\) , and \({v}_{4}\) , where \({v}_{i} \in  {V}_{i}\) for \(1 \leq  i \leq  4\) .
+
+\begin{tcolorbox}
+证明 反证法。设 \(v\) 是 \(G\) 中一个度数为四的顶点， \(\left\{  {{V}_{1},{V}_{2},{V}_{3}}\right.\) 是 \(G - v\) 的4-着色(因 \(G\) 为5-临界图，故存在该着色)。由于 \(G\) 本身不可4-着色， \(v\) 必须与每种颜色的顶点相邻。因此可设 \(v\) 的邻点按顺时针顺序为 \({v}_{1},{v}_{2},{v}_{3}\) 和 \({v}_{4}\) ，其中 \({v}_{i} \in  {V}_{i}\) ( \(1 \leq  i \leq  4\) )。
+\end{tcolorbox}
+
+Denote by \({G}_{ij}\) the subgraph of \(G\) induced by \({V}_{i} \cup  {V}_{j}\) . The vertices \({v}_{i}\) and \({v}_{j}\) belong to the same component of \({G}_{ij}\) . If not, consider the component of \({G}_{ij}\) that contains \({v}_{i}\) . By interchanging the colours \(i\) and \(j\) in this component, we obtain a new 4-colouring of \(G - v\) in which only three colours (all but \(i\) ) are assigned to the neighbours of \(v\) . We have already shown that this situation cannot arise. Therefore, \({v}_{i}\) and \({v}_{j}\) indeed belong to the same component of \({G}_{ij}\) . Let \({P}_{ij}\) be a \({v}_{i}{v}_{j}\) -path in \({G}_{ij}\) , and let \(C\) denote the cycle \(v{v}_{1}{P}_{13}{v}_{3}v\) (see Figure 15.5).
+
+\begin{tcolorbox}
+记 \({G}_{ij}\) 为 \(G\) 中由 \({V}_{i} \cup  {V}_{j}\) 导出的子图。顶点 \({v}_{i}\) 与 \({v}_{j}\) 属于 \({G}_{ij}\) 的同一连通分支。若不成立，考虑含 \({v}_{i}\) 的连通分支。在该分支交换颜色 \(i\) 与 \(j\) 后，将得到 \(G - v\) 的新4-着色方案，其中 \(v\) 的邻点仅被分配三种颜色(除 \(i\) 外)。前文已证此情形不可能出现。因此 \({v}_{i}\) 与 \({v}_{j}\) 确实属于同一连通分支。设 \({P}_{ij}\) 为 \({G}_{ij}\) 中的 \({v}_{i}{v}_{j}\) -路径， \(C\) 表示圈 \(v{v}_{1}{P}_{13}{v}_{3}v\) (见图15.5)。
+\end{tcolorbox}
+
+\begin{center}
+\includegraphics[width=0.6\textwidth]{images/bo_d31e24n7aajc738tfcjg_300_418_175_733_386_0.jpg}
+\end{center}
+\hspace*{3em} 
+
+Fig. 15.5. Kempe’s proof of the case \(d\left( v\right)  = 4\)
+
+\begin{tcolorbox}
+图15.5. 肯普对情形 \(d\left( v\right)  = 4\) 的证明
+\end{tcolorbox}
+
+Because \(C\) separates \({v}_{2}\) and \({v}_{4}\) (in Figure 15.5, \({v}_{2} \in  \operatorname{int}\left( C\right)\) and \({v}_{4} \in  \operatorname{ext}\left( C\right)\) ), it follows from the Jordan Curve Theorem (10.1) that the path \({P}_{24}\) meets \(C\) in some point. Because \(G\) is a plane graph, this point must be a vertex. But this is impossible, because the vertices of \({P}_{24}\) have colours 2 and 4, whereas no vertex of \(C\) has either of these colours.
+
+\begin{tcolorbox}
+由于 \(C\) 分隔了 \({v}_{2}\) 与 \({v}_{4}\) (在图15.5中即 \({v}_{2} \in  \operatorname{int}\left( C\right)\) 与 \({v}_{4} \in  \operatorname{ext}\left( C\right)\) )，根据若尔当曲线定理(10.1)，路径 \({P}_{24}\) 必与 \(C\) 在某点相交。由于 \(G\) 是平面图，该交点必为顶点。但这是不可能的，因为 \({P}_{24}\) 的顶点颜色为2和4，而 \(C\) 的所有顶点均不包含这两种颜色。
+\end{tcolorbox}
+
+The bicoloured paths \({P}_{ij}\) considered in the proof of Theorem 15.3 are known as Kempe chains, and the procedure of switching the two colours on a Kempe chain is referred to as a Kempe interchange. These ideas can be employed to establish the following more general theorem. We leave its proof, and the proof of its corollary, as an exercise (15.2.1).
+
+\begin{tcolorbox}
+定理15.3证明中讨论的双色路径 \({P}_{ij}\) 被称为肯普链(Kempe chains)，在肯普链上交换两种颜色的操作称为肯普互换(Kempe interchange)。这些概念可推广用于证明下述更一般的定理，其证明及推论证明留作练习(15.2.1)。
+\end{tcolorbox}
+
+Theorem 15.4 G contains no separating 4-cycle.
+
+\begin{tcolorbox}
+定理15.4 图G不含分离4-圈。
+\end{tcolorbox}
+
+Corollary \({15.5G}\) is 5-connected.
+
+\begin{tcolorbox}
+推论 \({15.5G}\) 是5-连通的。
+\end{tcolorbox}
+
+By virtue of Theorem 15.3, any smallest counterexample to the Four-Colour Theorem has a vertex of degree five, so its neighbours induce a 5-cycle, and this cycle is a separating 5-cycle. Birkhoff (1913) showed, moreover, that every separating 5-cycle in a smallest counterexample is one of this type, namely one induced by the set of neighbours of a vertex of degree five. A 5-connected graph with this property is said to be essentially 6 -connected. (Essential connectivity is the vertex analogue of essential edge connectivity, treated in Section 9.3.) Combining Birkhoff's result with Proposition 15.2 and Corollary 15.5, we now have:
+
+\begin{tcolorbox}
+根据定理15.3，四色定理的最小反例必包含五度顶点，其邻点构成分离5-圈。Birkhoff(1913)进一步证明:最小反例中的每个分离5-圈均由五度顶点的邻点集构成。具有该性质的5-连通图称为本质6-连通(essentially 6-connected)。(本质连通度是顶点层面的概念，对应于9.3节讨论的本质边连通度。)结合Birkhoff的结论与命题15.2及推论15.5，可得:
+\end{tcolorbox}
+
+Theorem 15.6 \(G\) is an essentially 6 -connected triangulation.
+
+\begin{tcolorbox}
+定理15.6 \(G\) 是本质6-连通的三角剖分图。
+\end{tcolorbox}
+
+\section*{KEMPE'S ERRONEOUS PROOF}
+
+\begin{tcolorbox}
+\section*{肯普的错误证明}
+\end{tcolorbox}
+
+Proceeding in much the same way as in the proof of Theorem 15.3, Kempe (1879) believed that he had also proved that a smallest counterexample can contain no vertex of degree five, and thus that he had established the Four-Colour Theorem. Here is Kempe's erroneous argument.
+
+\begin{tcolorbox}
+Kempe(1879)采用与定理15.3相似的证明思路，误以为已证得最小反例不含五度顶点，从而宣称证明了四色定理。以下是其错误论证过程。
+\end{tcolorbox}
+
+Suppose that \(G\) has a vertex \(v\) of degree five with \(N\left( v\right)  = \left\{  {{v}_{1},{v}_{2},{v}_{3},{v}_{4},{v}_{5}}\right\}\) . By the minimality of \(G\) , the subgraph \(G - v\) has a 4-colouring \(\left( {{V}_{1},{V}_{2},{V}_{3},{V}_{4}}\right)\) . Our aim is to find such a 4-colouring in which at most three colours are assigned to the neighbours of \(v\) ; the vertex \(v\) can then be coloured with one of the remaining colours, resulting in a 4-colouring of \(G\) .
+
+\begin{tcolorbox}
+假设 \(G\) 存在五度顶点 \(v\) ，其邻点为 \(N\left( v\right)  = \left\{  {{v}_{1},{v}_{2},{v}_{3},{v}_{4},{v}_{5}}\right\}\) 。根据 \(G\) 的极小性，子图 \(G - v\) 存在4-着色 \(\left( {{V}_{1},{V}_{2},{V}_{3},{V}_{4}}\right)\) 。我们的目标是找到至多使用三种颜色给 \(v\) 邻点着色的方案，剩余颜色可用于 \(v\) ，从而得到 \(G\) 的4-着色。
+\end{tcolorbox}
+
+Consider a 4-colouring of \(G - v\) . As before, \(v\) is adjacent to a vertex of each of the four colours. Without loss of generality, suppose that \({v}_{i} \in  {V}_{i},1 \leq  i \leq  4\) , and \({v}_{5} \in  {V}_{2}\) (see Figure 15.6).
+
+\begin{tcolorbox}
+考虑 \(G - v\) 的4-着色方案。如前所述， \(v\) 与四种颜色的顶点相邻。不妨设 \({v}_{i} \in  {V}_{i},1 \leq  i \leq  4\) 及 \({v}_{5} \in  {V}_{2}\) (见图15.6)。
+\end{tcolorbox}
+
+\begin{center}
+\includegraphics[width=0.8\textwidth]{images/bo_d31e24n7aajc738tfcjg_301_325_664_918_422_0.jpg}
+\end{center}
+\hspace*{3em} 
+
+Fig. 15.6. Kempe’s erroneous proof of the case \(d\left( v\right)  = 5\)
+
+\begin{tcolorbox}
+图15.6 肯普对情形 \(d\left( v\right)  = 5\) 的错误证明
+\end{tcolorbox}
+
+We may assume that \({v}_{1}\) and \({v}_{3}\) belong to the same component of \({G}_{13}\) and that \({v}_{1}\) and \({v}_{4}\) belong to the same component of \({G}_{14}\) , otherwise the colours could be switched in the component of \({G}_{13}\) or \({G}_{14}\) containing \({v}_{1}\) , resulting in a 4-colouring in which only three colours are assigned to the neighbours of \(v\) .
+
+\begin{tcolorbox}
+可假定 \({v}_{1}\) 与 \({v}_{3}\) 同属 \({G}_{13}\) 的连通分支，且 \({v}_{1}\) 与 \({v}_{4}\) 同属 \({G}_{14}\) 的连通分支。否则可通过调整 \({G}_{13}\) 或 \({G}_{14}\) 中含 \({v}_{1}\) 的连通分支颜色，得到 \(v\) 邻点仅用三种颜色的4-着色方案。
+\end{tcolorbox}
+
+Let \({P}_{13}\) be a \({v}_{1}{v}_{3}\) -path in \({G}_{13}\) and \({P}_{14}\) a \({v}_{1}{v}_{4}\) -path in \({G}_{14}\) . The cycle \(v{v}_{1}{P}_{13}{v}_{3}v\) separates vertices \({v}_{2}\) and \({v}_{4}\) ; thus \({v}_{2}\) and \({v}_{4}\) belong to different components of \({G}_{24}\) . Similarly, the cycle \(v{v}_{1}{P}_{14}{v}_{4}v\) separates \({v}_{3}\) and \({v}_{5}\) , so \({v}_{3}\) and \({v}_{5}\) belong to different components of \({G}_{23}\) . In light of these observations, Kempe argued that the colours 2 and 4 in the component of \({G}_{24}\) containing \({v}_{2}\) , and the colours 2 and 3 in the component of \({G}_{23}\) containing \({v}_{5}\) , could be interchanged to produce a 4-colouring of \(G - v\) in which just the three colours 1,3, and 4, are assigned to the neighbours of \(v\) . On assigning colour 2 to \(v\) , a 4-colouring of \(G\) would then be obtained.
+
+\begin{tcolorbox}
+设 \({P}_{13}\) 为 \({G}_{13}\) 中的一条 \({v}_{1}{v}_{3}\) 路径， \({P}_{14}\) 为 \({G}_{14}\) 中的一条 \({v}_{1}{v}_{4}\) 路径。环 \(v{v}_{1}{P}_{13}{v}_{3}v\) 将顶点 \({v}_{2}\) 与 \({v}_{4}\) 分隔，因此 \({v}_{2}\) 和 \({v}_{4}\) 属于 \({G}_{24}\) 的不同连通分支。同理，环 \(v{v}_{1}{P}_{14}{v}_{4}v\) 分隔了 \({v}_{3}\) 与 \({v}_{5}\) ，故 \({v}_{3}\) 和 \({v}_{5}\) 属于 \({G}_{23}\) 的不同连通分支。基于这些观察，Kempe提出可以交换 \({G}_{24}\) 中含 \({v}_{2}\) 分支的2、4两色，以及 \({G}_{23}\) 中含 \({v}_{5}\) 分支的2、3两色，从而生成 \(G - v\) 的4着色方案，其中 \(v\) 的邻点仅使用1、3、4三种颜色。当对 \(v\) 赋予颜色2时，即可得到 \(G\) 的4着色方案。
+\end{tcolorbox}
+
+At first sight, Kempe's line of argument seems perfectly reasonable, and his 'proof' remained unchallenged for over a decade. But eventually, after carefully analysing Kempe's argument, Heawood (1890) discovered that the double Kempe interchange does not necessarily result in a 4-colouring of \(G - v\) in which just three colours are used on the neighbours of \(v\) (see Exercise 15.2.2). Heawood noted, however, that Kempe interchanges could be used to prove the Five-Colour Theorem. (In essence, the proof presented in Section 11.1.)
+
+\begin{tcolorbox}
+初看之下，Kempe的论证思路似乎完全合理，其"证明"在十余年间无人质疑。但Heawood(1890)经过细致分析后发现，双重Kempe交换未必能产生 \(G - v\) 的4着色方案——即 \(v\) 邻点仅使用三种颜色的情形(参见练习15.2.2)。不过Heawood指出，Kempe交换法可用于证明五色定理(本质上即第11.1节给出的证明)。
+\end{tcolorbox}
+
+\section*{REDUCIBILITY}
+
+\begin{tcolorbox}
+\section*{可约性}
+\end{tcolorbox}
+
+Although Kempe's proof was incorrect, it did contain the two main ingredients - reducibility and unavoidability - that led eventually to a proof of the Four-Colour Theorem. These notions both involve the concept of a configuration.
+
+\begin{tcolorbox}
+尽管Kempe的证明存在错误，但其包含的两个核心要素——可约性与不可避免性——最终引导出四色定理的证明。这两个概念都涉及构型的定义。
+\end{tcolorbox}
+
+Let \(C\) be a cycle in a simple plane triangulation \(G\) . If \(C\) has no inner chords and exactly one inner bridge \(B\) , we call \(B \cup  C\) a configuration of \(G\) . The cycle \(C\) is the bounding cycle of the configuration, and \(B\) is its bridge. By a configuration, we mean a configuration of some simple plane triangulation. For example, the wheel \({W}_{k}\) with \(k\) spokes \(\left( {k \geq  2}\right)\) is a configuration.
+
+\begin{tcolorbox}
+设 \(C\) 为简单平面三角剖分 \(G\) 中的环。若 \(C\) 无内弦且仅有一个内桥 \(B\) ，则称 \(B \cup  C\) 为 \(G\) 的构型。环 \(C\) 称为该构型的边界环， \(B\) 称为其桥。所谓构型，即指某简单平面三角剖分的构型。例如具有 \(k\) 条辐条 \(\left( {k \geq  2}\right)\) 的轮图 \({W}_{k}\) 即是一种构型。
+\end{tcolorbox}
+
+A configuration is reducible if it cannot be a configuration of a smallest counterexample to the Four-Colour Conjecture. It follows from Proposition 15.2(iii) and Theorem 15.3 that \({W}_{2},{W}_{3}\) , and \({W}_{4}\) are reducible. (By Theorem 15.6, every configuration bounded by a 5-cycle, except possibly \({W}_{5}\) , is reducible. Kempe’s failed proof was an attempt to show that \({W}_{5}\) , also, is reducible.) Another example of a reducible configuration is the Birkhoff diamond, shown in Figure 15.7.
+
+\begin{tcolorbox}
+若某构型不可能成为四色猜想最小反例的构型，则称其为可约构型。由命题15.2(iii)和定理15.3可知， \({W}_{2},{W}_{3}\) 与 \({W}_{4}\) 均为可约构型(根据定理15.6，除 \({W}_{5}\) 外，所有5环边界的构型皆可约。Kempe失败的证明正是试图证明 \({W}_{5}\) 亦可约)。另一可约构型范例是图15.7所示的Birkhoff菱形。
+\end{tcolorbox}
+
+\begin{center}
+\includegraphics[width=0.4\textwidth]{images/bo_d31e24n7aajc738tfcjg_302_540_901_468_361_0.jpg}
+\end{center}
+\hspace*{3em} 
+
+Fig. 15.7. The Birkhoff diamond
+
+\begin{tcolorbox}
+图15.7 Birkhoff菱形
+\end{tcolorbox}
+
+Theorem 15.7 The Birkhoff diamond is reducible.
+
+\begin{tcolorbox}
+定理15.7 Birkhoff菱形是可约构型。
+\end{tcolorbox}
+
+Proof If possible, let \(G\) be a smallest counterexample that contains this configuration. Because \(G\) is essentially 6-connected by Theorem 15.6, no edge of \(G\) can join nonconsecutive vertices on the bounding cycle (Exercise 15.2.3). Consider the plane graph \({G}^{\prime }\) derived from \(G\) by deleting the four internal bridge vertices, \({u}_{1},{u}_{2},{u}_{3}\) , and \({u}_{4}\) , identifying \({v}_{1}\) and \({v}_{3}\) to form a new vertex \({v}_{0}\) , joining \({v}_{0}\) and \({v}_{5}\) by a new edge, and deleting one of the two multiple edges between \({v}_{0}\) and \({v}_{2}\) (see Figure 15.8). (Observe that the operation of deriving \({G}^{\prime }\) from \(G\) does not create loops, since \(G\) is essentially 6-connected.)
+
+\begin{tcolorbox}
+证明 假设存在最小反例 \(G\) 包含该构型。根据定理15.6， \(G\) 本质上是6-连通的，因此其边不可能连接边界环上的非连续顶点(练习15.2.3)。通过删除四个内部桥顶点 \({u}_{1},{u}_{2},{u}_{3}\) 和 \({u}_{4}\) ，将 \({v}_{1}\) 与 \({v}_{3}\) 合并为新顶点 \({v}_{0}\) ，添加 \({v}_{0}\) 到 \({v}_{5}\) 的新边，并删除 \({v}_{0}\) 与 \({v}_{2}\) 间的重边(见图15.8)，从 \(G\) 导出平面图 \({G}^{\prime }\) 。(注意:由于 \(G\) 本质6-连通，该导出操作不会产生自环。)
+\end{tcolorbox}
+
+Because \(v\left( {G}^{\prime }\right)  + e\left( {G}^{\prime }\right)  < v\left( G\right)  + e\left( G\right)\) and \(G\) is a smallest counterexample, there exists a 4-colouring \({c}^{\prime }\) of \({G}^{\prime }\) . The colouring \({c}^{\prime }\) gives rise to a partial 4-colouring of \(G\) (a 4-colouring of \(G - \left\{  {{u}_{1},{u}_{2},{u}_{3},{u}_{4}}\right\}\) in which:
+
+\begin{tcolorbox}
+因 \(v\left( {G}^{\prime }\right)  + e\left( {G}^{\prime }\right)  < v\left( G\right)  + e\left( G\right)\) 和 \(G\) 是最小反例，存在 \({G}^{\prime }\) 的4-着色 \({c}^{\prime }\) 。该着色导出 \(G\) 的部分4-着色(即 \(G - \left\{  {{u}_{1},{u}_{2},{u}_{3},{u}_{4}}\right\}\) 的着色方案满足:
+\end{tcolorbox}
+
+\(\vartriangleright  {v}_{1}\) and \({v}_{3}\) receive the same colour, say 1,
+
+\begin{tcolorbox}
+\(\vartriangleright  {v}_{1}\) 与 \({v}_{3}\) 同色(设为1)
+\end{tcolorbox}
+
+\(\vartriangleright  {v}_{5}\) receives a colour different from 1, say 2,
+
+\begin{tcolorbox}
+\(\vartriangleright  {v}_{5}\) 着色为不同于1的颜色(设为2)
+\end{tcolorbox}
+
+\begin{center}
+\includegraphics[width=1.0\textwidth]{images/bo_d31e24n7aajc738tfcjg_303_199_171_1157_430_0.jpg}
+\end{center}
+\hspace*{3em} 
+
+Fig. 15.8. Reduction of a graph containing the Birkhoff diamond
+
+\begin{tcolorbox}
+图15.8 含伯克霍夫菱形构型的图归约
+\end{tcolorbox}
+
+\({v}_{2}\) receives a colour different from 1, without loss of generality either 2 or 3, \({v}_{4}\) and \({v}_{6}\) each receives a colour different from 1 and 2, namely either 3 or 4 .
+
+\begin{tcolorbox}
+\({v}_{2}\) 着色非1(不妨设为2或3)， \({v}_{4}\) 和 \({v}_{6}\) 则着色为不同于1和2的颜色(即3或4)
+\end{tcolorbox}
+
+Thus, up to permutations of colours and symmetry, there are five possible ways in which the bounding cycle \(C \mathrel{\text{ := }} {v}_{1}{v}_{2}{v}_{3}{v}_{4}{v}_{5}{v}_{6}{v}_{1}\) may be coloured, as indicated in the following table.
+
+\begin{tcolorbox}
+综上，在颜色置换和对称性约束下，边界环 \(C \mathrel{\text{ := }} {v}_{1}{v}_{2}{v}_{3}{v}_{4}{v}_{5}{v}_{6}{v}_{1}\) 存在五种可能的着色方式，如下表所示。
+\end{tcolorbox}
+
+\begin{center}
+\begin{tabular}{|c|c|c|c|c|c|c|c|}
+\hline
+\phantom{X} & \phantom{X} & \({v}_{1}\) & \({v}_{2}\) & \({v}_{3}\) & \({v}_{4}\) & \({v}_{5}\) & \({v}_{6}\) \\
+\cline{1-8}
+\phantom{X} & \({c}_{1}\) & 1 & 2 & 1 & 3 & 2 & 3 \\
+\cline{1-8}
+\phantom{X} & \({C}_{2}\) & 1 & 2 & 1 & 4 & 2 & 3 \\
+\cline{1-8}
+\phantom{X} & \({c}_{3}\) & 1 & 3 & 1 & 4 & 2 & 3 \\
+\cline{1-8}
+\phantom{X} & \({c}_{4}\) & 1 & 3 & 1 & 4 & 2 & 4 \\
+\cline{1-8}
+\phantom{X} & \({c}_{5}\) & 1 & 3 & 1 & 3 & 2 & 3 \\
+\cline{1-8}
+\hline
+\end{tabular}
+\end{center}
+
+In each of the first four cases, the given colouring can be extended to a 4- colouring of \(G\) by assigning appropriate colours to \({u}_{1},{u}_{2},{u}_{3}\) , and \({u}_{4}\) . For instance, the first colouring \({c}_{1}\) can be extended by assigning colour 4 to \({u}_{1}\) , colour 3 to \({u}_{2}\) , colour 2 to \({u}_{3}\) , and colour 1 to \({u}_{4}\) . We leave it to the reader to find appropriate extensions of the colourings \({c}_{2},{c}_{3}\) , and \({c}_{4}\) (Exercise 15.2.4a).
+
+\begin{tcolorbox}
+前四种情形中，通过为 \({u}_{1},{u}_{2},{u}_{3}\) 和 \({u}_{4}\) 分配适当颜色，可将给定着色扩展为 \(G\) 的4-着色。例如，第一种着色 \({c}_{1}\) 可通过将 \({u}_{1}\) 设为4、 \({u}_{2}\) 设为3、 \({u}_{3}\) 设为2、 \({u}_{4}\) 设为1来扩展。其余着色 \({c}_{2},{c}_{3}\) 和 \({c}_{4}\) 的扩展方案留给读者完成(练习15.2.4a)。
+\end{tcolorbox}
+
+Consider, now, the colouring \({c}_{5}\) , in which \({v}_{1}\) and \({v}_{3}\) have colour \(1,{v}_{5}\) has colour 2, and \({v}_{2},{v}_{4}\) , and \({v}_{6}\) have colour 3 . In this case, we shall see that a Kempe interchange may be applied so that the resulting partial 4 -colouring of \(G\) can be extended to a 4-colouring.
+
+\begin{tcolorbox}
+现在考察着色 \({c}_{5}\) :其中 \({v}_{1}\) 和 \({v}_{3}\) 为颜色1， \(1,{v}_{5}\) 为2， \({v}_{2},{v}_{4}\) 和 \({v}_{6}\) 为3。此时可应用肯普交换，使得 \(G\) 的部分4-着色能够扩展为完整4-着色。
+\end{tcolorbox}
+
+Firstly, consider the bipartite subgraph \({G}_{34}\) induced by the vertices coloured 3 or 4 . We may assume that \({v}_{2},{v}_{4}\) , and \({v}_{6}\) belong to the same component \(H\) of \({G}_{34}\) . Suppose, for example, that some component of \({G}_{34}\) contains \({v}_{2}\) but neither \({v}_{4}\) nor \({v}_{6}\) . By swapping the colours 3 and 4 in this component, we obtain a colouring of type \({c}_{4}\) (with the colours 3 and 4 interchanged). The other cases can be disposed of similarly. We leave their verification to the reader (Exercise 15.2.4b).
+
+\begin{tcolorbox}
+首先，考虑由颜色为3或4的顶点导出的二分(bipartite)子图 \({G}_{34}\) 。我们可以假设 \({v}_{2},{v}_{4}\) 和 \({v}_{6}\) 属于 \({G}_{34}\) 的同一连通分量(component) \(H\) 。例如，假设 \({G}_{34}\) 的某个连通分量包含 \({v}_{2}\) 但不包含 \({v}_{4}\) 或 \({v}_{6}\) 。通过在该连通分量中交换颜色3和4，我们得到一种 \({c}_{4}\) 类型的着色(此时颜色3和4已互换)。其他情况可类似处理，其验证留给读者(练习15.2.4b)。
+\end{tcolorbox}
+
+It follows that \(H\) is an outer bridge of \(C\) in \(G\) , with \({v}_{2},{v}_{4}\) , and \({v}_{6}\) as its vertices of attachment. Now consider the bipartite subgraph \({G}_{12}\) induced by the vertices coloured 1 and 2 . If there were a component of \({G}_{12}\) which contained both \({v}_{3}\) and \({v}_{5}\) , this component would be an outer bridge of \(C\) overlapping \(H\) , which is impossible. Thus the component \({H}^{\prime }\) of \({G}_{12}\) which contains \({v}_{3}\) does not contain \({v}_{5}\) . By interchanging the colours 1 and 2 in \({H}^{\prime }\) , we obtain a new partial 4-colouring of \(G\) . In this colouring, \({v}_{1}\) has colour 1, \({v}_{3}\) and \({v}_{5}\) colour 2, and \({v}_{2},{v}_{4}\) , and \({v}_{6}\) colour 3. This colouring may now be extended to a 4-colouring of \(G\) by assigning colour 2 to \({u}_{1}\) , colour 4 to \({u}_{2}\) and \({u}_{4}\) , and colour 1 to \({u}_{3}\) . This contradicts the minimality of \(G\) . We conclude that the Birkhoff diamond is reducible.
+
+\begin{tcolorbox}
+由此可知， \(H\) 是 \(G\) 中 \(C\) 的外桥(outer bridge)，其附着顶点为 \({v}_{2},{v}_{4}\) 和 \({v}_{6}\) 。现考虑由颜色1和2的顶点导出的二分子图 \({G}_{12}\) 。若存在某个 \({G}_{12}\) 的连通分量同时包含 \({v}_{3}\) 和 \({v}_{5}\) ，则该分量将成为与 \(H\) 重叠的 \(C\) 外桥，这是不可能的。因此，包含 \({v}_{3}\) 的 \({G}_{12}\) 连通分量 \({H}^{\prime }\) 不包含 \({v}_{5}\) 。通过在 \({H}^{\prime }\) 中交换颜色1和2，我们得到 \(G\) 的新部分4-着色方案。此方案中， \({v}_{1}\) 为颜色1， \({v}_{3}\) 和 \({v}_{5}\) 为颜色2， \({v}_{2},{v}_{4}\) 和 \({v}_{6}\) 为颜色3。通过为 \({u}_{1}\) 分配颜色2，为 \({u}_{2}\) 和 \({u}_{4}\) 分配颜色4，为 \({u}_{3}\) 分配颜色1，可将此着色扩展为 \(G\) 的完整4-着色。这与 \(G\) 的极小性矛盾，故Birkhoff菱形(Birkhoff diamond)是可约的。
+\end{tcolorbox}
+
+\begin{center}
+\includegraphics[width=0.3\textwidth]{images/bo_d31e24n7aajc738tfcjg_304_573_170_395_286_0.jpg}
+\end{center}
+\hspace*{3em} 
+
+Fig. 15.9. The Heesch representation of the Birkhoff diamond
+
+\begin{tcolorbox}
+图15.9. Birkhoff菱形的Heesch表示法
+\end{tcolorbox}
+
+\section*{UNAVOIDABILITY}
+
+\begin{tcolorbox}
+\section*{不可避免性}
+\end{tcolorbox}
+
+A set \(\mathcal{U}\) of configurations is unavoidable if every essentially 6-connected triangulation necessarily contains at least one member of \(\mathcal{U}\) . As a simple example, the singleton \(\left\{  {W}_{5}\right\}\) is an unavoidable set.
+
+\begin{tcolorbox}
+若每个本质6-连通三角剖分(essentially 6-connected triangulation)都必然包含配置集 \(\mathcal{U}\) 中的至少一个成员，则称该配置集是不可避免的(unavoidable)。简单例子如单例集 \(\left\{  {W}_{5}\right\}\) 即为不可避免集。
+\end{tcolorbox}
+
+It follows from the above definitions that a smallest counterexample can contain no reducible configuration but must contain at least one configuration from each unavoidable set. To obtain a contradiction to the existence of such a counterexample, it thus suffices to find an unavoidable set of configurations, each of which is reducible. The original set constructed by Appel and Haken (1977a) had 1936 members. Robertson et al. (1997a), using more refined techniques, constructed a smaller set, consisting of 633 configurations.
+
+\begin{tcolorbox}
+根据上述定义，最小反例不能包含任何可约配置，但必须包含每个不可避免集中至少一个配置。要否定此类反例的存在性，只需构造一个由全可约配置组成的不可避免集。Appel和Haken(1977a)最初构建的集合包含1936个成员。Robertson等人(1997a)采用更精细的技术，构建了含633个配置的更小集合。
+\end{tcolorbox}
+
+We have seen that the relation \(m = {3n} - 6\) between the numbers of edges and vertices of a triangulation implies that every essentially 6-connected triangulation contains a vertex of degree five, and hence that \(\left\{  {W}_{5}\right\}\) is an unavoidable set. By exploiting the same identity in subtler ways, one may derive further constraints on the degrees of vertices in triangulations, and thereby obtain other unavoidable sets of configurations. For this purpose, it is convenient to represent each configuration \(F \mathrel{\text{ := }} B \cup  C\) by the subgraph \(H\) induced by the internal vertices of its bridge \(B\) , together with the function \(d\) on \(V\left( H\right)\) , where \(d\left( v\right)\) is the degree of \(v\) in \(G\) . Heesch (1969) was the first to propose this representation. For this reason, we refer to the pair(H, d)as the Heesch representation of \(F\) . Figure 15.9 shows the Heesch representation of the Birkhoff diamond.
+
+\begin{tcolorbox}
+三角剖分中边数与顶点数的关系 \(m = {3n} - 6\) 表明，每个本质6-连通三角剖分都包含五度顶点，因此 \(\left\{  {W}_{5}\right\}\) 是不可避免集。通过更巧妙地运用该恒等式，可推导出三角剖分中顶点度数的更多约束，从而获得其他不可避免配置集。为此，宜用桥 \(B\) 内部顶点导出的子图 \(H\) 及定义在 \(V\left( H\right)\) 上的函数 \(d\) (其中 \(d\left( v\right)\) 表示 \(v\) 在 \(G\) 中的度数)来表示每个配置 \(F \mathrel{\text{ := }} B \cup  C\) 。Heesch(1969)首次提出此表示法，故称这对(H, d)为 \(F\) 的Heesch表示。图15.9展示了Birkhoff菱形的Heesch表示。
+\end{tcolorbox}
+
+\section*{Proof Technique: Discharging}
+
+\begin{tcolorbox}
+\section*{证明技术:放电法}
+\end{tcolorbox}
+
+Unavoidable sets are found by a process called discharging. In the context of plane graphs, this process is nothing more than an ingenious and highly effective way of applying Euler’s Formula (10.2). Initially, each vertex \(v\) is assigned a weight of \(6 - d\left( v\right)\) , called its charge. Thus the charge on \(v\) is positive if \(d\left( v\right)  < 6\) , zero if \(d\left( v\right)  = 6\) , and negative if \(d\left( v\right)  > 6\) . We then attempt to discharge \(G\) (that is, make the charge at each vertex negative or zero) by redistributing the charge in some methodical fashion. Each such discharging algorithm defines a set \(\mathcal{U}\) of configurations such that any triangulation which contains no member of \(\mathcal{U}\) will be discharged by the algorithm. Observe, however, that no discharging algorithm can completely discharge a triangulation, because the sum of the charges, which remains constant throughout the procedure, is positive:
+
+\begin{tcolorbox}
+不可避免集是通过称为放电的过程发现的。在平面图语境下，该过程不过是应用欧拉公式(10.2)的一种巧妙且高效的方式。初始时，每个顶点 \(v\) 被赋予 \(6 - d\left( v\right)\) 的权重，称为其电荷。因此当 \(d\left( v\right)  < 6\) 时 \(v\) 的电荷为正， \(d\left( v\right)  = 6\) 时为零， \(d\left( v\right)  > 6\) 时为负。随后我们尝试通过系统化的电荷重新分配来放电 \(G\) (即使每个顶点的电荷变为负或零)。每个放电算法都定义了一个构型集 \(\mathcal{U}\) ，任何不包含 \(\mathcal{U}\) 成员的三角剖分都将被该算法放电。但需注意，由于电荷总和在整个过程中保持恒定且为正，任何放电算法都无法完全释放三角剖分的电荷:
+\end{tcolorbox}
+
+\[
+\mathop{\sum }\limits_{{v \in  V}}\left( {6 - d\left( v\right) }\right)  = {6v}\left( G\right)  - \mathop{\sum }\limits_{{v \in  V}}d\left( v\right)  = {6v}\left( G\right)  - {2e}\left( G\right)  = {12}
+\]
+
+We conclude that every triangulation must contain at least one member of \(\mathcal{U}\) ; in other words, \(\mathcal{U}\) is an unavoidable set of configurations.
+
+\begin{tcolorbox}
+我们由此断定每个三角剖分必须至少包含 \(\mathcal{U}\) 的一个成员；换言之， \(\mathcal{U}\) 是构型的不可避免集。
+\end{tcolorbox}
+
+The following is a simple example of a discharging algorithm: for each vertex of degree five, distribute its charge of 1 equally amongst its five neighbours. Every vertex of degree eight or more is discharged by this algorithm, because the maximum charge that a vertex \(v\) can receive from its neighbours is \(\frac{1}{5}d\left( v\right)\) , and if \(d\left( v\right)  \geq  8\) ,
+
+\begin{tcolorbox}
+以下是放电算法的一个简单示例:对每个五度顶点，将其1个电荷均分给五个邻点。该算法能使所有八度及以上顶点放电，因为顶点 \(v\) 从邻点获得的最大电荷为 \(\frac{1}{5}d\left( v\right)\) ，且当 \(d\left( v\right)  \geq  8\) 时，
+\end{tcolorbox}
+
+\[
+6 - d\left( v\right)  + \frac{1}{5}d\left( v\right)  < 0
+\]
+
+Also, each vertex of degree seven with no more than five neighbours of degree five is discharged, as is each vertex of degree five or six with no neighbour of degree five. Thus every essentially 6-connected triangulation must contain either a vertex of degree five that is adjacent to a vertex of degree five or six, or else a vertex of degree seven with at least five neighbours of degree five. However, a vertex of degree seven with five neighbours of degree five clearly has two consecutive neighbours of degree five, and these are adjacent in \(G\) . Thus the set \(\mathcal{U}\) consisting of the two configurations shown below is the unavoidable set corresponding to this discharging algorithm.
+
+\begin{tcolorbox}
+此外，每个七度顶点若最多有五个五度邻点也会被放电，同理适用于无五度邻点的五度或六度顶点。因此每个本质6-连通的三角剖分必须包含:要么与五度或六度顶点相邻的五度顶点，要么具有至少五个五度邻点的七度顶点。然而具有五个五度邻点的七度顶点显然存在两个连续的五度邻点，这些邻点在 \(G\) 中相互连接。因此由下图所示两种构型组成的集合 \(\mathcal{U}\) ，就是该放电算法对应的不可避免集。
+\end{tcolorbox}
+
+\begin{center}
+\includegraphics[width=0.5\textwidth]{images/bo_d31e24n7aajc738tfcjg_305_463_1778_617_81_0.jpg}
+\end{center}
+\hspace*{3em} 
+
+In recent years, this discharging technique has been used with success to attack a variety of other colouring problems for graphs embeddable on the plane and other surfaces. Here is one example.
+
+\begin{tcolorbox}
+近年来，这种放电技术已成功应用于解决可嵌入平面及其他曲面的各类图着色问题。以下即为一例。
+\end{tcolorbox}
+
+\section*{DISCHARGING (CONTINUED)}
+
+\begin{tcolorbox}
+\section*{放电(续)}
+\end{tcolorbox}
+
+In 1975, R. Steinberg conjectured that every planar graph without cycles of length four or five is 3-colourable (see Steinberg (1993)). Abbott and Zhou (1991) employed discharging to prove the weaker statement that a planar graph is 3-colourable if it contains no cycles of length \(k\) for \(4 \leq  k \leq  {11}\) . To see this, observe first that a smallest counterexample to the assertion must be a 2-connected planar graph with minimum degree at least three. Let \(G\) be a planar embedding of such a graph. Assign a charge of \(d\left( v\right)  - 6\) to each vertex \(v \in  V\) , and a charge of \({2d}\left( f\right)  - 6\) to each face \(f \in  F\) . Using Euler’s Formula, it can be verified that the total charge assigned to vertices and faces is -12 . Now, for each face of degree twelve or more, transfer a charge of \(3/2\) to each of the vertices incident with it. Because \(G\) is 2-connected, all faces of \(G\) are bounded by cycles, by Theorem 10.7. Also, because \(G\) has no 4-cycles, no edge of \(G\) is incident with two triangles. Thus each vertex \(v\) is incident with at least \(\lceil d\left( v\right) /2\rceil\) distinct faces of degree twelve or more. A simple computation shows that, after the transfers of charges, all vertices and faces have nonnegative charges. This contradiction establishes the result. By using more complicated discharging rules, Borodin et al. (2005) showed that every planar graph without cycles of lengths between four and seven is 3-colourable. An analogous result for surfaces was established by Zhao (2000). He showed that, given any surface \(\sum\) , there exists a constant \(f\left( \sum \right)\) such that any graph embeddable on \(\sum\) and containing no \(k\) -cycles, \(4 \leq  k \leq  f\left( \sum \right)\) , is 3-colourable. For a survey of applications of the discharging technique, see Salavatipour (2003).
+
+\begin{tcolorbox}
+1975年，R. Steinberg提出猜想:所有不含四或五边形环的平面图均可三着色(参见Steinberg (1993))。Abbott与Zhou (1991)运用放电法证明了较弱结论——若平面图不含 \(k\) 至 \(4 \leq  k \leq  {11}\) 长度的环，则可三着色。论证时首先注意到，该命题的最小反例必为最小度不小于三的2-连通平面图。设 \(G\) 为此图的平面嵌入，给每个顶点 \(v \in  V\) 分配 \(d\left( v\right)  - 6\) 电荷，每个面 \(f \in  F\) 分配 \({2d}\left( f\right)  - 6\) 电荷。根据欧拉公式可验证，顶点与面分配的总电荷为-12。将每个十二边及以上面的 \(3/2\) 电荷转移至其关联顶点。由于 \(G\) 是2-连通且无4-环，其所有面均由环围成(定理10.7)，且每条边不会同时关联两个三角形。因此每个顶点 \(v\) 至少关联 \(\lceil d\left( v\right) /2\rceil\) 个十二边及以上面。电荷转移后计算表明所有顶点与面均带非负电荷，矛盾得证。Borodin等(2005)通过复杂放电规则进一步证明:不含四至七边形环的平面图均可三着色。Zhao(2000)在曲面上建立类似结论:对任意曲面 \(\sum\) ，存在常数 \(f\left( \sum \right)\) 使得所有可嵌入 \(\sum\) 且不含 \(k\) -环( \(4 \leq  k \leq  f\left( \sum \right)\) )的图均可三着色。放电技术应用综述见Salavatipour(2003)。
+\end{tcolorbox}
+
+The original proof of the Four-Colour Theorem by Appel and Haken (1977a) and Appel et al. (1977) relies heavily on the computer for checking details involved in finding an unavoidable set and verifying that all configurations in that set are reducible. It employs no fewer than 487 discharging rules, resulting in a set of over 1400 unavoidable configurations. The smaller configurations in this list could be shown to be reducible by using the fact that a smallest counterexample to the Four Colour Conjecture is essentially 6-connected. However, in order to handle some of the larger configurations, results of Bernhart (1947) on the reducibility of certain special configurations were crucial.
+
+\begin{tcolorbox}
+Appel与Haken(1977a)及Appel等(1977)的四色定理原始证明极度依赖计算机验证:在构建不可避免集时需校验所有构型可约性。该证明使用487条放电规则，生成含1400余个构型的不可避免集。其中较小构型可利用"四色猜想最小反例本质为6-连通"的性质证明可约性，但对较大构型，Bernhart(1947)关于特殊构型可约性的结论至关重要。
+\end{tcolorbox}
+
+The more recent proof by Robertson et al. (1997a), although also dependent on the computer, is simpler in many ways. Only thirty-two discharging rules are needed, generating a list of 633 unavoidable configurations. (The definition of a configuration used there differs slightly from the one given here.)
+
+\begin{tcolorbox}
+Robertson等(1997a)的新证明虽仍依赖计算机，但更为简洁:仅需32条放电规则即可生成含633个构型的不可避免集(其构型定义与此处略有差异)。
+\end{tcolorbox}
+
+Further information about the Four-Colour Theorem and its proof can be found in the expository article by Woodall and Wilson (1978) and the book by Wilson (2002).
+
+\begin{tcolorbox}
+关于四色定理及其证明的更多信息，可参阅Woodall与Wilson(1978)的专题文章及Wilson(2002)的专著。
+\end{tcolorbox}
+
+\section*{Exercises}
+
+\begin{tcolorbox}
+\section*{习题}
+\end{tcolorbox}
+
+\(\star  \mathbf{{15.2.1}}\) Give proofs of Theorem 15.4 and Corollary 15.5.
+
+\begin{tcolorbox}
+\(\star  \mathbf{{15.2.1}}\) 给出定理15.4与推论15.5的证明
+\end{tcolorbox}
+
+15.2.2 By considering the partially coloured plane triangulation depicted in Figure 15.10, show that the 'double switching' of colours proposed by Kempe leads to an improper colouring. (W.T. Tutte and H. Whitney)
+
+\begin{tcolorbox}
+15.2.2 通过分析图15.10所示部分着色的平面三角剖分，说明Kempe提出的"颜色双切换"会导致非法着色(W.T. Tutte与H. Whitney)
+\end{tcolorbox}
+
+\begin{center}
+\includegraphics[width=0.3\textwidth]{images/bo_d31e24n7aajc738tfcjg_307_573_522_391_447_0.jpg}
+\end{center}
+\hspace*{3em} 
+
+Fig. 15.10. An example illustrating the flaw in Kempe's argument
+
+\begin{tcolorbox}
+图15.10 揭示Kempe论证缺陷的示例
+\end{tcolorbox}
+
+\(\star\) 15.2.3 Show that if \(G\) is a smallest counterexample that contains the Birkhoff diamond, no two nonconsecutive vertices on the bounding cycle of that configuration can be adjacent in \(G\) .
+
+\begin{tcolorbox}
+\(\star\) 15.2.3 证明若 \(G\) 为含Birkhoff钻石的最小反例，则该构型边界环上任意两个非连续顶点在 \(G\) 中不相邻
+\end{tcolorbox}
+
+\(\star  \mathbf{{15.2}.4}\) Complete the proof that the Birkhoff diamond is reducible by:
+
+\begin{tcolorbox}
+\(\star  \mathbf{{15.2}.4}\) 通过以下步骤完成Birkhoff钻石可约性证明:
+\end{tcolorbox}
+
+i) finding appropriate extensions of the colourings \({c}_{2},{c}_{3}\) , and \({c}_{4}\) ,
+
+\begin{tcolorbox}
+i) 为着色 \({c}_{2},{c}_{3}\) 与 \({c}_{4}\) 寻找适当扩展方案
+\end{tcolorbox}
+
+ii) verifying the cases in which some component of \({G}_{34}\) contains \({v}_{4}\) but neither \({v}_{2}\) nor \({v}_{6}\) , or \({v}_{6}\) but neither \({v}_{2}\) nor \({v}_{4}\) .
+
+\begin{tcolorbox}
+ii) 验证 \({G}_{34}\) 的某些分量包含 \({v}_{4}\) 但不含 \({v}_{2}\) 和 \({v}_{6}\) ，或包含 \({v}_{6}\) 但不含 \({v}_{2}\) 和 \({v}_{4}\) 的情况。
+\end{tcolorbox}
+
+\section*{15.2.5}
+
+a) Determine the configuration whose Heesch representation is shown in Figure 15.11.
+
+\begin{tcolorbox}
+a) 确定图15.11所示Heesch表示对应的构型。
+\end{tcolorbox}
+
+b) Show that this configuration is reducible.
+
+\begin{tcolorbox}
+b) 证明该构型是可约的。
+\end{tcolorbox}
+
+\begin{center}
+\includegraphics[width=0.3\textwidth]{images/bo_d31e24n7aajc738tfcjg_307_573_1729_391_49_0.jpg}
+\end{center}
+\hspace*{3em} 
+
+15.2.6 Consider the discharging algorithm in which, for each vertex \(v\) of degree five, the unit charge of \(v\) is distributed equally among its neighbours of degree nine or more. Find the unavoidable set (consisting of seven configurations) determined by this algorithm.
+
+\begin{tcolorbox}
+15.2.6 考虑放电算法中，对于每个五度顶点 \(v\) ，其单位电荷被均分给所有九度及以上邻居的情况。求该算法确定的不可避免集(包含七种构型)。
+\end{tcolorbox}
+
+15.2.7 Invent a discharging algorithm and determine the set \(\mathcal{U}\) of unavoidable configurations to which it gives rise.
+
+\begin{tcolorbox}
+15.2.7 设计一个放电算法，并确定其产生的不可避免构型集 \(\mathcal{U}\) 。
+\end{tcolorbox}
+
+\begin{center}
+\includegraphics[width=0.3\textwidth]{images/bo_d31e24n7aajc738tfcjg_308_572_170_395_287_0.jpg}
+\end{center}
+\hspace*{3em} 
+
+Fig. 15.11. The Heesch representation for Exercise 15.2.5
+
+\begin{tcolorbox}
+图15.11 习题15.2.5的Heesch表示
+\end{tcolorbox}
+
+\section{List Colourings of Planar Graphs【平面图的列表着色】}
+
+
+\section*{Thomassen's Proof of the Five-Colour Theorem}
+
+\begin{tcolorbox}
+\section*{五色定理的Thomassen证明}
+\end{tcolorbox}
+
+List colourings are of interest not only because they extend the usual notion of colouring, but also because, when judiciously used, they can provide remarkably simple proofs of theorems concerning standard colourings. The following theorem on list colourings of planar graphs, due to Thomassen (1994), implies the Five-Colour Theorem.
+
+\begin{tcolorbox}
+列表着色不仅因其扩展了常规着色概念而具有重要意义，更因其巧妙运用时，能为标准着色定理提供极其简洁的证明。Thomassen(1994)提出的这个关于平面图列表着色的定理，直接蕴含了五色定理。
+\end{tcolorbox}
+
+A near-triangulation is a plane graph all of whose inner faces have degree three.
+
+\begin{tcolorbox}
+近三角剖分是指所有内面均为三度的平面图。
+\end{tcolorbox}
+
+Theorem 15.8 Let \(G\) be a near-triangulation whose outer face is bounded by a cycle \(C\) , and let \(x\) and \(y\) be consecutive vertices of \(C\) . Suppose that \(L : V \rightarrow  {2}^{\mathbb{N}}\) is an assignment of lists of colours to the vertices of \(G\) such that:
+
+\begin{tcolorbox}
+定理15.8 设 \(G\) 是以环 \(C\) 为外边界的近三角剖分， \(x\) 和 \(y\) 是 \(C\) 上相邻顶点。若顶点着色列表分配 \(L : V \rightarrow  {2}^{\mathbb{N}}\) 满足:
+\end{tcolorbox}
+
+i) \(\left| {L\left( x\right) }\right|  = \left| {L\left( y\right) }\right|  = 1\) , where \(L\left( x\right)  \neq  L\left( y\right)\) ,
+
+\begin{tcolorbox}
+i) \(\left| {L\left( x\right) }\right|  = \left| {L\left( y\right) }\right|  = 1\) (其中 \(L\left( x\right)  \neq  L\left( y\right)\) )
+\end{tcolorbox}
+
+ii) \(\left| {L\left( v\right) }\right|  \geq  3\) for all \(v \in  V\left( C\right)  \smallsetminus  \{ x,y\}\) ,
+
+\begin{tcolorbox}
+ii) 对所有 \(v \in  V\left( C\right)  \smallsetminus  \{ x,y\}\) 有 \(\left| {L\left( v\right) }\right|  \geq  3\)
+\end{tcolorbox}
+
+iii) \(\left| {L\left( v\right) }\right|  \geq  5\) for all \(v \in  V\left( G\right)  \smallsetminus  V\left( C\right)\) .
+
+\begin{tcolorbox}
+iii) 对所有 \(v \in  V\left( G\right)  \smallsetminus  V\left( C\right)\) 有 \(\left| {L\left( v\right) }\right|  \geq  5\)
+\end{tcolorbox}
+
+Then \(G\) is \(L\) -colourable.
+
+\begin{tcolorbox}
+则 \(G\) 具有 \(L\) -可着色性。
+\end{tcolorbox}
+
+Proof By induction on \(v\left( G\right)\) . If \(v\left( G\right)  = 3\) , then \(G = C\) and the statement is trivial. So we may assume that \(v\left( G\right)  > 3\) .
+
+\begin{tcolorbox}
+证明 对 \(v\left( G\right)\) 进行归纳。若 \(v\left( G\right)  = 3\) ，则 \(G = C\) ，命题显然成立。故可设 \(v\left( G\right)  > 3\) 。
+\end{tcolorbox}
+
+Let \(z\) and \({x}^{\prime }\) be the immediate predecessors of \(x\) on \(C\) . Consider first the case where \({x}^{\prime }\) has a neighbour \({y}^{\prime }\) on \(C\) other than \(x\) and \(z\) (see Figure 15.12a.) In this case, \({C}_{1} \mathrel{\text{ := }} {x}^{\prime }C{y}^{\prime }{x}^{\prime }\) and \({C}_{2} \mathrel{\text{ := }} {x}^{\prime }{y}^{\prime }C{x}^{\prime }\) are two cycles of \(G\) , and \(G\) is the union of the near-triangulation \({G}_{1}\) consisting of \({C}_{1}\) together with its interior and the near-triangulation \({G}_{2}\) consisting of \({C}_{2}\) together with its interior. Let \({L}_{1}\) denote the restriction of \(L\) to \(V\left( {G}_{1}\right)\) . By induction, \({G}_{1}\) has an \({L}_{1}\) -colouring \({c}_{1}\) . Now let \({L}_{2}\) be the function on \(V\left( {G}_{2}\right)\) defined by \({L}_{2}\left( {x}^{\prime }\right)  \mathrel{\text{ := }} \left\{  {{c}_{1}\left( {x}^{\prime }\right) }\right\}  ,{L}_{2}\left( {y}^{\prime }\right)  \mathrel{\text{ := }} \left\{  {{c}_{1}\left( {y}^{\prime }\right) }\right\}\) , and \({L}_{2}\left( v\right)  \mathrel{\text{ := }} L\left( v\right)\) for \(v \in  V\left( {G}_{2}\right)  \smallsetminus  \left\{  {{x}^{\prime },{y}^{\prime }}\right\}\) . Again by induction (with \({x}^{\prime }\) and \({y}^{\prime }\) playing the roles of \(x\) and \(y\) , respectively), there is an \({L}_{2}\) -colouring \({c}_{2}\) of \({G}_{2}\) . By the definition of \({L}_{2}\) , the colourings \({c}_{1}\) and \({c}_{2}\) assign the same colours to \({x}^{\prime }\) and \({y}^{\prime }\) , the two vertices common to \({G}_{1}\) and \({G}_{2}\) . Thus the function \(c\) defined by \(c\left( v\right)  \mathrel{\text{ := }} {c}_{1}\left( v\right)\) for \(v \in  V\left( {G}_{1}\right)\) and \(c\left( v\right)  \mathrel{\text{ := }} {c}_{2}\left( v\right)\) for \(v \in  V\left( {G}_{2}\right)  \smallsetminus  V\left( {G}_{1}\right)\) is an \(L\) -colouring of \(G\) .
+
+\begin{tcolorbox}
+设 \(z\) 和 \({x}^{\prime }\) 为 \(C\) 上 \(x\) 的直接前驱节点。首先考虑 \({x}^{\prime }\) 在 \(C\) 上存在不同于 \(x\) 和 \(z\) 的邻接点 \({y}^{\prime }\) 的情况(见图15.12a)。此时， \({C}_{1} \mathrel{\text{ := }} {x}^{\prime }C{y}^{\prime }{x}^{\prime }\) 与 \({C}_{2} \mathrel{\text{ := }} {x}^{\prime }{y}^{\prime }C{x}^{\prime }\) 构成 \(G\) 的两个环，且 \(G\) 是由近三角剖分 \({G}_{1}\) (包含 \({C}_{1}\) 及其内部区域)与近三角剖分 \({G}_{2}\) (包含 \({C}_{2}\) 及其内部区域)的并集构成。令 \({L}_{1}\) 表示 \(L\) 在 \(V\left( {G}_{1}\right)\) 上的限制映射。根据归纳法， \({G}_{1}\) 存在 \({L}_{1}\) -着色方案 \({c}_{1}\) 。现定义 \(V\left( {G}_{2}\right)\) 上的函数 \({L}_{2}\) ，其中 \({L}_{2}\left( {x}^{\prime }\right)  \mathrel{\text{ := }} \left\{  {{c}_{1}\left( {x}^{\prime }\right) }\right\}  ,{L}_{2}\left( {y}^{\prime }\right)  \mathrel{\text{ := }} \left\{  {{c}_{1}\left( {y}^{\prime }\right) }\right\}\) ，且对于 \(v \in  V\left( {G}_{2}\right)  \smallsetminus  \left\{  {{x}^{\prime },{y}^{\prime }}\right\}\) 有 \({L}_{2}\left( v\right)  \mathrel{\text{ := }} L\left( v\right)\) 。再次运用归纳法(将 \({x}^{\prime }\) 和 \({y}^{\prime }\) 分别视作 \(x\) 和 \(y\) )，可得 \({G}_{2}\) 的 \({L}_{2}\) -着色方案 \({c}_{2}\) 。根据 \({L}_{2}\) 的定义，着色方案 \({c}_{1}\) 与 \({c}_{2}\) 对 \({G}_{1}\) 和 \({G}_{2}\) 的公共顶点 \({x}^{\prime }\) 和 \({y}^{\prime }\) 赋予相同颜色。因此，由 \(v \in  V\left( {G}_{1}\right)\) 时 \(c\left( v\right)  \mathrel{\text{ := }} {c}_{1}\left( v\right)\) 和 \(v \in  V\left( {G}_{2}\right)  \smallsetminus  V\left( {G}_{1}\right)\) 时 \(c\left( v\right)  \mathrel{\text{ := }} {c}_{2}\left( v\right)\) 定义的函数 \(c\) 即为 \(G\) 的 \(L\) -着色方案。
+\end{tcolorbox}
+
+Suppose now that the neighbours of \({x}^{\prime }\) lie on a path \({xPz}\) internally disjoint from \(C\) , as shown in Figure 15.12b. In this case, \({G}^{\prime } \mathrel{\text{ := }} G - {x}^{\prime }\) is a near-triangulation whose outer face is bounded by the cycle \({C}^{\prime } \mathrel{\text{ := }} {xCz}{P}^{-1}x\) . Let \(\alpha\) and \(\beta\) be two distinct colours in \(L\left( {x}^{\prime }\right)  \smallsetminus  L\left( x\right)\) . Consider the function \({L}^{\prime }\) on \(V\left( {G}^{\prime }\right)\) defined by \({L}^{\prime }\left( v\right)  \mathrel{\text{ := }} L\left( v\right)  \smallsetminus  \{ \alpha ,\beta \}\) for \(v \in  V\left( P\right)  \smallsetminus  \{ x,z\}\) , and \({L}^{\prime }\left( v\right)  \mathrel{\text{ := }} L\left( v\right)\) for all other vertices \(v\) of \({G}^{\prime }\) . By induction, there exists an \({L}^{\prime }\) -colouring \({c}^{\prime }\) of \({G}^{\prime }\) . One of the colours \(\alpha\) and \(\beta\) is different from \({c}^{\prime }\left( z\right)\) . By assigning that colour to \({x}^{\prime }\) , the colouring \({c}^{\prime }\) is extended to an \(L\) -colouring \(c\) of \(G\) .
+
+\begin{tcolorbox}
+假设现在 \({x}^{\prime }\) 的邻点位于一条与 \(C\) 内部不相交的路径 \({xPz}\) 上，如图15.12b所示。此时， \({G}^{\prime } \mathrel{\text{ := }} G - {x}^{\prime }\) 是一个外表面由环 \({C}^{\prime } \mathrel{\text{ := }} {xCz}{P}^{-1}x\) 界定的近三角剖分。设 \(\alpha\) 和 \(\beta\) 是 \(L\left( {x}^{\prime }\right)  \smallsetminus  L\left( x\right)\) 中的两种不同颜色。考虑在 \(V\left( {G}^{\prime }\right)\) 上定义的函数 \({L}^{\prime }\) ，其中对 \(v \in  V\left( P\right)  \smallsetminus  \{ x,z\}\) 有 \({L}^{\prime }\left( v\right)  \mathrel{\text{ := }} L\left( v\right)  \smallsetminus  \{ \alpha ,\beta \}\) ，而对 \({G}^{\prime }\) 的所有其他顶点 \(v\) 有 \({L}^{\prime }\left( v\right)  \mathrel{\text{ := }} L\left( v\right)\) 。根据归纳法，存在 \({G}^{\prime }\) 的一个 \({L}^{\prime }\) 着色 \({c}^{\prime }\) 。颜色 \(\alpha\) 和 \(\beta\) 中必有一种与 \({c}^{\prime }\left( z\right)\) 不同。通过将该颜色赋予 \({x}^{\prime }\) ，着色 \({c}^{\prime }\) 可扩展为 \(G\) 的 \(L\) 着色 \(c\) 。
+\end{tcolorbox}
+
+\begin{center}
+\includegraphics[width=0.9\textwidth]{images/bo_d31e24n7aajc738tfcjg_309_258_171_1021_563_0.jpg}
+\end{center}
+\hspace*{3em} 
+
+Fig. 15.12. Proof of Theorem 15.8
+
+\begin{tcolorbox}
+图15.12 定理15.8的证明
+\end{tcolorbox}
+
+An immediate consequence of Theorem 15.8 is the following strengthening of the Five-Colour Theorem.
+
+\begin{tcolorbox}
+定理15.8的直接推论是对五色定理的如下强化。
+\end{tcolorbox}
+
+Corollary 15.9 Every planar graph is 5-list-colourable.
+
+\begin{tcolorbox}
+推论15.9 每个平面图都是5-列表可着色的。
+\end{tcolorbox}
+
+This is one of the more illuminating proofs of the Five-Colour Theorem. Unfortunately, no list colouring analogue of the Four-Colour Theorem is known. Indeed, Voigt (1993) found examples of planar graphs which are not 4-list-colourable. Even so, it is conceivable that an appropriate list colouring version of the Four-Colour Theorem will provide a more transparent (and shorter) proof of that theorem as well. (For instance, Kündgen and Ramamurthi (2002) have suggested that every planar graph admits a list colouring when the available colours come in pairs and each list consists of two of these pairs.)
+
+\begin{tcolorbox}
+这是五色定理最具启发性的证明之一。遗憾的是，四色定理的列表着色类比尚未被发现。事实上，Voigt(1993年)找到了不可4-列表着色的平面图例证。即便如此，可以设想四色定理的适当列表着色版本将提供更透明(且更简短)的证明。(例如，Kündgen和Ramamurthi(2002年)提出，当可用颜色成对出现且每个列表包含两对这种对时，每个平面图都允许列表着色。)
+\end{tcolorbox}
+
+Voigt (1995) also gave examples of triangle-free planar graphs that are not 3- list-colourable. These show that there is no natural list-colouring extension of the following ’three-colour theorem’, due to Grötzsch (1958/1959).
+
+\begin{tcolorbox}
+Voigt(1995年)还给出了不可3-列表着色的无三角形平面图例证。这些例子表明，Grötzsch(1958/1959年)提出的以下"三色定理"没有自然的列表着色扩展。
+\end{tcolorbox}
+
+\section*{Theorem 15.10 GrÖTZSCH'S THEOREM}
+
+\begin{tcolorbox}
+\section*{定理15.10 格勒奇定理}
+\end{tcolorbox}
+
+Every triangle-free planar graph is 3-colourable.
+
+\begin{tcolorbox}
+每个无三角形的平面图都是3-可着色的。
+\end{tcolorbox}
+
+Nonetheless, it turns out that every planar graph of girth five is 3-list-colourable. This result was established by Thomassen (1994) using similar but more involved arguments than those he employed to establish Theorem 15.8. It may legitimately be regarded as a list-colouring extension of Grötzsch's Theorem, because the latter can be reduced quite easily to planar graphs of girth five.
+
+\begin{tcolorbox}
+然而，结果表明每个围长为五的平面图都是3-列表可着色的。这一结果由Thomassen(1994年)使用与证明定理15.8类似但更复杂的论证方法确立。它可以合法地视为格勒奇定理的列表着色扩展，因为后者可以相当容易地简化为围长为五的平面图。
+\end{tcolorbox}
+
+Grötzsch's Theorem can also be proved in much the same way as the Four-Colour Theorem, but the arguments are considerably simpler. The 4-chromatic Grötzsch graph (Figure 14.4) shows that Grötzsch's Theorem does not extend to nonplanar graphs. Indeed, it was constructed by Grötzsch (1958/1959) for this very purpose.
+
+\begin{tcolorbox}
+格勒奇定理也可以用与四色定理基本相同的方式证明，但论证过程要简单得多。4-色格勒奇图(图14.4)表明格勒奇定理不能推广到非平面图。事实上，Grötzsch(1958/1959年)正是为此目的构造了这个图。
+\end{tcolorbox}
+
+\section*{Exercises}
+
+\begin{tcolorbox}
+\section*{练习}
+\end{tcolorbox}
+
+\section*{15.3.1}
+
+a) Show that every \(k\) -degenerate graph is \(\left( {k + 1}\right)\) -list-colourable.
+
+\begin{tcolorbox}
+a) 证明每个 \(k\) 退化图都是 \(\left( {k + 1}\right)\) 可列表着色的。
+\end{tcolorbox}
+
+b) Deduce that:
+
+\begin{tcolorbox}
+b) 推导出:
+\end{tcolorbox}
+
+i) every simple outerplanar graph is 3-list-colourable,
+
+\begin{tcolorbox}
+i) 每个简单外平面图都是3-列表可着色的，
+\end{tcolorbox}
+
+ii) every simple triangle-free planar graph is 4-list-colourable,
+
+\begin{tcolorbox}
+ii) 每个无简单三角形的平面图都是4-列表可着色的，
+\end{tcolorbox}
+
+(J. Kratochvíl and Zs. Tuza)
+
+\begin{tcolorbox}
+(J·克拉托赫维尔与Zs·图扎)
+\end{tcolorbox}
+
+iii) every simple planar graph is 6-list-colourable.
+
+\begin{tcolorbox}
+iii) 每个简单平面图都是6-列表可着色的。
+\end{tcolorbox}
+
+\[
+\text{ \_\_\_\_\_22\_\_\_\_\_ }
+\]
+
+15.3.2 The list chromatic number of a surface \(\sum\) is the smallest positive integer \(k\) such that every loopless graph embeddable on \(\sum\) is \(k\) -list-colourable. Show that, except for the sphere, the list chromatic number of any closed surface (whether orientable or not) is equal to its chromatic number.
+
+\begin{tcolorbox}
+15.3.2 曲面 \(\sum\) 的列表色数是指最小正整数 \(k\) ，使得所有可嵌入 \(\sum\) 的无环图都是 \(k\) -列表可着色的。证明除球面外，任何闭曲面(无论可定向与否)的列表色数等于其色数。
+\end{tcolorbox}
+
+\section{Hadwiger's Conjecture【哈德维格猜想】}
+
+
+As we saw in Section 14.3, there exist graphs of arbitrarily high girth and chromatic number. What, then, can one say about the structure of graphs with high chromatic number? A longstanding conjecture due to Hadwiger (1943) asserts that any such graph necessarily contains a large clique, not as a subgraph but as a minor. (Recall that a minor of a graph \(G\) is a graph which can be obtained from \(G\) by deleting vertices and deleting or contracting edges.)
+
+\begin{tcolorbox}
+如第14.3节所述，存在任意大围长和色数的图。那么对于高色数图的结构能作何论断？哈德维格(1943)提出的著名猜想断言:这类图必然包含一个大的团——不是作为子图，而是作为图式(图式指通过删除顶点及删除或收缩边从原图得到的图)。
+\end{tcolorbox}
+
+HADWIGER'S CONJECTURE
+
+\begin{tcolorbox}
+哈德维格猜想
+\end{tcolorbox}
+
+Conjecture 15.11 Every \(k\) -chromatic graph has a \({K}_{k}\) -minor.
+
+\begin{tcolorbox}
+猜想15.11 每个 \(k\) -色图都有 \({K}_{k}\) -图式。
+\end{tcolorbox}
+
+For \(k = 1\) and \(k = 2\) , the validity of Hadwiger’s conjecture is obvious. It is also easily verified for \(k = 3\) , because a 3-chromatic graph necessarily contains an odd cycle, and every odd cycle contains \({K}_{3}\) as a minor. Hadwiger (1943) settled the case \(k = 4\) , and Dirac (1952a) proved the following somewhat stronger theorem.
+
+\begin{tcolorbox}
+当 \(k = 1\) 和 \(k = 2\) 时，哈德维格猜想显然成立。对于 \(k = 3\) 的情形也易验证，因为3-色图必含奇圈，而每个奇圈都包含 \({K}_{3}\) 作为图式。哈德维格(1943)解决了 \(k = 4\) 的情况，迪拉克(1952a)则证明了以下更强结论。
+\end{tcolorbox}
+
+Theorem 15.12 Every 4-chromatic graph contains a \({K}_{4}\) -subdivision.
+
+\begin{tcolorbox}
+定理15.12 每个4-色图都包含 \({K}_{4}\) -细分。
+\end{tcolorbox}
+
+Proof Let \(G\) be a 4-chromatic graph, and let \(F\) be a 4-critical subgraph of \(G\) . By Theorem 14.6, \(\delta \left( F\right)  \geq  3\) . By Exercise \({10.1.5},F\) contains a subdivision of \({K}_{4}\) , so \(G\) does too.
+
+\begin{tcolorbox}
+证明 设 \(G\) 为4-色图， \(F\) 是 \(G\) 的4-临界子图。根据定理14.6， \(\delta \left( F\right)  \geq  3\) 。由习题 \({10.1.5},F\) 可知 \(F\) 包含 \({K}_{4}\) 的细分，故 \(G\) 亦然。
+\end{tcolorbox}
+
+Wagner (1964) showed that the case \(k = 5\) of Hadwiger’s Conjecture is equivalent to the Four-Colour Theorem; thus it also is true. The case \(k = 6\) was verified by Robertson et al. (1993); this proof, too, relies on the Four-Colour Theorem. However, the conjecture has not yet been settled in general, and some mathematicians now believe that it might even be false. Although it has been verified for small values of \(k\) , the conjecture appears to be hard to prove when \(k\) is large relative to \(n\) , in particular when \(k = n/2\) (and \(n\) is even). More precisely, if \(\alpha  = 2\) , then \(\chi  \geq  n/2\) by (14.1), so \(G\) should have a \({K}_{\lceil n/2\rceil }\) -minor according to Hadwiger’s Conjecture. It is not hard to show that every graph \(G\) with \(\alpha  = 2\) has a \({K}_{\left\lceil  n/3\right\rceil  }\) - minor (Exercise 15.4.4), but no one has yet succeeded in bridging the gap between \(n/3\) and \(n/2\) .
+
+\begin{tcolorbox}
+瓦格纳(1964)证明哈德维格猜想在 \(k = 5\) 时等价于四色定理，因此也成立。罗伯逊等人(1993)验证了 \(k = 6\) 的情形，该证明同样依赖四色定理。但猜想尚未被普遍证明，部分数学家认为它可能不成立。虽然对小值 \(k\) 已验证，当 \(k\) 相对于 \(n\) 较大时(尤其 \(k = n/2\) 且 \(n\) 为偶数)，猜想极难证明。精确来说，若 \(\alpha  = 2\) ，则(14.1)式给出 \(\chi  \geq  n/2\) ，按哈德维格猜想 \(G\) 应有 \({K}_{\lceil n/2\rceil }\) -图式。虽易证每个满足 \(\alpha  = 2\) 的图 \(G\) 都有 \({K}_{\left\lceil  n/3\right\rceil  }\) -图式(习题15.4.4)，但尚未有人能填补 \(n/3\) 与 \(n/2\) 间的空白。
+\end{tcolorbox}
+
+On the other hand, a weaker form of Hadwiger's Conjecture can be proved. Due to Mader (1967), it states that every graph of sufficiently high chromatic number has a \({K}_{k}\) -minor. As is frequently the case with results about the chromatic number, this theorem is really one about graphs with high average degree; the link with the chromatic number is made via Theorem 14.6 (as in the proof of Theorem 15.12).
+
+\begin{tcolorbox}
+另一方面，可证明哈德维格猜想的弱化形式。由马德(1967)提出，断言所有足够高色数的图都有 \({K}_{k}\) -图式。如同多数色数相关结论，该定理本质上是关于高平均度图的论断——通过定理14.6建立与色数的联系(如定理15.12的证明)。
+\end{tcolorbox}
+
+Theorem 15.13 Every simple graph \(G\) with \(m \geq  {2}^{k - 3}n\) has a \({K}_{k}\) -minor.
+
+\begin{tcolorbox}
+定理15.13 每个满足 \(m \geq  {2}^{k - 3}n\) 的简单图 \(G\) 都有 \({K}_{k}\) -图式。
+\end{tcolorbox}
+
+Proof By induction on \(m\) . The validity of the theorem is readily verified when \(k \leq  3\) . Thus we may assume that \(k \geq  4\) and \(m \geq  {10}\) . Let \(G\) be a graph with \(n\) vertices and \(m\) edges, where \(m \geq  {2}^{k - 3}n\) . If \(G\) has an edge \(e\) which lies in at most \({2}^{k - 3} - 1\) triangles, the underlying simple graph of \(G/e\) has \(n - 1\) vertices and at least \({2}^{k - 3}n - {2}^{k - 3} = {2}^{k - 3}\left( {n - 1}\right)\) edges, and so has a \({K}_{k}\) -minor by induction. Thus \(G\) , too, has a \({K}_{k}\) -minor.
+
+\begin{tcolorbox}
+对 \(m\) 进行数学归纳。当 \(k \leq  3\) 时定理显然成立。故可设 \(k \geq  4\) 且 \(m \geq  {10}\) 。令 \(G\) 为具有 \(n\) 个顶点和 \(m\) 条边的图，其中 \(m \geq  {2}^{k - 3}n\) 。若 \(G\) 存在某条边 \(e\) 至多属于 \({2}^{k - 3} - 1\) 个三角形，则 \(G/e\) 对应的简单图具有 \(n - 1\) 个顶点且至少含 \({2}^{k - 3}n - {2}^{k - 3} = {2}^{k - 3}\left( {n - 1}\right)\) 条边，根据归纳法该简单图存在 \({K}_{k}\) -minor。因此 \(G\) 同样存在 \({K}_{k}\) -minor。
+\end{tcolorbox}
+
+We may assume, therefore, that each edge of \(G\) lies in at least \({2}^{k - 3}\) triangles. For \(e \in  E\) , let us denote by \(t\left( e\right)\) the number of triangles containing \(e\) . Because an edge \(e\) lies in the subgraph \(G\left\lbrack  {N\left( v\right) }\right\rbrack\) induced by the neighbours of a vertex \(v\) if and only if \(v\) is the ’apex’ of a triangle whose ’base’ is \(e\) , we have:
+
+\begin{tcolorbox}
+由此可设 \(G\) 的每条边至少属于 \({2}^{k - 3}\) 个三角形。对于 \(e \in  E\) ，用 \(t\left( e\right)\) 表示包含边 \(e\) 的三角形数量。因为当且仅当顶点 \(v\) 是边 \(e\) 作为底边的三角形的"顶点"时，边 \(e\) 会出现在由 \(v\) 邻域生成的子图 \(G\left\lbrack  {N\left( v\right) }\right\rbrack\) 中，故有:
+\end{tcolorbox}
+
+\[
+\mathop{\sum }\limits_{{v \in  V}}\left| {E\left( {G\left\lbrack  {N\left( v\right) }\right\rbrack  }\right) }\right|  = \mathop{\sum }\limits_{{e \in  E}}t\left( e\right)  \geq  {2}^{k - 3}m = \mathop{\sum }\limits_{{v \in  V}}{2}^{k - 4}d\left( v\right)
+\]
+
+We deduce that \(G\) has a vertex \(v\) whose neighbourhood subgraph \(H \mathrel{\text{ := }} G\left\lbrack  {N\left( v\right) }\right\rbrack\) satisfies the inequality:
+
+\begin{tcolorbox}
+可推得 \(G\) 存在顶点 \(v\) 使其邻域子图 \(H \mathrel{\text{ := }} G\left\lbrack  {N\left( v\right) }\right\rbrack\) 满足不等式:
+\end{tcolorbox}
+
+\[
+e\left( H\right)  \geq  {2}^{k - 4}d\left( v\right)  = {2}^{k - 4}v\left( H\right)
+\]
+
+By induction, \(H\) has a \({K}_{k - 1}\) -minor. Therefore \(G\) has a \({K}_{k}\) -minor.
+
+\begin{tcolorbox}
+根据归纳法， \(H\) 具有 \({K}_{k - 1}\) -minor。因此 \(G\) 存在 \({K}_{k}\) -minor。
+\end{tcolorbox}
+
+Corollary 15.14 For \(k \geq  2\) , every \(\left( {{2}^{k - 2} + 1}\right)\) -chromatic graph has a \({K}_{k}\) -minor.
+
+\begin{tcolorbox}
+推论15.14 对于 \(k \geq  2\) ，每个 \(\left( {{2}^{k - 2} + 1}\right)\) -色图都包含 \({K}_{k}\) -minor。
+\end{tcolorbox}
+
+Proof Let \(G\) be a \(\left( {{2}^{k - 2} + 1}\right)\) -chromatic graph, and let \(F\) be a \(\left( {{2}^{k - 2} + 1}\right)\) -critical subgraph of \(G\) . By Theorem 14.6, \(\delta \left( F\right)  \geq  {2}^{k - 2}\) , and so \(e\left( F\right)  \geq  {2}^{k - 3}v\left( F\right)\) . Theorem 15.13 implies that \(F\) has a \({K}_{k}\) -minor. Therefore \(G\) , too, has a \({K}_{k}\) -minor.
+
+\begin{tcolorbox}
+证明 设 \(G\) 为 \(\left( {{2}^{k - 2} + 1}\right)\) -色图， \(F\) 是 \(G\) 的 \(\left( {{2}^{k - 2} + 1}\right)\) -临界子图。根据定理14.6， \(\delta \left( F\right)  \geq  {2}^{k - 2}\) ，故 \(e\left( F\right)  \geq  {2}^{k - 3}v\left( F\right)\) 。由定理15.13可知 \(F\) 存在 \({K}_{k}\) -minor，因此 \(G\) 同样存在 \({K}_{k}\) -minor。
+\end{tcolorbox}
+
+If, instead of the chromatic number, one considers the fractional chromatic number, Corollary 15.14 can be sharpened to a linear bound, as was shown by Reed and Seymour (1998): every graph with fractional chromatic number greater than \({2k} - 2\) has a \({K}_{k}\) -minor.
+
+\begin{tcolorbox}
+若将色数替换为分数色数，Reed和Seymour(1998)的研究表明推论15.14可强化为线性界:任何分数色数大于 \({2k} - 2\) 的图都包含 \({K}_{k}\) -minor。
+\end{tcolorbox}
+
+\section*{HAJóS' CONJECTURE}
+
+\begin{tcolorbox}
+\section*{哈约什猜想}
+\end{tcolorbox}
+
+An even stronger conjecture than Hadwiger's was proposed by G. Hajós, probably in the early 1950s (see Dirac (1952a)). It asserted that every \(k\) -chromatic graph contains a subdivision of \({K}_{k}\) . (For \(k = 4\) , this is Theorem 15.12.) Hajós’ Conjecture was disproved by Catlin (1979), who found the 8-chromatic graph shown in Figure 14.3, which contains no subdivision of \({K}_{8}\) (see Exercise 15.4.3). Shortly thereafter, Erdős and Fajtlowicz (1981) totally demolished the conjecture by proving that almost every graph (in the probabilistic sense) is a counterexample. This is but one more illustration of the power of the probabilistic method.
+
+\begin{tcolorbox}
+G.哈约什在1950年代初期提出了比哈德维格尔猜想更强的断言(见Dirac(1952a)):每个 \(k\) -色图都包含 \({K}_{k}\) 的细分图(当 \(k = 4\) 时即定理15.12)。Catlin(1979)通过构造图14.3所示的8-色图(不含 \({K}_{8}\) 的细分图，见习题15.4.3)推翻了该猜想。随后Erdős和Fajtlowicz(1981)彻底否定了该猜想，证明几乎所有的图(概率意义上)都是反例。这再次展现了概率方法的强大威力。
+\end{tcolorbox}
+
+Theorem 15.15 Almost every graph is a counterexample to Hajós' Conjecture.
+
+\begin{tcolorbox}
+定理15.15 几乎所有的图都是哈约什猜想的反例。
+\end{tcolorbox}
+
+Proof Let \(G \in  {\mathcal{G}}_{n,1/2}\) . Then almost surely \(\alpha  \leq  \left\lceil  {2{\log }_{2}n}\right\rceil\) (Exercise 13.2.11).
+
+\begin{tcolorbox}
+证明 设 \(G \in  {\mathcal{G}}_{n,1/2}\) ，则几乎必然有 \(\alpha  \leq  \left\lceil  {2{\log }_{2}n}\right\rceil\) (练习13.2.11)。
+\end{tcolorbox}
+
+Thus almost surely
+
+\begin{tcolorbox}
+因此几乎必然有
+\end{tcolorbox}
+
+\[
+\chi  \geq  \frac{n}{\alpha } \geq  \frac{n}{2{\log }_{2}n} \tag{15.2}
+\]
+
+Now the expected number of subgraphs of \(G\) with \(s\) vertices and \(t \mathrel{\text{ := }} \left( \begin{array}{l} s \\  2 \end{array}\right)  - n\) edges is
+
+\begin{tcolorbox}
+现在， \(G\) 中具有 \(s\) 个顶点和 \(t \mathrel{\text{ := }} \left( \begin{array}{l} s \\  2 \end{array}\right)  - n\) 条边的子图的期望数量为
+\end{tcolorbox}
+
+\[
+\left( \begin{matrix} n \\  s \end{matrix}\right) \left( \begin{matrix} \left( \begin{array}{l} s \\  2 \end{array}\right) \\  t \end{matrix}\right) {2}^{-t} = \left( \begin{matrix} n \\  s \end{matrix}\right) \left( \begin{matrix} \left( \begin{array}{l} s \\  2 \end{array}\right) \\  n \end{matrix}\right) {2}^{n - \left( \begin{array}{l} s \\  2 \end{array}\right) } \leq  n!\frac{{\left( {s}^{2}/2\right) }^{n}}{n!}{2}^{n - \left( \begin{array}{l} s \\  2 \end{array}\right) } = {s}^{2n}{2}^{-\left( \begin{array}{l} s \\  2 \end{array}\right) }
+\]
+
+If \(s \mathrel{\text{ := }} \left\lceil  {n}^{c}\right\rceil\) , where \(\frac{1}{2} < c < 1\) , this latter quantity tends to zero as \(n\) tends to infinity. Therefore, by Markov's Inequality (Proposition 13.4), almost surely every subgraph of \(G\) on \(s\) vertices has fewer than \(\left( \begin{array}{l} s \\  2 \end{array}\right)  - n\) edges. Now this implies that \(G\) almost surely contains no subdivision of \({K}_{s}\) . For, in order to form such a subdivision, at least \(n + 1\) edges would need to be be subdivided, and there are simply not enough vertices available for this. Because \(s\) is much smaller than the lower bound on \(\chi\) given by (15.2) for \(n\) sufficiently large, we conclude that almost every graph \(G\) is a counterexample to Hajós’ Conjecture.
+
+\begin{tcolorbox}
+若 \(s \mathrel{\text{ := }} \left\lceil  {n}^{c}\right\rceil\) (其中 \(\frac{1}{2} < c < 1\) )，当 \(n\) 趋近于无穷大时，后者趋近于零。根据马尔可夫不等式(命题13.4)，几乎必然地， \(G\) 中所有具有 \(s\) 个顶点的子图都少于 \(\left( \begin{array}{l} s \\  2 \end{array}\right)  - n\) 条边。这意味着 \(G\) 几乎必然不包含 \({K}_{s}\) 的细分。因为要形成这种细分，至少需要细分 \(n + 1\) 条边，而现有顶点数量不足以支持这种操作。由于当 \(n\) 足够大时， \(s\) 远小于(15.2)式给出的 \(\chi\) 下界，我们得出结论:几乎所有的图 \(G\) 都是哈约斯猜想的反例。
+\end{tcolorbox}
+
+More recently, Thomassen (2005) made the surprising observation that several classical results in extremal graph theory (discussed in Chapter 12) furnish counterexamples to Hajós' Conjecture (see Exercise 15.4.5). Ironically, these extremal results were known long before Catlin announced his counterexamples to Hajós' Conjecture, indeed even before Hajós proposed the conjecture in the first place!
+
+\begin{tcolorbox}
+最近，Thomassen(2005年)惊人地指出，极值图论中的若干经典结果(见第12章)恰好构成了哈约斯猜想的反例(参见练习15.4.5)。具有讽刺意味的是，这些极值结果早在Catlin宣布哈约斯猜想反例之前就已为人所知，甚至在哈约斯最初提出该猜想之前！
+\end{tcolorbox}
+
+Hadwiger's Conjecture, whether true or false, will not suffer the sorry fate of Hajós' Conjecture. In contrast to Theorem 15.15, it has been shown by Bollobás et al. (1980) that almost no graph is a counterexample to Hadwiger's Conjecture.
+
+\begin{tcolorbox}
+无论真假，哈德维格猜想都不会重蹈哈约斯猜想的覆辙。与定理15.15形成鲜明对比的是，Bollobás等人(1980年)证明:几乎没有图能构成哈德维格猜想的反例。
+\end{tcolorbox}
+
+\section*{Exercises}
+
+\begin{tcolorbox}
+\section*{习题}
+\end{tcolorbox}
+
+15.4.1
+
+a) Show that \({K}_{4,4}\) contains no \({K}_{5}\) -subdivision.
+
+\begin{tcolorbox}
+a) 证明 \({K}_{4,4}\) 不包含 \({K}_{5}\) -细分。
+\end{tcolorbox}
+
+b) Find a \({K}_{5}\) -subdivision in \({K}_{4,5}\) .
+
+\begin{tcolorbox}
+b) 在 \({K}_{4,5}\) 中找出 \({K}_{5}\) -细分。
+\end{tcolorbox}
+
+15.4.2
+
+a) Show that if \(G\) is simple with \(n \geq  4\) and \(m \geq  {2n} - 2\) , then \(G\) contains a \({K}_{4}\) -subdivision.
+
+\begin{tcolorbox}
+a) 证明若简单图 \(G\) 满足 \(n \geq  4\) 且 \(m \geq  {2n} - 2\) ，则 \(G\) 包含 \({K}_{4}\) -细分。
+\end{tcolorbox}
+
+b) For \(n \geq  4\) , find a simple graph \(G\) with \(m = {2n} - 3\) that contains no \({K}_{4}\) - subdivision.
+
+\begin{tcolorbox}
+b) 对于 \(n \geq  4\) ，找出一个满足 \(m = {2n} - 3\) 但不包含 \({K}_{4}\) -细分的简单图 \(G\) 。
+\end{tcolorbox}
+
+15.4.3 By verifying that it is 8-chromatic but contains no \({K}_{8}\) -subdivision, show that the Catlin graph (Figure 14.3) is a counterexample to Hajós' Conjecture.
+
+\begin{tcolorbox}
+15.4.3 通过验证Catlin图(图14.3)是8-色图但不包含 \({K}_{8}\) -细分，证明其为哈约斯猜想的反例。
+\end{tcolorbox}
+
+15.4.4 Let \(G\) be a graph with \(\alpha  = 2\) .
+
+\begin{tcolorbox}
+15.4.4 设 \(G\) 为满足 \(\alpha  = 2\) 的图。
+\end{tcolorbox}
+
+a) If \(G\) is not connected, show that \(G\) contains \({K}_{\lceil n/2\rceil }\) (as a subgraph).
+
+\begin{tcolorbox}
+a) 若 \(G\) 不连通，证明 \(G\) 包含 \({K}_{\lceil n/2\rceil }\) (作为子图)。
+\end{tcolorbox}
+
+b) If \(G\) is connected, show that \(G\) contains a path \({uvw}\) with \({uw} \notin  E\) and that every vertex of \(G - \{ u,v,w\}\) is adjacent to either \(u\) or \(w\) (or both).
+
+\begin{tcolorbox}
+b) 若 \(G\) 连通，证明 \(G\) 包含路径 \({uvw}\) (其中 \({uw} \notin  E\) )，且 \(G - \{ u,v,w\}\) 的每个顶点都与 \(u\) 或 \(w\) (或两者)相邻。
+\end{tcolorbox}
+
+c) Deduce, by induction, that \(G\) has a \({K}_{\lceil n/3\rceil }\) -minor.
+
+\begin{tcolorbox}
+c) 通过归纳法推导 \(G\) 具有 \({K}_{\lceil n/3\rceil }\) -minor。
+\end{tcolorbox}
+
+\[
+\text{ \_\_\_\_\_22\_\_\_\_\_ }
+\]
+
+15.4.5 Let \(G\) be a graph on \(n \mathrel{\text{ := }} 2{k}^{3}\) vertices with \(\alpha  \leq  k\) and \(\omega  \leq  k\) , where \(k \geq  {40}\) .
+
+\begin{tcolorbox}
+15.4.5 设 \(G\) 为具有 \(n \mathrel{\text{ := }} 2{k}^{3}\) 个顶点且满足 \(\alpha  \leq  k\) 和 \(\omega  \leq  k\) 的图，其中 \(k \geq  {40}\) 。
+\end{tcolorbox}
+
+a) Using Theorem 12.8, show that there exists such a graph \(G\) .
+
+\begin{tcolorbox}
+a) 运用定理12.8，证明存在这样的图 \(G\) 。
+\end{tcolorbox}
+
+b) Show that \(\chi  \geq  2{k}^{2}\) .
+
+\begin{tcolorbox}
+b) 证明 \(\chi  \geq  2{k}^{2}\) 。
+\end{tcolorbox}
+
+c) Suppose that \(G\) contains a subdivision of \({K}_{2{k}^{2}}\) .
+
+\begin{tcolorbox}
+c) 假设 \(G\) 包含 \({K}_{2{k}^{2}}\) 的细分。
+\end{tcolorbox}
+
+i) By applying Turán’s Theorem (12.3), show that at least \(2{k}^{3} - {k}^{2}\) ’edges’ of this subdivision are subdivided by vertices of \(G\) (that is, correspond to paths of length at least two in \(G\) ).
+
+\begin{tcolorbox}
+i) 通过应用Turán定理(12.3)，证明该细分中至少有 \(2{k}^{3} - {k}^{2}\) 条"边"被 \(G\) 的顶点所细分(即在 \(G\) 中对应长度至少为2的路径)。
+\end{tcolorbox}
+
+ii) Deduce that \(n \geq  2{k}^{3} + {k}^{2}\) .
+
+\begin{tcolorbox}
+ii) 推导出 \(n \geq  2{k}^{3} + {k}^{2}\) 。
+\end{tcolorbox}
+
+d) Conclude that \(G\) is a counterexample to Hajós’ Conjecture. (C. ThoMASSEN)
+
+\begin{tcolorbox}
+d) 由此断定 \(G\) 是Hajós猜想(C. ThoMASSEN)的反例。
+\end{tcolorbox}
+
+15.4.6 Show that any graph \(G\) has \({K}_{\left\lceil  n/\left( 2\alpha  - 1\right) \right\rceil  }\) as a minor.
+
+\begin{tcolorbox}
+15.4.6 证明任意图 \(G\) 都包含 \({K}_{\left\lceil  n/\left( 2\alpha  - 1\right) \right\rceil  }\) 作为其子式。
+\end{tcolorbox}
+
+(P. Duchet and H. Meyniel)
+
+\begin{tcolorbox}
+(P. Duchet与H. Meyniel)
+\end{tcolorbox}
+
+15.4.7 Show that Hadwiger's Conjecture is true for graphs with stability number two if and only if every graph \(G\) with \(\alpha  = 2\) has \({K}_{\lceil n/2\rceil }\) as a minor.
+
+\begin{tcolorbox}
+15.4.7 证明Hadwiger猜想对于稳定数为二的图成立，当且仅当每个满足 \(\alpha  = 2\) 的图 \(G\) 都包含 \({K}_{\lceil n/2\rceil }\) 作为其子式。
+\end{tcolorbox}
+
+\section{Related Reading【延伸阅读】}
+
+NEAR 4-COLOURINGS OF GRAPHS ON SURFACES
+
+\begin{tcolorbox}
+曲面图上近似四色问题
+\end{tcolorbox}
+
+The Map Colour Theorem, discussed in Section 11.1, implies that the chromatic number of \({S}_{k}\) , the sphere with \(k\) handles, increases with \(k\) . On the other hand, Albertson and Hutchinson (1978) showed that if \(G\) is a graph embeddable on \({S}_{k}\) , then one can always obtain a planar graph by deleting no more than \(k\sqrt{2n}\) of its vertices. This implies that all but \(k\sqrt{2n}\) vertices of any graph \(G\) embeddable on \({S}_{k}\) can be 4 -coloured. A far stronger assertion was conjectured by Albertson (1981): given any surface \(\sum\) , there exists an integer \(f\left( \sum \right)\) such that that all but \(f\left( \sum \right)\) vertices of any graph embeddable on \(\sum\) can be 4-coloured. He conjectured, in particular, that all but three vertices of any toroidal graph can be 4-coloured. Thomassen (1994) proved that there are precisely four 6 -critical graphs on the torus, and deduced that all but two vertices of any toroidal graph can be 5-coloured. Thomassen (1997b) showed, furthermore, that for any fixed surface \(\sum\) , the number of 6-critical graphs embeddable on \(\sum\) is finite. By contrast, Fisk (1978) constructed infinitely many 5-critical graphs on every surface but the sphere. For a discussion of Albertson's conjecture and related topics, see Jensen and Toft (1995).
+
+\begin{tcolorbox}
+11.1节讨论的地图着色定理表明，带 \(k\) 个环柄的球面 \({S}_{k}\) 的色数随 \(k\) 递增。另一方面，Albertson和Hutchinson(1978)证明:若 \(G\) 是可嵌入 \({S}_{k}\) 的图，则总可通过删除不超过 \(k\sqrt{2n}\) 个顶点得到平面图。这意味着任何可嵌入 \({S}_{k}\) 的图 \(G\) 中，除 \(k\sqrt{2n}\) 个顶点外均可4-着色。Albertson(1981)提出更强猜想:给定任意曲面 \(\sum\) ，存在整数 \(f\left( \sum \right)\) 使得任何可嵌入 \(\sum\) 的图中，除 \(f\left( \sum \right)\) 个顶点外均可4-着色。他特别猜想任何环面图除三个顶点外均可4-着色。Thomassen(1994)证明环面上恰好存在四个6-临界图，并推导出任何环面图除两个顶点外均可5-着色。Thomassen(1997b)进一步证明:对于任意固定曲面 \(\sum\) ，可嵌入 \(\sum\) 的6-临界图数量有限。相比之下，Fisk(1978)构造了除球面外所有曲面上无限多个5-临界图。关于Albertson猜想及相关议题的讨论，参见Jensen和Toft(1995)。
+\end{tcolorbox}

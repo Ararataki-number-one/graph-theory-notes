@@ -1,0 +1,693 @@
+{
+  "schemaVersion": 1,
+  "projectId": "project-3cb6270b-7e84-4709-87cd-8bbad3eb0977",
+  "name": "【latex排版】Graph_图论",
+  "createdAt": "2026-07-22T09:00:12.490Z",
+  "updatedAt": "2026-08-10T14:58:18.411Z",
+  "targets": [
+    {
+      "id": "target-cc5a566b600a4f83",
+      "name": "【latex排版】图论",
+      "entry": "【latex排版】图论.tex",
+      "engine": "auto",
+      "classConfig": {
+        "name": "elegantbook",
+        "options": {
+          "pad": true,
+          "thmcnt": "section",
+          "lang": "en",
+          "12pt": true,
+          "marginpar": false
+        },
+        "rawOptions": [
+          "pad",
+          "thmcnt=section",
+          "lang=en",
+          "12pt"
+        ],
+        "source": "project",
+        "sourcePath": "elegantbook.cls",
+        "sourceHash": "e7c9c92ced63b68a9dddfd995a6ce421b2520eabb6eb3f0b0a046aa1a0be0ef5"
+      },
+      "packages": [
+        {
+          "id": "package-aeec2760284ccaa1",
+          "name": "ctex",
+          "options": [],
+          "enabled": true,
+          "order": 0,
+          "source": "managed",
+          "diagnostic": "ok"
+        },
+        {
+          "id": "package-c22bc1bbba5dd31c",
+          "name": "etoc",
+          "options": [],
+          "enabled": true,
+          "order": 1,
+          "source": "managed",
+          "diagnostic": "ok"
+        },
+        {
+          "id": "package-52590604461a8c23",
+          "name": "ulem",
+          "options": [
+            "normalem"
+          ],
+          "enabled": true,
+          "order": 2,
+          "source": "managed",
+          "diagnostic": "ok"
+        },
+        {
+          "id": "package-158075c0cc76c6b4",
+          "name": "bm",
+          "options": [],
+          "enabled": true,
+          "order": 3,
+          "source": "managed",
+          "diagnostic": "ok"
+        },
+        {
+          "id": "package-88676ecdd7c678f1",
+          "name": "sudoku",
+          "options": [],
+          "enabled": true,
+          "order": 4,
+          "source": "managed",
+          "diagnostic": "ok"
+        },
+        {
+          "id": "package-c646d8582043d5ba",
+          "name": "rotating",
+          "options": [],
+          "enabled": true,
+          "order": 5,
+          "source": "managed",
+          "diagnostic": "ok"
+        },
+        {
+          "id": "package-41bfd5b8fbdeb1c7",
+          "name": "float",
+          "options": [],
+          "enabled": true,
+          "order": 6,
+          "source": "managed",
+          "diagnostic": "ok"
+        },
+        {
+          "id": "package-aa202feedd70a8d6",
+          "name": "array",
+          "options": [],
+          "enabled": true,
+          "order": 7,
+          "source": "managed",
+          "diagnostic": "ok"
+        },
+        {
+          "id": "package-4ef4ee6bacec6f06",
+          "name": "fontspec",
+          "options": [],
+          "enabled": true,
+          "order": 8,
+          "source": "managed",
+          "diagnostic": "ok"
+        },
+        {
+          "id": "package-86ff4bb0b03c0180",
+          "name": "tcolorbox",
+          "options": [
+            "many"
+          ],
+          "enabled": true,
+          "order": 9,
+          "source": "managed",
+          "diagnostic": "ok"
+        },
+        {
+          "id": "package-54a03803da48a98d",
+          "name": "algorithm",
+          "options": [],
+          "enabled": true,
+          "order": 10,
+          "source": "managed",
+          "diagnostic": "ok"
+        },
+        {
+          "id": "package-65da25e86a59b524",
+          "name": "algpseudocode",
+          "options": [],
+          "enabled": true,
+          "order": 11,
+          "source": "managed",
+          "diagnostic": "ok"
+        },
+        {
+          "id": "class-package-b9ed55b805cbe64c",
+          "name": "hyperref",
+          "options": [],
+          "enabled": true,
+          "order": 12,
+          "source": "class",
+          "diagnostic": "ok"
+        },
+        {
+          "id": "class-package-585ad4ee7607e934",
+          "name": "geometry",
+          "options": [],
+          "enabled": true,
+          "order": 13,
+          "source": "class",
+          "diagnostic": "ok"
+        },
+        {
+          "id": "class-package-bc82be36981ee5ea",
+          "name": "fontspec",
+          "options": [],
+          "enabled": true,
+          "order": 14,
+          "source": "class",
+          "diagnostic": "duplicate"
+        },
+        {
+          "id": "class-package-fb99e264b83327aa",
+          "name": "ctex",
+          "options": [],
+          "enabled": true,
+          "order": 15,
+          "source": "class",
+          "diagnostic": "duplicate"
+        },
+        {
+          "id": "class-package-0b49bfe0f8dcc63e",
+          "name": "xcolor",
+          "options": [],
+          "enabled": true,
+          "order": 16,
+          "source": "class",
+          "diagnostic": "ok"
+        },
+        {
+          "id": "class-package-f45fec310db5e067",
+          "name": "amsmath",
+          "options": [],
+          "enabled": true,
+          "order": 17,
+          "source": "class",
+          "diagnostic": "ok"
+        },
+        {
+          "id": "class-package-0a75edade96dc900",
+          "name": "amsfonts",
+          "options": [],
+          "enabled": true,
+          "order": 18,
+          "source": "class",
+          "diagnostic": "ok"
+        },
+        {
+          "id": "class-package-c169df906e8ee657",
+          "name": "amssymb",
+          "options": [],
+          "enabled": true,
+          "order": 19,
+          "source": "class",
+          "diagnostic": "ok"
+        },
+        {
+          "id": "class-package-1b217e0c4f735371",
+          "name": "graphicx",
+          "options": [],
+          "enabled": true,
+          "order": 20,
+          "source": "class",
+          "diagnostic": "ok"
+        },
+        {
+          "id": "class-package-59bda342c17f22a6",
+          "name": "booktabs",
+          "options": [],
+          "enabled": true,
+          "order": 21,
+          "source": "class",
+          "diagnostic": "ok"
+        },
+        {
+          "id": "class-package-599a3b9c19cf506d",
+          "name": "tcolorbox",
+          "options": [],
+          "enabled": true,
+          "order": 22,
+          "source": "class",
+          "diagnostic": "duplicate"
+        },
+        {
+          "id": "class-package-ebcf0a292ef57de4",
+          "name": "titlesec",
+          "options": [],
+          "enabled": true,
+          "order": 23,
+          "source": "class",
+          "diagnostic": "ok"
+        },
+        {
+          "id": "class-package-7350a6ce08c4fb32",
+          "name": "tocloft",
+          "options": [],
+          "enabled": true,
+          "order": 24,
+          "source": "class",
+          "diagnostic": "ok"
+        },
+        {
+          "id": "class-package-61ad798aa3905633",
+          "name": "biblatex",
+          "options": [],
+          "enabled": true,
+          "order": 25,
+          "source": "class",
+          "diagnostic": "ok"
+        },
+        {
+          "id": "class-package-eedbf61998ce316d",
+          "name": "bm",
+          "options": [],
+          "enabled": true,
+          "order": 26,
+          "source": "class",
+          "diagnostic": "duplicate"
+        },
+        {
+          "id": "class-package-aaefe5afdac0d361",
+          "name": "enumitem",
+          "options": [],
+          "enabled": true,
+          "order": 27,
+          "source": "class",
+          "diagnostic": "ok"
+        },
+        {
+          "id": "class-package-11e151ee85e173d6",
+          "name": "fancyhdr",
+          "options": [],
+          "enabled": true,
+          "order": 28,
+          "source": "class",
+          "diagnostic": "ok"
+        }
+      ],
+      "structure": [
+        {
+          "id": "node-d9c97fb803f29052",
+          "kind": "frontmatter",
+          "title": "前置内容",
+          "phase": "frontmatter",
+          "order": 0,
+          "titleSource": "manual",
+          "managed": true
+        },
+        {
+          "id": "node-8e7f189ebbbf5f5f",
+          "kind": "toc",
+          "title": "总目录",
+          "phase": "frontmatter",
+          "order": 1,
+          "titleSource": "manual",
+          "managed": true
+        },
+        {
+          "id": "node-85d0fcf319d07046",
+          "kind": "mainmatter",
+          "title": "正文",
+          "phase": "mainmatter",
+          "order": 2,
+          "titleSource": "manual",
+          "managed": true
+        },
+        {
+          "id": "node-4c4770d30dcb57de",
+          "kind": "chapter",
+          "title": "Graphs【图】",
+          "path": "【第1章】Graphs.tex",
+          "phase": "mainmatter",
+          "order": 3,
+          "originalNumber": 1,
+          "titleSource": "main",
+          "headingSource": "\\chapter{Graphs【图】}",
+          "contentSource": "【第1章】Graphs.tex",
+          "managed": true
+        },
+        {
+          "id": "node-c76559782f5376cc",
+          "kind": "chapter",
+          "title": "Subgraphs【子图】",
+          "path": "【第2章】subgraph.tex",
+          "phase": "mainmatter",
+          "order": 4,
+          "originalNumber": 2,
+          "titleSource": "main",
+          "headingSource": "\\chapter{Subgraphs【子图】}",
+          "contentSource": "【第2章】subgraph.tex",
+          "managed": true
+        },
+        {
+          "id": "node-2ae1590849aca40d",
+          "kind": "chapter",
+          "title": "Connected Graphs连通图",
+          "path": "【第3章】Connected Graphs连通图.tex",
+          "phase": "mainmatter",
+          "order": 5,
+          "originalNumber": 3,
+          "titleSource": "main",
+          "headingSource": "\\chapter{Connected Graphs连通图}",
+          "contentSource": "【第3章】Connected Graphs连通图.tex",
+          "managed": true
+        },
+        {
+          "id": "node-5b81a47ac36b443b",
+          "kind": "chapter",
+          "title": "Tree【树】",
+          "path": "【第4章】Tree.tex",
+          "phase": "mainmatter",
+          "order": 6,
+          "originalNumber": 4,
+          "titleSource": "main",
+          "headingSource": "\\chapter{Tree【树】}",
+          "contentSource": "【第4章】Tree.tex",
+          "managed": true
+        },
+        {
+          "id": "node-8062c2569c47a56d",
+          "kind": "chapter",
+          "title": "Nonseparable Graphs【不可分图】",
+          "phase": "mainmatter",
+          "order": 7,
+          "originalNumber": 5,
+          "titleSource": "main",
+          "headingSource": "\\chapter{Nonseparable Graphs【不可分图】}",
+          "managed": true
+        },
+        {
+          "id": "node-01053721c56acadb",
+          "kind": "chapter",
+          "title": "Tree-Search Algorithms【树搜索算法】",
+          "phase": "mainmatter",
+          "order": 8,
+          "originalNumber": 6,
+          "titleSource": "main",
+          "headingSource": "\\chapter{Tree-Search Algorithms【树搜索算法】}",
+          "managed": true
+        },
+        {
+          "id": "node-806cf7c767b02dd7",
+          "kind": "chapter",
+          "title": "Flows in Networks【网络流】",
+          "phase": "mainmatter",
+          "order": 9,
+          "originalNumber": 7,
+          "titleSource": "main",
+          "headingSource": "\\chapter{Flows in Networks【网络流】}",
+          "managed": true
+        },
+        {
+          "id": "node-a29290faa595c115",
+          "kind": "chapter",
+          "title": "Connectivity【连通性】",
+          "phase": "mainmatter",
+          "order": 10,
+          "originalNumber": 8,
+          "titleSource": "main",
+          "headingSource": "\\chapter{Connectivity【连通性】}",
+          "managed": true
+        },
+        {
+          "id": "node-88e5d6d215f9e3f4",
+          "kind": "localToc",
+          "title": "局部目录",
+          "phase": "mainmatter",
+          "order": 11,
+          "titleSource": "manual",
+          "managed": true
+        },
+        {
+          "id": "node-aae3448228ba98f5",
+          "kind": "input",
+          "title": "【第9章】Connectivity.tex",
+          "path": "【第9章】Connectivity.tex",
+          "phase": "mainmatter",
+          "order": 12,
+          "titleSource": "dynamic",
+          "contentSource": "【第9章】Connectivity.tex",
+          "managed": true
+        },
+        {
+          "id": "node-6e7686909a30f4b0",
+          "kind": "chapter",
+          "title": "Planar Graphs【平面图】",
+          "phase": "mainmatter",
+          "order": 13,
+          "originalNumber": 9,
+          "titleSource": "main",
+          "headingSource": "\\chapter{Planar Graphs【平面图】}",
+          "managed": true
+        },
+        {
+          "id": "node-a85ff4d9f76f87e1",
+          "kind": "localToc",
+          "title": "局部目录",
+          "phase": "mainmatter",
+          "order": 14,
+          "titleSource": "manual",
+          "managed": true
+        },
+        {
+          "id": "node-6f7101ca038699f3",
+          "kind": "input",
+          "title": "【第10章】平面图.tex",
+          "path": "【第10章】平面图.tex",
+          "phase": "mainmatter",
+          "order": 15,
+          "titleSource": "dynamic",
+          "contentSource": "【第10章】平面图.tex",
+          "managed": true
+        },
+        {
+          "id": "node-980841336c581e64",
+          "kind": "chapter",
+          "title": "The Four-Colour Problem【四色问题】",
+          "phase": "mainmatter",
+          "order": 16,
+          "originalNumber": 10,
+          "titleSource": "main",
+          "headingSource": "\\chapter{The Four-Colour Problem【四色问题】}",
+          "managed": true
+        },
+        {
+          "id": "node-cdf6bdeb86dd687a",
+          "kind": "chapter",
+          "title": "Stable Sets and Cliques【稳定集与团】",
+          "path": "【第12章】Stable_sets_and_cliques.tex",
+          "phase": "mainmatter",
+          "order": 17,
+          "originalNumber": 11,
+          "titleSource": "main",
+          "headingSource": "\\chapter{ Stable Sets and Cliques【稳定集与团】}",
+          "contentSource": "【第12章】Stable_sets_and_cliques.tex",
+          "managed": true
+        },
+        {
+          "id": "node-e285fefc499f7c66",
+          "kind": "chapter",
+          "title": "The Probabilistic Method【概率方法】",
+          "phase": "mainmatter",
+          "order": 18,
+          "originalNumber": 12,
+          "titleSource": "main",
+          "headingSource": "\\chapter{ The Probabilistic Method【概率方法】}",
+          "managed": true
+        },
+        {
+          "id": "node-c2db7650398228e5",
+          "kind": "chapter",
+          "title": "Vertex Colourings【顶点着色】",
+          "path": "【第14章】Vertex Colourings.tex",
+          "phase": "mainmatter",
+          "order": 19,
+          "originalNumber": 13,
+          "titleSource": "main",
+          "headingSource": "\\chapter{ Vertex Colourings【顶点着色】}",
+          "contentSource": "【第14章】Vertex Colourings.tex",
+          "managed": true
+        },
+        {
+          "id": "node-bc9a47ae5b29211d",
+          "kind": "chapter",
+          "title": "Colourings of Maps【地图着色】",
+          "phase": "mainmatter",
+          "order": 20,
+          "originalNumber": 14,
+          "titleSource": "main",
+          "headingSource": "\\chapter{ Colourings of Maps【地图着色】}",
+          "managed": true
+        },
+        {
+          "id": "node-148b95ee523e2c00",
+          "kind": "chapter",
+          "title": "Matchings【匹配】",
+          "phase": "mainmatter",
+          "order": 21,
+          "originalNumber": 15,
+          "titleSource": "main",
+          "headingSource": "\\chapter{ Matchings【匹配】}",
+          "managed": true
+        },
+        {
+          "id": "node-a94238bb66474863",
+          "kind": "chapter",
+          "title": "Edge Colourings【边着色】",
+          "phase": "mainmatter",
+          "order": 22,
+          "originalNumber": 16,
+          "titleSource": "main",
+          "headingSource": "\\chapter{ Edge Colourings【边着色】}",
+          "managed": true
+        },
+        {
+          "id": "node-8c9f6950aa2bfd71",
+          "kind": "chapter",
+          "title": "Hamilton Cycles【哈密顿圈】",
+          "phase": "mainmatter",
+          "order": 23,
+          "originalNumber": 17,
+          "titleSource": "main",
+          "headingSource": "\\chapter{ Hamilton Cycles【哈密顿圈】}",
+          "managed": true
+        },
+        {
+          "id": "node-87695f5c6171a7ce",
+          "kind": "chapter",
+          "title": "Coverings and Packings in Directed Graphs",
+          "phase": "mainmatter",
+          "order": 24,
+          "originalNumber": 18,
+          "titleSource": "main",
+          "headingSource": "\\chapter{ Coverings and Packings in Directed Graphs}",
+          "managed": true
+        },
+        {
+          "id": "node-c09b5450b6269c1a",
+          "kind": "chapter",
+          "title": "Electrical Networks",
+          "phase": "mainmatter",
+          "order": 25,
+          "originalNumber": 19,
+          "titleSource": "main",
+          "headingSource": "\\chapter{ Electrical Networks}",
+          "managed": true
+        },
+        {
+          "id": "node-34908574bc7c853b",
+          "kind": "chapter",
+          "title": "Integer Flows and Coverings",
+          "phase": "mainmatter",
+          "order": 26,
+          "originalNumber": 20,
+          "titleSource": "main",
+          "headingSource": "\\chapter{ Integer Flows and Coverings}",
+          "managed": true
+        },
+        {
+          "id": "node-a8ffdf0f13511781",
+          "kind": "chapter",
+          "title": "Homework",
+          "phase": "mainmatter",
+          "order": 27,
+          "originalNumber": 21,
+          "titleSource": "main",
+          "headingSource": "\\chapter{Homework}",
+          "managed": true
+        }
+      ],
+      "profiles": [
+        {
+          "id": "profile-20c4647fc45d3369",
+          "name": "完整文档",
+          "chapterState": {
+            "node-4c4770d30dcb57de": "titleOnly",
+            "node-c76559782f5376cc": "titleOnly",
+            "node-2ae1590849aca40d": "titleOnly",
+            "node-5b81a47ac36b443b": "titleOnly",
+            "node-8062c2569c47a56d": "titleOnly",
+            "node-01053721c56acadb": "titleOnly",
+            "node-806cf7c767b02dd7": "titleOnly",
+            "node-a29290faa595c115": "titleOnly",
+            "node-aae3448228ba98f5": "titleOnly",
+            "node-6e7686909a30f4b0": "titleOnly",
+            "node-6f7101ca038699f3": "titleOnly",
+            "node-980841336c581e64": "titleOnly",
+            "node-cdf6bdeb86dd687a": "titleOnly",
+            "node-e285fefc499f7c66": "titleOnly",
+            "node-c2db7650398228e5": "titleOnly",
+            "node-bc9a47ae5b29211d": "titleOnly",
+            "node-148b95ee523e2c00": "titleOnly",
+            "node-a94238bb66474863": "titleOnly",
+            "node-8c9f6950aa2bfd71": "titleOnly",
+            "node-87695f5c6171a7ce": "titleOnly",
+            "node-c09b5450b6269c1a": "titleOnly",
+            "node-34908574bc7c853b": "titleOnly",
+            "node-a8ffdf0f13511781": "titleOnly"
+          },
+          "numbering": "preserve",
+          "enabledBlocks": {
+            "class": true,
+            "packages": true,
+            "structure": true,
+            "node-85d0fcf319d07046": false,
+            "node-d9c97fb803f29052": false,
+            "node-8e7f189ebbbf5f5f": true
+          },
+          "order": [
+            "node-d9c97fb803f29052",
+            "node-8e7f189ebbbf5f5f",
+            "node-85d0fcf319d07046",
+            "node-4c4770d30dcb57de",
+            "node-c76559782f5376cc",
+            "node-2ae1590849aca40d",
+            "node-5b81a47ac36b443b",
+            "node-8062c2569c47a56d",
+            "node-01053721c56acadb",
+            "node-806cf7c767b02dd7",
+            "node-a29290faa595c115",
+            "node-88e5d6d215f9e3f4",
+            "node-aae3448228ba98f5",
+            "node-6e7686909a30f4b0",
+            "node-a85ff4d9f76f87e1",
+            "node-6f7101ca038699f3",
+            "node-980841336c581e64",
+            "node-cdf6bdeb86dd687a",
+            "node-e285fefc499f7c66",
+            "node-c2db7650398228e5",
+            "node-bc9a47ae5b29211d",
+            "node-148b95ee523e2c00",
+            "node-a94238bb66474863",
+            "node-8c9f6950aa2bfd71",
+            "node-87695f5c6171a7ce",
+            "node-c09b5450b6269c1a",
+            "node-34908574bc7c853b",
+            "node-a8ffdf0f13511781"
+          ],
+          "autoCompile": false
+        }
+      ]
+    }
+  ],
+  "assets": [
+    {
+      "id": "asset-bfcbafd3cc1a9fd9",
+      "kind": "class",
+      "path": "elegantbook.cls",
+      "hash": "e7c9c92ced63b68a9dddfd995a6ce421b2520eabb6eb3f0b0a046aa1a0be0ef5",
+      "source": "project"
+    }
+  ]
+}

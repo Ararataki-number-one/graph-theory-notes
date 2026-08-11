@@ -1,0 +1,2976 @@
+
+\section{Plane and Planar Graphs平面图与可平面图}
+
+
+A graph is said to be \textbf{embeddable in the plane}, or \textbf{planar}, if it can be drawn in the plane so that its edges intersect only at their ends. Such a drawing is called a \textbf{planar embedding} of the graph. A planar embedding \(\widetilde{G}\) of a planar graph \(G\) can be regarded as a graph isomorphic to \(G\) ; the vertex set of \(\widetilde{G}\) is the set of points representing the vertices of \(G\) , the edge set of \(\widetilde{G}\) is the set of lines representing the edges of \(G\) , and a vertex of \(\widetilde{G}\) is incident with all the edges of \(\widetilde{G}\) that contain it. For this reason, we often refer to a planar embedding \(\widetilde{G}\) of a planar graph \(G\) as a \textbf{plane graph}, and we refer to its points as vertices and its lines as edges. However, when discussing both a planar graph \(G\) and a plane embedding \(\widetilde{G}\) of \(G\) , in order to distinguish the two graphs, we call the vertices of \(\widetilde{G}\)  points and its edges lines; thus, by the point \(v\) of \(\widetilde{G}\) we mean the point of \(\widetilde{G}\) that represents the vertex \(v\) of \(G\) , and by the line \(e\) of \(\widetilde{G}\) we mean the line of \(\widetilde{G}\) that represents the edge \(e\) of \(G\) . Figure 10.1b depicts a planar embedding of the planar graph \({K}_{5} \setminus  e\) , shown in Figure 10.1a.
+
+\begin{tcolorbox}
+若一个图能在平面上绘制且其边仅在端点处相交，则称该图可嵌入平面或为平面图。此类绘制称为该图的平面嵌入。平面图 \(G\) 的平面嵌入 \(\widetilde{G}\) 可视为与 \(G\) 同构的图: \(G\) 的顶点集由表示 \(G\) 顶点的点集构成， \(\widetilde{G}\) 的边集由表示 \(G\) 边的线集构成，且 \(\widetilde{G}\) 的顶点与包含该顶点的所有 \(\widetilde{G}\) 边相关联。因此，我们常将平面图 \(G\) 的平面嵌入 \(\widetilde{G}\) 称为平面图形，并将其点称为顶点、线称为边。但在同时讨论平面图 \(G\) 与其平面嵌入 \(\widetilde{G}\) 时，为区分二者，我们将 \(\widetilde{G}\) 的顶点称为点、边称为线；故 \(\widetilde{G}\) 的点 \(v\) 指代表示 \(G\) 顶点 \(v\) 的点， \(\widetilde{G}\) 的线 \(e\) 指代表示 \(G\) 边 \(e\) 的线。图10.1b展示了图10.1a所示平面图 \({K}_{5} \setminus  e\) 的平面嵌入。
+\end{tcolorbox}
+
+\begin{center}
+\includegraphics[width=0.8\textwidth]{images/bo_d31e24n7aajc738tfcjg_149_287_751_957_384_0.jpg}
+\end{center}
+\hspace*{3em} 
+
+Fig. 10.1. (a) The planar graph \({K}_{5} \setminus  e\) , and (b) a planar embedding of \({K}_{5} \setminus  e\)
+
+
+\section*{The Jordan Curve Theorem}
+
+
+The results of topology that are especially relevant in the study of planar graphs are those which deal with simple curves. By a \textbf{curve}, we mean a continuous image of a closed unit line segment. Analogously, a\textbf{ closed curve} is a continuous image of a circle. A curve or closed curve is \textbf{simple} if it does not intersect itself (in other words, if the mapping is one-to-one). Properties of such curves come into play in the study of planar graphs because cycles in plane graphs are simple closed curves.
+
+\begin{tcolorbox}
+拓扑学中与平面图研究尤为相关的是关于简单曲线的成果。所谓曲线，是指闭单位线段的连续映像；类似地，闭曲线则是圆周的连续映像。当曲线或闭曲线不自交(即映射为单射)时，称之为简单曲线。这类曲线的性质在平面图研究中至关重要，因为平面图中的圈正是简单闭曲线。
+\end{tcolorbox}
+
+A subset of the plane is \textbf{arcwise-connected} if any two of its points can be connected by a curve lying entirely within the subset. The basic result of topology that we need is the Jordan Curve Theorem.
+
+\begin{tcolorbox}
+若平面某子集内任意两点均可由完全属于该子集的曲线相连，则称该子集为弧连通的。我们所需的拓扑学基本结论就是若尔当曲线定理。
+\end{tcolorbox}
+
+
+\begin{theorem}{THE JORDAN CURVE THEOREM}
+Any simple closed curve \(C\) in the plane partitions the rest of the plane into two disjoint arcwise-connected open sets.
+
+\begin{tcolorbox}
+平面上任何简单闭曲线 \(C\) 都将剩余平面划分为两个互不相交的弧连通开集。
+\end{tcolorbox}
+
+\end{theorem}
+Although this theorem is intuitively obvious, giving a formal proof of it is quite tricky. The two open sets into which a simple closed curve \(C\) partitions the plane are called the \textbf{interior} and the \textbf{exterior} of \(C\) . We denote them by \(\operatorname{int}\left( C\right)\) and \(\operatorname{ext}\left( C\right)\) , and their \textbf{closures} by \(\operatorname{Int}\left( C\right)\) and \(\operatorname{Ext}\left( C\right)\) , respectively (thus \(\operatorname{Int}\left( C\right)  \cap  \operatorname{Ext}\left( C\right)  = C\) ). The Jordan Curve Theorem implies that every arc joining a point of int(C)to a point of \(\operatorname{ext}\left( C\right)\) meets \(C\) in at least one point (see Figure 10.2).
+
+\begin{tcolorbox}
+尽管该定理直观上显而易见，但要给出严格证明却颇为棘手。简单闭曲线 \(C\) 将平面分成的两个开集分别称为 \(C\) 的内部与外部，记作 \(\operatorname{int}\left( C\right)\) 和 \(\operatorname{ext}\left( C\right)\) ，其闭包分别记为 \(\operatorname{Int}\left( C\right)\) 与 \(\operatorname{Ext}\left( C\right)\) (因而 \(\operatorname{Int}\left( C\right)  \cap  \operatorname{Ext}\left( C\right)  = C\) )。若尔当曲线定理意味着，连接int(C)内点与 \(\operatorname{ext}\left( C\right)\) 内点的任何弧都至少与 \(C\) 有一个交点(见图10.2)。
+\end{tcolorbox}
+
+\begin{center}
+\includegraphics[width=0.6\textwidth]{images/bo_d31e24n7aajc738tfcjg_150_477_648_662_527_0.jpg}
+\end{center}
+\hspace*{3em} 
+
+Fig. 10.2. The Jordan Curve Theorem
+
+Figure 10.1b shows that the graph \({K}_{5} \setminus  e\) is planar. The graph \({K}_{5}\) , on the other hand, is not planar. Let us see how the Jordan Curve Theorem can be used to demonstrate this fact.
+
+\begin{tcolorbox}
+图10.1b显示图 \({K}_{5} \setminus  e\) 是平面图。而图 \({K}_{5}\) 则不然，下面我们将用若尔当曲线定理来证明这一点。
+\end{tcolorbox}
+
+\begin{theorem}
+ \({K}_{5}\) is nonplanar.
+\begin{tcolorbox}
+\({K}_{5}\) 是非平面图。
+\end{tcolorbox}
+\end{theorem}
+
+
+\begin{proof}
+Proof By contradiction. Let \(G\) be a planar embedding of \({K}_{5}\) , with vertices \({v}_{1},{v}_{2},{v}_{3},{v}_{4},{v}_{5}\) . Because \(G\) is complete, any two of its vertices are joined by an edge. Now the cycle \(C \mathrel{\text{ := }} {v}_{1}{v}_{2}{v}_{3}{v}_{1}\) is a simple closed curve in the plane, and the vertex \({v}_{4}\) must lie either in \(\operatorname{int}\left( C\right)\) or in \(\operatorname{ext}\left( C\right)\) . Without loss of generality, we may suppose that \({v}_{4} \in  \operatorname{int}\left( C\right)\) . Then the edges \({v}_{1}{v}_{4},{v}_{2}{v}_{4},{v}_{3}{v}_{4}\) all lie entirely in \(\operatorname{int}\left( C\right)\) , too (apart from their ends \({v}_{1},{v}_{2},{v}_{3}\) ) (see Figure 10.3).
+
+\begin{tcolorbox}
+反证法。设 \(G\) 是 \({K}_{5}\) 的平面嵌入，顶点为 \({v}_{1},{v}_{2},{v}_{3},{v}_{4},{v}_{5}\) 。由于 \(G\) 是完全图，任意两顶点间均有边相连。现考虑圈 \(C \mathrel{\text{ := }} {v}_{1}{v}_{2}{v}_{3}{v}_{1}\) 作为平面中的简单闭曲线，顶点 \({v}_{4}\) 必位于 \(\operatorname{int}\left( C\right)\) 或 \(\operatorname{ext}\left( C\right)\) 中。不妨设 \({v}_{4} \in  \operatorname{int}\left( C\right)\) ，则边 \({v}_{1}{v}_{4},{v}_{2}{v}_{4},{v}_{3}{v}_{4}\) (除端点 \({v}_{1},{v}_{2},{v}_{3}\) 外)也都完全包含在 \(\operatorname{int}\left( C\right)\) 内(见图10.3)。
+\end{tcolorbox}
+
+Consider the cycles \({C}_{1} \mathrel{\text{ := }} {v}_{2}{v}_{3}{v}_{4}{v}_{2},{C}_{2} \mathrel{\text{ := }} {v}_{3}{v}_{1}{v}_{4}{v}_{3}\) , and \({C}_{3} \mathrel{\text{ := }} {v}_{1}{v}_{2}{v}_{4}{v}_{1}\) . Observe that \({v}_{i} \in  \operatorname{ext}\left( {C}_{i}\right) ,i = 1,2,3\) . Because \({v}_{i}{v}_{5} \in  E\left( G\right)\) and \(G\) is a plane graph, it follows from the Jordan Curve Theorem that \({v}_{5} \in  \operatorname{ext}\left( {C}_{i}\right) ,i = 1,2,3\) , too. Thus \({v}_{5} \in  \operatorname{ext}\left( C\right)\) . But now the edge \({v}_{4}{v}_{5}\) crosses \(C\) , again by the Jordan Curve Theorem. This contradicts the planarity of the embedding \(G\) .
+
+\begin{tcolorbox}
+考虑环 \({C}_{1} \mathrel{\text{ := }} {v}_{2}{v}_{3}{v}_{4}{v}_{2},{C}_{2} \mathrel{\text{ := }} {v}_{3}{v}_{1}{v}_{4}{v}_{3}\) 与 \({C}_{3} \mathrel{\text{ := }} {v}_{1}{v}_{2}{v}_{4}{v}_{1}\) 。注意到 \({v}_{i} \in  \operatorname{ext}\left( {C}_{i}\right) ,i = 1,2,3\) 。由于 \({v}_{i}{v}_{5} \in  E\left( G\right)\) 且 \(G\) 是平面图，根据若尔当曲线定理可推出 \({v}_{5} \in  \operatorname{ext}\left( {C}_{i}\right) ,i = 1,2,3\) 。因此 \({v}_{5} \in  \operatorname{ext}\left( C\right)\) 。但此时边 \({v}_{4}{v}_{5}\) 与 \(C\) 相交，再次运用若尔当曲线定理。这与嵌入 \(G\) 的平面性相矛盾。
+\end{tcolorbox}
+\end{proof}
+
+
+A similar argument can be used to establish that \({K}_{3,3}\) is nonplanar, too (Exercise 10.1.1b).
+
+\begin{tcolorbox}
+类似论证可用于证明 \({K}_{3,3}\) 也是非平面的(习题10.1.1b)。
+\end{tcolorbox}
+
+\begin{center}
+\includegraphics[width=0.5\textwidth]{images/bo_d31e24n7aajc738tfcjg_151_477_170_651_513_0.jpg}
+\end{center}
+\hspace*{3em} 
+
+Fig. 10.3. Proof of the nonplanarity of \({K}_{5}\)
+
+
+\section*{Subdivisions细分}
+
+
+Any graph derived from a graph \(G\) by a sequence of edge subdivisions is called a \textbf{subdivision} of \(G\) or a \(G\) -subdivision. Subdivisions of \({K}_{5}\) and \({K}_{3,3}\) are shown in Figure 10.4.
+
+\begin{tcolorbox}
+通过对图 \(G\) 进行一系列边细分操作得到的任何图，称为 \(G\) 的细分或 \(G\) -细分。图10.4展示了 \({K}_{5}\) 和 \({K}_{3,3}\) 的细分示例。
+\end{tcolorbox}
+
+\begin{center}
+\includegraphics[width=0.7\textwidth]{images/bo_d31e24n7aajc738tfcjg_151_351_1086_836_353_0.jpg}
+\end{center}
+\hspace*{3em} 
+
+Fig. 10.4. (a) A subdivision of \({K}_{5}\) ,(b) a subdivision of \({K}_{3,3}\)
+
+\begin{tcolorbox}
+图10.4. (a) \({K}_{5}\) 的细分，(b) \({K}_{3,3}\) 的细分
+\end{tcolorbox}
+
+The proof of the following proposition is straightforward (Exercise 10.1.2).
+
+\begin{tcolorbox}
+下列命题的证明可直接得出(习题10.1.2)。
+\end{tcolorbox}
+
+\begin{proposition}
+ A graph \(G\) is planar if and only if every subdivision of \(G\) is planar.
+
+\begin{tcolorbox}
+A 图 \(G\) 是平面图当且仅当其所有细分都是平面图。
+\end{tcolorbox}
+\end{proposition}
+
+Because \({K}_{5}\) and \({K}_{3,3}\) are nonplanar, Proposition 10.3 implies that no planar graph can contain a subdivision of either \({K}_{5}\) or \({K}_{3,3}\) . A fundamental theorem due to Kuratowski (1930) states that, conversely, every nonplanar graph necessarily contains a copy of a subdivision of one of these two graphs. A proof of Kuratowski's Theorem is given in Section 10.5.
+
+\begin{tcolorbox}
+由于 \({K}_{5}\) 和 \({K}_{3,3}\) 是非平面图，命题10.3表明任何平面图都不能包含 \({K}_{5}\) 或 \({K}_{3,3}\) 的细分。库拉托夫斯基(1930)的基本定理则指出，反之亦然:每个非平面图必然包含这两个图之一的细分副本。10.5节将给出库拉托夫斯基定理的证明。
+\end{tcolorbox}
+
+As mentioned in Chapter 1 and illustrated in Chapter 3, one may consider embeddings of graphs on surfaces other than the plane. We show in Section 10.6 that, for every surface \(S\) , there exist graphs which are not embeddable on \(S\) . Every graph can, however, be embedded in the 3-dimensional euclidean space \({\mathbb{R}}^{3}\) (Exercise 10.1.7).
+
+\begin{tcolorbox}
+如第1章所述及第3章所示，可考虑将图嵌入平面以外的曲面。10.6节将证明:对于任意曲面 \(S\) ，都存在无法嵌入 \(S\) 的图。然而所有图都能嵌入三维欧几里得空间 \({\mathbb{R}}^{3}\) (习题10.1.7)。
+\end{tcolorbox}
+
+Planar graphs and graphs embeddable on the sphere are one and the same. To see this, we make use of a mapping known as stereographic projection. Consider a sphere \(S\) resting on a plane \(P\) , and denote by \(z\) the point that is diametrically opposite the point of contact of \(S\) and \(P\) . The mapping \(\pi  : S \setminus  \{ z\}  \rightarrow  P\) , defined by \(\pi \left( s\right)  = p\) if and only if the points \(z,s\) , and \(p\) are collinear, is called a stereographic projection from \(z\) ; it is illustrated in Figure 10.5.
+
+\begin{tcolorbox}
+平面图与可球面嵌入的图本质相同。为理解这点，我们采用称为球极投影的映射。设球体 \(S\) 静止于平面 \(P\) 上，记 \(z\) 为球体与平面接触点的对径点。映射 \(\pi  : S \setminus  \{ z\}  \rightarrow  P\) 定义为: \(\pi \left( s\right)  = p\) 当且仅当点 \(z,s\) 、 \(p\) 共线，称为从 \(z\) 出发的球极投影，如图10.5所示。
+\end{tcolorbox}
+
+\begin{center}
+\includegraphics[width=1.0\textwidth]{images/bo_d31e24n7aajc738tfcjg_152_196_625_1150_490_0.jpg}
+\end{center}
+\hspace*{3em} 
+
+Fig. 10.5. Stereographic projection
+
+\begin{tcolorbox}
+图10.5. 球极投影
+\end{tcolorbox}
+
+\begin{theorem}
+ A graph \(G\) is embeddable on the plane if and only if it is embeddable on the sphere.
+\begin{tcolorbox}
+图 \(G\) 可平面嵌入当且仅当可球面嵌入。
+\end{tcolorbox}
+\end{theorem}
+
+\begin{proof}
+ Suppose that \(G\) has an embedding \(\widetilde{G}\) on the sphere. Choose a point \(z\) of the sphere not in \(\widetilde{G}\) . Then the image of \(\widetilde{G}\) under stereographic projection from \(z\) is an embedding of \(G\) on the plane. The converse is proved similarly.
+
+
+\begin{tcolorbox}
+证明 设 \(G\) 在球面上有嵌入 \(\widetilde{G}\) 。选取球面上不在 \(\widetilde{G}\) 中的点 \(z\) ，则从 \(z\) 进行球极投影得到的 \(\widetilde{G}\) 像即为 \(G\) 的平面嵌入。反之同理可证。
+\end{tcolorbox}
+\end{proof}
+On many occasions, it is advantageous to consider embeddings of planar graphs on the sphere; one instance is provided by the proof of Proposition 10.5 in the next section.
+
+\begin{tcolorbox}
+在许多情况下，将平面图嵌入球体考虑具有优势；下一节中命题10.5的证明即为一例。
+\end{tcolorbox}
+
+\section*{Exercises}
+
+\begin{comment}
+
+\(\star  \mathbf{{10.1.1}}\) Show that:
+
+a) every proper subgraph of \({K}_{3,3}\) is planar,
+
+\begin{tcolorbox}
+a) \({K}_{3,3}\) 的每个真子图都是平面图，
+\end{tcolorbox}
+
+b) \({K}_{3,3}\) is nonplanar.
+
+\begin{tcolorbox}
+b) \({K}_{3,3}\) 是非平面图。
+\end{tcolorbox}
+
+\(\star  \mathbf{{10.1.2}}\) Show that a graph is planar if and only if every subdivision of the graph is planar.
+
+\begin{tcolorbox}
+\(\star  \mathbf{{10.1.2}}\) 证明图是平面图当且仅当其所有细分图都是平面图。
+\end{tcolorbox}
+
+\(* {10.1.3}\)
+
+a) Show that the Petersen graph contains a subdivision of \({K}_{3,3}\) .
+
+\begin{tcolorbox}
+a) 证明Petersen图包含 \({K}_{3,3}\) 的细分图。
+\end{tcolorbox}
+
+b) Deduce that the Petersen graph is nonplanar.
+
+\begin{tcolorbox}
+b) 由此推断Petersen图是非平面图。
+\end{tcolorbox}
+
+\(\star  {10.1.4}\)
+
+a) Let \(G\) be a planar graph, and let \(e\) be a link of \(G\) . Show that \(G/e\) is planar. b) Is the converse true?
+
+\begin{tcolorbox}
+a) 设 \(G\) 为平面图， \(e\) 是 \(G\) 的链环。证明 \(G/e\) 是平面图。 b) 反之是否成立？
+\end{tcolorbox}
+
+\(\star  \mathbf{{10.1.5}}\) Let \(G\) be a simple nontrivial graph in which each vertex, except possibly one, has degree at least three. Show, by induction on \(n\) , that \(G\) contains a subdivision of \({K}_{4}\) .
+
+\begin{tcolorbox}
+\(\star  \mathbf{{10.1.5}}\) 设 \(G\) 是每个顶点(至多一个例外)度数至少为三的简单非平凡图。通过对 \(n\) 进行归纳，证明 \(G\) 包含 \({K}_{4}\) 的细分图。
+\end{tcolorbox}
+
+10.1.6 Find a planar embedding of the graph in Figure 10.6 in which each edge is a straight line segment.
+
+\begin{tcolorbox}
+10.1.6 找出图10.6中图的平面嵌入，要求每条边都是直线段。
+\end{tcolorbox}
+
+(Wagner (1936) proved that every simple planar graph admits such an embedding.)
+
+\begin{tcolorbox}
+(Wagner (1936) 证明了每个简单平面图都允许这样的嵌入。)
+\end{tcolorbox}
+
+\begin{center}
+\includegraphics[width=0.4\textwidth]{images/bo_d31e24n7aajc738tfcjg_153_538_877_456_454_0.jpg}
+\end{center}
+\hspace*{3em} 
+
+Fig. 10.6. Find a straight-line planar embedding of this graph (Exercise 10.1.6)
+
+\begin{tcolorbox}
+图10.6. 找出该图的直线平面嵌入(习题10.1.6)
+\end{tcolorbox}
+
+10.1.7 A \(k\) -book is a topological subspace of \({\mathbb{R}}^{3}\) consisting of \(k\) unit squares, called its pages, that have one side in common, called its spine, but are pairwise disjoint otherwise. Show that any graph \(G\) is embeddable in \({\mathbb{R}}^{3}\) by showing that it is embeddable in a \(k\) -book, for some \(k\) .
+
+\begin{tcolorbox}
+10.1.7 \(k\) -书是由 \({\mathbb{R}}^{3}\) 中 \(k\) 个单位正方形(称为页)构成的拓扑子空间，这些页共享一条边(称为书脊)，其余部分两两不相交。证明任意图 \(G\) 可嵌入 \({\mathbb{R}}^{3}\) ，即存在某个 \(k\) 使其可嵌入 \(k\) -书。
+\end{tcolorbox}
+
+10.1.8 Consider a drawing \(\widetilde{G}\) of a (not necessarily planar) graph \(G\) in the plane. Two edges of \(\widetilde{G}\) cross if they meet at a point other than a vertex of \(\widetilde{G}\) . Each such point is called a crossing of the two edges. The crossing number of \(G\) , denoted by \(\operatorname{cr}\left( G\right)\) , is the least number of crossings in a drawing of \(G\) in the plane. Show that:
+
+\begin{tcolorbox}
+10.1.8 考虑(未必平面的)图 \(G\) 在平面上的绘制 \(\widetilde{G}\) 。若两条边在非顶点处相交，则称它们交叉，该交点称为交叉点。图 \(G\) 的交叉数记作 \(\operatorname{cr}\left( G\right)\) ，是其平面绘制中最小的交叉点数。证明:
+\end{tcolorbox}
+
+a) \(\operatorname{cr}\left( G\right)  = 0\) if and only if \(G\) is planar,
+
+\begin{tcolorbox}
+a) \(\operatorname{cr}\left( G\right)  = 0\) 当且仅当 \(G\) 是平面图，
+\end{tcolorbox}
+
+b) \(\operatorname{cr}\left( {K}_{5}\right)  = \operatorname{cr}\left( {K}_{3,3}\right)  = 1\) ,
+
+c) \(\operatorname{cr}\left( {P}_{10}\right)  = 2\) , where \({P}_{10}\) is the Petersen graph,
+
+\begin{tcolorbox}
+c) \(\operatorname{cr}\left( {P}_{10}\right)  = 2\) ，其中 \({P}_{10}\) 为彼得森图(Petersen graph)，
+\end{tcolorbox}
+
+d) \(\operatorname{cr}\left( {K}_{6}\right)  = 3\) .
+
+10.1.9 Show that \(\operatorname{cr}\left( {K}_{n}\right) /\left( \begin{array}{l} n \\  4 \end{array}\right)\) is a monotonically increasing function of \(n\) .
+
+\begin{tcolorbox}
+10.1.9 证明 \(\operatorname{cr}\left( {K}_{n}\right) /\left( \begin{array}{l} n \\  4 \end{array}\right)\) 是 \(n\) 的单调递增函数。
+\end{tcolorbox}
+
+10.1.10 A graph \(G\) is crossing-minimal if \(\operatorname{cr}\left( {G \setminus  e}\right)  < \operatorname{cr}\left( G\right)\) for all \(e \in  E\) . Show that every nonplanar edge-transitive graph is crossing-minimal.
+
+\begin{tcolorbox}
+10.1.10 若对所有 \(e \in  E\) 满足 \(\operatorname{cr}\left( {G \setminus  e}\right)  < \operatorname{cr}\left( G\right)\) ，则称图 \(G\) 为交叉极小的。证明每个非平面边传递图都是交叉极小的。
+\end{tcolorbox}
+
+10.1.11 A thrackle is a graph embedded in the plane in such a way that any two edges intersect exactly once (possibly at an end). Such an embedding is called a thrackle embedding. Show that:
+
+\begin{tcolorbox}
+10.1.11 刺图(thrackle)是指满足任意两条边恰好相交一次(可能在端点处相交)的平面图嵌入，该嵌入称为刺图嵌入。证明:
+\end{tcolorbox}
+
+a) every tree has a thrackle embedding,
+
+\begin{tcolorbox}
+a) 每棵树都存在刺图嵌入，
+\end{tcolorbox}
+
+b) the 4-cycle has no thrackle embedding,
+
+\begin{tcolorbox}
+b) 4-圈不存在刺图嵌入，
+\end{tcolorbox}
+
+c) the triangle and every cycle of length five or more has a thrackle embedding.
+
+\begin{tcolorbox}
+c) 三角形及所有长度≥5的圈都存在刺图嵌入。
+\end{tcolorbox}
+
+\[
+\text{ \_\_\_\_\_22\_\_\_\_\_ }
+\]
+
+10.1.12 Show that every simple graph can be embedded in \({\mathbb{R}}^{3}\) in such a way that:
+
+\begin{tcolorbox}
+10.1.12 证明每个简单图都可在 \({\mathbb{R}}^{3}\) 中实现如下嵌入:
+\end{tcolorbox}
+
+a) each vertex lies on the curve \(\left\{  {\left( {t,{t}^{2},{t}^{3}}\right)  : t \in  \mathbb{R}}\right\}\) ,
+
+\begin{tcolorbox}
+a) 每个顶点位于曲线 \(\left\{  {\left( {t,{t}^{2},{t}^{3}}\right)  : t \in  \mathbb{R}}\right\}\) 上，
+\end{tcolorbox}
+
+b) each edge is a straight line segment. (C. Thomassen)
+
+\begin{tcolorbox}
+b) 每条边均为直线段。(C. Thomassen)
+\end{tcolorbox}
+\end{comment}
+\section{Duality对偶性}
+
+
+
+\section*{Faces面}
+
+A plane graph \(G\) partitions the rest of the plane into a number of arcwise-connected open sets. These sets are called the \textbf{faces} of \(G\) . Figure 10.7 shows a plane graph with five faces, \({f}_{1},{f}_{2},{f}_{3},{f}_{4}\) , and \({f}_{5}\) . Each plane graph has exactly one \textbf{unbounded face}, called the \textbf{outer face}. In the plane graph of Figure 10.7, the outer face is \({f}_{1}\) . We denote by \(F\left( G\right)\) and \(f\left( G\right)\) , respectively, the set of faces and the number of faces of a plane graph \(G\) . The notion of a face applies also to embeddings of graphs on other surfaces.
+
+\begin{tcolorbox}
+平面图 \(G\) 将剩余平面划分为若干弧连通开集，这些集合称为 \(G\) 的面。图10.7展示具有五个面 \({f}_{1},{f}_{2},{f}_{3},{f}_{4}\) 和 \({f}_{5}\) 的平面图。每个平面图恰有一个无界面，称为外面。图10.7中外面是 \({f}_{1}\) 。我们分别用 \(F\left( G\right)\) 和 \(f\left( G\right)\) 表示平面图 \(G\) 的面集合和面数。面的概念也适用于其他曲面上的图嵌入。
+\end{tcolorbox}
+\begin{remark}
+    \begin{enumerate}
+        \item faces 面
+        \item outer face 外面
+        \item \(F\left( G\right)\) 面集合
+        \item \(f\left( G\right)\) 面数
+    \end{enumerate}
+\end{remark}
+\begin{center}
+\includegraphics[width=0.5\textwidth]{images/bo_d31e24n7aajc738tfcjg_154_447_1502_640_451_0.jpg}
+\end{center}
+\hspace*{3em} 
+
+Fig. 10.7. A plane graph with five faces
+
+\begin{tcolorbox}
+图10.7. 具有五个面的平面图
+\end{tcolorbox}
+
+The boundary of a face \(f\) is the boundary of the open set \(f\) in the usual topological sense. A face is said to be incident with the vertices and edges in its boundary, and \textbf{two faces are adjacent} if their boundaries have an edge in common. In Figure 10.7, the face \({f}_{1}\) is incident with the vertices \({v}_{1},{v}_{2},{v}_{3},{v}_{4},{v}_{5}\) and the edges \({e}_{1},{e}_{2},{e}_{3},{e}_{4},{e}_{5}\) ; it is adjacent to the faces \({f}_{3},{f}_{4},{f}_{5}\) .
+
+\begin{tcolorbox}
+面 \(f\) 的边界是该开集在拓扑意义上的边界。称面与其边界上的顶点和边相关联，若两个面的边界有公共边则称它们相邻。图10.7中，面 \({f}_{1}\) 关联顶点 \({v}_{1},{v}_{2},{v}_{3},{v}_{4},{v}_{5}\) 和边 \({e}_{1},{e}_{2},{e}_{3},{e}_{4},{e}_{5}\) ，与面 \({f}_{3},{f}_{4},{f}_{5}\) 相邻。
+\end{tcolorbox}
+\begin{remark}
+    \begin{enumerate}
+        \item two faces are adjacent 两个面相邻
+        \item 例子
+    \end{enumerate}
+\end{remark}
+\begin{definition}
+We denote the \textbf{boundary of a face} \(f\) by \textbf{\uline{\(\partial \left( f\right)\) }}.
+\end{definition} 
+The rationale for this notation becomes apparent shortly, when we discuss duality. The boundary of a face may be regarded as a subgraph. Moreover, when there is no scope for confusion, we use the notation \(\partial \left( f\right)\) to denote the edge set of this subgraph.
+
+\begin{tcolorbox}
+用 \(\partial \left( f\right)\) 表示面 \(f\) 的边界，该符号的合理性将在讨论对偶性时显现。面的边界可视为子图。在不引起混淆时，也用 \(\partial \left( f\right)\) 表示该子图的边集。
+\end{tcolorbox}
+
+\begin{proposition}
+Let \(G\) be a planar graph, and let \(f\) be a face in some planar embedding of \(G\) . Then \(G\) admits a planar embedding whose outer face has the same boundary as \(f\) .
+
+\begin{tcolorbox}
+ 设 \(G\) 为平面图， \(f\) 为 \(G\) 某平面嵌入中的一个面。则 \(G\) 存在一种平面嵌入，其外侧面与 \(f\) 具有相同边界。
+\end{tcolorbox}
+\end{proposition}
+
+\begin{proof}
+Consider an embedding \(\widetilde{G}\) of \(G\) on the sphere; such an embedding exists by virtue of Theorem 10.4. Denote by \(\widetilde{f}\) the face of \(\widetilde{G}\) corresponding to \(f\) . Let \(z\) be a point in the interior of \(\widetilde{f}\) , and let \(\pi \left( \widetilde{G}\right)\) be the image of \(\widetilde{G}\) under $\overset{\text{球极投影}}{\text{stereographic projection}}$ from \(z\) . Clearly \(\pi \left( \widetilde{G}\right)\) is a planar embedding of \(G\) with the desired property.
+\end{proof}
+
+By the Jordan Curve Theorem, a planar embedding of a cycle has exactly two faces. In the ensuing discussion of plane graphs, we assume, without proof, a number of other intuitively obvious statements concerning their faces. We assume, for example, that a planar embedding of a tree has just one face, and that each face boundary in a connected plane graph is itself connected. Some of these facts rely on another basic result of plane topology, known as the Jordan-Schönfliess Theorem.
+
+\begin{tcolorbox}
+根据若尔当曲线定理，环的平面嵌入恰好包含两个面。在后续平面图讨论中，我们将不加证明地使用若干关于面的直观命题。例如假设树的平面嵌入仅有一个面，连通平面图中每个面边界自身也是连通的。这些事实依赖于平面拓扑的另一基础结论——若尔当-舍恩弗里斯定理。
+\end{tcolorbox}
+
+\begin{theorem}{The JORDAN-SCHÖNFLIESS THEOREM}
+
+Any homeomorphism of a simple closed curve in the plane onto another simple closed curve can be extended to a homeomorphism of the plane.
+
+\begin{tcolorbox}
+平面上任意简单闭曲线到另一简单闭曲线的同胚映射，均可扩展为整个平面的同胚映射。
+\end{tcolorbox}
+\end{theorem}
+
+One implication of this theorem is that any point \(p\) on a simple closed curve \(C\) can be connected to any point not on \(C\) by means of a simple curve which meets \(C\) only in \(p\) . We refer the reader to Mohar and Thomassen (2001) for further details.
+
+\begin{tcolorbox}
+该定理表明:对于简单闭曲线 \(C\) 上任一点 \(p\) ，均可通过仅与 \(C\) 相交于 \(p\) 的简单曲线连接到 \(C\) 外任意点。详情参阅Mohar和Thomassen(2001)的论述。
+\end{tcolorbox}
+A cut edge in a plane graph has just one incident face, but we may think of the edge as being incident twice with the same face (once from each side);
+
+all other edges are incident with two distinct faces. We say that an edge separates the faces incident with it. 
+
+\begin{definition}{degree\(d\left( f\right)\),boundary \(\partial \left( f\right)\)}
+The degree, \textbf{\uline{\(d\left( f\right)\)}} , of a face \(f\) is the number of edges in its boundary \(\partial \left( f\right)\) , cut edges being counted twice. 
+\end{definition}
+In Figure 10.7, the edge \({e}_{9}\) separates the faces \({f}_{2}\) and \({f}_{3}\) and the edge \({e}_{8}\) separates the face \({f}_{5}\) from itself; the degrees of \({f}_{3}\) and \({f}_{5}\) are 6 and 5, respectively.
+\begin{tcolorbox}
+平面图中的割边仅关联一个面，但可视为同一面的双重关联(两侧各一次)；其余边则关联两个不同面。称边分离其关联面，面 \(f\) 的度 \(d\left( f\right)\) 即边界 \(\partial \left( f\right)\) 内边数(割边计两次)。图10.7中，边 \({e}_{9}\) 分离面 \({f}_{2}\) 与 \({f}_{3}\) ，边 \({e}_{8}\) 使面 \({f}_{5}\) 自分离； \({f}_{3}\) 和 \({f}_{5}\) 的度分别为6与5。
+\end{tcolorbox}
+
+Suppose that \(G\) is a connected plane graph. To \textbf{\uline{subdivide a face \(f\)}} of \(G\) is to add a new edge \(e\) joining two vertices on its boundary in such a way that, apart from its endpoints, \(e\) lies entirely in the interior of \(f\) . This operation results in a plane graph \(G + e\) with exactly one more face than \(G\) ; all faces of \(G\) except \(f\) are also faces of \(G + e\) , and the face \(f\) is replaced by two new faces, \({f}_{1}\) and \({f}_{2}\) , which meet in the edge \(e\) , as illustrated in Figure 10.8.
+
+\begin{tcolorbox}
+设 \(G\) 为连通平面图。细分面 \(f\) 指在其边界两顶点间添加新边 \(e\) ，使得除端点外 \(e\) 完全位于 \(f\) 内部。此操作生成平面图 \(G + e\) ，其面数比 \(G\) 多一；除 \(f\) 外 \(G\) 所有面保留， \(f\) 则被沿边 \(e\) 相邻的新面 \({f}_{1}\) 与 \({f}_{2}\) 取代，如图10.8所示。
+\end{tcolorbox}
+
+\begin{center}
+\includegraphics[width=0.7\textwidth]{images/bo_d31e24n7aajc738tfcjg_156_351_172_830_350_0.jpg}
+\end{center}
+\hspace*{3em} 
+
+Fig. 10.8. Subdivision of a face \(f\) by an edge \(e\)
+
+\begin{tcolorbox}
+图10.8. 通过边 \(e\) 细分面 \(f\)
+\end{tcolorbox}
+
+In a connected plane graph the boundary of a face can be regarded as a closed walk in which each cut edge of the graph that lies in the boundary is traversed twice. This is clearly so for plane trees, and can be established in general by induction on the number of faces (Exercise 10.2.2.) In the plane graph of Figure 10.7, for instance,
+
+\begin{tcolorbox}
+连通平面图中，面边界可视作闭合途径，其中边界内的每条割边被遍历两次。这对平面树显然成立，一般情形可通过面数归纳法证明(习题10.2.2)。例如图10.7的平面图中，
+\end{tcolorbox}
+
+\[
+\partial \left( {f}_{3}\right)  = {v}_{1}{e}_{1}{v}_{2}{e}_{2}{v}_{3}{e}_{10}{v}_{5}{e}_{7}{v}_{6}{e}_{6}{v}_{1}{e}_{9}{v}_{1}\;\text{ and }\;\partial \left( {f}_{5}\right)  = {v}_{1}{e}_{6}{v}_{6}{e}_{8}{v}_{7}{e}_{8}{v}_{6}{e}_{7}{v}_{5}{e}_{5}{v}_{1}
+\]
+
+Moreover, in the case of nonseparable graphs, these boundary walks are simply cycles, as was shown by Whitney (1932c).
+
+\begin{tcolorbox}
+此外，对于不可分图，Whitney(1932c)证明这些边界途径就是简单环。
+\end{tcolorbox}
+
+\begin{theorem}
+ In a nonseparable plane graph other than \({K}_{1}\) or \({K}_{2}\) , each face is bounded by a cycle.
+\begin{tcolorbox}
+定理10.7 在非 \({K}_{1}\) 或 \({K}_{2}\) 的不可分平面图中，每个面均由环界定。
+\end{tcolorbox}
+
+\end{theorem}
+\begin{proof}
+Let \(G\) be a nonseparable plane graph. Consider an\uline{ ear decomposition }\({G}_{0},{G}_{1},\ldots ,{G}_{k}\) of \(G\) , where \({G}_{0}\) is a cycle, \({G}_{k} = G\) , and, for \(0 \leq  i \leq  k - 2\) , \({G}_{i + 1} \mathrel{\text{ := }} {G}_{i} \cup  {P}_{i}\) is a nonseparable plane subgraph of \(G\) , where \({P}_{i}\) is an ear of \({G}_{i}\) . 
+
+Since \({G}_{0}\) is a cycle, the two faces of \({G}_{0}\) are clearly bounded by cycles. 
+
+Assume, inductively, that all faces of \({G}_{i}\) are bounded by cycles, where \(i \geq  0\) . 
+
+Because \({G}_{i + 1}\) is a plane graph, \uline{the ear \({P}_{i}\) of \({G}_{i}\) is contained in some face \(f\) of \({G}_{i}\)} . (More precisely, \({G}_{i + 1}\) is obtained from \({G}_{i}\) by subdividing the face \(f\) by an edge joining the ends of \({P}_{i}\) and then subdividing that edge by inserting the internal vertices of \({P}_{i}\) .) \uline{Each face of \({G}_{i}\) other than \(f\) is a face of \({G}_{i + 1}\) as well, and so, by the induction hypothesis, is bounded by a cycle.} On the other hand, \uline{the face \(f\) of \({G}_{i}\) is divided by \({P}_{i}\) into two faces of \({G}_{i + 1}\) , and it is easy to see that these, too, are bounded by cycles.}
+\end{proof}
+
+One consequence of Theorem 10.7 is that \uline{all planar graphs without cut edges have cycle double covers (Exercise 10.2.8)}. Another is the following.
+
+\begin{tcolorbox}
+定理10.7的一个推论是所有无割边的平面图都具有循环双覆盖(练习10.2.8)。另一个推论如下。
+\end{tcolorbox}
+
+\begin{corollary}
+In a loopless 3-connected plane graph, the neighbours of any vertex lie on a common cycle.
+
+\begin{tcolorbox}
+推论10.8 在无环3连通平面图中，任意顶点的邻点均位于同一循环上。
+\end{tcolorbox}
+\end{corollary}
+
+\begin{center}
+\includegraphics[width=0.6\textwidth]{images/bo_d31e24n7aajc738tfcjg_157_417_176_701_486_0.jpg}
+\end{center}
+\hspace*{3em} 
+
+Fig. 10.9. The dual of the plane graph of Figure 10.7
+
+\begin{tcolorbox}
+图10.9 图10.7平面图的对偶图
+\end{tcolorbox}
+\begin{proof}
+Let \(G\) be a loopless 3-connected plane graph and let \(v\) be a vertex of \(G\) . Then \(G - v\) is nonseparable, so each face of \(G - v\) is bounded by a cycle, by Theorem 10.7. If \(f\) is the face of \(G - v\) in which the vertex \(v\) was $\overset{\text{位于}}{\text{situated}}$, the neighbours of \(v\) lie on its bounding cycle \(\partial \left( f\right)\) .
+\end{proof}
+
+\section*{Duals对偶图}
+
+
+\begin{definition}
+Given a plane graph \(G\) , one can define a second graph \({G}^{ * }\) as follows.
+
+\begin{enumerate}
+  \item \uline{Corresponding to each face \(f\) of \(G\) there is a vertex \({f}^{ * }\) of \({G}^{ * }\) }, 
+  
+  \item \uline{corresponding to each edge \(e\) of \(G\) there is an edge \({e}^{ * }\) of \({G}^{ * }\) . }
+  
+  \item \uline{Two vertices \({f}^{ * }\) and \({g}^{ * }\) are joined by the edge \({e}^{ * }\) in \({G}^{ * }\) if and only if their corresponding faces \(f\) and \(g\) are separated by the edge \(e\) in \(G\) .}
+  
+  \item \uline{if \(e\) is a cut edge of \(G\) , then \(f = g\) , so \({e}^{ * }\) is a loop of \({G}^{ * }\) ; }
+  \item \uline{if \(e\) is a loop of \(G\) , the edge \({e}^{ * }\) is a cut edge of \({G}^{ * }\) . }
+\end{enumerate}
+\end{definition}
+
+The graph \({G}^{ * }\) is called the \textbf{\uline{dual of \(G\)}} . The dual of the plane graph of Figure 10.7 is drawn in Figure 10.9.
+
+
+\begin{note}
+    In the dual \({G}^{ * }\) of a plane graph \(G\) , the edges corresponding to those which lie in the boundary of a face \(f\) of \(G\) are just the edges incident with the corresponding vertex \({f}^{ * }\) . When \(G\) has no cut edges, \({G}^{ * }\) has no loops, and this set is precisely the trivial edge cut \(\partial \left( {f}^{ * }\right)\) ; that is,
+
+
+\begin{tcolorbox}
+在平面图 \(G\) 的对偶图 \({G}^{ * }\) 中，对应于 \(G\) 某个面 \(f\) 边界上的边，恰好是与对应顶点 \({f}^{ * }\) 相关联的边。当 \(G\) 不存在割边时， \({G}^{ * }\) 不含自环，此时该边集正好构成平凡边割 \(\partial \left( {f}^{ * }\right)\) ；即
+\end{tcolorbox}
+
+\[
+\partial \left( {f}^{ * }\right)  = \left\{  {{e}^{ * } : e \in  \partial \left( f\right) }\right\}
+\]
+\end{note}
+
+It is for this reason that the notation \(\partial \left( f\right)\) was chosen.
+
+\begin{tcolorbox}
+这正是选择 \(\partial \left( f\right)\) 这一记号的缘由。
+\end{tcolorbox}
+
+It is easy to see that the \textbf{dual \({G}^{ * }\) of a plane graph \(G\) is itself a planar graph}; in fact, there is a natural embedding of \({G}^{ * }\) in the plane. We place each vertex \({f}^{ * }\) in the corresponding face \(f\) of \(G\) , and then draw each edge \({e}^{ * }\) in such a way that it crosses the corresponding edge \(e\) of \(G\) exactly once (and crosses no other edge of \(G\) ). This procedure is illustrated in Figure 10.10, where the dual is indicated by heavy lines.
+
+\begin{tcolorbox}
+显然，平面图 \(G\) 的对偶图 \({G}^{ * }\) 本身也是平面图。实际上， \({G}^{ * }\) 存在自然的平面嵌入方式:将每个顶点 \({f}^{ * }\) 置于 \(G\) 的对应面 \(f\) 内，并使每条边 \({e}^{ * }\) 恰好穿过 \(G\) 的对应边 \(e\) 一次(且不穿过 \(G\) 的其他边)。图10.10以粗线标示了对偶图的构造过程。
+\end{tcolorbox}
+
+It is intuitively clear that we can always draw the dual as a plane graph in this way, but we do not prove this fact. We refer to such a drawing of the dual as a plane dual of the plane graph \(G\) .
+
+\begin{tcolorbox}
+直观上显然可以通过这种方式将对偶图绘制为平面图，但此处不予严格证明。我们将这种绘制方式称为平面图 \(G\) 的平面对偶。
+\end{tcolorbox}
+
+\begin{center}
+\includegraphics[width=0.6\textwidth]{images/bo_d31e24n7aajc738tfcjg_158_417_178_699_493_0.jpg}
+\end{center}
+\hspace*{3em} 
+
+Fig. 10.10. The plane graph of Figure 10.7 and its plane dual
+
+\begin{tcolorbox}
+图10.10. 图10.7的平面图及其平面对偶
+\end{tcolorbox}
+
+\begin{proposition}
+ The dual of any plane graph is connected.
+\end{proposition}
+
+\begin{proof}
+ Let \(G\) be a plane graph and \({G}^{ * }\) a plane dual of \(G\) . Consider any two vertices of \({G}^{ * }\) . There is a curve in the plane connecting them which avoids all vertices of \(G\) . The sequence of faces and edges of \(G\) traversed by this curve corresponds in \({G}^{ * }\) to a walk connecting the two vertices.
+\end{proof}
+
+\begin{remark}
+    可以通过每一个面和无界面都是连接的来证明，而无界面和其他是连接的可以通过树构造，第一层是无界点，第二层是和他相邻的面，第三层是除了无界面以外和他相邻的面，这样做下去肯定是一个树，根就是无界点（面）。
+\end{remark}
+Although defined abstractly, it is often convenient to regard the dual \({G}^{ * }\) of a plane graph \(G\) as being itself a plane graph, embedded as described above. One may then consider the dual \({G}^{* * }\) of \({G}^{ * }\) .\textbf{ When \(G\) is connected, it is not difficult to prove that \({G}^{* * } \cong  G\) }(Exercise 10.2.4); a glance at Figure 10.10 indicates why this is so.
+
+\begin{tcolorbox}
+虽然抽象定义，但将平面图 \(G\) 的对偶图 \({G}^{ * }\) 视为按上述方式嵌入的平面图更为便利。此时可进一步考虑 \({G}^{ * }\) 的对偶图 \({G}^{* * }\) 。当 \(G\) 连通时，不难证明 \({G}^{* * } \cong  G\) (习题10.2.4)；观察图10.10即可理解其成因。
+\end{tcolorbox}
+
+\textbf{It should be noted that isomorphic plane graphs may well have nonisomorphic duals}. For example, although the plane graphs in Figure 10.11 are isomorphic, their duals are not: the plane graph shown in Figure 10.11a has two faces of degree three, whereas that of Figure 10.11b has only one such face. Thus the notion of a dual graph is meaningful only for plane graphs, and not for planar graphs in general. We show, however (in Theorem 10.28) that every simple 3-connected planar graph has a unique planar embedding (in the sense that its face boundaries are uniquely determined) and hence has a unique dual.
+
+\begin{tcolorbox}
+需注意同构的平面图可能具有不同构的对偶图。例如图10.11中两平面图虽同构，但其对偶图不同:图10.11a的平面图有两个三度面，而图10.11b仅有一个。因此对偶图概念仅对平面图有意义，不适用于一般平面图。但定理10.28将证明:所有简单3连通平面图都具有唯一的平面嵌入(即其面边界唯一确定)，因而具有唯一的对偶图。
+\end{tcolorbox}
+
+The following relations are direct consequences of the definition of the dual \({G}^{ * }\) .
+
+\begin{tcolorbox}
+以下关系式是对偶图 \({G}^{ * }\) 定义的直接推论。
+\end{tcolorbox}
+
+\[\textcolor{red}{
+v\left( {G}^{ * }\right)  = f\left( G\right) ,\;e\left( {G}^{ * }\right)  = e\left( G\right) \text{ , and }{d}_{{G}^{ * }}\left( {f}^{ * }\right)  = {d}_{G}\left( f\right) \text{ for all }f \in  F\left( G\right)  \tag{10.1}}
+\]
+
+
+The next theorem may be regarded as a dual version of Theorem 1.1.
+
+\begin{tcolorbox}
+下一定理可视为定理1.1的对偶版本。
+\end{tcolorbox}
+
+\begin{theorem}
+ If \(G\) is a plane graph,
+
+\begin{tcolorbox}
+定理10.10 若 \(G\) 为平面图，
+\end{tcolorbox}
+
+\[
+\mathop{\sum }\limits_{{f \in  F}}d\left( f\right)  = {2m}
+\]
+\end{theorem}
+
+\begin{center}
+\includegraphics[width=0.7\textwidth]{images/bo_d31e24n7aajc738tfcjg_159_382_174_771_350_0.jpg}
+\end{center}
+\hspace*{3em} 
+
+Fig. 10.11. Isomorphic plane graphs with nonisomorphic duals
+
+\begin{tcolorbox}
+图10.11. 具有不同构对偶图的同构平面图
+\end{tcolorbox}
+
+\begin{proof}
+ Let \({G}^{ * }\) be the dual of \(G\) . By (10.1) and Theorem 1.1,
+
+\begin{tcolorbox}
+证明 设 \({G}^{ * }\) 为 \(G\) 的对偶图。根据(10.1)式及定理1.1，
+\end{tcolorbox}
+
+\[
+\mathop{\sum }\limits_{{f \in  F\left( G\right) }}d\left( f\right)  = \mathop{\sum }\limits_{{{f}^{ * } \in  V\left( {G}^{ * }\right) }}d\left( {f}^{ * }\right)  = {2e}\left( {G}^{ * }\right)  = {2e}\left( G\right)  = {2m}
+\]
+
+A simple connected plane graph in which all faces have degree three is called a \textbf{\uline{plane triangulation}} or, for short, a \textbf{\uline{triangulation}}. The tetrahedron, the octahedron, and the icosahedron (depicted in Figure 1.14) are all triangulations. As a consequence of (10.1) we have:
+
+\end{proof}
+\begin{tcolorbox}
+若简单连通平面图的所有面均为三度面，则称为平面三角剖分(简称三角剖分)。图1.14所示的正四面体、正八面体与正二十面体均属此类。由(10.1)式可得:
+\end{tcolorbox}
+
+\begin{proposition}
+ A simple connected plane graph is a triangulation if and only if its dual is cubic.
+
+\end{proposition}
+
+It is easy to show that every simple plane graph on three or more vertices is a spanning subgraph of a triangulation (Exercise 10.2.5). On the other hand, as we show in Section 10.3, no simple spanning supergraph of a triangulation is planar. For this reason, triangulations are also known as maximal planar graphs. They play an important role in the theory of planar graphs.
+
+\begin{tcolorbox}
+容易证明，任何三个或更多顶点上的简单平面图都是三角剖分的生成子图(练习10.2.5)。另一方面，如第10.3节所示，三角剖分的任何简单生成超图都不是平面图。因此，三角剖分也被称为极大平面图。它们在平面图理论中扮演着重要角色。
+\end{tcolorbox}
+
+\section*{DELETION-CONTRACTION DUALITY删除-收缩对偶性}
+
+
+Let \(G\) be a planar graph and \(\widetilde{G}\) a plane embedding of \(G\) . For any edge \(e\) of \(G\) , a plane embedding of \(G \setminus  e\) can be obtained by simply deleting the line \(e\) from \(\widetilde{G}\) . Thus, the deletion of an edge from a planar graph results in a planar graph. Although less obvious, the contraction of an edge of a planar graph also results in a planar graph (Exercise 10.1.4b). Indeed, given any edge \(e\) of a planar graph \(G\) and a planar embedding \(\widetilde{G}\) of \(G\) , the line \(e\) of \(\widetilde{G}\) can be contracted to a single point (and the lines incident to its ends redrawn) so that the resulting plane graph is a planar embedding of \(G/e\) .
+
+\begin{tcolorbox}
+设 \(G\) 为平面图， \(\widetilde{G}\) 是 \(G\) 的平面嵌入。对于 \(G\) 的任意边 \(e\) ，只需从 \(\widetilde{G}\) 中删除线段 \(e\) 即可得到 \(G \setminus  e\) 的平面嵌入。因此，从平面图中删除一条边仍得到平面图。虽然不那么显而易见，但收缩平面图的边同样会得到平面图(练习10.1.4b)。具体而言，给定平面图 \(G\) 的任意边 \(e\) 及其平面嵌入 \(\widetilde{G}\) ，可将 \(\widetilde{G}\) 中的线段 \(e\) 收缩为单点(并重绘其端点关联的线段)，使得所得平面图成为 \(G/e\) 的平面嵌入。
+\end{tcolorbox}
+
+The following two propositions show that the operations of contracting and deleting edges in plane graphs are related in a natural way under duality.
+
+\begin{tcolorbox}
+以下两个命题表明，在平面图的对偶性框架下，边的收缩与删除操作存在自然关联。
+\end{tcolorbox}
+
+\begin{proposition}
+ Let \(G\) be a connected plane graph, and let \(e\) be an edge of \(G\) that is not a cut edge. Then
+
+\begin{tcolorbox}
+命题10.12 设 \(G\) 为连通平面图，且 \(e\) 是 \(G\) 的一条非割边。则
+\end{tcolorbox}
+
+\[
+{\left( G \setminus  e\right) }^{ * } \cong  {G}^{ * }/{e}^{ * }
+\]
+\end{proposition}
+
+\begin{proof}
+Because \(e\) is not a cut edge, the two faces of \(G\) incident with \(e\) are distinct; denote them by \({f}_{1}\) and \({f}_{2}\) . Deleting \(e\) from \(G\) results in the amalgamation of \({f}_{1}\) and \({f}_{2}\) into a single face \(f\) (see Figure 10.12). Any face of \(G\) that is adjacent to \({f}_{1}\) or \({f}_{2}\) is adjacent in \(G \setminus  e\) to \(f\) ; all other faces and adjacencies between them are unaffected by the deletion of \(e\) . Correspondingly, in the dual, the two vertices \({f}_{1}^{ * }\) and \({f}_{2}^{ * }\) of \({G}^{ * }\) which correspond to the faces \({f}_{1}\) and \({f}_{2}\) of \(G\) are now replaced by a single vertex of \({\left( G \setminus  e\right) }^{ * }\) , which we may denote by \({f}^{ * }\) , and all other vertices of \({G}^{ * }\) are vertices of \({\left( G \setminus  e\right) }^{ * }\) . Furthermore, any vertex of \({G}^{ * }\) that is adjacent to \({f}_{1}^{ * }\) or \({f}_{2}^{ * }\) is adjacent in \({\left( G \setminus  e\right) }^{ * }\) to \({f}^{ * }\) , and adjacencies between vertices of \({\left( G \setminus  e\right) }^{ * }\) other than \(v\) are the same as in \({G}^{ * }\) . The assertion follows from these observations.
+
+\begin{tcolorbox}
+证明 由于 \(e\) 不是割边，与 \(e\) 关联的 \(G\) 的两个面必然不同，记作 \({f}_{1}\) 和 \({f}_{2}\) 。从 \(G\) 中删除 \(e\) 会导致 \({f}_{1}\) 与 \({f}_{2}\) 合并为单个面 \(f\) (见图10.12)。任何原本与 \({f}_{1}\) 或 \({f}_{2}\) 相邻的面，在 \(G \setminus  e\) 中将与 \(f\) 相邻；其余面及其邻接关系不受删除 \(e\) 的影响。相应地，在对偶图中，对应于 \(G\) 的面 \({f}_{1}\) 和 \({f}_{2}\) 的两个顶点 \({f}_{1}^{ * }\) 和 \({f}_{2}^{ * }\) ，在 \({G}^{ * }\) 中被替换为单个顶点 \({\left( G \setminus  e\right) }^{ * }\) (可记作 \({f}^{ * }\) )，而 \({G}^{ * }\) 的其他顶点均保留为 \({\left( G \setminus  e\right) }^{ * }\) 的顶点。此外，任何原本与 \({f}_{1}^{ * }\) 或 \({f}_{2}^{ * }\) 相邻的顶点，在 \({\left( G \setminus  e\right) }^{ * }\) 中将与 \({f}^{ * }\) 相邻，且 \(v\) 之外的其他顶点间邻接关系与 \({G}^{ * }\) 中一致。由此可得命题结论。
+\end{tcolorbox}
+\end{proof}
+\begin{center}
+\includegraphics[width=0.9\textwidth]{images/bo_d31e24n7aajc738tfcjg_160_257_676_1018_488_0.jpg}
+\end{center}
+\hspace*{3em} 
+
+Fig. 10.12. (a) \(G\) and \({G}^{ * }\) ,(b) \(G \setminus  e\) and \({G}^{ * }/{e}^{ * }\)
+
+\begin{tcolorbox}
+图10.12 (a) \(G\) 与 \({G}^{ * }\) ，(b) \(G \setminus  e\) 与 \({G}^{ * }/{e}^{ * }\)
+\end{tcolorbox}
+
+Dually, we have:
+
+\begin{tcolorbox}
+对偶地，我们得到:
+\end{tcolorbox}
+
+\begin{proposition}
+Let \(G\) be a connected plane graph, and let \(e\) be a link of \(G\) . Then
+
+\begin{tcolorbox}
+命题10.13 设 \(G\) 为连通平面图，且 \(e\) 是 \(G\) 的一条链边。则
+\end{tcolorbox}
+\[
+{\left( G/e\right) }^{ * } \cong  {G}^{ * } \setminus  {e}^{ * }
+\]
+\end{proposition}
+\begin{proof}
+Because \(G\) is connected, \({G}^{* * } \cong  G\) (Exercise 10.2.4). Also, because \(e\) is not a loop of \(G\) , the edge \({e}^{ * }\) is not a cut edge of \({G}^{ * }\) , so \({G}^{ * } \setminus  {e}^{ * }\) is connected. By Proposition 10.12,
+
+\begin{tcolorbox}
+证明 由于 \(G\) 连通， \({G}^{* * } \cong  G\) (练习10.2.4)。又因 \(e\) 不是 \(G\) 的自环边，边 \({e}^{ * }\) 不是 \({G}^{ * }\) 的割边，故 \({G}^{ * } \setminus  {e}^{ * }\) 连通。根据命题10.12，
+\end{tcolorbox}
+
+\[
+{\left( {G}^{ * } \setminus  {e}^{ * }\right) }^{ * } \cong  {G}^{* * }/{e}^{* * } \cong  G/e
+\]
+
+The proposition follows on taking duals.
+
+\begin{tcolorbox}
+对命题两边取对偶即得结论。
+\end{tcolorbox}
+\end{proof}
+
+We now apply Propositions 10.12 and 10.13 to show that nonseparable plane graphs have nonseparable duals. This fact turns out to be very useful.
+
+\begin{tcolorbox}
+现应用命题10.12和10.13证明:不可分平面图具有不可分的对偶图。这一性质极为重要。
+\end{tcolorbox}
+
+\begin{theorem}
+ The dual of a nonseparable plane graph is nonseparable.
+
+\begin{tcolorbox}
+定理10.14 不可分平面图的对偶图亦不可分。
+\end{tcolorbox}
+\end{theorem}
+
+Proof By induction on the number of edges. Let \(G\) be a nonseparable plane graph. The theorem is clearly true if \(G\) has at most one edge, so we may assume that \(G\) has at least two edges, hence no loops or cut edges. Let \(e\) be an edge of \(G\) . Then either \(G \setminus  e\) or \(G/e\) is nonseparable (Exercise 5.3.2). If \(G \setminus  e\) is nonseparable, so is \({\left( G \setminus  e\right) }^{ * } \cong  {G}^{ * }/{e}^{ * }\) , by the induction hypothesis and Proposition 10.12. Applying Exercise 5.2.2b, we deduce that \({G}^{ * }\) is nonseparable. The case where \(G/e\) is nonseparable can be established by an analogous argument.
+
+\begin{tcolorbox}
+证明 采用边数归纳法。设 \(G\) 为不可分平面图。当边数不超过1时定理显然成立，故可设 \(G\) 至少有两条边，因而无自环边与割边。取 \(G\) 的边 \(e\) ，则 \(G \setminus  e\) 与 \(G/e\) 中至少有一个不可分(练习5.3.2)。若 \(G \setminus  e\) 不可分，由归纳假设及命题10.12知 \({\left( G \setminus  e\right) }^{ * } \cong  {G}^{ * }/{e}^{ * }\) 亦不可分，再根据练习5.2.2b可推得 \({G}^{ * }\) 不可分。当 \(G/e\) 不可分时，同理可证。
+\end{tcolorbox}
+
+The dual of any plane graph is connected, and it follows from Theorem 10.14 that the dual of a loopless 2-connected plane graph is 2-connected. Furthermore, one can show that the dual of a simple 3-connected plane graph is 3-connected (Exercise 10.2.7).
+
+\begin{tcolorbox}
+任何平面图的对偶图都是连通的，根据定理10.14可知，无环2-连通平面图的对偶图也是2-连通的。此外可以证明，简单3-连通平面图的对偶图具有3-连通性(习题10.2.7)。
+\end{tcolorbox}
+
+The notion of plane duality can be extended to directed graphs. Let \(D\) be a plane digraph, with underlying plane graph \(G\) . Consider a plane dual \({G}^{ * }\) of \(G\) . Each arc \(a\) of \(D\) separates two faces of \(G\) . As \(a\) is traversed from its tail to its head, one of these faces lies to the left of \(a\) and one to its right. We denote these two faces by \({l}_{a}\) and \({r}_{a}\) , respectively; note that if \(a\) is a cut edge, \({l}_{a} = {r}_{a}\) . For each arc \(a\) of \(D\) , we now orient the edge of \({G}^{ * }\) that crosses it as an arc \({a}^{ * }\) by designating the end lying in \({l}_{a}\) as the tail of \({a}^{ * }\) and the end lying in \({r}_{a}\) as its head. The resulting plane digraph \({D}^{ * }\) is the directed plane dual of \(D\) . An example is shown in Figure 10.13.
+
+\begin{tcolorbox}
+平面对偶的概念可推广至有向图。设 \(D\) 为平面有向图，其基础平面图是 \(G\) 。考虑 \(G\) 的平面对偶 \({G}^{ * }\) 。 \(D\) 的每条弧 \(a\) 将 \(G\) 的两个面分隔开。当沿 \(a\) 从尾至头遍历时，其中一个面位于 \(a\) 左侧，另一个在右侧。我们分别记这两个面为 \({l}_{a}\) 和 \({r}_{a}\) ；注意若 \(a\) 为割边，则 \({l}_{a} = {r}_{a}\) 。对于 \(D\) 的每条弧 \(a\) ，我们将 \({G}^{ * }\) 中与之交叉的边定向为弧 \({a}^{ * }\) :位于 \({l}_{a}\) 的端点作为 \({a}^{ * }\) 的尾，位于 \({r}_{a}\) 的端点作为其头。由此得到的平面有向图 \({D}^{ * }\) 即为 \(D\) 的定向平面对偶。示例见图10.13。
+\end{tcolorbox}
+
+\begin{center}
+\includegraphics[width=0.4\textwidth]{images/bo_d31e24n7aajc738tfcjg_161_512_1010_509_510_0.jpg}
+\end{center}
+\hspace*{3em} 
+
+Fig. 10.13. An orientation of the triangular prism, and its directed plane dual
+
+\begin{tcolorbox}
+图10.13 三角棱柱的定向及其定向平面对偶
+\end{tcolorbox}
+
+\section*{VECTOR SPACES AND DUALITY向量空间与对偶性}
+
+We have seen that the cycle and bond spaces are orthogonal complements (Exercise 2.6.4a). In the case of plane graphs, this relationship of orthogonality can also be expressed in terms of duality, as we now explain. As usual in this context, we identify cycles, trees, and cotrees with their edge sets.
+
+\begin{tcolorbox}
+我们已知循环空间与键空间是正交补空间(习题2.6.4a)。对于平面图，这种正交关系还可通过对偶性表述，如下所述。在此背景下，我们习惯将圈、树及余树与其边集等同看待。
+\end{tcolorbox}
+
+We observed earlier that all duals are connected (Proposition 10.9). A similar argument, based on the fact that the interior of a cycle in a plane graph is arcwise-connected, establishes the following proposition.
+
+\begin{tcolorbox}
+前文已指出所有对偶图都是连通的(命题10.9)。基于平面图中圈内部是弧连通的这一事实，类似论证可确立以下命题。
+\end{tcolorbox}
+
+\begin{proposition}
+Let \(G\) be a plane graph, \({G}^{ * }\) a plane dual of \(G\),\ $C$ a cycle of \(G\) , and \({X}^{ * }\) the set of vertices of \({G}^{ * }\) that lie in int(C). Then \({G}^{ * }\left\lbrack  {X}^{ * }\right\rbrack\) is connected.
+
+\begin{tcolorbox}
+\textbf{命题10.15} 设 \(G\) 为平面图， \({G}^{ * }\) 是其平面对偶， \(G,C\) 为 \(G\) 的圈， \({X}^{ * }\) 表示位于int(C)内的 \({G}^{ * }\) 顶点集。则 \({G}^{ * }\left\lbrack  {X}^{ * }\right\rbrack\) 是连通的。
+\end{tcolorbox}
+\end{proposition}
+
+\begin{definition}
+For a subset \(S\) of \(E\left( G\right)\) , we denote by \({S}^{ * }\) the subset \(\left\{  {{e}^{ * } : e \in  S}\right\}\) of \(E\left( {G}^{ * }\right)\) .
+
+\begin{tcolorbox}
+对于 \(E\left( G\right)\) 的子集 \(S\) ，我们用 \({S}^{ * }\) 表示 \(E\left( {G}^{ * }\right)\) 的子集 \(\left\{  {{e}^{ * } : e \in  S}\right\}\) 。
+\end{tcolorbox}
+
+\end{definition}
+\begin{theorem}
+Let \(G\) be a connected plane graph, and let \({G}^{ * }\) be a plane dual of \(G\) .
+
+\begin{tcolorbox}
+定理10.16 设 \(G\) 为连通平面图， \({G}^{ * }\) 是其平面对偶。
+\end{tcolorbox}
+
+a) If \(C\) is a cycle of \(G\) , then \({C}^{ * }\) is a bond of \({G}^{ * }\) .
+
+\begin{tcolorbox}
+a) 若 \(C\) 是 \(G\) 的圈，则 \({C}^{ * }\) 为 \({G}^{ * }\) 的键。
+\end{tcolorbox}
+
+b) If \(B\) is a bond of \(G\) , then \({B}^{ * }\) is a cycle of \({G}^{ * }\) .
+
+\begin{tcolorbox}
+b) 若 \(B\) 是 \(G\) 的键，则 \({B}^{ * }\) 为 \({G}^{ * }\) 的圈。
+\end{tcolorbox}
+\end{theorem}
+
+\begin{proof}
+Proof a) Let \(C\) be a cycle of \(G\) , and let \({X}^{ * }\) denote the set of vertices of \({G}^{ * }\) that lie in \(\operatorname{int}\left( C\right)\) . Then \({C}^{ * }\) is the edge cut \(\partial \left( {X}^{ * }\right)\) in \({G}^{ * }\) . By Proposition 10.15, the subgraph of \({G}^{ * }\) induced by \({X}^{ * }\) is connected. Likewise, the subgraph of \({G}^{ * }\) induced by \(V\left( {G}^{ * }\right)  \setminus  {X}^{ * }\) is connected. It follows from Theorem 2.15 that \({C}^{ * }\) is a bond of \({G}^{ * }\) . We leave part (b) (the converse of (a)) as an exercise (Exercise 10.2.9).
+
+\begin{tcolorbox}
+证明 a) 设 \(C\) 是 \(G\) 的一个环，令 \({X}^{ * }\) 表示 \({G}^{ * }\) 中位于 \(\operatorname{int}\left( C\right)\) 内的顶点集。则 \({C}^{ * }\) 是 \({G}^{ * }\) 中的边割 \(\partial \left( {X}^{ * }\right)\) 。根据命题10.15，由 \({X}^{ * }\) 诱导的 \({G}^{ * }\) 子图是连通的。同理，由 \(V\left( {G}^{ * }\right)  \setminus  {X}^{ * }\) 诱导的 \({G}^{ * }\) 子图也是连通的。根据定理2.15可得 \({C}^{ * }\) 是 \({G}^{ * }\) 的一个键。我们将(b)部分(即(a)的逆命题)留作练习(习题10.2.9)。
+\end{tcolorbox}
+\end{proof}
+
+As a straightforward consequence of Theorem 10.16, we have:
+
+\begin{tcolorbox}
+作为定理10.16的直接推论，我们得到:
+\end{tcolorbox}
+
+\begin{corollary}
+ For any plane graph \(G\) , the cycle space of \(G\) is isomorphic to the bond space of \({G}^{ * }\) 
+\begin{tcolorbox}
+推论10.17 对于任何平面图 \(G\)，其环空间与 \({G}^{ * }\) 的键空间同构。
+\end{tcolorbox}
+\end{corollary}
+
+The relationship between cycles and bonds expressed in Theorem 10.16 may be refined by taking orientations into account and considering directed duals, as defined above. Let \(D\) be a plane digraph and \({D}^{ * }\) its directed plane dual. For a subset \(S\) of \(A\left( D\right)\) , denote by \({S}^{ * }\) the subset \(\left\{  {{a}^{ * } : a \in  S}\right\}\) of \(A\left( {D}^{ * }\right)\) .
+
+\begin{tcolorbox}
+通过考虑定向并引入前述定义的有向对偶，可以完善定理10.16中关于环与键的关系。设 \(D\) 为平面有向图， \({D}^{ * }\) 是其有向平面对偶。对于 \(A\left( D\right)\) 的子集 \(S\) ，用 \({S}^{ * }\) 表示 \(A\left( {D}^{ * }\right)\) 的子集 \(\left\{  {{a}^{ * } : a \in  S}\right\}\) 。
+\end{tcolorbox}
+
+\begin{theorem}
+Let \(D\) be a connected plane digraph and let \({D}^{ * }\) be a plane directed dual of \(D\) .
+
+\begin{tcolorbox}
+\textbf{定理10.18} 设 \(D\) 为连通平面有向图， \({D}^{ * }\) 是 \(D\) 的一个有向平面对偶。
+\end{tcolorbox}
+
+
+a) Let \(C\) be a cycle of \(D\) , with a prescribed sense of traversal. Then \({C}^{ * }\) is a bond \(\partial \left( {X}^{ * }\right)\) of \({D}^{ * }\) . Moreover the set of forward arcs of \(C\) corresponds to the outcut \({\partial }^{ + }\left( {X}^{ * }\right)\) and the set of reverse arcs of \(C\) to the incut \({\partial }^{ - }\left( {X}^{ * }\right)\) .
+
+\begin{tcolorbox}
+a) 设 \(C\) 是 \(D\) 的环，并给定遍历方向。则 \({C}^{ * }\) 是 \({D}^{ * }\) 的键 \(\partial \left( {X}^{ * }\right)\) 。此外 \(C\) 的前向弧集对应于外出割 \({\partial }^{ + }\left( {X}^{ * }\right)\) ，反向弧集对应于内入割 \({\partial }^{ - }\left( {X}^{ * }\right)\) 。
+\end{tcolorbox}
+
+b) Let \(B \mathrel{\text{ := }} \partial \left( X\right)\) be a bond of \(D\) . Then \({B}^{ * }\) is a cycle of \({D}^{ * }\) . Moreover the outcut \({\partial }^{ + }\left( X\right)\) corresponds to the set of forward arcs of \({B}^{ * }\) and the incut \({\partial }^{ - }\left( X\right)\) corresponds to the set of reverse arcs of \({B}^{ * }\) (with respect to a certain sense of traversal of \({B}^{ * }\) ).
+
+\begin{tcolorbox}
+b) 设 \(B \mathrel{\text{ := }} \partial \left( X\right)\) 是 \(D\) 的键。则 \({B}^{ * }\) 是 \({D}^{ * }\) 的环。此外外出割 \({\partial }^{ + }\left( X\right)\) 对应 \({B}^{ * }\) 的前向弧集，内入割 \({\partial }^{ - }\left( X\right)\) 对应 \({B}^{ * }\) 的反向弧集(相对于 \({B}^{ * }\) 的特定遍历方向)。
+\end{tcolorbox}
+\end{theorem}
+The proof of Theorem 10.18 is left to the reader (Exercise 10.2.13).
+
+\begin{tcolorbox}
+定理10.18的证明留给读者(习题10.2.13)。
+\end{tcolorbox}
+
+\section*{Exercises}
+
+\begin{comment}
+
+\section*{10.2.1}
+
+a) Show that a graph is planar if and only if each of its blocks is planar.
+
+
+\begin{tcolorbox}
+a) 证明一个图是平面图当且仅当其所有块都是平面图。
+\end{tcolorbox}
+
+b) Deduce that every minimal nonplanar graph is both simple and nonseparable.
+
+\begin{tcolorbox}
+b) 推导出每个极小非平面图都是简单且不可分离的。
+\end{tcolorbox}
+
+\(\star  \mathbf{{10.2.2}}\) Prove that the boundary of a face of a connected plane graph can be regarded as a closed walk in which each cut edge of the graph lying in the boundary is traversed twice.
+
+\begin{tcolorbox}
+\(\star  \mathbf{{10.2.2}}\) 证明连通平面图的面边界可视为闭合行走，其中边界内的每条割边都被遍历两次。
+\end{tcolorbox}
+
+10.2.3 Determine the duals of the five platonic graphs (Figure 1.14).
+
+\begin{tcolorbox}
+10.2.3 确定五种柏拉图图的对偶图(图1.14)。
+\end{tcolorbox}
+
+\(\star  \mathbf{{10}.{2.4}}\) Let \(G\) be a plane graph. Show that \({G}^{* * } \cong  G\) if and only if \(G\) is connected.
+
+\begin{tcolorbox}
+\(\star  \mathbf{{10}.{2.4}}\) 设 \(G\) 为平面图。证明 \({G}^{* * } \cong  G\) 当且仅当 \(G\) 是连通图。
+\end{tcolorbox}
+
+\(\star  \mathbf{{10.2.5}}\) Show that every simple connected plane graph on \(n\) vertices, where \(n \geq  3\) , is a spanning subgraph of a triangulation.
+
+\begin{tcolorbox}
+\(\star  \mathbf{{10.2.5}}\) 证明在 \(n\) 个顶点上的每个简单连通平面图(其中 \(n \geq  3\) )都是三角剖分的生成子图。
+\end{tcolorbox}
+
+10.2.6 Let \(G\) be a triangulation on at least four vertices. Show that \({G}^{ * }\) is a simple nonseparable cubic plane graph.
+
+\begin{tcolorbox}
+10.2.6 设 \(G\) 为至少四个顶点上的三角剖分。证明 \({G}^{ * }\) 是简单不可分离的三次平面图。
+\end{tcolorbox}
+
+10.2.7 Show that the dual of a simple 3-connected plane graph is both simple and 3-connected.
+
+\begin{tcolorbox}
+10.2.7 证明简单3连通平面图的对偶图既是简单的又是3连通的。
+\end{tcolorbox}
+
+10.2.8 Show that every planar graph without cut edges has a cycle double cover.
+
+\begin{tcolorbox}
+10.2.8 证明每个无割边的平面图都存在循环双覆盖。
+\end{tcolorbox}
+
+\(\star  \mathbf{{10.2.9}}\) Show that if \(B\) is a bond of a plane graph \(G\) , then \({B}^{ * }\) is a cycle of its plane dual \({G}^{ * }\) .
+
+\begin{tcolorbox}
+\(\star  \mathbf{{10.2.9}}\) 证明若 \(B\) 是平面图 \(G\) 的键，则 \({B}^{ * }\) 是其平面对偶图 \({G}^{ * }\) 中的圈。
+\end{tcolorbox}
+
+10.2.10
+
+a) Show that the dual of an even plane graph is bipartite (and conversely).
+
+\begin{tcolorbox}
+a) 证明偶数阶平面图的对偶图是二分图(反之亦然)。
+\end{tcolorbox}
+
+b) A Hamilton bond of a connected graph \(G\) is a bond \(B\) such that both components of \(G \setminus  B\) are trees. Let \(G\) be a plane graph which contains a Hamilton cycle, and let \(C\) be (the edge set of) such a cycle. Show that \({C}^{ * }\) is a Hamilton bond of \({G}^{ * }\) .
+
+\begin{tcolorbox}
+b) 连通图 \(G\) 的哈密尔顿键是指键 \(B\) 使得 \(G \setminus  B\) 的两个分量均为树。设 \(G\) 为包含哈密尔顿圈的平面图， \(C\) 为该圈的边集。证明 \({C}^{ * }\) 是 \({G}^{ * }\) 的哈密尔顿键。
+\end{tcolorbox}
+
+\section*{10.2.11 Outerplanar Graph}
+
+\begin{tcolorbox}
+\section*{10.2.11 外平面图}
+\end{tcolorbox}
+
+A graph \(G\) is outerplanar if it has a planar embedding \(\widetilde{G}\) in which all vertices lie on the boundary of its outer face. An outerplanar graph equipped with such an embedding is called an outerplane graph. Show that:
+
+\begin{tcolorbox}
+若图 \(G\) 存在所有顶点均位于外表面边界的平面嵌入 \(\widetilde{G}\) ，则称其为外平面图。具有此类嵌入的外平面图称为外平面地图。证明:
+\end{tcolorbox}
+
+a) if \(G\) is an outerplane graph, then the subgraph of \({G}^{ * }\) induced by the vertices corresponding to the interior faces of \(G\) is a tree,
+
+\begin{tcolorbox}
+a) 若 \(G\) 是外平面地图，则由 \(G\) 内部面对应顶点生成的 \({G}^{ * }\) 子图是树，
+\end{tcolorbox}
+
+b) every simple 2-connected outerplanar graph other than \({K}_{2}\) has a vertex of degree two.
+
+\begin{tcolorbox}
+b) 除 \({K}_{2}\) 外，每个简单2连通外平面图都存在二度顶点。
+\end{tcolorbox}
+
+10.2.12 Let \(T\) be a spanning tree of a connected plane graph \(G\) . Show that \({\left( E \setminus  T\right) }^{ * }\) is a spanning tree of \({G}^{ * }\) .
+
+\begin{tcolorbox}
+10.2.12 设 \(T\) 是连通平面图 \(G\) 的生成树。证明 \({\left( E \setminus  T\right) }^{ * }\) 是 \({G}^{ * }\) 的生成树。
+\end{tcolorbox}
+
+\(\star  \mathbf{{10.2.13}}\) Prove Theorem 10.18.
+
+\begin{tcolorbox}
+\(\star  \mathbf{{10.2.13}}\) 证明定理10.18。
+\end{tcolorbox}
+
+\[
+\text{ \_\_\_\_\_22\_\_\_\_\_ }
+\]
+
+10.2.14 A Halin graph is a graph \(H \mathrel{\text{ := }} T \cup  C\) , where \(T\) is a plane tree on at least four vertices in which no vertex has degree two, and \(C\) is a cycle connecting the leaves of \(T\) in the cyclic order determined by the embedding of \(T\) . Show that: a) every Halin graph is minimally 3-connected,
+
+\begin{tcolorbox}
+10.2.14 哈林图是指图 \(H \mathrel{\text{ := }} T \cup  C\) ，其中 \(T\) 是至少四个顶点且无二度顶点的平面树， \(C\) 是按 \(T\) 的嵌入顺序连接其叶子的圈。证明:a) 每个哈林图都是极小3连通的，
+\end{tcolorbox}
+
+b) every Halin graph has a Hamilton cycle.
+
+\begin{tcolorbox}
+b) 每个哈林图都存在哈密尔顿圈。
+\end{tcolorbox}
+
+10.2.15 The medial graph of a plane graph \(G\) is the 4-regular graph \(M\left( G\right)\) with vertex set \(E\left( G\right)\) in which two vertices are joined by \(k\) edges if, in \(G\) , they are adjacent edges which are incident to \(k\) common faces \(\left( {k = 0,1,2}\right)\) . (The medial graph has a natural planar embedding.) Let \(G\) be a nonseparable plane graph. Show that:
+
+\begin{tcolorbox}
+10.2.15 平面图 \(G\) 的中介图是指4正则图 \(M\left( G\right)\) ，其顶点集为 \(E\left( G\right)\) ，当 \(G\) 中两条相邻边关联 \(k\) 个公共面 \(\left( {k = 0,1,2}\right)\) 时，对应顶点由 \(k\) 条边连接。(中介图具有自然平面嵌入。)设 \(G\) 为不可分离平面图。证明:
+\end{tcolorbox}
+
+a) \(M\left( G\right)\) is a 4-regular planar graph,
+
+\begin{tcolorbox}
+a) \(M\left( G\right)\) 是4正则平面图，
+\end{tcolorbox}
+
+b) \(M\left( G\right)  \cong  M\left( {G}^{ * }\right)\) .
+\end{comment}
+\section*{Euler's Formula欧拉公式}
+
+
+There is a simple formula relating the numbers of vertices, edges, and faces in a connected plane graph. It was first established for polyhedral graphs by Euler (1752), and is known as Euler's Formula.
+
+\begin{tcolorbox}
+连通平面图中顶点数、边数与面数之间存在一个简洁关系式。欧拉(Euler,1752)首次在多面体图中证实该定理，故称欧拉公式。
+\end{tcolorbox}
+
+\begin{theorem}{Euler's Formula}
+For a connected plane graph \(G\) ,
+
+\[
+v\left( G\right)  - e\left( G\right)  + f\left( G\right)  = 2 \tag{10.2}
+\]
+\end{theorem}
+
+\begin{proof}
+By induction on \(f\left( G\right)\) , the number of faces of \(G\) . If \(f\left( G\right)  = 1\) , each edge of \(G\) is a cut edge and so \(G\) , being connected, is a tree. In this case \(e\left( G\right)  = v\left( G\right)  - 1\) , by Theorem 4.3, and the assertion holds. Suppose that it is true for all connected plane graphs with fewer than \(f\) faces, where \(f \geq  2\) , and let \(G\) be a connected plane graph with \(f\) faces. Choose an edge \(e\) of \(G\) that is not a cut edge. Then \(G \setminus  e\) is a connected plane graph with \(f - 1\) faces, because the two faces of \(G\) separated by \(e\) coalesce to form one face of \(G \setminus  e\) . By the induction hypothesis,
+
+\begin{tcolorbox}
+证明 对 \(f\left( G\right)\) 的面数进行归纳。若 \(f\left( G\right)  = 1\) ，则 \(G\) 的每条边都是割边，因此这个连通图是树。此时根据定理4.3可知 \(e\left( G\right)  = v\left( G\right)  - 1\) ，命题成立。假设所有面数少于 \(f\) 的连通平面图均满足该定理(其中 \(f \geq  2\) )，现考察具有 \(f\) 个面的连通平面图 \(G\) 。选取 \(G\) 中的非割边 \(e\) ，则 \(G \setminus  e\) 是面数为 \(f - 1\) 的连通平面图——因为 \(e\) 分隔的两个面在 \(G \setminus  e\) 中合并为单个面。根据归纳假设，
+\end{tcolorbox}
+
+\[
+v\left( {G \setminus  e}\right)  - e\left( {G \setminus  e}\right)  + f\left( {G \setminus  e}\right)  = 2
+\]
+
+Using the relations
+
+\[
+v\left( {G \setminus  e}\right)  = v\left( G\right) ,\;e\left( {G \setminus  e}\right)  = e\left( G\right)  - 1,\;\text{ and }\;f\left( {G \setminus  e}\right)  = f\left( G\right)  - 1
+\]
+
+we obtain
+
+\[
+v\left( G\right)  - e\left( G\right)  + f\left( G\right)  = 2
+\]
+
+The theorem follows by induction.
+\end{proof}
+
+
+
+\begin{corollary}
+ All planar embeddings of a connected planar graph have the same number of faces.
+
+\begin{tcolorbox}
+\textbf{推论10.20 }连通平面图的所有平面嵌入具有相同的面数。
+\end{tcolorbox}
+
+\end{corollary}
+\begin{proof}
+Let \(\widetilde{G}\) be a planar embedding of a planar graph \(G\) . By Euler’s Formula (10.2), we have
+
+\begin{tcolorbox}
+证明 设 \(\widetilde{G}\) 是平面图 \(G\) 的平面嵌入。根据欧拉公式(10.2):
+\end{tcolorbox}
+
+\[
+f\left( \widetilde{G}\right)  = e\left( \widetilde{G}\right)  - v\left( \widetilde{G}\right)  + 2 = e\left( G\right)  - v\left( G\right)  + 2
+\]
+
+Thus the number of faces of \(\widetilde{G}\) depends only on the graph \(G\) , and not on its embedding.
+
+\begin{tcolorbox}
+因此 \(\widetilde{G}\) 的面数仅取决于图 \(G\) 本身，与嵌入方式无关。
+\end{tcolorbox}
+\end{proof}
+
+\begin{corollary}
+Let \(G\) be a simple planar graph on at least three vertices. Then \(m \leq  {3n} - 6\) . Furthermore, \(m = {3n} - 6\) if and only if every planar embedding of \(G\) is a triangulation.
+\begin{tcolorbox}
+\textbf{推论10.21} 设 \(G\) 是至少含三个顶点的简单平面图，则 \(m \leq  {3n} - 6\) 。当且仅当 \(G\) 的每个平面嵌入都是三角剖分时，等号成立。
+\end{tcolorbox}
+
+\end{corollary}
+\begin{proof}
+It clearly suffices to prove the corollary for connected graphs. Let \(G\) be a simple connected planar graph with \(n \geq  3\) . Consider any planar embedding \(\widetilde{G}\) of \(G\) . Because \(G\) is simple and connected, on at least three vertices, \(d\left( f\right)  \geq  3\) for all \(f \in  F\left( \widetilde{G}\right)\) . Therefore, by Theorem 10.10 and Euler’s Formula (10.2)
+
+\begin{tcolorbox}
+证明 只需证明连通图情形。设 \(G\) 是含 \(n \geq  3\) 个顶点的简单连通平面图，考察其任意平面嵌入 \(\widetilde{G}\) 。因 \(G\) 是至少含三个顶点的简单连通图，故对所有 \(f \in  F\left( \widetilde{G}\right)\) 有 \(d\left( f\right)  \geq  3\) 。根据定理10.10与欧拉公式(10.2):
+\end{tcolorbox}
+
+\[
+{2m} = \mathop{\sum }\limits_{{f \in  F\left( \widetilde{G}\right) }}d\left( f\right)  \geq  {3f}\left( \widetilde{G}\right)  = 3\left( {m - n + 2}\right)  \tag{10.3}
+\]
+
+or, equivalently,
+
+\[
+m \leq  {3n} - 6 \tag{10.4}
+\]
+
+Equality holds in (10.4) if and only if it holds in (10.3), that is, if and only if \(d\left( f\right)  = 3\) for each \(f \in  F\left( \widetilde{G}\right)\) .
+
+\begin{tcolorbox}
+当且仅当(10.3)式等号成立时(10.4)式等号成立，即当且仅当每个 \(f \in  F\left( \widetilde{G}\right)\) 满足 \(d\left( f\right)  = 3\) 。
+\end{tcolorbox}
+\end{proof}
+
+\begin{corollary}
+ Every simple planar graph has a vertex of degree at most five.
+\begin{tcolorbox}
+\textbf{推论10.22 }每个简单平面图都存在度不超过五的顶点。
+\end{tcolorbox}
+\end{corollary}
+
+\begin{proof}
+ This is trivial for \(n < 3\) . If \(n \geq  3\) , then by Theorem 1.1 and Corollary 10.21,
+
+\begin{tcolorbox}
+证明 对于 \(n < 3\) 而言这是显然的。若 \(n \geq  3\) ，则由定理1.1和推论10.21可得
+\end{tcolorbox}
+
+\[
+{\delta n} \leq  \mathop{\sum }\limits_{{v \in  V}}d\left( v\right)  = {2m} \leq  {6n} - {12}
+\]
+
+It follows that \(\delta  \leq  5\) .
+
+\begin{tcolorbox}
+由此得出 \(\delta  \leq  5\) 。
+\end{tcolorbox}
+ \end{proof}
+
+We have already seen that \({K}_{5}\) and \({K}_{3,3}\) are nonplanar (Theorem 10.2 and Exercise 10.1.1b). Here, we derive these two basic facts from Euler's Formula (10.2).
+
+\begin{tcolorbox}
+我们已通过定理10.2和练习10.1.1b证明 \({K}_{5}\) 与 \({K}_{3,3}\) 均为非平面图。此处将根据欧拉公式(10.2)重新推导这两个基本结论。
+\end{tcolorbox}
+
+\begin{corollary}
+\({K}_{5}\) is nonplanar.
+\end{corollary}
+
+\begin{proof}
+If \({K}_{5}\) were planar, Corollary 10.21 would give
+
+\[
+{10} = e\left( {K}_{5}\right)  \leq  {3v}\left( {K}_{5}\right)  - 6 = 9
+\]
+
+Thus \({K}_{5}\) must be nonplanar.
+
+\end{proof}
+\begin{corollary}
+ \({K}_{3,3}\) is nonplanar.
+\end{corollary}
+
+
+Proof Suppose that \({K}_{3,3}\) is planar and let \(G\) be a planar embedding of \({K}_{3,3}\) . Because \({K}_{3,3}\) has no cycle of length less than four, every face of \(G\) has degree at least four. Therefore, by Theorem 10.10, we have
+
+\begin{tcolorbox}
+证明 假设 \({K}_{3,3}\) 为平面图，令 \(G\) 为其平面嵌入。由于 \({K}_{3,3}\) 不含长度小于四的环路， \(G\) 的每个面度数至少为四。根据定理10.10可得
+\end{tcolorbox}
+
+\[
+{4f}\left( G\right)  \leq  \mathop{\sum }\limits_{{f \in  F}}d\left( f\right)  = {2e}\left( G\right)  = {18}
+\]
+
+implying that \(f\left( G\right)  \leq  4\) . Euler’s Formula (10.2) now implies that
+
+\[
+2 = v\left( G\right)  - e\left( G\right)  + f\left( G\right)  \leq  6 - 9 + 4 = 1
+\]
+
+which is absurd.
+
+\section*{Exercises}
+
+\begin{comment}
+    
+\(\star\) 10.3.1 Show that the crossing number satisfies the inequality \(\operatorname{cr}\left( G\right)  \geq  m - {3n} + 6\) , provided that \(n \geq  3\) .
+
+\begin{tcolorbox}
+\(\star\) 10.3.1 证明当 \(n \geq  3\) 时，交叉数满足不等式 \(\operatorname{cr}\left( G\right)  \geq  m - {3n} + 6\)
+\end{tcolorbox}
+
+10.3.2
+
+a) Let \(G\) be a connected planar graph with girth \(k\) , where \(k \geq  3\) . Show that \(m \leq  k\left( {n - 2}\right) /\left( {k - 2}\right)\) .
+
+\begin{tcolorbox}
+a) 设 \(G\) 是围长为 \(k\) 的连通平面图(其中 \(k \geq  3\) )，证明 \(m \leq  k\left( {n - 2}\right) /\left( {k - 2}\right)\)
+\end{tcolorbox}
+
+b) Deduce that the Petersen graph is nonplanar.
+
+\begin{tcolorbox}
+b) 由此推导彼得森图是非平面图
+\end{tcolorbox}
+
+10.3.3 Deduce Euler's Formula (10.2) from Exercise 10.2.12.
+
+\begin{tcolorbox}
+10.3.3 从练习10.2.12推导欧拉公式(10.2)
+\end{tcolorbox}
+
+10.3.4
+
+a) Show that the complement of a simple planar graph on at least eleven vertices is nonplanar.
+
+\begin{tcolorbox}
+a) 证明至少含11个顶点的简单平面图，其补图必为非平面图
+\end{tcolorbox}
+
+b) Find a simple planar graph on eight vertices whose complement is planar.
+
+\begin{tcolorbox}
+b) 找出一个八顶点简单平面图，其补图也是平面图。
+\end{tcolorbox}
+
+\[
+\text{ \_\_\_\_\_22\_\_\_\_\_ }
+\]
+
+10.3.5 A plane graph is face-regular if all of its faces have the same degree.
+
+\begin{tcolorbox}
+10.3.5 若平面图所有面具有相同度数，则称该图为面正则图。
+\end{tcolorbox}
+
+a) Characterize the plane graphs which are both regular and face-regular.
+
+\begin{tcolorbox}
+a) 刻画既正则又面正则的平面图特征。
+\end{tcolorbox}
+
+b) Show that exactly five of these graphs are simple and 3-connected. (They are the platonic graphs.)
+
+\begin{tcolorbox}
+b) 证明其中恰好五个图是简单且3-连通的(这些即柏拉图图)。
+\end{tcolorbox}
+
+10.3.6 The thickness \(\theta \left( G\right)\) of a graph \(G\) is the minimum number of planar graphs whose union is \(G\) . (Thus \(\theta \left( G\right)  = 1\) if and only if \(G\) is planar.)
+
+\begin{tcolorbox}
+10.3.6 图 \(G\) 的厚度 \(\theta \left( G\right)\) 是指其可分解为平面图并集的最小数量(因此 \(\theta \left( G\right)  = 1\) 当且仅当 \(G\) 是平面图)。
+\end{tcolorbox}
+
+a) Let \(G\) be a simple graph. Show that \(\theta \left( G\right)  \geq  \lceil m/\left( {{3n} - 6}\right) \rceil\) .
+
+\begin{tcolorbox}
+a) 设 \(G\) 为简单图，证明 \(\theta \left( G\right)  \geq  \lceil m/\left( {{3n} - 6}\right) \rceil\) 。
+\end{tcolorbox}
+
+b) Deduce that \(\theta \left( {K}_{n}\right)  \geq  \lfloor \left( {n + 1}\right) /6\rfloor  + 1\) and show, using Exercise 10.3.4b, that equality holds for all \(n \leq  8\) .
+
+\begin{tcolorbox}
+b) 推导出 \(\theta \left( {K}_{n}\right)  \geq  \lfloor \left( {n + 1}\right) /6\rfloor  + 1\) ，并利用习题10.3.4b证明该等式对所有 \(n \leq  8\) 成立。
+\end{tcolorbox}
+
+(Beineke and Harary (1965) proved that equality holds for all \(n \neq  9,{10}\) ; Battle et al. (1962) showed that \(\theta \left( {K}_{9}\right)  = 3\) .)
+
+\begin{tcolorbox}
+(Beineke与Harary(1965)证得该等式对所有 \(n \neq  9,{10}\) 成立；Battle等人(1962)证明 \(\theta \left( {K}_{9}\right)  = 3\) 。)
+\end{tcolorbox}
+
+c) Express the Turán graph \({T}_{6,{12}}\) (defined in Exercise 1.1.11) as the union of two graphs, each isomorphic to the icosahedron.
+
+\begin{tcolorbox}
+c) 将Turán图 \({T}_{6,{12}}\) (定义见习题1.1.11)表示为两个同构于二十面体的图之并。
+\end{tcolorbox}
+
+d) Deduce from (b) and (c) that \(\theta \left( {K}_{12}\right)  = 3\) .
+
+\begin{tcolorbox}
+d) 由(b)和(c)推导出 \(\theta \left( {K}_{12}\right)  = 3\) 。
+\end{tcolorbox}
+
+10.3.7
+
+a) Let \(G\) be a simple bipartite graph. Show that \(\theta \left( G\right)  \geq  \lceil m/\left( {{2n} - 4}\right) \rceil\) .
+
+\begin{tcolorbox}
+a) 设 \(G\) 为简单二分图，证明 \(\theta \left( G\right)  \geq  \lceil m/\left( {{2n} - 4}\right) \rceil\) 。
+\end{tcolorbox}
+
+b) Deduce that \(\theta \left( {K}_{m,n}\right)  \geq  \lceil {mn}/\left( {{2m} + {2n} - 4}\right) \rceil\) .
+
+\begin{tcolorbox}
+b) 由此推导出 \(\theta \left( {K}_{m,n}\right)  \geq  \lceil {mn}/\left( {{2m} + {2n} - 4}\right) \rceil\) 。
+\end{tcolorbox}
+
+(Beineke et al. (1964) showed that equality holds if \({mn}\) is even. It is conjectured that equality holds in all cases.)
+
+\begin{tcolorbox}
+(Beineke等人(1964年)证明当 \({mn}\) 为偶数时等式成立。据推测，该等式在所有情况下均成立。)
+\end{tcolorbox}
+
+10.3.8 A plane graph is self-dual if it is isomorphic to its dual.
+
+\begin{tcolorbox}
+10.3.8 若平面图与其对偶图同构，则称该平面图是自对偶的。
+\end{tcolorbox}
+
+a) Show that:
+
+\begin{tcolorbox}
+a) 证明:
+\end{tcolorbox}
+
+i) if \(G\) is self-dual, then \(e\left( G\right)  = {2v}\left( G\right)  - 2\) ,
+
+\begin{tcolorbox}
+i) 若 \(G\) 是自对偶图，则 \(e\left( G\right)  = {2v}\left( G\right)  - 2\) ；
+\end{tcolorbox}
+
+ii) the four plane graphs shown in Figure 10.14 are self-dual.
+
+\begin{tcolorbox}
+ii) 图10.14所示的四个平面图均为自对偶图。
+\end{tcolorbox}
+
+b) Find four infinite families of self-dual plane graphs of which those four graphs are members.
+
+\begin{tcolorbox}
+b) 找出包含这四个图的四类无限自对偶平面图族。
+\end{tcolorbox}
+
+(Smith and Tutte (1950) proved that every self-dual plane graph belongs to one of four infinite families.)
+
+\begin{tcolorbox}
+(Smith和Tutte(1950年)证明所有自对偶平面图都属于四类无限族之一。)
+\end{tcolorbox}
+
+\begin{center}
+\includegraphics[width=1.0\textwidth]{images/bo_d31e24n7aajc738tfcjg_167_163_997_1207_244_0.jpg}
+\end{center}
+\hspace*{3em} 
+
+Fig. 10.14. Self-dual plane graphs
+
+\begin{tcolorbox}
+图10.14 自对偶平面图
+\end{tcolorbox}
+
+10.3.9
+
+a) Let \(S\) be a set of \(n\) points in the plane, where \(n \geq  3\) and the distance between any two points of \(S\) is at least one. Show that no more than \({3n} - 6\) pairs of points of \(S\) can be at distance exactly one. (P. ERDôs)
+
+\begin{tcolorbox}
+a) 设 \(S\) 为平面上 \(n\) 个点的集合，其中 \(n \geq  3\) 且任意两点间距至少为1。证明 \(S\) 中距离恰为1的点对不超过 \({3n} - 6\) 个。(P. Erdős)
+\end{tcolorbox}
+
+b) By considering the triangular lattice (shown in Figure 1.27) find, for each positive integer \(k\) , a set \(S\) of \(3{k}^{2} + {3k} + 1\) points in the plane such that the distance between any two points of \(S\) is at least one, and such that \(9{k}^{2} + {3k}\) pairs of points of \(S\) are at distance exactly one.
+
+\begin{tcolorbox}
+b) 通过考察三角格点(如图1.27所示)，对每个正整数 \(k\) 构造 \(S\) 个平面点集 \(3{k}^{2} + {3k} + 1\) ，使得其中任意两点间距至少为1，且有 \(9{k}^{2} + {3k}\) 对点间距恰为1。
+\end{tcolorbox}
+
+10.3.10 The Sylvester-Gallai Theorem
+
+\begin{tcolorbox}
+10.3.10 Sylvester-Gallai定理
+\end{tcolorbox}
+
+a) Let \(\mathcal{L}\) be a finite set of lines in the plane, no two of which are parallel and not all of which are concurrent. Using Euler's Formula (10.2), show that some point is the point of intersection of precisely two lines of \(\mathcal{L}\) .
+
+\begin{tcolorbox}
+a) 设 \(\mathcal{L}\) 为平面上有限条直线的集合，其中任意两条不平行且不全交于同一点。利用欧拉公式(10.2)证明存在某个点恰好是 \(\mathcal{L}\) 中两条直线的交点。
+\end{tcolorbox}
+
+b) Deduce from (a) the Sylvester-Gallai Theorem: if \(S\) is a finite set of points in the plane, not all of which are collinear, there is a line that contains precisely two points of \(S\) . (E. Melchior)
+
+\begin{tcolorbox}
+b) 由(a)推导Sylvester-Gallai定理:若 \(S\) 是平面上不全共线的有限点集，则存在一条直线恰好包含 \(S\) 中的两个点。(E. Melchior)
+\end{tcolorbox}
+\end{comment}
+\section{Bridges桥}
+
+In the study of planar graphs, certain subgraphs, called bridges, play an important role. We now define these subgraphs and discuss their properties.
+
+\begin{tcolorbox}
+在研究平面图时，称为桥的特殊子图具有重要作用。下面我们将定义这类子图并讨论其性质。
+\end{tcolorbox}
+
+Let \(H\) be a proper subgraph of a connected graph \(G\) . The set \(E\left( G\right)  \setminus  E\left( H\right)\) may be partitioned into classes as follows.
+
+\begin{tcolorbox}
+设 \(H\) 为连通图 \(G\) 的真子图，集合 \(E\left( G\right)  \setminus  E\left( H\right)\) 可按如下方式分类。
+\end{tcolorbox}
+
+\begin{itemize}
+\item For each component \(F\) of \(G - V\left( H\right)\) , there is a class consisting of the edges of \(F\) together with the edges linking \(F\) to \(H\) .
+\end{itemize}
+
+\begin{tcolorbox}
+对于 \(G - V\left( H\right)\) 的每个分量 \(F\) ，存在一个由 \(F\) 的边及连接 \(F\) 与 \(H\) 的边共同构成的边类。
+\end{tcolorbox}
+
+\begin{itemize}
+\item Each remaining edge \(e\) (that is, one which has both ends in \(V\left( H\right)\) ) defines a singleton class \(\{ e\}\) .
+\end{itemize}
+
+\begin{tcolorbox}
+每条剩余边 \(e\) (即两端点均在 \(V\left( H\right)\) 内的边)定义一个单元素类 \(\{ e\}\) 。
+\end{tcolorbox}
+
+The subgraphs of \(G\) induced by these classes are the bridges of \(H\) in \(G\) . It follows immediately from this definition that bridges of \(H\) can intersect only in vertices of \(H\) , and that any two vertices of a bridge of \(H\) are connected by a path in the bridge that is internally disjoint from \(H\) . For a bridge \(B\) of \(H\) , the elements of \(V\left( B\right)  \cap  V\left( H\right)\) are called its vertices of attachment to \(H\) ; the remaining vertices of \(B\) are its internal vertices. A bridge is trivial if it has no internal vertices (that is, if it is of the second type). In a connected graph, every bridge has at least one vertex of attachment; moreover, in a nonseparable graph, every bridge has at least two vertices of attachment. A bridge with \(k\) vertices of attachment is called a \(k\) -bridge. Two bridges with the same vertices of attachment are equivalent bridges. Figure 10.15 shows a variety of bridges of a cycle in a graph; edges of different bridges are distinguished by different kinds of lines. Bridges \({B}_{1}\) and \({B}_{2}\) are equivalent 3-bridges; \({B}_{3}\) and \({B}_{6}\) are trivial bridges.
+
+\begin{tcolorbox}
+这些边类在 \(G\) 中诱导的子图即为 \(H\) 在 \(G\) 中的桥。根据定义可直接得出: \(H\) 的桥仅能在 \(H\) 的顶点处相交，且任一桥的两个顶点都可通过该桥内部与 \(H\) 不相交的路径连接。对于 \(H\) 的桥 \(B\) ， \(V\left( B\right)  \cap  V\left( H\right)\) 的元素称为其附着于 \(H\) 的顶点，其余顶点则为内部顶点。若桥无内部顶点(即属于第二类)，则称其为平凡桥。连通图中，每个桥至少有一个附着顶点；而在不可分图中，每个桥至少有两个附着顶点。具有 \(k\) 个附着顶点的桥称为 \(k\) -桥。附着顶点相同的两个桥称为等价桥。图10.15展示了图中某循环的各种桥，不同桥的边以不同线型区分。桥 \({B}_{1}\) 与 \({B}_{2}\) 是等价的3-桥， \({B}_{3}\) 与 \({B}_{6}\) 为平凡桥。
+\end{tcolorbox}
+
+\begin{center}
+\includegraphics[width=0.6\textwidth]{images/bo_d31e24n7aajc738tfcjg_168_417_1250_725_524_0.jpg}
+\end{center}
+\hspace*{3em} 
+
+Fig. 10.15. Bridges of a cycle
+
+\begin{tcolorbox}
+图10.15 循环的桥
+\end{tcolorbox}
+
+\begin{tcolorbox}[title=桥（bridge）相对 \(H\subseteq G\) (\(H\) 为连通图 \(G\) 的真子图)的整理,colback=white,colframe=black]
+\textbf{1) 由哪些边构成桥（按边类划分）}\\[2pt]
+将补边集 \(E(G)\setminus E(H)\) 划分为若干“边类”，每一类在 \(G\) 中诱导一个子图；这些诱导子图就是 \(H\) 在 \(G\) 中的桥。
+\begin{itemize}
+  \item \textbf{类型 A（分量类）}：对每个 \(G- V(H)\) 的连通分量 \(F\)，取
+  \begin{enumerate}
+    \item \(F\) 的全部边；
+    \item 连接 \(F\) 与 \(H\) 的所有边。
+  \end{enumerate}
+  以上边集合在 \(G\) 中诱导出一座桥。
+  \item \textbf{类型 B（孤立边类）}：每条两端都在 \(V(H)\) 中、但不属于 \(E(H)\) 的边 \(e\) 单独形成一类，诱导出一座仅含该边的桥。
+\end{itemize}
+
+\textbf{2) 术语与记法}
+\begin{description}
+  \item[附着顶点（vertices of attachment）] \(V(B)\cap V(H)\)。
+  \item[内部顶点（internal vertices）] \(V(B)\setminus V(H)\)。
+  \item[平凡桥（trivial bridge）] 无内部顶点的桥（等价于“类型 B”）。
+  \item[\(k\)-桥] 附着顶点数为 \(k\) 的桥。
+  \item[等价桥（equivalent bridges）] 两座桥的附着顶点集合完全相同。
+\end{description}
+
+\textbf{3) 直接推论（基本性质）}
+\begin{itemize}
+  \item 不同桥\emph{只}能在 \(H\) 的顶点处相交（不在边或内部顶点相交）。
+  \item 同一座桥中任意两个顶点，存在一条在该桥内、且其内部与 \(H\) 点/边均不相交的路径相连。
+  \item 若 \(G\) 连通，则每座桥至少有一个附着顶点；若 \(G\) 不可分，则每座桥至少有两个附着顶点。
+\end{itemize}
+\end{tcolorbox}
+
+\newpage
+
+\section*{BRIDGES OF CYCLES【循环的桥】}
+
+
+
+We are concerned here with bridges of cycles, and all bridges are understood to be bridges of a given cycle \(C\) . Thus, to avoid repetition, we abbreviate ’bridge of \(C\) ’ to ’bridge’ in the coming discussion.
+
+\begin{tcolorbox}
+本节专论循环的桥，所有桥均指给定循环 \(C\) 的桥。为避免重复，下文中将" \(C\) 的桥"简称为"桥"。
+\end{tcolorbox}
+
+The vertices of attachment of a \(k\) -bridge \(B\) with \(k \geq  2\) effect a partition of \(C\) into \(k\) edge-disjoint paths, called the segments of \(B\) . Two bridges avoid each other if all the vertices of attachment of one bridge lie in a single segment of the other bridge; otherwise, they overlap. In Figure \({10.15},{B}_{2}\) and \({B}_{3}\) avoid each other, whereas \({B}_{1}\) and \({B}_{2}\) overlap, as do \({B}_{3}\) and \({B}_{4}\) . Two bridges \(B\) and \({B}^{\prime }\) are skew if there are distinct vertices of attachment \(u,v\) of \(B\) , and \({u}^{\prime },{v}^{\prime }\) of \({B}^{\prime }\) , which occur in the cyclic order \(u,{u}^{\prime },v,{v}^{\prime }\) on \(C\) . In Figure \({10.15},{B}_{3}\) and \({B}_{4}\) are skew, whereas \({B}_{1}\) and \({B}_{2}\) are not.
+
+\begin{tcolorbox}
+具有 \(k \geq  2\) 个附着顶点的 \(k\) -桥 \(B\) 会将 \(C\) 划分为 \(k\) 条边不相交的路径，称为 \(B\) 的区段。若两桥中某一桥的所有附着顶点均位于另一桥的单个区段内，则称二者互避；否则称为重叠。图 \({10.15},{B}_{2}\) 中， \({B}_{3}\) 与 \({B}_{1}\) 互避，而 \({B}_{1}\) 与 \({B}_{2}\) 重叠， \({B}_{3}\) 与 \({B}_{4}\) 亦然。两桥 \(B\) 与 \({B}^{\prime }\) 若存在各自不同的附着顶点 \(u,v\) 和 \({u}^{\prime },{v}^{\prime }\) ，且在 \(C\) 上呈现循环序 \(u,{u}^{\prime },v,{v}^{\prime }\) ，则称二者斜交。图 \({10.15}\) 中， \({B}_{4}\) 与 ${B}_{3}$ 斜交，而 \({B}_{1}\) 与 \({B}_{2}\) 则否。
+\end{tcolorbox}
+
+\begin{tcolorbox}[title=循环 \(C\) 的桥：定义整理解读,colback=white,colframe=black]
+\textbf{语境固定}\\
+本节中，所有“桥”均指相对于给定循环 \(C\) 的桥。为简洁起见，下文直接称“桥”。
+
+\vspace{4pt}
+\textbf{1) 区段（segments）}\\
+设 \(B\) 是一座 \(k\)-桥，且 \(k\ge 2\)。其附着顶点（在 \(C\) 上的 \(k\) 个顶点）把 \(C\) 划分为 \(k\) 条\emph{边两两不相交}的路径，称为 \emph{\(B\) 的区段}。
+
+\vspace{4pt}
+\textbf{2) 互避（avoid）与重叠（overlap）}\\
+给定两座桥 \(B,B'\)：\\
+\quad\(\bullet\) 若 \(B\)（或 \(B'\)）的\emph{所有}附着顶点都位于 \(B'\)（或 \(B\)）的\emph{同一条区段}内，则称 \(B\) 与 \(B'\) \textbf{互避}；\\
+\quad\(\bullet\) 否则，称 \(B\) 与 \(B'\) \textbf{重叠}。
+
+\vspace{4pt}
+\textbf{3) 斜交（skew）}\\
+两座桥 \(B,B'\) \textbf{斜交}，是指存在互不相同的附着顶点
+\[
+u,v\in V(C)\cap V(B),\qquad u',v'\in V(C)\cap V(B'),
+\]
+使得在 \(C\) 上按循环顺序出现为
+\[
+u,\;u',\;v,\;v'.
+\]
+
+\vspace{4pt}
+\textbf{4) 关系}\\
+\begin{itemize}
+  \item \(\text{斜交}\ \Rightarrow\ \text{重叠}\)；
+  \item \(\text{互避}\ \Rightarrow\ \text{不重叠}\)（即不是重叠）。
+\end{itemize}
+
+\vspace{2pt}
+\textit{（图 10.15 仅作直观参考：如 \(B_2\) 与 \(B_3\) 互避；\(B_1\) 与 \(B_2\) 重叠；\(B_3\) 与 \(B_4\) 斜交。）}
+\end{tcolorbox}
+
+
+\begin{theorem}
+Overlapping bridges are either skew or else equivalent 3-bridges.
+\begin{tcolorbox}
+定理10.25 重叠的桥要么斜交，要么是等价的3-桥。
+\end{tcolorbox}
+\end{theorem}
+
+ \begin{proof}
+ Suppose that bridges \(B\) and \({B}^{\prime }\) overlap. Clearly, each must have at least two vertices of attachment. If either \(B\) or \({B}^{\prime }\) is a 2-bridge, it is easily verified that they must be skew. We may therefore assume that both \(B\) and \({B}^{\prime }\) have at least three vertices of attachment.
+
+\begin{tcolorbox}
+证明 设桥 \(B\) 与 \({B}^{\prime }\) 重叠。显然二者至少各有两个附着顶点。若其中任一为2-桥，易证它们必斜交。故可假定两桥均至少有三个附着顶点。
+\end{tcolorbox}
+
+If \(B\) and \({B}^{\prime }\) are not equivalent bridges, then \({B}^{\prime }\) has a vertex \({u}^{\prime }\) of attachment between two consecutive vertices of attachment \(u\) and \(v\) of \(B\) . Because \(B\) and \({B}^{\prime }\) overlap, some vertex of attachment \({v}^{\prime }\) of \({B}^{\prime }\) does not lie in the segment of \(B\) connecting \(u\) and \(v\) . It follows that \(B\) and \({B}^{\prime }\) are skew.
+
+\begin{tcolorbox}
+若 \(B\) 与 \({B}^{\prime }\) 不是等价桥，则 \({B}^{\prime }\) 在 \(B\) 的两个连续附着顶点 \(u\) 与 \(v\) 之间存在一个附着顶点 \({u}^{\prime }\) 。由于 \(B\) 与 \({B}^{\prime }\) 重叠， \({B}^{\prime }\) 的某个附着顶点 \({v}^{\prime }\) 不在连接 \(u\) 和 \(v\) 的 \(B\) 线段上。由此可证 \(B\) 与 \({B}^{\prime }\) 是斜交桥。
+\end{tcolorbox}
+
+If \(B\) and \({B}^{\prime }\) are equivalent \(k\) -bridges, then \(k \geq  3\) . If \(k \geq  4,B\) and \({B}^{\prime }\) are skew; if \(k = 3\) , they are equivalent 3-bridges.
+
+\begin{tcolorbox}
+若 \(B\) 与 \({B}^{\prime }\) 是等价 \(k\) 桥，则 \(k \geq  3\) 。若 \(k \geq  4,B\) 与 \({B}^{\prime }\) 斜交；若 \(k = 3\) ，则为等价3桥。
+\end{tcolorbox}
+ \end{proof}
+
+\begin{center}
+\includegraphics[width=0.6\textwidth]{images/bo_d31e24n7aajc738tfcjg_169_413_1313_705_471_0.jpg}
+\end{center}
+\hspace*{3em} 
+
+Fig. 10.16. Bridges of a cycle in a plane graph
+
+\begin{tcolorbox}
+图10.16 平面图中环的桥结构
+\end{tcolorbox}
+
+We now consider bridges of cycles in plane graphs. Suppose that \(G\) is a plane graph and that \(C\) is a cycle in \(G\) . Because \(C\) is a simple closed curve in the plane, each bridge of \(C\) in \(G\) is contained in one of the two regions \(\operatorname{Int}\left( C\right)\) or \(\operatorname{Ext}\left( C\right)\) . A bridge contained in \(\operatorname{Int}\left( C\right)\) is called an \textbf{inner bridge}, a bridge contained in \(\operatorname{Ext}\left( C\right)\) an \textbf{outer bridge}. In Figure 10.16, \({B}_{1}\) and \({B}_{2}\) are inner bridges, and \({B}_{3}\) and \({B}_{4}\) are outer bridges.
+
+\begin{tcolorbox}
+现探讨平面图中环的桥结构。设 \(G\) 为平面图， \(C\) 是 \(G\) 中的环。因 \(C\) 是平面上简单闭曲线， \(G\) 中 \(C\) 的每个桥必位于两个区域 \(\operatorname{Int}\left( C\right)\) 或 \(\operatorname{Ext}\left( C\right)\) 之一。位于 \(\operatorname{Int}\left( C\right)\) 的桥称为\textbf{内桥}，位于 \(\operatorname{Ext}\left( C\right)\) 的桥称为\textbf{外桥}。图10.16中， \({B}_{1}\) 与 \({B}_{2}\) 为内桥， \({B}_{3}\) 与 \({B}_{4}\) 为外桥。
+\end{tcolorbox}
+
+\begin{theorem}
+Inner (outer) bridges avoid one another.
+
+\begin{tcolorbox}
+定理10.26 内桥(外桥)彼此互不交叠。
+\end{tcolorbox}
+
+\end{theorem}
+Proof Let \(B\) and \({B}^{\prime }\) be inner bridges of a cycle \(C\) in a plane graph \(G\) . Suppose that they overlap. By Theorem 10.25, they are either skew or equivalent 3-bridges. In both cases, we obtain contradictions.
+
+\begin{tcolorbox}
+证明 设 \(B\) 与 \({B}^{\prime }\) 是平面图 \(G\) 中环 \(C\) 的内桥。假设二者交叠，根据定理10.25，它们要么斜交要么等价3桥。两种情形均导致矛盾。
+\end{tcolorbox}
+
+Case 1: \(B\) and \({B}^{\prime }\) are skew. By definition, there exist distinct vertices \(u,v\) in \(B\) and \({u}^{\prime },{v}^{\prime }\) in \({B}^{\prime }\) , appearing in the cyclic order \(u,{u}^{\prime },v,{v}^{\prime }\) on \(C\) . Let \({uPv}\) be a path in \(B\) and \({u}^{\prime }{P}^{\prime }{v}^{\prime }\) a path in \({B}^{\prime }\) , both internally disjoint from \(C\) . Consider the subgraph \(H \mathrel{\text{ := }} C \cup  P \cup  {P}^{\prime }\) of \(G\) (see Figure 10.17a). Because \(G\) is plane, so is \(H\) . Let \(K\) be the plane graph obtained from \(H\) by adding a vertex in \(\operatorname{ext}\left( C\right)\) and joining it to \(u,{u}^{\prime },v,{v}^{\prime }\) (see Figure 10.17b). Then \(K\) is a subdivision of \({K}_{5}\) . But this is impossible, \({K}_{5}\) being nonplanar.
+
+\begin{tcolorbox}
+情形1: \(B\) 与 \({B}^{\prime }\) 斜交。由定义，存在 \(B\) 中的相异顶点 \(u,v\) 和 \({B}^{\prime }\) 中的 \({u}^{\prime },{v}^{\prime }\) ，在 \(C\) 上呈现循环序 \(u,{u}^{\prime },v,{v}^{\prime }\) 。设 \({uPv}\) 为 \(B\) 内路径， \({u}^{\prime }{P}^{\prime }{v}^{\prime }\) 为 \({B}^{\prime }\) 内路径，两者内部均与 \(C\) 不相交。考虑 \(G\) 的子图 \(H \mathrel{\text{ := }} C \cup  P \cup  {P}^{\prime }\) (见图10.17a)。因 \(G\) 为平面图，故 \(H\) 亦然。在 \(H\) 基础上添加 \(\operatorname{ext}\left( C\right)\) 内顶点并连接 \(u,{u}^{\prime },v,{v}^{\prime }\) ，得到平面图 \(K\) (见图10.17b)。此时 \(K\) 是 \({K}_{5}\) 的细分，但 \({K}_{5}\) 不可平面化，故不成立。
+\end{tcolorbox}
+
+\begin{center}
+\includegraphics[width=0.8\textwidth]{images/bo_d31e24n7aajc738tfcjg_170_320_901_892_455_0.jpg}
+\end{center}
+\hspace*{3em} 
+
+Fig. 10.17. Proof of Theorem 10.26, Case 1: (a) the subgraph \(H\) ,(b) the subdivision \(K\) of \({K}_{5}\)
+
+\begin{tcolorbox}
+图10.17 定理10.26情形1证明:(a)子图 \(H\) ，(b) \({K}_{5}\) 的细分结构 \(K\)
+\end{tcolorbox}
+
+Case 2: \(B\) and \({B}^{\prime }\) are equivalent 3-bridges. Denote by \(S \mathrel{\text{ := }} \left\{  {{v}_{1},{v}_{2},{v}_{3}}\right\}\) their common set of vertices of attachment. By Exercise 9.2.3, there exists a(v, S)-fan \(F\) in \(B\) , for some internal vertex \(v\) of \(B\) ; likewise, there exists a \(\left( {{v}^{\prime },S}\right)\) -fan \({F}^{\prime }\) in \({B}^{\prime }\) , for some internal vertex \({v}^{\prime }\) of \({B}^{\prime }\) . Consider the subgraph \(H \mathrel{\text{ := }} F \cup  {F}^{\prime }\) of \(G\) . Because \(G\) is plane, so is \(H\) . Let \(K\) be the plane graph obtained from \(H\) by adding a vertex in \(\operatorname{ext}\left( C\right)\) and joining it to the three vertices of \(S\) . Then \(K\) is a subdivision of \({K}_{3,3}\) . But this is impossible, because \({K}_{3,3}\) is nonplanar (see Figure 10.18).
+
+\begin{tcolorbox}
+情形2: \(B\) 与 \({B}^{\prime }\) 是等价的三桥结构。记 \(S \mathrel{\text{ := }} \left\{  {{v}_{1},{v}_{2},{v}_{3}}\right\}\) 为它们共有的附着顶点集。根据习题9.2.3，在 \(B\) 中存在一个(v, S)-扇 \(F\) ，其中v是 \(B\) 的某个内部顶点 \(v\) ；同理，在 \({B}^{\prime }\) 中存在一个 \(\left( {{v}^{\prime },S}\right)\) -扇 \({F}^{\prime }\) ，其中 \({v}^{\prime }\) 是 \({B}^{\prime }\) 的某个内部顶点。考虑 \(G\) 的子图 \(H \mathrel{\text{ := }} F \cup  {F}^{\prime }\) 。由于 \(G\) 是平面图，故 \(H\) 也是平面图。令 \(K\) 为在 \(H\) 基础上添加 \(\operatorname{ext}\left( C\right)\) 内顶点并连接 \(S\) 三个顶点所得的平面图，则 \(K\) 是 \({K}_{3,3}\) 的细分。但这是不可能的，因为 \({K}_{3,3}\) 是非平面图(见图10.18)。
+\end{tcolorbox}
+
+We conclude that inner bridges avoid one another. Similarly, outer bridges avoid one another.
+
+\begin{tcolorbox}
+由此可证内桥互不交叠，同理外桥亦互不交叠。
+\end{tcolorbox}
+
+It is convenient to visualize the above theorem in terms of the bridge-overlap graph. Let \(G\) be a graph and let \(C\) be a cycle of \(G\) . The bridge-overlap graph of \(C\) is the graph whose vertex set is the set of all bridges of \(C\) in \(G\) , two bridges being adjacent if they overlap. Theorem 10.26 simply states that the bridge-overlap graph of any cycle of a plane graph is bipartite. Thus, a necessary condition for a graph to be planar is that the bridge-overlap graph of each of its cycles be bipartite. This condition also suffices to guarantee planarity (Exercise 10.5.7).
+
+\begin{tcolorbox}
+借助桥重叠图能直观理解上述定理。设 \(G\) 为图， \(C\) 是 \(G\) 中的圈。桥重叠图以 \(C\) 在 \(G\) 中的所有桥为顶点集，当两桥重叠时其对应顶点相邻。定理10.26表明:平面图中任意圈的桥重叠图都是二分的。因此图可平面的必要条件是每个圈的桥重叠图均为二分图。该条件同时构成可平面性的充分条件(习题10.5.7)。
+\end{tcolorbox}
+
+\begin{center}
+\includegraphics[width=0.8\textwidth]{images/bo_d31e24n7aajc738tfcjg_171_319_177_893_469_0.jpg}
+\end{center}
+\hspace*{3em} 
+
+Fig. 10.18. Proof of Theorem 10.26, Case 2: (a) the subgraph \(H\) ,(b) the subdivision \(K\) of \({K}_{3,3}\)
+
+\begin{tcolorbox}
+图10.18 定理10.26情形2的证明:(a)子图 \(H\) ，(b) \({K}_{3,3}\) 的细分图 \(K\)
+\end{tcolorbox}
+
+\section*{Unique Plane Embeddings唯一平面嵌入}
+
+
+Just as there is no unique way of representing graphs by diagrams, there is no unique way of embedding planar graphs in the plane. Apart from the positions of points representing vertices and the shapes of lines representing the edges, two different planar embeddings of the same planar graph may differ in the incidence relationships between their edge and face sets; they may even have different face-degree sequences, as in Figure 10.11. We say that two planar embeddings of a planar graph \(G\) are equivalent if their face boundaries (regarded as sets of edges) are identical. A planar graph for which any two planar embeddings are equivalent is said have an unique embedding in the plane. Using the theory of bridges developed above, we show that every simple 3-connected planar graph is uniquely embeddable in the plane; note that the graph of Figure 10.11 is not 3-connected. The notion of a nonseparating cycle plays a crucial role in this proof.
+
+\begin{tcolorbox}
+正如图表示不唯一，平面图的平面嵌入方式也不唯一。除顶点位置与边形状差异外，同一平面图的不同嵌入可能具有相异的边-面关联关系，甚至产生不同的面度序列(见图10.11)。若平面图 \(G\) 的两个嵌入面边界(视为边集)完全一致，则称其等价。所有嵌入均等价的平面图称为具有唯一平面嵌入。基于前述桥理论可证:每个简单3连通平面图都具有唯一平面嵌入(注意图10.11非3连通)。此证明中非分离圈概念至关重要。
+\end{tcolorbox}
+
+A cycle is nonseparating if it has no chords and at most one nontrivial bridge. Thus, in a loopless graph \(G\) which is not itself a cycle, a cycle \(C\) is nonseparating if and only if it is an induced subgraph of \(G\) and \(G - V\left( C\right)\) is connected. In the case of simple 3-connected plane graphs, Tutte (1963) proved that facial and nonseparating cycles are one and the same.
+
+\begin{tcolorbox}
+无弦且至多含一个非平凡桥的圈称为非分离圈。因此，在非环的非圈图中，圈 \(C\) 为非分离圈当且仅当它是 \(G\) 的诱导子图且 \(G - V\left( C\right)\) 连通。对于简单3连通平面图，Tutte(1963)证明了面圈与非分离圈等价。
+\end{tcolorbox}
+\begin{tcolorbox}[title=非分离圈（nonseparating cycle）,colback=white,colframe=black]
+\textbf{1) 基本术语}
+\begin{description}
+  \item[弦（chord）] 若圈 \(C\) 上的两个\emph{非相邻}顶点在 \(G\) 中由一条不属 \(C\) 的边相连，则该边称为 \(C\) 的弦。
+  \item[\(C\) 的桥（bridge of \(C\))] 固定圈 \(C\)，将 \(E(G)\setminus E(C)\) 的边按与 \(C\) 的连接方式分类，每一类在 \(G\) 中诱导的子图称为一座桥。
+  \item[平凡桥（trivial bridge）] 无内部顶点的桥（例如仅由一条端点在 \(C\) 上的边构成）。
+  \item[非平凡桥（nontrivial bridge）] 至少含有一个不在 \(C\) 上的内部顶点的桥。
+\end{description}
+
+\vspace{4pt}
+\textbf{2) 定义（按弦与桥刻画）}\\[2pt]
+称圈 \(C\) 为\textbf{非分离圈}，若 \(C\) \textbf{无弦}，且 \(C\) 的\textbf{非平凡桥至多有一个}。
+
+\vspace{4pt}
+\textbf{3) 等价表述（在无自环且 \(G\) 不是单个圈的情形）}\\[2pt]
+圈 \(C\) 为非分离圈 \(\iff\)
+\begin{itemize}
+  \item \(C\) 是 \(G\) 的\textbf{诱导子图}（这等价于“无弦”）；且
+  \item \(\,G - V(C)\) \textbf{连通}（这等价于“至多一个非平凡桥”）。
+\end{itemize}
+\end{tcolorbox}
+
+\begin{theorem}
+ A cycle in a simple 3-connected plane graph is a facial cycle if and only if it is nonseparating.
+
+\begin{tcolorbox}
+定理10.27 简单3连通平面图中的圈是面圈当且仅当其为非分离圈。
+\end{tcolorbox}
+\end{theorem}
+
+Proof Let \(G\) be a simple 3-connected plane graph and let \(C\) be a cycle of \(G\) . Suppose, first, that \(C\) is not a facial cycle of \(G\) . Then \(C\) has at least one inner bridge and at least one outer bridge. Because \(G\) is simple and connected, these bridges are not loops. Thus either they are both nontrivial or at least one of them is a chord. It follows that \(C\) is not a nonseparating cycle.
+
+\begin{tcolorbox}
+证明 设 \(G\) 是简单3连通平面图， \(C\) 为其圈。先设 \(C\) 不是 \(G\) 的面圈，则 \(C\) 至少有一个内桥和一个外桥。因 \(G\) 简单连通，这些桥非自环，故要么均为非平凡桥，要么至少存在一条弦。由此可知 \(C\) 不是非分离圈。
+\end{tcolorbox}
+
+Now suppose that \(C\) is a facial cycle of \(G\) . By Proposition 10.5, we may assume that \(C\) bounds the outer face of \(G\) , so all its bridges are inner bridges. By Theorem 10.26, these bridges avoid one another. If \(C\) had a chord \({xy}\) , the set \(\{ x,y\}\) would be a vertex cut separating the internal vertices of the two \({xy}\) -segments of \(C\) . Likewise, if \(C\) had two nontrivial bridges, the vertices of attachment of one of these bridges would all lie on a single \({xy}\) -segment of the other bridge, and \(\{ x,y\}\) would be a vertex cut of \(G\) separating the internal vertices of the two bridges. In either case, the 3-connectedness of \(G\) would be contradicted. Thus \(C\) is nonseparating.
+
+\begin{tcolorbox}
+现假设 \(C\) 是 \(G\) 的面部循环。根据命题10.5，可设 \(C\) 界定 \(G\) 的外表面，故其所有桥皆为内桥。由定理10.26可知，这些桥彼此互不重叠。若 \(C\) 存在弦 \({xy}\) ，则集合 \(\{ x,y\}\) 将成为分离 \(C\) 的两个 \({xy}\) 段内部顶点的顶点割。同理，若 \(C\) 有两个非平凡桥，其中一桥的附着顶点将全部位于另一桥的某个 \({xy}\) 段上，此时 \(\{ x,y\}\) 将成为 \(G\) 分离两桥内部顶点的顶点割。任一情形均与 \(G\) 的三连通性矛盾。因此 \(C\) 是非分离性的。
+\end{tcolorbox}
+
+A direct consequence of Theorem 10.27 is the following fundamental theorem, due to Whitney (1933).
+
+\begin{tcolorbox}
+定理10.27的直接推论是以下由Whitney(1933)提出的基本定理。
+\end{tcolorbox}
+
+\begin{theorem}
+Theorem 10.28 Every simple 3-connected planar graph has a unique planar embedding.
+
+\begin{tcolorbox}
+定理10.28 每个简单三连通平面图都具有唯一的平面嵌入。
+\end{tcolorbox}
+\end{theorem}
+
+Proof Let \(G\) be a simple 3-connected planar graph. By Theorem 10.27, the facial cycles in any planar embedding of \(G\) are precisely its nonseparating cycles. Because the latter are defined solely in terms of the abstract structure of the graph, they are the same for every planar embedding of \(G\) .
+
+\begin{tcolorbox}
+证明 设 \(G\) 为简单三连通平面图。根据定理10.27， \(G\) 在任何平面嵌入中的面部循环恰好是其非分离循环。由于后者仅依据图的抽象结构定义，它们在 \(G\) 的所有平面嵌入中均相同。
+\end{tcolorbox}
+
+The following corollary is immediate.
+
+\begin{tcolorbox}
+立即可得以下推论。
+\end{tcolorbox}
+
+\begin{corollary}
+Corollary 10.29 Every simple 3-connected planar graph has a unique dual graph.
+
+\begin{tcolorbox}
+推论10.29 每个简单三连通平面图都有唯一的对偶图。
+\end{tcolorbox}
+
+\end{corollary}
+\section*{Exercises}
+
+\begin{comment}
+
+
+
+\(\star  \mathbf{{10.4}.1}\) Let \({G}_{1}\) and \({G}_{2}\) be planar graphs whose intersection is isomorphic to \({K}_{2}\) . Show that \({G}_{1} \cup  {G}_{2}\) is planar.
+
+\begin{tcolorbox}
+\(\star  \mathbf{{10.4}.1}\) 设 \({G}_{1}\) 与 \({G}_{2}\) 为平面图，其交集同构于 \({K}_{2}\) 。证明 \({G}_{1} \cup  {G}_{2}\) 是平面图。
+\end{tcolorbox}
+
+10.4.2 Let \(H\) be a subgraph of a graph \(G\) . Consider the binary relation \(\sim\) on \(E\left( G\right)  \setminus  E\left( H\right)\) , where \({e}_{1} \sim  {e}_{2}\) if there exists a walk \(W\) in \(G\) such that:
+
+\begin{tcolorbox}
+10.4.2 设 \(H\) 为图 \(G\) 的子图。考虑 \(E\left( G\right)  \setminus  E\left( H\right)\) 上的二元关系 \(\sim\) ，其中 \({e}_{1} \sim  {e}_{2}\) 当且仅当存在 \(G\) 中的游走 \(W\) 满足:
+\end{tcolorbox}
+
+\(\vartriangleright\) the first and the last edges of \(W\) are \({e}_{1}\) and \({e}_{2}\) , respectively,
+
+\begin{tcolorbox}
+\(\vartriangleright\) 游走 \(W\) 的首边与末边分别为 \({e}_{1}\) 和 \({e}_{2}\)
+\end{tcolorbox}
+
+\(\vartriangleright  W\) is internally disjoint from \(H\) (that is, no internal vertex of \(W\) is a vertex of \(H)\) .
+
+\begin{tcolorbox}
+\(\vartriangleright  W\) 与 \(H\) 内部不相交(即 \(W\) 的内部顶点均非 \(H)\) 的顶点)
+\end{tcolorbox}
+
+Show that:
+
+\begin{tcolorbox}
+证明:
+\end{tcolorbox}
+
+a) the relation \(\sim\) is an equivalence relation on \(E\left( G\right)  \setminus  E\left( H\right)\) ,
+
+\begin{tcolorbox}
+a) 关系 \(\sim\) 是 \(E\left( G\right)  \setminus  E\left( H\right)\) 上的等价关系
+\end{tcolorbox}
+
+b) the subgraphs of \(G \setminus  E\left( H\right)\) induced by the equivalence classes under this equivalence relation are the bridges of \(H\) in \(G\) .
+
+\begin{tcolorbox}
+b) 在该等价关系下，由等价类诱导的 \(G \setminus  E\left( H\right)\) 子图即为 \(H\) 在 \(G\) 中的桥
+\end{tcolorbox}
+
+10.4.3 A 3-polytope is the convex hull of a set of points in \({\mathbb{R}}^{3}\) which do not lie on a common plane. Show that the polyhedral graph of such a polytope is simple, planar, and 3-connected.
+
+\begin{tcolorbox}
+10.4.3 三维多面体是空间中不共面点集的凸包。证明此类多面体的多面体图是简单、平面且三连通的。
+\end{tcolorbox}
+
+(Steinitz (1922) proved that, conversely, every simple 3-connected planar graph is the polyhedral graph of some 3-polytope.)
+
+\begin{tcolorbox}
+(Steinitz(1922)证明了其逆命题:每个简单三连通平面图都是某三维多面体的多面体图。)
+\end{tcolorbox}
+
+10.4.4 Show that any 3-connected cubic plane graph on \(n\) vertices, where \(n \geq  6\) , may be obtained from one on \(n - 2\) vertices by subdividing two edges in the boundary of a face and joining the resulting new vertices by an edge subdividing the face.
+
+\begin{tcolorbox}
+10.4.4 证明任何具有 \(n\) 个顶点的3连通立方平面图(其中 \(n \geq  6\) )均可通过以下操作获得:在某个面边界上细分两条边，并将生成的新顶点用一条边连接，从而细分该面。
+\end{tcolorbox}
+
+10.4.5 A rooting of a plane graph \(G\) is a triple(v, e, f), where \(v\) is a vertex, called the root vertex, \(e\) is an edge of \(G\) incident with \(v\) , called the root edge, and \(f\) is a face incident with \(e\) , called the root face.
+
+\begin{tcolorbox}
+10.4.5 平面图 \(G\) 的根是一个三元组(v, e, f)，其中 \(v\) 是称为根顶点的顶点， \(e\) 是与 \(v\) 关联的 \(G\) 的边(称为根边)， \(f\) 是与 \(e\) 关联的面(称为根面)。
+\end{tcolorbox}
+
+a) Show that the only automorphism of a simple 3-connected plane graph which fixes a given rooting is the identity automorphism.
+
+\begin{tcolorbox}
+a) 证明简单3连通平面图中唯一能保持给定根不变的自同构是恒等自同构。
+\end{tcolorbox}
+
+b) Let \(G\) be a simple 3-connected planar graph. Deduce from (a) that:
+
+\begin{tcolorbox}
+b) 设 \(G\) 为简单3连通平面图，由(a)可推出:
+\end{tcolorbox}
+
+i) \(\operatorname{aut}\left( G\right)\) divides \({4m}\) ,
+
+\begin{tcolorbox}
+i) \(\operatorname{aut}\left( G\right)\) 整除 \({4m}\)
+\end{tcolorbox}
+
+ii) \(\operatorname{aut}\left( G\right)  = {4m}\) if and only if \(G\) is one of the five platonic graphs.
+
+\begin{tcolorbox}
+ii) \(\operatorname{aut}\left( G\right)  = {4m}\) 当且仅当 \(G\) 为五种柏拉图图之一。
+\end{tcolorbox}
+
+(F. Harary and W.T. Tutte; L. Weinberg)
+
+\begin{tcolorbox}
+(F. 哈拉里与W.T. 塔特；L. 温伯格)
+\end{tcolorbox}
+\end{comment}
+\section{Kuratowski's Theorem【库拉托夫斯基定理】}
+
+
+
+\begin{theorem}{KURATOWSKI'S THEOREM}
+A graph is planar if and only if it contains no subdivision of either \({K}_{5}\) or \({K}_{3,3}\) .
+
+\begin{tcolorbox}
+当且仅当图不包含 \({K}_{5}\) 或 \({K}_{3,3}\) 的细分时，该图是可平面的。
+\end{tcolorbox}
+\end{theorem}
+A subdivision of \({K}_{5}\) or \({K}_{3,3}\) is consequently called a \textbf{Kuratowski subdivision.}
+
+\begin{tcolorbox}
+因此， \({K}_{5}\) 或 \({K}_{3,3}\) 的细分被称为库拉托夫斯基细分。
+\end{tcolorbox}
+
+
+
+\section*{Minors【子式】}
+
+A \textbf{minor} of a graph \(G\) is any graph obtainable from \(G\) by means of a sequence of vertex and edge deletions and edge contractions. Alternatively, consider a partition \(\left( {{V}_{0},{V}_{1},\ldots ,{V}_{k}}\right)\) of \(V\) such that \(G\left\lbrack  {V}_{i}\right\rbrack\) is connected, \(1 \leq  i \leq  k\) , and let \(H\) be the graph obtained from \(G\) by deleting \({V}_{0}\) and shrinking each induced subgraph \(G\left\lbrack  {V}_{i}\right\rbrack\) , \(1 \leq  i \leq  k\) , to a single vertex. Then any spanning subgraph \(F\) of \(H\) is a minor of \(G\) . For instance, \({K}_{5}\) is a minor of the Petersen graph because it can be obtained by contracting the five 'spoke' edges of the latter graph (see Figure 10.19).
+
+\begin{tcolorbox}
+图 \(G\) 的子式是指通过一系列顶点删除、边删除及边收缩操作从 \(G\) 得到的任何图。或者考虑 \(V\) 的划分 \(\left( {{V}_{0},{V}_{1},\ldots ,{V}_{k}}\right)\) ，其中 \(G\left\lbrack  {V}_{i}\right\rbrack\) 连通且 \(1 \leq  i \leq  k\) ，通过删除 \({V}_{0}\) 并将每个诱导子图 \(G\left\lbrack  {V}_{i}\right\rbrack\) ( \(1 \leq  i \leq  k\) )收缩为单个顶点得到图 \(H\) ，则 \(H\) 的任何生成子图 \(F\) 都是 \(G\) 的子式。例如， \({K}_{5}\) 是彼得森图的子式，因其可通过收缩后者五条"辐条"边得到(见图10.19)。
+\end{tcolorbox}
+
+\begin{center}
+\includegraphics[width=0.7\textwidth]{images/bo_d31e24n7aajc738tfcjg_174_382_175_769_300_0.jpg}
+\end{center}
+\hspace*{3em} 
+
+Fig. 10.19. Contracting the Petersen graph to \({K}_{5}\)
+
+\begin{tcolorbox}
+图10.19. 将彼得森图收缩为 \({K}_{5}\)
+\end{tcolorbox}
+
+If \(F\) is a minor of \(G\) , we write \(F \preccurlyeq  G\) . By an \(F\) -minor of \(G\) , where \(F\) is an arbitrary graph, we mean a minor of \(G\) which is isomorphic to \(F\) . It is important to point out that any graph which contains an \(F\) -subdivision also has an \(F\) -minor: to obtain \(F\) as a minor, one simply deletes the vertices and edges not in the subdivision, and then contracts each subdivided edge to a single edge. For example, because the Petersen graph contains a \({K}_{3,3}\) -subdivision (Exercise 10.1.3), it also has a \({K}_{3,3}\) -minor. Conversely, provided that \(F\) is a graph of maximum degree three or less, any graph which has an \(F\) -minor also contains an \(F\) -subdivision (Exercise 10.5.3a).
+
+\begin{tcolorbox}
+若 \(F\) 是 \(G\) 的子式(minor)，我们记作 \(F \preccurlyeq  G\) 。对于 \(G\) 的子式(其中 \(F\) 为任意图)，指的是与 \(F\) 同构的 \(G\) 子式。需要特别指出的是，任何包含 \(F\) 细分(subdivision)的图也必然存在 \(F\) 子式:只需删除不在细分中的顶点和边，再将每条细分的边收缩为单边即可得到 \(F\) 子式。例如，由于Petersen图包含 \({K}_{3,3}\) 细分(习题10.1.3)，它必然存在 \({K}_{3,3}\) 子式。反之，当 \(F\) 是最大度不超过三的图时，任何具有 \(F\) 子式的图也必然包含 \(F\) 细分(习题10.5.3a)。
+\end{tcolorbox}
+
+\section*{WAGNER'S THEOREM}
+
+\begin{tcolorbox}
+\section*{瓦格纳定理}
+\end{tcolorbox}
+
+As observed in Section 10.2, the deletion or contraction of an edge in a planar graph results again in a planar graph. Thus we have:
+
+\begin{tcolorbox}
+如10.2节所述，在平面图中删除或收缩边仍会得到平面图。因此可得:
+\end{tcolorbox}
+
+Proposition 10.31 Minors of planar graphs are planar.
+
+\begin{tcolorbox}
+命题10.31 平面图的子式仍是平面图。
+\end{tcolorbox}
+
+A minor which is isomorphic to \({K}_{5}\) or \({K}_{3,3}\) is called a Kuratowski minor. Because \({K}_{5}\) and \({K}_{3,3}\) are nonplanar, Proposition 10.31 implies that any graph which has a Kuratowski minor is nonplanar. Wagner (1937) proved that the converse is true.
+
+\begin{tcolorbox}
+与 \({K}_{5}\) 或 \({K}_{3,3}\) 同构的子式称为Kuratowski子式。由于 \({K}_{5}\) 和 \({K}_{3,3}\) 都是非平面图，命题10.31表明任何具有Kuratowski子式的图都是非平面图。瓦格纳(1937)证明了其逆命题也成立。
+\end{tcolorbox}
+
+\section*{Theorem 10.32 WAGNER's THEOREM}
+
+\begin{tcolorbox}
+\section*{定理10.32 瓦格纳定理}
+\end{tcolorbox}
+
+A graph is planar if and only if it has no Kuratowski minor.
+
+\begin{tcolorbox}
+当且仅当图不含Kuratowski子式时，该图是平面图。
+\end{tcolorbox}
+
+We remarked above that a graph which contains an \(F\) -subdivision also has an \(F\) -minor. Thus Kuratowski’s Theorem implies Wagner’s Theorem. On the other hand, because \({K}_{3,3}\) has maximum degree three, any graph which has a \({K}_{3,3}\) -minor contains a \({K}_{3,3}\) -subdivision (Exercise 10.5.3a). Furthermore, any graph which has a \({K}_{5}\) -minor necessarily contains a Kuratowski subdivision (Exercise 10.5.3b). Thus Wagner's Theorem implies Kuratowski's Theorem, and the two are therefore equivalent.
+
+\begin{tcolorbox}
+前文已说明，包含 \(F\) 细分的图必然存在 \(F\) 子式。因此Kuratowski定理可推出瓦格纳定理。另一方面，由于 \({K}_{3,3}\) 的最大度为三，任何具有 \({K}_{3,3}\) 子式的图必然包含 \({K}_{3,3}\) 细分(习题10.5.3a)。此外，任何具有 \({K}_{5}\) 子式的图必然包含Kuratowski细分(习题10.5.3b)。因此瓦格纳定理也可推出Kuratowski定理，两者等价。
+\end{tcolorbox}
+
+It turns out to be slightly more convenient to prove Wagner's variant of Kura-towski's Theorem. Before doing so, we need to establish two simple lemmas.
+
+\begin{tcolorbox}
+证明Kuratowski定理的瓦格纳变体会更为简便。在此之前，需要建立两个简单引理。
+\end{tcolorbox}
+
+Lemma 10.33 Let \(G\) be a graph with a 2-vertex cut \(\{ x,y\}\) . Then each marked \(\{ x,y\}\) -component of \(G\) is isomorphic to a minor of \(G\) .
+
+\begin{tcolorbox}
+引理10.33 设 \(G\) 是具有二顶点割 \(\{ x,y\}\) 的图，则 \(G\) 的每个标记 \(\{ x,y\}\) 分量都同构于 \(G\) 的某个子式。
+\end{tcolorbox}
+
+Proof Let \(H\) be an \(\{ x,y\}\) -component of \(G\) , with marker edge \(e\) , and let \({xPy}\) be a path in another \(\{ x,y\}\) -component of \(G\) . Then \(H \cup  P\) is a subgraph of \(G\) . But \(H \cup  P\) is isomorphic to a subdivision of \(G + e\) , so \(G + e\) is isomorphic to a minor of \(G\) .
+
+\begin{tcolorbox}
+证明 设 \(H\) 是 \(G\) 的 \(\{ x,y\}\) 分量，标记边为 \(e\) ，令 \({xPy}\) 为 \(G\) 另一 \(\{ x,y\}\) 分量中的路径。则 \(H \cup  P\) 是 \(G\) 的子图。由于 \(H \cup  P\) 同构于 \(G + e\) 的细分，故 \(G + e\) 同构于 \(G\) 的子式。
+\end{tcolorbox}
+
+Lemma 10.34 Let \(G\) be a graph with a 2-vertex cut \(\{ x,y\}\) . Then \(G\) is planar if and only if each of its marked \(\{ x,y\}\) -components is planar.
+
+\begin{tcolorbox}
+引理10.34 设 \(G\) 是具有二顶点割 \(\{ x,y\}\) 的图，则 \(G\) 是平面图当且仅当其所有标记 \(\{ x,y\}\) 分量都是平面图。
+\end{tcolorbox}
+
+Proof Suppose, first, that \(G\) is planar. By Lemma 10.33, each marked \(\{ x,y\}\) - component of \(G\) is isomorphic to a minor of \(G\) , hence is planar by Proposition 10.31.
+
+\begin{tcolorbox}
+证明 先设 \(G\) 是平面图。根据引理10.33，每个标记 \(\{ x,y\}\) 分量都同构于 \(G\) 的子式，故由命题10.31可知它们都是平面图。
+\end{tcolorbox}
+
+Conversely, suppose that \(G\) has \(k\) marked \(\{ x,y\}\) -components each of which is planar. Let \(e\) denote their common marker edge. Applying Exercise 10.4.1 and induction on \(k\) , it follows that \(G + e\) is planar, hence so is \(G\) .
+
+\begin{tcolorbox}
+反之，设 \(G\) 有 \(k\) 个标记 \(\{ x,y\}\) 分量且均为平面图。用 \(e\) 表示它们的公共标记边。根据习题10.4.1并对 \(k\) 进行归纳，可知 \(G + e\) 是平面图，因此 \(G\) 也是平面图。
+\end{tcolorbox}
+
+In view of Lemmas 10.33 and 10.34, it suffices to prove Wagner's Theorem for 3- connected graphs. It remains, therefore, to show that every 3-connected nonplanar graph has either a \({K}_{5}\) -minor or a \({K}_{3,3}\) -minor. We present an elegant proof of this statement. It is due to Thomassen (1981), and is based on his Theorem 9.10.
+
+\begin{tcolorbox}
+鉴于引理10.33和10.34，只需证明3连通图上的瓦格纳定理(Wagner's Theorem)。因此，还需证明每个3连通非平面图要么包含 \({K}_{5}\) 式子式，要么包含 \({K}_{3,3}\) 式子式。我们将给出这个命题的优雅证明，该方法由托马森(Thomassen, 1981)基于其定理9.10提出。
+\end{tcolorbox}
+
+Theorem 10.35 Every 3-connected nonplanar graph has a Kuratowski minor.
+
+\begin{tcolorbox}
+定理10.35 每个3连通非平面图都含有库拉托夫斯基子式(Kuratowski minor)。
+\end{tcolorbox}
+
+Proof Let \(G\) be a 3-connected nonplanar graph. We may assume that \(G\) is simple. Because all graphs on four or fewer vertices are planar, we have \(n \geq  5\) . We proceed by induction on \(n\) . By Theorem 9.10, \(G\) contains an edge \(e = {xy}\) such that \(H \mathrel{\text{ := }}\)  \(G/e\) is 3-connected. If \(H\) is nonplanar, it has a Kuratowski minor, by induction. Since every minor of \(H\) is also a minor of \(G\) , we deduce that \(G\) too has a Kuratowski minor. So we may assume that \(H\) is planar.
+
+\begin{tcolorbox}
+证明 设 \(G\) 为3连通非平面图。可假定 \(G\) 是简单图。由于所有不超过四个顶点的图都是平面图，故 \(n \geq  5\) 。我们对 \(n\) 进行归纳证明。根据定理9.10， \(G\) 包含某条边 \(e = {xy}\) 使得 \(H \mathrel{\text{ := }}\)  \(G/e\) 保持3连通性。若 \(H\) 为非平面图，由归纳法可知其含有库拉托夫斯基子式。由于 \(H\) 的每个子式也是 \(G\) 的子式，故 \(G\) 同样含有库拉托夫斯基子式。因此可设 \(H\) 为平面图。
+\end{tcolorbox}
+
+Consider a plane embedding \(\widetilde{H}\) of \(H\) . Denote by \(z\) the vertex of \(H\) formed by contracting \(e\) . Because \(H\) is loopless and 3-connected, by Corollary 10.8 the neighbours of \(z\) lie on a cycle \(C\) , the boundary of some face \(f\) of \(\widetilde{H} - z\) . Denote by \({B}_{x}\) and \({B}_{y}\) , respectively, the bridges of \(C\) in \(G \setminus  e\) that contain the vertices \(x\) and \(y\) .
+
+\begin{tcolorbox}
+考虑 \(H\) 的平面嵌入 \(\widetilde{H}\) 。用 \(z\) 表示通过收缩 \(e\) 形成的顶点。由于 \(H\) 无环且3连通，根据推论10.8， \(z\) 的邻点位于某个面 \(f\) 的边界环 \(C\) 上。分别用 \({B}_{x}\) 和 \({B}_{y}\) 表示 \(G \setminus  e\) 中包含顶点 \(x\) 和 \(y\) 的 \(C\) 桥。
+\end{tcolorbox}
+
+Suppose, first, that \({B}_{x}\) and \({B}_{y}\) avoid each other. In this case, \({B}_{x}\) and \({B}_{y}\) can be embedded in the face \(f\) of \(\widetilde{H} - z\) in such a way that the vertices \(x\) and \(y\) belong to the same face of the resulting plane graph \(\left( {\widetilde{H} - z}\right)  \cup  {\widetilde{B}}_{x} \cup  {\widetilde{B}}_{y}\) (see Figure 10.20). The edge \({xy}\) can now be drawn in that face so as to obtain a planar embedding of \(G\) itself, contradicting the hypothesis that \(G\) is nonplanar.
+
+\begin{tcolorbox}
+首先假设 \({B}_{x}\) 与 \({B}_{y}\) 互不干扰。此时可将 \({B}_{x}\) 和 \({B}_{y}\) 嵌入 \(\widetilde{H} - z\) 的面 \(f\) 中，使得顶点 \(x\) 和 \(y\) 属于最终平面图 \(\left( {\widetilde{H} - z}\right)  \cup  {\widetilde{B}}_{x} \cup  {\widetilde{B}}_{y}\) 的同一面(见图10.20)。在该面中添加边 \({xy}\) 即可得到 \(G\) 的平面嵌入，这与 \(G\) 的非平面性假设矛盾。
+\end{tcolorbox}
+
+It follows that \({B}_{x}\) and \({B}_{y}\) do not avoid each other, that is, they overlap. By Theorem 10.25, they are therefore either skew or else equivalent 3-bridges. In the former case, \(G\) has a \({K}_{3,3}\) -minor; in the latter case, \(G\) has a \({K}_{5}\) -minor (see Figure 10.21).
+
+\begin{tcolorbox}
+由此可知 \({B}_{x}\) 与 \({B}_{y}\) 必然相互干扰，即存在重叠。根据定理10.25，它们要么是斜交桥，要么是等价3桥。前者情况下 \(G\) 具有 \({K}_{3,3}\) 式子式；后者情况下 \(G\) 具有 \({K}_{5}\) 式子式(见图10.21)。
+\end{tcolorbox}
+
+We note that the same proof serves to show that every simple 3-connected planar graph admits a convex embedding, that is, a planar embedding all of whose faces are bounded by convex polygons. All that is needed is a bit more care in placing the bridges \({B}_{x}\) and \({B}_{y}\) , and the edge \(e = {xy}\) , in the face \(f\) (Exercise 10.5.5).
+
+\begin{tcolorbox}
+值得注意的是，该证明同样适用于说明每个简单3连通平面图都允许凸嵌入——即所有面都由凸多边形界定的平面嵌入。只需在将桥 \({B}_{x}\) 、 \({B}_{y}\) 及边 \(e = {xy}\) 置于面 \(f\) 时稍加注意即可(练习10.5.5)。
+\end{tcolorbox}
+
+\begin{center}
+\includegraphics[width=0.8\textwidth]{images/bo_d31e24n7aajc738tfcjg_176_287_177_960_396_0.jpg}
+\end{center}
+\hspace*{3em} 
+
+Fig. 10.20. A planar embedding of \(G\left( {B}_{x}\right.\) and \({B}_{y}\) avoid each other)
+
+\begin{tcolorbox}
+图10.20 \(G\left( {B}_{x}\right.\) 与 \({B}_{y}\) 互不干扰时的平面嵌入
+\end{tcolorbox}
+
+\begin{center}
+\includegraphics[width=0.8\textwidth]{images/bo_d31e24n7aajc738tfcjg_176_316_686_903_463_0.jpg}
+\end{center}
+\hspace*{3em} 
+
+Fig. 10.21. (a) A \({K}_{3,3}\) -minor \(\left( {B}_{x}\right.\) and \({B}_{y}\) skew),(b) a \({K}_{5}\) -minor \(\left( {B}_{x}\right.\) and \({B}_{y}\) equivalent 3-bridges)
+
+\begin{tcolorbox}
+图10.21 (a)一个 \({K}_{3,3}\) 次 \(\left( {B}_{x}\right.\) 与 \({B}_{y}\) 斜交结构，(b)一个 \({K}_{5}\) 次 \(\left( {B}_{x}\right.\) 与 \({B}_{y}\) 等效三桥结构
+\end{tcolorbox}
+
+There are several other interesting characterizations of planar graphs, all of which can be deduced from Kuratowski's Theorem (see Exercises 10.5.7, 10.5.8, and 10.5.9).
+
+\begin{tcolorbox}
+平面图还有若干其他有趣的特征性质，均可由库拉托夫斯基定理推导得出(参见习题10.5.7、10.5.8和10.5.9)。
+\end{tcolorbox}
+
+\section*{RECOGNIZING PLANAR GRAPHS}
+
+\begin{tcolorbox}
+\section*{平面图判定}
+\end{tcolorbox}
+
+There are many practical situations in which it is important to decide whether a given graph is planar, and if so, to find a planar embedding of the graph. In the layout of printed circuits, for example, one is interested in knowing if a particular electrical network is planar.
+
+\begin{tcolorbox}
+在实际应用中，经常需要判断给定图是否为平面图，若是则需找出其平面嵌入方式。例如在印刷电路布局中，确定特定电网是否为平面图就至关重要。
+\end{tcolorbox}
+
+It is easy to deduce from Lemma 10.34 that a graph is planar if and only if each of its 3-connected components is planar. Thus the problem of deciding whether a given graph is planar can be solved by considering each 3-connected component separately. The proof of Wagner's Theorem presented above can be transformed without difficulty into a polynomial-time algorithm for determining whether a given 3-connected graph is planar. The idea is as follows.
+
+\begin{tcolorbox}
+由引理10.34易证，当且仅当图的每个3连通分量都是平面图时，该图才是平面图。因此可通过分别检验各3连通分量来解决平面图判定问题。上述瓦格纳定理的证明可转化为多项式时间算法，用于判定给定3连通图是否为平面图，其原理如下。
+\end{tcolorbox}
+
+First, the input graph is contracted, one edge at a time, to a complete graph on four vertices (perhaps with loops and multiple edges) in such a way that all intermediate graphs are 3-connected. This contraction phase can be executed in polynomial time by proceeding as indicated in the proof of Theorem 9.10. The resulting four-vertex graph is then embedded in the plane. The contracted edges are now expanded one by one (in reverse order). At each stage of this expansion phase, one of two eventualities may arise: either the edge can be expanded while preserving planarity, and the algorithm proceeds to the next contracted edge, or else two bridges are found which overlap, yielding a Kuratowski minor. In the second eventuality, the algorithm outputs one of these nonplanar minors, thereby certifying that the input graph is nonplanar. If, on the other hand, all contracted edges are expanded without encountering overlapping bridges, the algorithm outputs a planar embedding of \(G\) .
+
+\begin{tcolorbox}
+首先，通过逐边收缩将输入图转化为四顶点完全图(可能含自环与重边)，并确保所有中间图保持3连通性。此收缩阶段可参照定理9.10证明方法在多项式时间内完成。随后将所得四顶点图嵌入平面，再按逆序逐边扩展。在扩展阶段的每个步骤中，可能出现两种情况:要么该边扩展后仍保持平面性，算法继续处理下一条收缩边；要么发现两座重叠的桥，从而得到库拉托夫斯基子式。后者情况下，算法输出这些非平面子式之一，作为输入图非平面的证明。若所有收缩边均能无重叠地扩展完成，则算法输出 \(G\) 的平面嵌入。
+\end{tcolorbox}
+
+Algorithm 10.36 PLANARITY RECOGNITION AND EMBEDDING
+
+\begin{tcolorbox}
+算法10.36 平面性判定与嵌入
+\end{tcolorbox}
+
+INPUT: a 3-connected graph \(G\) on four or more vertices
+
+\begin{tcolorbox}
+输入:具有四个及以上顶点的3连通图 \(G\)
+\end{tcolorbox}
+
+OUTPUT: a Kuratowski minor of \(G\) or a planar embedding of \(G\)
+
+\begin{tcolorbox}
+输出: \(G\) 的库拉托夫斯基子式或 \(G\) 的平面嵌入
+\end{tcolorbox}
+
+set \(i \mathrel{\text{ := }} 0\) and \({G}_{0} \mathrel{\text{ := }} G\)
+
+\begin{tcolorbox}
+设定 \(i \mathrel{\text{ := }} 0\) 与 \({G}_{0} \mathrel{\text{ := }} G\)
+\end{tcolorbox}
+
+CONTRACTION PHASE:
+
+\begin{tcolorbox}
+收缩阶段:
+\end{tcolorbox}
+
+while \(i < n - 4\) do
+
+\begin{tcolorbox}
+当 \(i < n - 4\) 时循环
+\end{tcolorbox}
+
+find a link \({e}_{i} \mathrel{\text{ := }} {x}_{i}{y}_{i}\) of \({G}_{i}\) such that \({G}_{i}/{e}_{i}\) is 3-connected
+
+\begin{tcolorbox}
+寻找 \({G}_{i}\) 的链 \({e}_{i} \mathrel{\text{ := }} {x}_{i}{y}_{i}\) 使得 \({G}_{i}/{e}_{i}\) 保持3连通性
+\end{tcolorbox}
+
+set \({G}_{i + 1} \mathrel{\text{ := }} {G}_{i}/{e}_{i}\)
+
+\begin{tcolorbox}
+设定 \({G}_{i + 1} \mathrel{\text{ := }} {G}_{i}/{e}_{i}\)
+\end{tcolorbox}
+
+replace i by \(i + 1\)
+
+\begin{tcolorbox}
+将i替换为 \(i + 1\)
+\end{tcolorbox}
+
+end while
+
+\begin{tcolorbox}
+结束循环
+\end{tcolorbox}
+
+EXPANSION PHASE:
+
+\begin{tcolorbox}
+扩展阶段:
+\end{tcolorbox}
+
+find a planar embedding \({\widetilde{G}}_{n - 4}\) of the four-vertex graph \({G}_{n - 4}\)
+
+\begin{tcolorbox}
+找到四顶点图 \({G}_{n - 4}\) 的平面嵌入 \({\widetilde{G}}_{n - 4}\)
+\end{tcolorbox}
+
+set \(i \mathrel{\text{ := }} n - 4\)
+
+\begin{tcolorbox}
+设置 \(i \mathrel{\text{ := }} n - 4\)
+\end{tcolorbox}
+
+while \(i > 0\) do
+
+\begin{tcolorbox}
+当 \(i > 0\) 时执行
+\end{tcolorbox}
+
+: let \({C}_{i}\) be the facial cycle of \({\widetilde{G}}_{i} - {z}_{i}\) that includes all the neighbours of \({z}_{i}\) in \({\widetilde{G}}_{i}\) , where \({z}_{i}\) denotes the vertex of \({\widetilde{G}}_{i}\) resulting from the contraction of the edge \({e}_{i - 1}\) of \({G}_{i - 1}\)
+
+\begin{tcolorbox}
+:令 \({C}_{i}\) 为 \({\widetilde{G}}_{i} - {z}_{i}\) 的面周界环，该环包含 \({\widetilde{G}}_{i}\) 中 \({z}_{i}\) 的所有邻接顶点，其中 \({z}_{i}\) 表示由 \({G}_{i - 1}\) 的边 \({e}_{i - 1}\) 收缩形成的 \({\widetilde{G}}_{i}\) 顶点
+\end{tcolorbox}
+
+: let \({B}_{i}\) and \({B}_{i}^{\prime }\) , respectively, denote the bridges of \({C}_{i}\) containing the vertices \({x}_{i - 1}\) and \({y}_{i - 1}\) in the graph obtained from \({G}_{i - 1}\) by deleting \({e}_{i - 1}\) and all other edges linking \({x}_{i - 1}\) and \({y}_{i - 1}\)
+
+\begin{tcolorbox}
+:令 \({B}_{i}\) 和 \({B}_{i}^{\prime }\) 分别表示在 \({G}_{i - 1}\) 删除 \({e}_{i - 1}\) 及所有连接 \({x}_{i - 1}\) 与 \({y}_{i - 1}\) 的边后所得图中，包含顶点 \({x}_{i - 1}\) 和 \({y}_{i - 1}\) 的 \({C}_{i}\) 桥
+\end{tcolorbox}
+
+if \({B}_{i}\) and \({B}_{i}^{\prime }\) are skew then
+
+\begin{tcolorbox}
+若 \({B}_{i}\) 与 \({B}_{i}^{\prime }\) 为斜交桥则
+\end{tcolorbox}
+
+find a \({K}_{3,3}\) -minor \(K\) of \({G}_{i - 1}\)
+
+\begin{tcolorbox}
+找出 \({G}_{i - 1}\) 的 \({K}_{3,3}\) 子式 \(K\)
+\end{tcolorbox}
+
+return \(K\)
+
+\begin{tcolorbox}
+返回 \(K\)
+\end{tcolorbox}
+
+end if
+
+\begin{tcolorbox}
+结束条件
+\end{tcolorbox}
+
+if \({B}_{i}\) and \({B}_{i}^{\prime }\) are equivalent 3-bridges then
+
+\begin{tcolorbox}
+若 \({B}_{i}\) 与 \({B}_{i}^{\prime }\) 为等价3桥则
+\end{tcolorbox}
+
+find a \({K}_{5}\) -minor \(K\) of \({G}_{i - 1}\)
+
+\begin{tcolorbox}
+找出 \({G}_{i - 1}\) 的 \({K}_{5}\) 子式 \(K\)
+\end{tcolorbox}
+
+return \(K\)
+
+\begin{tcolorbox}
+返回 \(K\)
+\end{tcolorbox}
+
+end if
+
+\begin{tcolorbox}
+结束条件
+\end{tcolorbox}
+
+if \({B}_{i}\) and \({B}_{i}^{\prime }\) avoid each other then
+
+\begin{tcolorbox}
+若 \({B}_{i}\) 与 \({B}_{i}^{\prime }\) 互相规避则
+\end{tcolorbox}
+
+
+
+21: extend the planar embedding \({\widetilde{G}}_{i}\) of \({G}_{i}\) to a planar embedding \({\widetilde{G}}_{i - 1}\) of
+
+\hspace*{2em} \({G}_{i - 1}\)
+
+\hspace*{2em} replace i by \(i - 1\)
+
+23: end if
+
+24: end while
+
+\hspace*{1em} return \({\widetilde{G}}_{0}\)
+
+
+
+Each step in the contraction phase and each step in the expansion phase can be executed in polynomial time. It follows that the problem of deciding whether a graph is planar belongs to \(\mathcal{P}\) . There is, in fact, a linear-time planarity recognition algorithm, due to Hopcroft and Tarjan (1974). There also exist efficient planarity algorithms based on the characterization of planarity in terms of the bridge-overlap graph given in Exercise 10.5.7; for details, see Bondy and Murty (1976).
+
+\begin{tcolorbox}
+收缩阶段与扩展阶段的每个步骤都可在多项式时间内完成。由此可证，判定图平面性的问题属于 \(\mathcal{P}\) 类。事实上，Hopcroft和Tarjan(1974)提出了线性时间的平面性判定算法。基于练习10.5.7中桥重叠图对平面性的表征，还存在其他高效平面性算法；详见Bondy与Murty(1976)的论述。
+\end{tcolorbox}
+
+\section*{Exercises}
+
+\begin{comment}
+    
+
+
+10.5.1 Show that a simple graph has a \({K}_{3}\) -minor if and only if it contains a cycle.
+
+\begin{tcolorbox}
+10.5.1 证明简单图具有 \({K}_{3}\) 子式当且仅当该图包含环。
+\end{tcolorbox}
+
+10.5.2 Show that the \(\left( {3 \times  3}\right)\) -grid has a \({K}_{4}\) -minor.
+
+\begin{tcolorbox}
+10.5.2 证明 \(\left( {3 \times  3}\right)\) 网格图具有 \({K}_{4}\) 子式。
+\end{tcolorbox}
+
+\(\star  {10.5.3}\)
+
+a) Let \(F\) be a graph with maximum degree at most three. Show that a graph has an \(F\) -minor if and only if it contains an \(F\) -subdivision.
+
+\begin{tcolorbox}
+a) 设 \(F\) 是最大度数不超过三的图。证明图G具有 \(F\) 子式当且仅当它包含 \(F\) 细分。
+\end{tcolorbox}
+
+b) Show that any graph which has a \({K}_{5}\) -minor contains a Kuratowski subdivision.
+
+\begin{tcolorbox}
+b) 证明任何具有 \({K}_{5}\) 子式的图都包含库拉托夫斯基细分。
+\end{tcolorbox}
+
+10.5.4 Consider the two 3-connected graphs shown in Figure 10.22. In each case, the contraction of the edge 12 results in a graph that is 3-connected and planar. Obtain a planar embedding of this resulting graph, and apply the Planarity Recognition and Embedding Algorithm (10.36) to either obtain a planar embedding of the given graph or else find a Kuratowski minor of the graph.
+
+\begin{tcolorbox}
+10.5.4 考虑图10.22所示的两个3连通图。每种情况下，收缩边12都会得到一个3连通且可平面的图。获取结果图的平面嵌入，并应用可平面性判定与嵌入算法(10.36)，要么得到原图的平面嵌入，要么找出该图的库拉托夫斯基子式。
+\end{tcolorbox}
+
+\begin{center}
+\includegraphics[width=0.3\textwidth]{images/bo_d31e24n7aajc738tfcjg_178_571_1533_393_50_0.jpg}
+\end{center}
+\hspace*{3em} 
+
+10.5.5 Prove that every simple 3-connected planar graph admits a convex planar embedding.
+
+\begin{tcolorbox}
+10.5.5 证明每个简单的3连通平面图都允许存在凸平面嵌入。
+\end{tcolorbox}
+
+10.5.6 Let \(G\) be a simple graph. A straight-line embedding of \(G\) is an embedding of \(G\) in the plane in which each edge is a straight-line segment. The rectilinear crossing number of \(G\) , denoted by \(\overline{\operatorname{cr}}\left( G\right)\) is the minimum number of crossings in a straight-line embedding of \(G\) .
+
+\begin{tcolorbox}
+10.5.6 设 \(G\) 为简单图。直线嵌入是指将 \(G\) 嵌入平面时每条边都是直线段。 \(G\) 的直线交叉数记作 \(\overline{\operatorname{cr}}\left( G\right)\) ，是 \(G\) 所有直线嵌入中交叉次数的最小值。
+\end{tcolorbox}
+
+a) Show that:
+
+\begin{tcolorbox}
+a) 证明:
+\end{tcolorbox}
+
+i) \(\operatorname{cr}\left( G\right)  \leq  \overline{\operatorname{cr}}\left( G\right)\) ,
+
+ii) if \(\operatorname{cr}\left( G\right)  = 1\) , then \(\bar{\operatorname{cr}}\left( G\right)  = 1\) .
+
+\begin{tcolorbox}
+ii) 若 \(\operatorname{cr}\left( G\right)  = 1\) ，则 \(\bar{\operatorname{cr}}\left( G\right)  = 1\) 。
+\end{tcolorbox}
+
+\begin{center}
+\includegraphics[width=0.8\textwidth]{images/bo_d31e24n7aajc738tfcjg_179_316_164_911_474_0.jpg}
+\end{center}
+\hspace*{3em} 
+
+Fig. 10.22. Apply Algorithm 10.36 to these graphs (Exercise 10.5.4)
+
+\begin{tcolorbox}
+图10.22. 对这两个图应用算法10.36(习题10.5.4)
+\end{tcolorbox}
+
+(Bienstock and Dean (1993) have shown that \(\operatorname{cr}\left( G\right)  = \overline{\operatorname{cr}}\left( G\right)\) if \(G\) is simple and \(\operatorname{cr}\left( G\right)  \leq  3\) . They have also given examples of graphs \(G\) with \(\operatorname{cr}\left( G\right)  = 4 <\)  \(\bar{\operatorname{cr}}\left( G\right)\) .)
+
+\begin{tcolorbox}
+(Bienstock和Dean(1993)已证明:当 \(G\) 是简单图且 \(\operatorname{cr}\left( G\right)  \leq  3\) 时， \(\operatorname{cr}\left( G\right)  = \overline{\operatorname{cr}}\left( G\right)\) 。他们还给出了满足 \(\operatorname{cr}\left( G\right)  = 4 <\)  \(\bar{\operatorname{cr}}\left( G\right)\) 的图例。)
+\end{tcolorbox}
+
+b) Show that \(\overline{\operatorname{cr}}\left( {K}_{m,n}\right)  \leq  \lfloor m/2\rfloor \lfloor \left( {m - 1}\right) /2\rfloor \lfloor n/2\rfloor \lfloor \left( {n - 1}\right) /2\rfloor\) .
+
+\begin{tcolorbox}
+b) 证明 \(\overline{\operatorname{cr}}\left( {K}_{m,n}\right)  \leq  \lfloor m/2\rfloor \lfloor \left( {m - 1}\right) /2\rfloor \lfloor n/2\rfloor \lfloor \left( {n - 1}\right) /2\rfloor\) 。
+\end{tcolorbox}
+
+(It was conjectured by P. Turán that this bound is best possible.)
+
+\begin{tcolorbox}
+(P. Turán曾猜想这个界是最优的。)
+\end{tcolorbox}
+
+10.5.7 Using Kuratowski's Theorem (10.30), show that a graph is planar if and only if the bridge-overlap graph of each cycle is bipartite. (W.T. TUTTE)
+
+\begin{tcolorbox}
+10.5.7 利用库拉托夫斯基定理(10.30)，证明图是可平面的当且仅当每个环的桥重叠图都是二部图。(W.T. TUTTE)
+\end{tcolorbox}
+
+10.5.8 A basis of the cycle space of a graph is a 2-basis if each member of the basis is a cycle of the graph, and each edge of the graph lies in at most two of these cycles.
+
+\begin{tcolorbox}
+10.5.8 若图循环空间的基满足:基中每个元素都是图的环，且图的每条边最多属于其中两个环，则称该基为2-基。
+\end{tcolorbox}
+
+a) Show that:
+
+\begin{tcolorbox}
+a) 证明:
+\end{tcolorbox}
+
+i) the cycle space of any planar graph has a 2-basis,
+
+\begin{tcolorbox}
+i) 任何平面图的循环空间都具有2-基，
+\end{tcolorbox}
+
+ii) the cycle spaces of \({K}_{5}\) and \({K}_{3,3}\) do not have 2-bases.
+
+\begin{tcolorbox}
+ii) \({K}_{5}\) 和 \({K}_{3,3}\) 的循环空间不具有2-基。
+\end{tcolorbox}
+
+b) A theorem due to MacLane (1937) states that a graph is planar if and only if its cycle space has a 2-basis. Deduce MacLane's Theorem from Kuratowski's Theorem (10.30).
+
+\begin{tcolorbox}
+b) MacLane (1937) 提出的定理指出，当且仅当一个图的循环空间具有2-基时，该图是平面图。请从Kuratowski定理(10.30)推导出MacLane定理。
+\end{tcolorbox}
+
+10.5.9 A graph \(H\) is called an algebraic dual of a graph \(G\) if there is a bijection \(\phi  : E\left( G\right)  \rightarrow  E\left( H\right)\) such that a subset \(C\) of \(E\left( G\right)\) is a cycle of \(G\) if and only if \(\phi \left( C\right)\) is a bond of \(H\) .
+
+\begin{tcolorbox}
+10.5.9 若存在双射 \(\phi  : E\left( G\right)  \rightarrow  E\left( H\right)\) 使得 \(G\) 的子集 \(C\) 构成 \(G\) 的环当且仅当 \(\phi \left( C\right)\) 是 \(H\) 的键，则称图 \(H\) 是图 \(G\) 的代数对偶。
+\end{tcolorbox}
+
+a) Show that:
+
+\begin{tcolorbox}
+a) 证明:
+\end{tcolorbox}
+
+i) every planar graph has an algebraic dual,
+
+\begin{tcolorbox}
+i) 每个平面图都有代数对偶，
+\end{tcolorbox}
+
+ii) \({K}_{5}\) and \({K}_{3,3}\) do not have algebraic duals.
+
+\begin{tcolorbox}
+ii) \({K}_{5}\) 和 \({K}_{3,3}\) 不存在代数对偶。
+\end{tcolorbox}
+
+b) A theorem due to Whitney (1932c) states that a graph is planar if and only if it has an algebraic dual. Deduce Whitney's Theorem from Kuratowski's Theorem (10.30).
+
+\begin{tcolorbox}
+b) Whitney (1932c) 提出的定理指出，当且仅当一个图具有代数对偶时，该图是平面图。请从Kuratowski定理(10.30)推导出Whitney定理。
+\end{tcolorbox}
+
+10.5.10 k-SUM
+
+\begin{tcolorbox}
+10.5.10 k-和
+\end{tcolorbox}
+
+Let \({G}_{1}\) and \({G}_{2}\) be two graphs whose intersection \({G}_{1} \cap  {G}_{2}\) is a complete graph on
+
+\begin{tcolorbox}
+设 \({G}_{1}\) 和 \({G}_{2}\) 为两个图，其交集 \({G}_{1} \cap  {G}_{2}\) 是
+\end{tcolorbox}
+
+\(k\) vertices. The graph obtained from their union \({G}_{1} \cup  {G}_{2}\) by deleting the edges of \({G}_{1} \cap  {G}_{2}\) is called the \(k\) -sum of \({G}_{1}\) and \({G}_{2}\) .
+
+\begin{tcolorbox}
+具有 \(k\) 个顶点的完全图。通过删除 \({G}_{1} \cap  {G}_{2}\) 的边从它们的并集 \({G}_{1} \cup  {G}_{2}\) 得到的图称为 \({G}_{1}\) 和 \({G}_{2}\) 的 \(k\) -和。
+\end{tcolorbox}
+
+a) Show that if \({G}_{1}\) and \({G}_{2}\) are planar and \(k = 0,1\) , or 2, then the \(k\) -sum of \({G}_{1}\) and \({G}_{2}\) is also planar.
+
+\begin{tcolorbox}
+a) 证明若 \({G}_{1}\) 和 \({G}_{2}\) 是平面图且 \(k = 0,1\) 为0、1或2，则 \({G}_{1}\) 与 \({G}_{2}\) 的 \(k\) -和也是平面图。
+\end{tcolorbox}
+
+b) Express the nonplanar graph \({K}_{3,3}\) as a 3-sum of two planar graphs.
+
+\begin{tcolorbox}
+b) 将非平面图 \({K}_{3,3}\) 表示为两个平面图的3-和。
+\end{tcolorbox}
+
+10.5.11 Series-Parallel Graph
+
+\begin{tcolorbox}
+10.5.11 串并联图
+\end{tcolorbox}
+
+A series extension of a graph is the subdivision of a link of the graph; a parallel extension is the addition of a new link joining two adjacent vertices. A series-parallel graph is one that can be obtained from \({K}_{2}\) by a sequence of series and parallel extensions.
+
+\begin{tcolorbox}
+图的串联扩展是指对图中某条链路的细分；并联扩展是指添加连接两个相邻顶点的新链路。串并联图是指可通过一系列串联和并联扩展从 \({K}_{2}\) 得到的图。
+\end{tcolorbox}
+
+a) Show that a series-parallel graph has no \({K}_{4}\) -minor.
+
+\begin{tcolorbox}
+a) 证明串联-并联图不含 \({K}_{4}\) 子式。
+\end{tcolorbox}
+
+b) By applying Exercise 10.1.5, deduce that a graph has no \({K}_{4}\) -minor if and only if it can be obtained from \({K}_{1}\) , the loop graph \({L}_{1}\) (a loop incident with a single vertex), and the family of series-parallel graphs, by means of 0 -sums, 1 -sums, and 2-sums. (G.A. Dirac)
+
+\begin{tcolorbox}
+b) 运用练习10.1.5推导出:一个图不含 \({K}_{4}\) 子式，当且仅当它能通过0-和、1-和及2-和运算，从 \({K}_{1}\) (单顶点环图 \({L}_{1}\) )及串联-并联图族构造得到。(G.A. Dirac)
+\end{tcolorbox}
+
+10.5.12 Show that a graph is outerplanar if and only if it has neither a \({K}_{4}\) -minor nor a \({K}_{2,3}\) -minor.
+
+\begin{tcolorbox}
+10.5.12 证明一个图是外平面图，当且仅当它既不含 \({K}_{4}\) 子式也不含 \({K}_{2,3}\) 子式。
+\end{tcolorbox}
+
+\section*{10.5.13 Excluded \({K}_{3,3}\) -Minor}
+
+\begin{tcolorbox}
+\section*{10.5.13 排除 \({K}_{3,3}\) 子式}
+\end{tcolorbox}
+
+Show that:
+
+\begin{tcolorbox}
+证明:
+\end{tcolorbox}
+
+a) every 3-connected nonplanar graph on six or more vertices has a \({K}_{3,3}\) -minor,
+
+\begin{tcolorbox}
+a) 每个具有六个或更多顶点的3连通非平面图都包含 \({K}_{3,3}\) 子式，
+\end{tcolorbox}
+
+b) any graph with no \({K}_{3,3}\) -minor can be obtained from the family of planar graphs and \({K}_{5}\) by means of 0 -sums,1-sums, and 2-sums. (D.W. HALL; K. WAGNER)
+
+\begin{tcolorbox}
+b) 任何不含 \({K}_{3,3}\) 子式的图，均可通过0-和、1-和及2-和运算从平面图族与 \({K}_{5}\) 构造得到。(D.W. Hall; K. Wagner)
+\end{tcolorbox}
+
+10.5.14 Excluded \({K}_{5}\) -Minor
+
+\begin{tcolorbox}
+10.5.14 排除 \({K}_{5}\) 子式
+\end{tcolorbox}
+
+Show that:
+
+\begin{tcolorbox}
+证明:
+\end{tcolorbox}
+
+a) the Wagner graph, depicted in Figure 10.23, has no \({K}_{5}\) -minor,
+
+\begin{tcolorbox}
+a) 图10.23所示的瓦格纳图不含 \({K}_{5}\) 子式，
+\end{tcolorbox}
+
+b) if \({G}_{1}\) and \({G}_{2}\) are two graphs, each of which is either a planar graph or the Wagner graph, then no0-sum,1-sum,2-sum, or3-sum of \({G}_{1}\) and \({G}_{2}\) has a \({K}_{5}\) -minor.
+
+\begin{tcolorbox}
+b) 若 \({G}_{1}\) 和 \({G}_{2}\) 是两个图(每个图或是平面图或是瓦格纳图)，则 \({G}_{1}\) 与 \({G}_{2}\) 的任何0-和、1-和、2-和或3-和运算结果都不含 \({K}_{5}\) 子式。
+\end{tcolorbox}
+
+(Wagner (1936) showed that every 4-connected nonplanar graph has a \({K}_{5}\) -minor and deduced the converse of (b), namely that any graph with no \({K}_{5}\) -minor can be obtained from the family of planar graphs and the Wagner graph by means of 0 -sums, 1-sums, 2-sums, and 3-sums.)
+
+\begin{tcolorbox}
+(瓦格纳(1936)证明了每个4连通非平面图都包含 \({K}_{5}\) 子式，并推导出(b)的逆命题:任何不含 \({K}_{5}\) 子式的图，均可通过0-和、1-和、2-和及3-和运算从平面图族与瓦格纳图构造得到。)
+\end{tcolorbox}
+\end{comment}
+\section{Surface Embeddings of Graphs图的曲面嵌入}
+
+During the nineteenth century, in their attempts to discover generalizations of Euler's Formula (10.2) and the Four-Colour Conjecture (discussed in the next chapter), graph theorists were led to the study of embeddings of graphs on surfaces other than the plane and the sphere. In recent years, embeddings have been used to investigate a wide variety of problems in graph theory, and have proved to be an essential tool in the study of an important graph-theoretic parameter, the tree-width, whose theory was developed in an extensive series of papers by N. Robertson and P. D. Seymour (see Sections 9.8 and 10.7). The books by Bonnington and Little (1995), Fréchet and Fan (2003), Gross and Tucker (1987), and Mohar and Thomassen (2001) have excellent accounts of the theory of embeddings of graphs on surfaces. We present here a brief account of some of the basic notions and results of the subject, without proofs, and without making any attempt to be rigorous.
+
+\begin{tcolorbox}
+十九世纪，图论学者在尝试推广欧拉公式(10.2)与四色猜想(下章讨论)的过程中，开始研究图在平面和球面以外曲面上的嵌入。近年来，嵌入理论被广泛应用于解决图论中的各类问题，并成为研究树宽这一重要参数的核心工具——该理论由N. Robertson与P. D. Seymour通过一系列论文系统建立(见9.8节与10.7节)。Bonnington与Little(1995)、Fréchet与Fan(2003)、Gross与Tucker(1987)、Mohar与Thomassen(2001)的著作对图曲面嵌入理论有精彩论述。本节将简要介绍该领域的基本概念与成果，不作证明，亦不追求严格性。
+\end{tcolorbox}
+
+\begin{center}
+\includegraphics[width=0.3\textwidth]{images/bo_d31e24n7aajc738tfcjg_181_570_177_394_398_0.jpg}
+\end{center}
+\hspace*{3em} 
+
+Fig. 10.23. The Wagner graph
+
+\begin{tcolorbox}
+图10.23. 瓦格纳图
+\end{tcolorbox}
+
+\section*{ORIENTABLE AND NONORIENTABLE SURFACES}
+
+\begin{tcolorbox}
+\section*{可定向与不可定向曲面}
+\end{tcolorbox}
+
+A surface is a connected 2-dimensional manifold. Apart from the plane and the sphere, examples of surfaces include the cylinder, the Möbius band, and the torus. The cylinder may be obtained by gluing together two opposite sides of a rectangle, the Möbius band by gluing together two opposite sides of a rectangle after making one half-twist, and the torus by gluing together the two open ends of a cylinder. The Möbius band and the torus are depicted in Figure 10.24. (Drawings from Crossley (2005), courtesy Martin Crossley.)
+
+\begin{tcolorbox}
+曲面是一种连通的二维流形。除平面与球面外，常见的曲面还包括圆柱面、莫比乌斯带(Möbius band)以及环面(torus)。圆柱面可通过将矩形的两条对边粘合而成，莫比乌斯带需在粘合前将矩形一端扭转半周，环面则是将圆柱面的两端粘合。图10.24展示了莫比乌斯带与环面的形态。(图示引自Crossley (2005)，经Martin Crossley授权使用。)
+\end{tcolorbox}
+
+There are two basic types of surface: those which are orientable and those which are nonorientable. To motivate the distinction between these two types, let us consider the Möbius band. First note that, unlike what the physical model suggests, the Möbius band has no 'thickness'. Moreover, unlike the cylinder, it is 'one-sided'. Now consider a line running along the middle of a Möbius band, and imagine an ant crawling on the surface along it. After one complete revolution, the ant would return to where it started from. However, it would have the curious experience of finding its 'left' and 'right' reversed; those points of the surface which were to the left of the ant at the beginning would now be to its right: it is not possible to 'globally' distinguish left from right on the Möbius band. Surfaces which have this property are said to be nonorientable; all other surfaces are orientable. The plane, the cylinder, the sphere, and the torus are examples of orientable surfaces.
+
+\begin{tcolorbox}
+曲面可分为两种基本类型:可定向曲面与不可定向曲面。为理解二者的区别，让我们考察莫比乌斯带。首先需注意，与实体模型不同，莫比乌斯带没有"厚度"；其次，不同于圆柱面，它是"单侧"的。设想一只蚂蚁沿莫比乌斯带的中线爬行，绕行一周后虽返回起点，却会惊觉自身的"左"与"右"发生了对调——最初位于蚂蚁左侧的表面点现在处于其右侧。这种现象表明，在莫比乌斯带上无法"全局"区分左右。具有此特性的曲面称为不可定向曲面，其余则为可定向曲面。平面、圆柱面、球面及环面均属可定向曲面。
+\end{tcolorbox}
+
+\begin{center}
+\includegraphics[width=0.9\textwidth]{images/bo_d31e24n7aajc738tfcjg_182_257_231_1035_406_0.jpg}
+\end{center}
+\hspace*{3em} 
+
+Fig. 10.24. (a) The Möbius band, and (b) the torus
+
+\begin{tcolorbox}
+图10.24 (a)莫比乌斯带；(b)环面
+\end{tcolorbox}
+
+A surface is closed if it is bounded but has no boundary. The Möbius band has a boundary which is homeomorphic (that is, continuously deformable) to a circle and, hence, is not a closed surface. The plane is clearly not bounded, hence is not a closed surface either. The simplest closed surface is the sphere. Other closed surfaces are sometimes referred to as higher surfaces. Starting with the sphere, all higher surfaces can be constructed by means of two operations.
+
+\begin{tcolorbox}
+若曲面有界且无边界，则称其为闭曲面。莫比乌斯带的边界同胚于圆，故非闭曲面；平面显然无界，亦非闭曲面。最简单的闭曲面是球面，其余闭曲面常被称为高维曲面。以球面为基础，所有高维曲面均可通过两种操作构造。
+\end{tcolorbox}
+
+Let \(S\) be a sphere, let \({D}_{1}\) and \({D}_{2}\) be two disjoint discs of equal radius on \(S\) , and let \(H\) be a cylinder of the same radius as \({D}_{1}\) and \({D}_{2}\) . The operation of adding a handle to \(S\) at \({D}_{1}\) and \({D}_{2}\) consists of cutting out \({D}_{1}\) and \({D}_{2}\) from \(S\) and then bending and attaching \(H\) to \(S\) in such a way that the rim of one of the ends of \(H\) coincides with the boundary of \({D}_{1}\) and the rim of the other end of \(H\) coincides with the boundary of \({D}_{2}\) . Any number of disjoint handles may be added to \(S\) by selecting disjoint pairs of discs on \(S\) and adding a handle at each of those pairs of discs. A sphere with \(k\) handles is the surface obtained from a sphere by adding \(k\) handles; it is denoted by \({S}_{k}\) , and the index \(k\) is its genus. The torus is homeomorphic to a sphere with one handle, \({S}_{1}\) . More generally, every orientable surface is homeomorphic to a sphere with \(k\) handles for some \(k \geq  0\) .
+
+\begin{tcolorbox}
+设 \(S\) 为球面， \({D}_{1}\) 和 \({D}_{2}\) 是 \(S\) 上两个半径相同的分离圆盘， \(H\) 是与 \({D}_{1}\) 、 \({D}_{2}\) 同半径的圆柱面。在 \({D}_{1}\) 和 \({D}_{2}\) 处为 \(S\) 添加把手的操作包括:从 \(S\) 切除 \({D}_{1}\) 和 \({D}_{2}\) ，将 \(H\) 弯曲并贴合至 \(S\) ，使 \(H\) 一端边缘与 \({D}_{1}\) 边界重合，另一端边缘与 \({D}_{2}\) 边界重合。通过在 \(S\) 上选取多组分离的圆盘对并逐一添加把手，可为球面附加任意数量的分离把手。附加 \(k\) 个把手所得的曲面记作 \({S}_{k}\) ，其指标 \(k\) 称为亏格。环面同胚于附加单把手的球面 \({S}_{1}\) 。更广义地说，每个可定向曲面都同胚于附加 \(k\) 个把手的球面，其中 \(k \geq  0\) 为特定数值。
+\end{tcolorbox}
+
+As mentioned above (see also Section 3.5), given any rectangle \({ABCD}\) , one may obtain a torus by identifying the side \({AB}\) with the side \({DC}\) and the side \({AD}\) with the side \({BC}\) . More generally, any orientable surface may be constructed from a suitable polygon by identifying its sides in a specified manner. For example, the surface \({S}_{2}\) , also known as the double torus, may be obtained by a suitable identification of the sides of an octagon (see Exercise 10.6.2).
+
+\begin{tcolorbox}
+如前所述(另见第3.5节)，给定任意矩形 \({ABCD}\) ，将边 \({AB}\) 与 \({DC}\) 粘合、边 \({AD}\) 与 \({BC}\) 粘合可得环面。推广而言，任何可定向曲面都可通过特定方式粘合合适多边形的边来构造。例如，双环面(double torus) \({S}_{2}\) 可通过适当粘合八边形的各边获得(参见习题10.6.2)。
+\end{tcolorbox}
+
+We now turn to nonorientable surfaces. Let \(S\) be a sphere, let \(D\) be a disc on \(S\) , and let \(B\) be a Möbius band whose boundary has the same length as the circumference of \(D\) . The operation of adding a cross-cap to \(S\) at \(D\) consists of attaching \(B\) to \(S\) so that the boundaries of \(D\) and \(B\) coincide. Equivalently, this operation consists of ’sewing’ or ’identifying’ every point on the boundary of \(D\) to the point of \(D\) that is antipodal to it. Just as with handles, we may attach any number of cross-caps to a sphere. The surface obtained from the sphere by attaching one cross-cap is known as the projective plane and is the simplest nonorientable surface. A sphere with \(k\) cross-caps is denoted by \({N}_{k}\) , the index \(k\) being its cross-cap number. Every closed nonorientable surface is homeomorphic to \({N}_{k}\) for some \(k \geq  1\) .
+
+\begin{tcolorbox}
+现在转向不可定向曲面。设 \(S\) 为球面， \(D\) 为 \(S\) 上的圆盘， \(B\) 为边界长度与 \(D\) 周长相同的莫比乌斯带。在 \(S\) 的 \(D\) 处添加交叉帽的操作，是将 \(B\) 附着到 \(S\) 上使 \(D\) 与 \(B\) 的边界重合。等价地，该操作是将 \(D\) 边界上每一点与其对径点进行"缝合"或"等同"。如同环柄，我们可以在球面上添加任意数量的交叉帽。通过添加一个交叉帽得到的曲面称为射影平面，是最简单的不可定向曲面。带有 \(k\) 个交叉帽的球面记作 \({N}_{k}\) ，其下标 \(k\) 称为交叉帽数。每个闭不可定向曲面都与某个 \(k \geq  1\) 的 \({N}_{k}\) 同胚。
+\end{tcolorbox}
+
+As with orientable closed surfaces, all nonorientable closed surfaces may be represented by polygons, along with indications as to how their sides are to be identified (although it is not possible to obtain physical models of these surfaces in this way). The projective plane, for example, may be represented by a rectangle \({ABCD}\) in which the side \({AB}\) is identified with the side \({CD}\) (so that \(A\) coincides with \(C\) and \(B\) with \(D\) ) and the side \({AD}\) is identified with the side \({CB}\) . Equivalently, the projective plane may be represented by a disc in which every point on the boundary is identified with its antipodal point.
+
+\begin{tcolorbox}
+与可定向闭曲面类似，所有不可定向闭曲面都可以用多边形表示，并标注其边如何等同(尽管无法通过这种方式获得这些曲面的物理模型)。例如，射影平面可用矩形 \({ABCD}\) 表示，其中边 \({AB}\) 与边 \({CD}\) 等同(使 \(A\) 与 \(C\) 重合， \(B\) 与 \(D\) 重合)，边 \({AD}\) 与边 \({CB}\) 等同。等价地，射影平面也可用圆盘表示，其边界上每一点都与对径点等同。
+\end{tcolorbox}
+
+An important theorem of the topology of surfaces, known as the classification theorem for surfaces, states that every closed surface is homeomorphic to either \({S}_{k}\) or \({N}_{k}\) , for a suitable value of \(k\) . One may, of course, obtain surfaces by adding both handles and cross-caps to spheres. However, one does not produce any new surfaces in this way. It turns out that the surface obtained from the sphere by adding \(k > 0\) handles and \(\ell  > 0\) cross-caps is homeomorphic to \({N}_{{2k} + \ell }\) .
+
+\begin{tcolorbox}
+曲面拓扑中的一个重要定理——曲面分类定理指出:每个闭曲面都与适当 \(k\) 值的 \({S}_{k}\) 或 \({N}_{k}\) 同胚。当然，也可以通过同时给球面添加环柄和交叉帽来构造曲面。但这种方式不会产生新曲面。事实上，给球面添加 \(k > 0\) 个环柄和 \(\ell  > 0\) 个交叉帽得到的曲面，与 \({N}_{{2k} + \ell }\) 同胚。
+\end{tcolorbox}
+
+In Chapter 3, we presented embeddings of \({K}_{7}\) and the Petersen graph on the torus (see Figure 3.9). Embeddings of \({K}_{6}\) and the Petersen graph on the projective plane are shown in Figure 10.25.
+
+\begin{tcolorbox}
+第三章中我们给出了 \({K}_{7}\) 和Petersen图在环面上的嵌入(见图3.9)。图10.25展示了它们在射影平面上的嵌入。
+\end{tcolorbox}
+
+\begin{center}
+\includegraphics[width=0.8\textwidth]{images/bo_d31e24n7aajc738tfcjg_183_290_1079_955_438_0.jpg}
+\end{center}
+\hspace*{3em} 
+
+Fig. 10.25. Embeddings on the projective plane of (a) \({K}_{6}\) , and (b) the Petersen graph
+
+\begin{tcolorbox}
+图10.25. 射影平面上的嵌入:(a) \({K}_{6}\) ，(b)Petersen图
+\end{tcolorbox}
+
+Polygonal representations of surfaces are convenient for displaying embeddings of graphs on surfaces of low genus or cross-cap number. However, for more complicated surfaces, such representations are unwieldy. Convenient algebraic and combinatorial schemes exist for describing embeddings on arbitrary surfaces.
+
+\begin{tcolorbox}
+曲面的多边形表示法适用于展示低亏格或小交叉帽数曲面上的图嵌入。但对于更复杂的曲面，这种表示显得笨拙。现有代数与组合方案可方便地描述任意曲面上的嵌入。
+\end{tcolorbox}
+
+\section*{The Euler Characteristic}
+
+\begin{tcolorbox}
+\section*{欧拉示性数}
+\end{tcolorbox}
+
+An embedding \(\widetilde{G}\) of a graph \(G\) on a surface \(\sum\) is a cellular embedding if each of the arcwise-connected regions of \(\sum  \setminus  \widetilde{G}\) is homeomorphic to the open disc. These regions are the faces of \(\widetilde{G}\) , and their number is denoted by \(f\left( \widetilde{G}\right)\) .
+
+\begin{tcolorbox}
+若图 \(G\) 在曲面 \(\sum\) 上的嵌入 \(\widetilde{G}\) 满足: \(\sum  \setminus  \widetilde{G}\) 的每个弧连通区域都与开圆盘同胚，则称该嵌入为胞腔嵌入。这些区域称为 \(\widetilde{G}\) 的面，其数量记作 \(f\left( \widetilde{G}\right)\) 。
+\end{tcolorbox}
+
+Consider, for example, the two embeddings of \({K}_{4}\) on the torus shown in Figure 10.26. The first embedding is cellular: it has two faces, bounded by the closed walks 12341 and 124134231, respectively. The second embedding is not cellular, because one of its faces is homeomorphic to a cylinder, bounded by the cycles 1231 and 1431.
+
+\begin{tcolorbox}
+例如图10.26所示环面上 \({K}_{4}\) 的两个嵌入。第一个是胞腔嵌入:具有两个面，分别由闭游走12341和124134231围成。第二个不是胞腔嵌入，因其一个面与圆柱体同胚，由环1231和1431围成。
+\end{tcolorbox}
+
+\begin{center}
+\includegraphics[width=0.8\textwidth]{images/bo_d31e24n7aajc738tfcjg_184_290_440_957_411_0.jpg}
+\end{center}
+\hspace*{3em} 
+
+Fig. 10.26. Two embeddings of \({K}_{4}\) on the torus: (a) a cellular embedding, and (b) a noncellular embedding
+
+\begin{tcolorbox}
+图10.26. \({K}_{4}\) 在环面上的两种嵌入:(a)胞腔嵌入，(b)非胞腔嵌入
+\end{tcolorbox}
+
+Most theorems of interest about embeddings are valid only for cellular em-beddings. For this reason, all the embeddings that we discuss are assumed to be cellular.
+
+\begin{tcolorbox}
+大多数关于嵌入的有趣定理仅适用于胞腔嵌入。因此，我们讨论的所有嵌入都假定为胞腔嵌入。
+\end{tcolorbox}
+
+The Euler characteristic of a surface \(\sum\) , denoted \(c\left( \sum \right)\) , is defined by:
+
+\begin{tcolorbox}
+曲面 \(\sum\) 的欧拉示性数(Euler characteristic)，记作 \(c\left( \sum \right)\) ，其定义为:
+\end{tcolorbox}
+
+\[
+c\left( \sum \right)  \mathrel{\text{ := }} \left\{  \begin{array}{ll} 2 - {2k} & \text{ if }\sum \text{ is homeomorphic to }{S}_{k} \\  2 - k & \text{ if }\sum \text{ is homeomorphic to }{N}_{k} \end{array}\right.
+\]
+
+Thus the Euler characteristics of the sphere, the projective plane, and the torus are 2, 1, and 0, respectively. The following theorem is a generalization of Euler's Formula (10.2) for graphs embedded on surfaces.
+
+\begin{tcolorbox}
+因此球面、射影平面和环面的欧拉示性数分别为2、1和0。以下定理是欧拉公式(10.2)在曲面嵌入图上的推广。
+\end{tcolorbox}
+
+Theorem 10.37 Let \(\widetilde{G}\) be an embedding of a connected graph \(G\) on a surface \(\sum\) . Then:
+
+\begin{tcolorbox}
+定理10.37 设 \(\widetilde{G}\) 是连通图 \(G\) 在曲面 \(\sum\) 上的嵌入，则:
+\end{tcolorbox}
+
+\[
+v\left( \widetilde{G}\right)  - e\left( \widetilde{G}\right)  + f\left( \widetilde{G}\right)  = c\left( \sum \right)
+\]
+
+The following easy corollaries of Theorem 10.37 generalize Corollaries 10.20 and 10.21 to higher surfaces (Exercise 10.6.3).
+
+\begin{tcolorbox}
+定理10.37的以下简单推论将推论10.20和10.21推广到了更高维曲面(习题10.6.3)。
+\end{tcolorbox}
+
+Corollary 10.38 All embeddings of a connected graph on a given surface have the same number of faces.
+
+\begin{tcolorbox}
+推论10.38 连通图在给定曲面上的所有嵌入具有相同的面数。
+\end{tcolorbox}
+
+Corollary 10.39 Let \(G\) be a simple connected graph that is embeddable on a surface \(\sum\) . Then
+
+\begin{tcolorbox}
+推论10.39 设 \(G\) 是可嵌入曲面 \(\sum\) 的简单连通图，则
+\end{tcolorbox}
+
+\[
+m \leq  3\left( {n - c\left( \sum \right) }\right)
+\]
+
+\begin{center}
+\includegraphics[width=0.4\textwidth]{images/bo_d31e24n7aajc738tfcjg_185_542_177_451_465_0.jpg}
+\end{center}
+\hspace*{3em} 
+
+Fig. 10.27. Dual embeddings of \({K}_{6}\) and the Petersen graph on the projective plane
+
+\begin{tcolorbox}
+图10.27. \({K}_{6}\) 与Petersen图在射影平面上的对偶嵌入
+\end{tcolorbox}
+
+Using Euler’s Formula for the sphere, we were able to show that \({K}_{5}\) and \({K}_{3,3}\) are not planar. Similarly, by using Corollary 10.39, one can show that for any surface there are graphs that are not embeddable on that surface. For example, \({K}_{7}\) is not embeddable on the projective plane and \({K}_{8}\) is not embeddable on the torus (Exercise 10.6.4). On the other hand, \({K}_{6}\) is embeddable on the projective plane (see Figure 10.25a), as is \({K}_{7}\) on the torus (see Figure 3.9a).
+
+\begin{tcolorbox}
+利用球面上的欧拉公式，我们证明了 \({K}_{5}\) 和 \({K}_{3,3}\) 是非平面图。类似地，通过推论10.39可以证明:对于任意曲面，都存在无法嵌入该曲面的图。例如 \({K}_{7}\) 不能嵌入射影平面， \({K}_{8}\) 不能嵌入环面(习题10.6.4)。而 \({K}_{6}\) 可嵌入射影平面(见图10.25a)， \({K}_{7}\) 可嵌入环面(见图3.9a)。
+\end{tcolorbox}
+
+Duals of graphs embedded on surfaces may be defined in the same way as duals of plane graphs. It can be seen from Figure 10.27 that the dual of the embedding of \({K}_{6}\) shown in Figure 10.25a is the Petersen graph, embedded as shown in Figure 10.25b. Likewise, the dual of the embedding of \({K}_{7}\) shown in Figure 3.9a is the Heawood graph (Exercise 10.6.1).
+
+\begin{tcolorbox}
+曲面嵌入图的对偶定义与平面图对偶相同。从图10.27可见，图10.25a所示 \({K}_{6}\) 嵌入的对偶是Petersen图(嵌入形式见图10.25b)。同理，图3.9a所示 \({K}_{7}\) 嵌入的对偶是Heawood图(习题10.6.1)。
+\end{tcolorbox}
+
+We proved in Section 9.2 that all faces of a loopless 2-connected plane graph are bounded by cycles. The analogous statement for loopless 2-connected graphs embedded on other surfaces is not true, as can be seen from the embeddings of \({K}_{4}\) on the torus shown in Figure 10.26. An embedding \(\widetilde{G}\) of a graph \(G\) on a surface \(\sum\) is a circular embedding if all the faces of \(\widetilde{G}\) are bounded by cycles.
+
+\begin{tcolorbox}
+我们在9.2节证明了无环2连通平面图的所有面都由圈界定。但对于其他曲面上的无环2连通图，类似结论并不成立——如图10.26所示 \({K}_{4}\) 在环面上的嵌入。若图 \(G\) 在曲面 \(\sum\) 上的嵌入 \(\widetilde{G}\) 所有面均由圈界定，则称 \(\widetilde{G}\) 为圆形嵌入。
+\end{tcolorbox}
+
+The following conjecture is due to Jaeger (1988). It refines at the same time the Circular Embedding Conjecture (3.10) and the Oriented Cycle Double Cover Conjecture (3.12).
+
+\begin{tcolorbox}
+以下猜想由Jaeger(1988)提出，它同时改进了圆形嵌入猜想(3.10)和有向圈双覆盖猜想(3.12)。
+\end{tcolorbox}
+
+The Orientable Embedding Conjecture
+
+\begin{tcolorbox}
+可定向嵌入猜想
+\end{tcolorbox}
+
+Conjecture 10.40 Every loopless 2-connected graph has a circular embedding on some orientable surface.
+
+\begin{tcolorbox}
+猜想10.40 每个无环2连通图都存在某个可定向曲面上的圆形嵌入。
+\end{tcolorbox}
+
+\section*{Exercises}
+\begin{comment}
+
+10.6.1 Show that the dual of the embedding of \({K}_{7}\) shown in Figure 3.9a is the Heawood graph (depicted in Figure 1.16).
+
+\begin{tcolorbox}
+10.6.1 证明图3.9a所示 \({K}_{7}\) 嵌入的对偶是Heawood图(如图1.16所示)。
+\end{tcolorbox}
+
+10.6.2 Show that the surface obtained by identifying the identically labelled edges of the octagon shown in Figure 10.28 along the directions indicated is the double torus.
+
+\begin{tcolorbox}
+10.6.2 证明通过沿指定方向对图10.28所示八边形中相同标记边进行识别所获得的曲面是双环面。
+\end{tcolorbox}
+
+\begin{center}
+\includegraphics[width=0.3\textwidth]{images/bo_d31e24n7aajc738tfcjg_186_602_584_345_345_0.jpg}
+\end{center}
+\hspace*{3em} 
+
+Fig. 10.28. A representation of the double torus
+
+\begin{tcolorbox}
+图10.28 双环面的几何表示
+\end{tcolorbox}
+
+\(\star  \mathbf{{10.6.3}}\) Prove Corollaries 10.38 and 10.39.
+
+\begin{tcolorbox}
+\(\star  \mathbf{{10.6.3}}\) 证明推论10.38与10.39。
+\end{tcolorbox}
+
+\section*{10.6.4 Show that:}
+
+\begin{tcolorbox}
+\section*{10.6.4 证明下列命题:}
+\end{tcolorbox}
+
+a) \({K}_{7}\) is not embeddable on the projective plane,
+
+\begin{tcolorbox}
+a) \({K}_{7}\) 不可嵌入射影平面
+\end{tcolorbox}
+
+b) \({K}_{8}\) is not embeddable on the torus.
+
+\begin{tcolorbox}
+b) \({K}_{8}\) 不可嵌入环面
+\end{tcolorbox}
+
+\begin{center}
+\includegraphics[width=0.3\textwidth]{images/bo_d31e24n7aajc738tfcjg_186_570_1369_392_52_0.jpg}
+\end{center}
+\hspace*{3em} 
+
+10.6.5 The (orientable) genus \(\gamma \left( G\right)\) of a graph \(G\) is the minimum value of \(k\) such that \(G\) is embeddable in \({S}_{k}\) . (Thus the genus of a planar graph is zero and the genus of a nonplanar graph that is embeddable in the torus is one.)
+
+\begin{tcolorbox}
+10.6.5 图 \(G\) 的(可定向)亏格 \(\gamma \left( G\right)\) 是指使 \(G\) 能嵌入 \({S}_{k}\) 的最小 \(k\) 值。(因此平面图的亏格为零，可嵌入环面的非平面图亏格为一。)
+\end{tcolorbox}
+
+a) Show that \(\gamma \left( {K}_{m,n}\right)  \geq  \left( {m - 2}\right) \left( {n - 2}\right) /4\) .
+
+\begin{tcolorbox}
+a) 证明 \(\gamma \left( {K}_{m,n}\right)  \geq  \left( {m - 2}\right) \left( {n - 2}\right) /4\) 。
+\end{tcolorbox}
+
+b) By finding an embedding of \({K}_{4,4}\) on the torus, deduce that \(\gamma \left( {K}_{4,4}\right)  = 1\) .
+
+\begin{tcolorbox}
+b) 通过在环面上构造 \({K}_{4,4}\) 的嵌入，推导出 \(\gamma \left( {K}_{4,4}\right)  = 1\) 。
+\end{tcolorbox}
+
+(G. Ringel has shown that \(\gamma \left( {K}_{m,n}\right)  = \lceil \left( {m - 2}\right) \left( {n - 2}\right) /4\rceil\) for all \(m,n\) ; see Hartsfield and Ringel (1994).)
+
+\begin{tcolorbox}
+(G. Ringel已证明对所有 \(m,n\) 有 \(\gamma \left( {K}_{m,n}\right)  = \lceil \left( {m - 2}\right) \left( {n - 2}\right) /4\rceil\) ，参见Hartsfield与Ringel(1994))
+\end{tcolorbox}
+
+10.6.6 Show that \(\gamma \left( {K}_{n}\right)  \geq  \left( {n - 3}\right) \left( {n - 4}\right) /{12}\) .
+
+\begin{tcolorbox}
+10.6.6 证明 \(\gamma \left( {K}_{n}\right)  \geq  \left( {n - 3}\right) \left( {n - 4}\right) /{12}\) 。
+\end{tcolorbox}
+
+(A major result in the theory of graph embeddings, due to G. Ringel and J.W.T. Youngs, and known as the Map Colour Theorem, states that \(\gamma \left( {K}_{n}\right)  = \lceil \left( {n - 3}\right) (n -\) 4)/12] for all \(n\) ; see Ringel (1974).)
+
+\begin{tcolorbox}
+(图嵌入理论的重要成果——由G. Ringel和J.W.T. Youngs提出的地图着色定理指出:对所有 \(n\) 有 \(\gamma \left( {K}_{n}\right)  = \lceil \left( {n - 3}\right) (n -\) 4)/12]，详见Ringel(1974))
+\end{tcolorbox}
+\end{comment}
+\section{Related Reading延伸阅读}
+
+\section*{GRAPH MINORS}
+
+\begin{tcolorbox}
+\section*{图式 minors 理论}
+\end{tcolorbox}
+
+In a long and impressive series of papers entitled Graph Minors, N. Robertson and P. D. Seymour proved a conjecture of K. Wagner which states that any infinite sequence \({G}_{1},{G}_{2},\ldots\) of (finite) graphs includes two graphs \({G}_{i}\) and \({G}_{j}\) , with \(i < j\) , such that \({G}_{i}\) is a minor of \({G}_{j}\) . In doing so, they introduced and employed a wealth of new concepts and ways of viewing graphical structure that are destined to play a major role in future developments of graph theory (see Robertson and Seymour (2004)).
+
+\begin{tcolorbox}
+在题为《图式minors》的系列论文中，N. Robertson与P. D. Seymour证明了K. Wagner的猜想:任何无限图序列 \({G}_{1},{G}_{2},\ldots\) 都包含两个图 \({G}_{i}\) 和 \({G}_{j}\) (其中 \(i < j\) )，使得 \({G}_{i}\) 是 \({G}_{j}\) 的minor。这项工作开创性地运用了大量新概念和图结构视角，必将对图论未来发展产生深远影响(参见Robertson与Seymour(2004))。
+\end{tcolorbox}
+
+A class \(\mathcal{G}\) of graphs is minor-closed if every minor of a member of \(\mathcal{G}\) is also a member of \(\mathcal{G}\) . For example, the class of all planar graphs is minor-closed and, more generally, the class of all graphs embeddable in any fixed surface such as the projective plane or the torus is minor-closed. A graph \(G\) which does not belong to \(\mathcal{G}\) , but all of whose proper minors do, is said to be minor-minimal with respect to \(\mathcal{G}\) . For instance, by virtue of Theorem 10.32, the minor-minimal nonplanar graphs are \({K}_{3,3}\) and \({K}_{5}\) . A straightforward consequence of the theorem of Robertson and Seymour mentioned above is that if \(\mathcal{G}\) is any minor-closed family of graphs, then the number of minor-minimal graphs with respect to \(\mathcal{G}\) is finite. Thus every minor-closed family of graphs affords an 'excluded-minor' characterization of Kuratowski-Wagner type.
+
+\begin{tcolorbox}
+若图类 \(\mathcal{G}\) 中每个图的minor仍属于 \(\mathcal{G}\) ，则称该图类为minor封闭的。例如所有平面图构成的图类是minor封闭的，更一般地，所有可嵌入固定曲面(如射影平面或环面)的图类也是minor封闭的。若图 \(G\) 不属于 \(\mathcal{G}\) 但其所有真minor都属于 \(\mathcal{G}\) ，则称该图关于 \(\mathcal{G}\) 是minor极小的。例如根据定理10.32，minor极小的非平面图是 \({K}_{3,3}\) 和 \({K}_{5}\) 。上述Robertson-Seymour定理的直接推论是:对任何minor封闭图族 \(\mathcal{G}\) ，其minor极小图的数量有限。因此每个minor封闭图族都具有Kuratowski-Wagner型的"排除minor"表征。
+\end{tcolorbox}
+
+Apart from the proof of Wagner's conjecture, the Graph Minors series includes many other remarkable results. Using the theorem of Wagner stated in Exercise 10.5.14 as a prototype, Robertson and Seymour gave a characterization of the graphs which have no \({K}_{n}\) -minor. They also described a polynomial-time algorithm for deciding whether a graph has a given graph \(H\) as a minor.
+
+\begin{tcolorbox}
+除瓦格纳猜想的证明外，图子式系列还包含许多其他重要成果。以习题10.5.14中所述的瓦格纳定理为原型，罗伯逊和西摩给出了不含 \({K}_{n}\) 子式的图的结构特征。他们还描述了一种多项式时间算法，用于判定一个图是否包含给定图 \(H\) 作为子式。
+\end{tcolorbox}
+
+\section*{Linkages}
+
+\begin{tcolorbox}
+\section*{连通路径}
+\end{tcolorbox}
+
+Topological considerations play a significant role in graph theory, even with regard to certain graph-theoretical questions which seemingly have no connection with embeddings. An important and attractive example is the Linkage Problem. Let \(G\) be a graph, and let \(X \mathrel{\text{ := }} \left( {{x}_{1},{x}_{2},\ldots ,{x}_{k}}\right)\) and \(Y \mathrel{\text{ := }} \left( {{y}_{1},{y}_{2},\ldots ,{y}_{k}}\right)\) be two ordered subsets of \(V\) . An \({XY}\) -linkage in \(G\) is a set of \(k\) disjoint paths \({x}_{i}{P}_{i}{y}_{i},1 \leq  i \leq  k\) . Such a set is also called a \(k\) -linkage. The Linkage Problem is the problem of deciding whether there exists an \({XY}\) -linkage for given sets \(X\) and \(Y\) . Note that this is not quite the same as the Disjoint Paths Problem discussed in Chapter 9; the existence of \(k\) disjoint \({XY}\) -paths does not guarantee the existence of an \({XY}\) - linkage. For example, in the graph of Figure 9.6, there are two disjoint paths connecting \(\left\{  {{x}_{1},{x}_{2}}\right\}\) and \(\left\{  {{y}_{1},{y}_{2}}\right\}\) , but no pair of disjoint \({x}_{1}{y}_{1}\) - and \({x}_{2}{y}_{2}\) -paths. Seymour (1980), Shiloach (1980), and Thomassen (1980) proved a theorem which essentially characterizes the graphs which have a 2-linkage, for given pairs \(\left( {{x}_{1},{x}_{2}}\right)\) and \(\left( {{y}_{1},{y}_{2}}\right)\) . They showed that a 4-connected graph has such a 2-linkage unless the graph is planar and the vertices \({x}_{1},{x}_{2},{y}_{1}\) , and \({y}_{2}\) appear on the boundary of some face in that cyclic order (as in Figure 9.6). One of the important byproducts of the theory of graph minors is a polynomial-time algorithm for the \(k\) -linkage problem for any fixed value of \(k\) ; see Robertson and Seymour (1995). In stark contrast, the \(k\) -linkage problem for directed graphs is \(\mathcal{N}\mathcal{P}\) -hard, even for \(k = 2\) ; see Fortune et al. (1980).
+
+\begin{tcolorbox}
+拓扑考量在图论中扮演着重要角色，即使对于某些表面上与嵌入无关的图论问题也是如此。一个重要而引人入胜的例子是连通路径问题。设 \(G\) 为图， \(X \mathrel{\text{ := }} \left( {{x}_{1},{x}_{2},\ldots ,{x}_{k}}\right)\) 和 \(Y \mathrel{\text{ := }} \left( {{y}_{1},{y}_{2},\ldots ,{y}_{k}}\right)\) 是 \(V\) 的两个有序子集。 \({XY}\) 连通路径是指一组 \(k\) 条互不相交的路径 \({x}_{i}{P}_{i}{y}_{i},1 \leq  i \leq  k\) ，这样的集合也称为 \(k\) 连通路径。该问题旨在判定对于给定集合 \(X\) 和 \(Y\) 是否存在 \({XY}\) 连通路径。需注意这与第9章讨论的不相交路径问题有所不同——存在 \(k\) 条不相交的 \({XY}\) 路径并不保证存在 \({XY}\) 连通路径。例如图9.6中，存在连接 \(\left\{  {{x}_{1},{x}_{2}}\right\}\) 与 \(\left\{  {{y}_{1},{y}_{2}}\right\}\) 的两条不相交路径，但不存在 \({x}_{1}{y}_{1}\) 路径与 \({x}_{2}{y}_{2}\) 路径组成的互不相交对。西摩(1980)、希洛赫(1980)和托马森(1980)证明的定理本质上刻画了对于给定顶点对 \(\left( {{x}_{1},{x}_{2}}\right)\) 和 \(\left( {{y}_{1},{y}_{2}}\right)\) 具有2连通路径的图特征:4连通图除非是平面图且顶点 \({x}_{1},{x}_{2},{y}_{1}\) 与 \({y}_{2}\) 按此循环顺序出现在某个面边界上(如图9.6)，否则必存在这样的2连通路径。图子式理论的重要副产品之一，是针对任意固定 \(k\) 值的 \(k\) 连通路径问题的多项式时间算法(参见罗伯逊和西摩1995年论文)。与之形成鲜明对比的是，有向图的 \(k\) 连通路径问题属于 \(\mathcal{N}\mathcal{P}\) 难问题，即使 \(k = 2\) 时亦然(参见Fortune等人1980年论文)。
+\end{tcolorbox}
+
+\section*{BRAMBLES}
+
+\begin{tcolorbox}
+\section*{荆棘丛}
+\end{tcolorbox}
+
+By definition, a graph has a complete minor of order \(k\) if and only if it contains \(k\) mutually disjoint connected subgraphs, any two of which are linked by at least one edge. Weakening these requirements a little, we obtain a structure called a bramble. This is a set of connected subgraphs (the elements of the bramble) any two of which either intersect or are linked by at least one edge. Figure 10.29 shows two brambles in \({K}_{2,3}\) ,
+
+\begin{tcolorbox}
+根据定义，图具有 \(k\) 阶完全子式当且仅当它包含 \(k\) 个互不相交的连通子图，且其中任意两个子图之间至少有一条边相连。若略微放宽这些条件，就得到称为荆棘丛的结构——即一组连通子图(荆棘丛元素)，其中任意两个子图要么相交，要么至少有一条边相连。图10.29展示了 \({K}_{2,3}\) 中的两个荆棘丛，
+\end{tcolorbox}
+
+\begin{center}
+\includegraphics[width=0.8\textwidth]{images/bo_d31e24n7aajc738tfcjg_188_320_845_897_459_0.jpg}
+\end{center}
+\hspace*{3em} 
+
+Fig. 10.29. Two brambles in \({K}_{2,3}\) : (a) one of order two, and (b) one of order three
+
+\begin{tcolorbox}
+图10.29. \({K}_{2,3}\) 中的两个荆棘丛:(a)二阶荆棘丛，(b)三阶荆棘丛
+\end{tcolorbox}
+
+A transversal of a bramble is a set of vertices which meets every element of the bramble. For instance, \(\{ x,y\}\) is a transversal of the bramble in Figure 10.29a, and \(\{ u,v,w\}\) is a transversal of the one in Figure 10.29b. The order of a bramble is the minimum cardinality of a transversal. It can be seen that the brambles in Figure 10.29 are of orders two and three, respectively. The maximum order of a bramble in a graph is its bramble number. The graph \({K}_{2,3}\) has bramble number three. The bramble of six elements in the \(\left( {3 \times  3}\right)\) -grid shown in Figure 10.30 is of order four.
+
+\begin{tcolorbox}
+荆棘集(bramble)的横截集是指能覆盖该荆棘集中所有元素的顶点集合。例如， \(\{ x,y\}\) 是图10.29a中荆棘集的横截集， \(\{ u,v,w\}\) 则是图10.29b中荆棘集的横截集。荆棘集的阶数是指其最小横截集的基数。可以看出，图10.29中两个荆棘集的阶数分别为二和三。图中荆棘集的最大阶数称为该图的荆棘数(bramble number)。图 \({K}_{2,3}\) 的荆棘数为三。图10.30所示 \(\left( {3 \times  3}\right)\) 网格中的六元素荆棘集具有四阶横截集。
+\end{tcolorbox}
+
+Brambles and tree-decompositions are dual structures in the following sense. Let \(\mathcal{B}\) be a bramble of a graph \(G\) , and let \(\left( {T,\left\{  {{T}_{v} : v \in  V}\right\}  }\right)\) be a tree-decomposition of \(G\) of minimum width. Consider an element \(B\) of \(\mathcal{B}\) . Because \(B\) is connected, \({T}_{B} \mathrel{\text{ := }}  \cup  \left\{  {{T}_{v} : v \in  V\left( B\right) }\right\}\) is a subtree of \(T\) . Furthermore, because any two bramble elements either meet or are adjacent, \(\left\{  {{T}_{B} : B \in  \mathcal{B}}\right\}\) is a pairwise intersecting family of subtrees of \(T\) . By the Helly Property (Exercise 4.1.20), these trees therefore have a vertex \(x\) in common. The corresponding subset \({V}_{x}\) of \(V\) (in the notation of Section 9.8) is thus a transversal of \(\mathcal{B}\) . This shows that the order of \(\mathcal{B}\) is at most \(\left| {V}_{x}\right|\) , which in turn is no greater than the tree-width of \(G\) . Because this is true for any bramble \(\mathcal{B}\) , we conclude that the bramble number is bounded above by the tree-width. Observe that, in both \({K}_{2,3}\) and the \(\left( {3 \times  3}\right)\) -grid, these two parameters take exactly the same value. Seymour and Thomas (1993) showed that this is always so.
+
+\begin{tcolorbox}
+荆棘集与树分解(tree-decomposition)构成如下对偶结构:设 \(\mathcal{B}\) 是图 \(G\) 的荆棘集， \(\left( {T,\left\{  {{T}_{v} : v \in  V}\right\}  }\right)\) 为该图的最小宽度树分解。考虑荆棘集元素 \(B\) ，由于 \(B\) 具有连通性， \({T}_{B} \mathrel{\text{ := }}  \cup  \left\{  {{T}_{v} : v \in  V\left( B\right) }\right\}\) 形成 \(T\) 的子树。又因任意两个荆棘集元素或相交或相邻， \(\left\{  {{T}_{B} : B \in  \mathcal{B}}\right\}\) 构成 \(T\) 的子树族且两两相交。根据Helly性质(习题4.1.20)，这些子树存在公共顶点 \(x\) 。对应子集 \({V}_{x}\) (按9.8节记号)即为 \(\mathcal{B}\) 的横截集，这表明 \(\mathcal{B}\) 的阶数至多为 \(\left| {V}_{x}\right|\) ，而该值不超过图的树宽(tree-width)。由于该结论对所有荆棘集成立，故荆棘数上界由树宽决定。值得注意的是，在 \({K}_{2,3}\) 和 \(\left( {3 \times  3}\right)\) 网格中，这两个参数值完全相等。Seymour与Thomas(1993)证明了该结论具有普适性。
+\end{tcolorbox}
+
+\begin{center}
+\includegraphics[width=1.0\textwidth]{images/bo_d31e24n7aajc738tfcjg_189_162_174_1211_192_0.jpg}
+\end{center}
+\hspace*{3em} 
+
+Fig. 10.30. A bramble of order four in the \(\left( {3 \times  3}\right)\) -grid
+
+\begin{tcolorbox}
+图10.30 \(\left( {3 \times  3}\right)\) 网格中的四阶荆棘集
+\end{tcolorbox}
+
+Theorem 10.41 TREE-WIDTH-BRAMBLE DUALITY THEOREM
+
+\begin{tcolorbox}
+定理10.41 树宽-荆棘对偶性定理
+\end{tcolorbox}
+
+The tree-width of any graph is equal to its bramble number.
+
+\begin{tcolorbox}
+任意图的树宽等于其荆棘数
+\end{tcolorbox}
+
+For a beautiful, unified proof of this and other related duality theorems, we refer the reader to the article by Amini et al. (2007).
+
+\begin{tcolorbox}
+关于该定理及其他相关对偶定理的精妙统一证明，请参阅Amini等人(2007)的论文。
+\end{tcolorbox}
+
+\section*{MATROIDS AND DUALITY}
+
+\begin{tcolorbox}
+\section*{拟阵与对偶性}
+\end{tcolorbox}
+
+Let \(G\) be a plane graph, and let \({G}^{ * }\) be its dual. We have seen that the cycles of \(G\) correspond to the bonds of \({G}^{ * }\) , and conversely (Theorem 10.16). Thus, the cycle matroid of \(G\) is the bond matroid of \({G}^{ * }\) and the bond matroid of \(G\) is the cycle matroid of \({G}^{ * }\) .
+
+\begin{tcolorbox}
+设 \(G\) 为平面图， \({G}^{ * }\) 为其对偶图。根据定理10.16， \(G\) 的圈对应 \({G}^{ * }\) 的键(bond)，反之亦然。因此 \(G\) 的圈拟阵(cycle matroid)即 \({G}^{ * }\) 的键拟阵(bond matroid)，而 \(G\) 的键拟阵则是 \({G}^{ * }\) 的圈拟阵。
+\end{tcolorbox}
+
+Nonisomorphic graphs on the same edge set may have the same cycle matroid (the duals of the graphs in Figure 10.11, for instance). However, it follows from the work of Whitney (1932b) that simple 3-connected graphs with the same cycle matroid are isomorphic (see Welsh (1976) or Oxley (1992)).
+
+\begin{tcolorbox}
+具有相同边集的非同构图可能拥有相同的圈拟阵(如图10.11中两图的对偶图)。但Whitney(1932b)的研究表明，具有相同圈拟阵的简单3-连通图必然同构(参见Welsh(1976)或Oxley(1992))。
+\end{tcolorbox}
+
+\section*{Matroid Minors}
+
+\begin{tcolorbox}
+\section*{拟阵 minors}
+\end{tcolorbox}
+
+An element \(e\) of a matroid \(M\) is a loop if it is contained in no basis of \(M\) and a coloop if it is contained in every basis. When \(e\) is neither a loop nor a coloop, let \(\mathcal{B} \setminus  e\) denote the set of bases of \(M\) not containing \(e\) and let \(\mathcal{B}/e\) denote the set of restrictions to \(E \setminus  \{ e\}\) of the bases of \(M\) containing \(e\) . When \(e\) is either a loop or a coloop, let \(\mathcal{B} \setminus  e\) and \(\mathcal{B}/e\) both denote the set of restrictions of the bases of \(M\) to \(E \setminus  \{ e\}\) . One may then verify that \(\left( {E\setminus \{ e\} ,\mathcal{B} \setminus  e}\right)\) and \(\left( {E\setminus \{ e\} ,\mathcal{B}/e}\right)\) are matroids. The former is said to be obtained from \(M\) by the deletion of \(e\) and is denoted by \(M \setminus  e\) . The latter is said to be obtained from \(M\) by the contraction of \(e\) and is denoted by \(M/e\) . These two operations are related via duality in the same manner as they are in the case of graphs (see Propositions 10.12 and 10.13):
+
+\begin{tcolorbox}
+在拟阵 \(M\) 中，若元素 \(e\) 不包含于任何基，则称其为环；若包含于所有基，则称其为上环。当 \(e\) 既非环也非上环时，令 \(\mathcal{B} \setminus  e\) 表示不包含 \(e\) 的 \(M\) 的基集， \(\mathcal{B}/e\) 表示将包含 \(e\) 的 \(M\) 的基限制到 \(E \setminus  \{ e\}\) 的集合。当 \(e\) 为环或上环时，令 \(\mathcal{B} \setminus  e\) 和 \(\mathcal{B}/e\) 均表示将 \(M\) 的基限制到 \(E \setminus  \{ e\}\) 的集合。可以验证 \(\left( {E\setminus \{ e\} ,\mathcal{B} \setminus  e}\right)\) 和 \(\left( {E\setminus \{ e\} ,\mathcal{B}/e}\right)\) 均为拟阵。前者称为通过删除 \(e\) 从 \(M\) 得到，记作 \(M \setminus  e\) ；后者称为通过收缩 \(e\) 从 \(M\) 得到，记作 \(M/e\) 。这两个操作的对偶关系与图论情形相同(参见命题10.12和10.13):
+\end{tcolorbox}
+
+\[
+{\left( M \setminus  e\right) }^{ * } = {M}^{ * }/e,\;\text{ and }\;{\left( M/e\right) }^{ * } = {M}^{ * } \setminus  e
+\]
+
+A matroid which may be obtained from another matroid \(M\) by a sequence of deletions and contractions is said to be a minor of \(M\) . There is a vast literature dealing with excluded-minor characterizations of various types of matroids; see, for example, Oxley (1992).
+
+\begin{tcolorbox}
+若拟阵可通过一系列删除和收缩操作从另一拟阵 \(M\) 得到，则称其为 \(M\) 的次形。关于各类拟阵的禁用次形表征有大量文献，例如Oxley(1992)。
+\end{tcolorbox}
