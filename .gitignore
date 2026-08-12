@@ -3,6 +3,7 @@
 .latex-workbench/runtime/
 .latex-workbench/snapshots/
 .latex-workbench/trash/
+.latex-workbench/undo/
 *.aux
 *.bcf
 *.blg
